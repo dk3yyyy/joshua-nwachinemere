@@ -68,7 +68,8 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
 ## Motion
 
 The hero pipeline is the one moving element. It loops through two real
-Local Review Intelligence evaluation cases: `undercooked-centers` (keyboard,
+Local Review Intelligence evaluation cases, starting on a line-drawn slim MacBook whose
+Dynamic Island widens while the command runs: `undercooked-centers` (keyboard,
 command, tokenisation, embedding, retrieval, prompt, language model, citation
 check) and `parking-abstention` (tokenisation to an abstention check), about
 45 seconds in total. Every token ID, review, answer and outcome is real; only
