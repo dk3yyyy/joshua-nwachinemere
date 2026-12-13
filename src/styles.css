@@ -473,6 +473,7 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
 .assistant-panel[hidden] { display: none; }
 .assistant-panel-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; min-height: 70px; padding: 13px 10px 11px 18px; border-bottom: 1px solid var(--border); }
 .assistant-panel-header h2 { margin: 2px 0 0; font-family: var(--display); font-size: 23px; font-weight: 400; letter-spacing: -.03em; }
+.assistant-panel-header h2:focus { outline: none; } /* focused by script on touch screens, never by Tab */
 .assistant-kicker { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--muted); font: 600 9px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .assistant-kicker > span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-deep); }
 .assistant-close { display: grid; width: 42px; height: 42px; place-items: center; padding: 0; color: var(--muted); border: 0; border-radius: 50%; background: transparent; cursor: pointer; font: 300 25px/1 var(--sans); }
@@ -497,6 +498,11 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
 .assistant-input-row:focus-within { outline: 2px solid var(--ink); outline-offset: 2px; }
 .assistant-input-row textarea { width: 100%; min-height: 42px; max-height: 104px; resize: none; padding: 9px 8px; color: var(--ink); border: 0; outline: 0; background: transparent; font: 400 13px/1.4 var(--sans); }
 .assistant-input-row textarea::placeholder { color: var(--muted); }
+/* iOS Safari zooms the whole page when a field under 16px gets focus, and does not
+   zoom back out. On touch screens the question box is 16px so that never happens. */
+@media (hover: none) and (pointer: coarse), (max-width: 620px) {
+  .assistant-input-row textarea { font-size: 16px; line-height: 1.35; }
+}
 .assistant-submit { min-width: 86px; min-height: 42px; padding: 7px 12px; color: var(--accent-ink); border: 1px solid var(--accent-deep); border-radius: 8px; background: var(--accent); cursor: pointer; font-size: 11px; font-weight: 650; }
 .assistant-submit:hover { background: var(--accent-hover); }
 .assistant-submit:disabled { cursor: wait; opacity: .55; }
