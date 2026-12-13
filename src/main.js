@@ -256,3 +256,40 @@ assistant?.addEventListener('click', (event) => {
   if (!suggestion) return;
   askAssistant(suggestion.dataset.question);
 });
+
+// A mailto click is silent when the machine has no default mail handler: the
+// browser hands off and nothing happens. If the page is still in front of the
+// visitor a moment later, show the address with a copy button instead.
+const emailLink = document.querySelector('.closing-actions a[href^="mailto:"]');
+const emailFallback = document.querySelector('[data-email-fallback]');
+const emailCopy = emailFallback?.querySelector('.email-copy');
+
+emailLink?.addEventListener('click', () => {
+  window.setTimeout(() => {
+    if (document.visibilityState === 'visible' && emailFallback) emailFallback.hidden = false;
+  }, 1200);
+});
+
+emailCopy?.addEventListener('click', async (event) => {
+  const button = event.currentTarget;
+  const address = emailLink.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+  try {
+    await navigator.clipboard.writeText(address);
+    button.textContent = 'Copied';
+  } catch {
+    // No clipboard permission: put the address on screen, selected, so it can
+    // still be copied by hand. It is built here rather than in the markup to
+    // keep it out of the HTML that scrapers read.
+    const span = document.createElement('span');
+    span.className = 'email-address';
+    span.textContent = address;
+    button.replaceWith(span);
+    const range = document.createRange();
+    range.selectNodeContents(span);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    return;
+  }
+  window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
+});
