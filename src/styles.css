@@ -290,6 +290,13 @@ h1 {
 .closing h2 { margin: 0 auto; font-family: var(--display); font-size: clamp(38px, 4.6vw, 62px); font-weight: 400; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
 .closing > p, .closing-inner > p:not(.availability) { max-width: 610px; margin: 21px auto 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
 .closing-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 27px; }
+/* Shown only when a mailto click did not hand off to a mail app, which is the
+   normal outcome on a machine with no default handler. */
+.email-fallback { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.email-fallback[hidden] { display: none; }
+.email-address { color: var(--ink); font: 500 12px/1.4 var(--mono); }
+.email-copy { padding: 5px 10px; color: var(--ink); border: 1px solid var(--border-strong); border-radius: 6px; background: transparent; font: inherit; font-size: 12px; cursor: pointer; }
+.email-copy:hover { background: var(--accent-soft); }
 
 .site-footer { border-top: 1px solid var(--border); background: var(--bg); }
 .footer-inner { display: flex; align-items: center; gap: 24px; width: min(100%, var(--max)); margin: 0 auto; padding: 20px 32px 92px; color: var(--muted); font-size: 11px; }

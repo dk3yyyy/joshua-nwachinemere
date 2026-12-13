@@ -454,3 +454,15 @@ test('the assistant never triggers iOS Safari focus zoom', () => {
   assert.match(mainJs, /touchScreen\.matches && assistantTitle\) assistantTitle\.focus/);
   assert.doesNotMatch(mainJs, /if \(open\) window\.requestAnimationFrame\(\(\) => assistantInput\?\.focus\(\)\)/);
 });
+
+test('the email button offers the address when no mail app answers', () => {
+  assert.match(html, /<p class="email-fallback" data-email-fallback role="status" hidden>/);
+  assert.match(html, /<button class="email-copy" type="button">Copy email address<\/button>/);
+  // The address stays out of static markup, so scrapers and the private-email test keep their guarantee.
+  assert.doesNotMatch(html, /email-address">[^<]*@/);
+  // A mailto that never hands off leaves the page visible; only then is the fallback revealed.
+  assert.match(mainJs, /document\.visibilityState === 'visible' && emailFallback\) emailFallback\.hidden = false/);
+  assert.match(mainJs, /replace\(\/\^mailto:\/, ''\)\.split\('\?'\)\[0\]/);
+  assert.match(mainJs, /navigator\.clipboard\.writeText\(address\)/);
+  assert.match(css, /\.email-fallback\[hidden\] \{ display: none; \}/);
+});
