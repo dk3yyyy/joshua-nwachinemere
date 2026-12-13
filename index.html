@@ -115,6 +115,7 @@
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-inner">
+          <div class="hero-copy">
           <p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>
           <h1 id="hero-title">Python systems that <mark>show their work.</mark></h1>
           <p class="hero-lede">Retrieval, context and evaluation. I build systems whose answers can be inspected, then ship the checks that prove it.</p>
@@ -128,6 +129,22 @@
             <a class="button button-secondary" href="%BASE_URL%Joshua_Nwachinemere_CV.pdf" target="_blank" rel="noreferrer">Download CV</a>
           </div>
           <p class="hero-note"><b>5</b> projects <span aria-hidden="true">·</span> <b>13</b> upstream PRs <span aria-hidden="true">·</span> <b>5</b> essays</p>
+          </div>
+          <figure class="pipeline" data-pipeline aria-label="How one real question moves through my retrieval pipeline" aria-describedby="pipeline-description">
+            <div class="pipe-stage" data-pipe-stage aria-hidden="true">
+              <div class="p-static">
+                <div class="p-check"><div class="p-col"><p class="p-col-title">Answer</p><p class="p-ans">Unmelted cheese<span class="p-cite">1</span></p><p class="p-ans">Cold center<span class="p-cite">2</span></p><p class="p-ans">Undermelted cheese<span class="p-cite">3</span></p><p class="p-ans">Doughy and undercooked crust<span class="p-cite">4</span></p></div><div class="p-col p-col--src"><p class="p-col-title">Retrieved reviews</p><p class="p-src"><span class="p-num">[1]</span>Unmelted cheese in the center<span class="p-tick" aria-hidden="true">✓</span></p><p class="p-src"><span class="p-num">[2]</span>Cold center burnt edges<span class="p-tick" aria-hidden="true">✓</span></p><p class="p-src"><span class="p-num">[3]</span>Undercooked in the middle<span class="p-tick" aria-hidden="true">✓</span></p><p class="p-src"><span class="p-num">[4]</span>Doughy and undercooked<span class="p-tick" aria-hidden="true">✓</span></p><p class="p-src is-miss"><span class="p-num">[5]</span>Weird aftertaste<small>not cited</small></p></div></div>
+                <p class="p-verdict"><span class="p-tick" aria-hidden="true">✓</span>4 of 4 citations verified</p>
+              </div>
+            </div>
+            <figcaption class="pipe-foot">
+              <span class="pipe-rail" data-pipe-rail aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              <span class="pipe-caption"><strong data-pipe-title>Citation check</strong><span data-pipe-text>A real run: every citation must match a retrieved review. All 4 do.</span></span>
+              <button class="pipe-toggle" type="button" data-pipe-toggle data-state="paused" aria-label="Play the pipeline animation" hidden><svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"></path></svg><svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z"></path></svg></button>
+              <span class="pipe-meta"><span data-pipe-case>Real case 1 of 2: undercooked-centers</span><a class="text-link" href="%BASE_URL%evidence/local-review-intelligence-evaluation-report.json" target="_blank" rel="noreferrer">Open the evaluation report</a></span>
+            </figcaption>
+            <p class="sr-only" id="pipeline-description">An animation follows two real questions from my Local Review Intelligence evaluation through the pipeline: the question is tokenised into token IDs, embedded as a vector of 1,024 numbers by mxbai-embed-large, matched against 123 stored reviews to retrieve the 5 closest, packed into a prompt that Llama 3.2 tokenises again, and answered one token at a time. For “What signs of an undercooked center are reported?” the answer is unmelted cheese, cold center, undermelted cheese, and a doughy, undercooked crust, and all 4 citations match retrieved reviews. For a question about parking at the restaurant, none of the 5 retrieved reviews mention parking, so the model declines, the app asks once more, and the abstention is confirmed without inventing an answer.</p>
+          </figure>
         </div>
       </section>
 

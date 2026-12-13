@@ -1,4 +1,5 @@
 import './styles.css';
+import './pipeline.js';
 import { answerQuestion, normaliseAssistantResult } from './assistant/core.js';
 
 document.documentElement.dataset.enhanced = 'true';

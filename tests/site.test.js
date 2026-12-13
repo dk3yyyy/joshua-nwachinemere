@@ -402,3 +402,45 @@ test('uses the approved JN monogram favicon in the portfolio visual system', () 
   assert.match(favicon, />JN<\/text>/);
   assert.doesNotMatch(favicon, /Terminal window|terminal prompt/);
 });
+
+test('hero pipeline shows two real evaluation cases whose figures match the published report', async () => {
+  const { PIPELINE } = await import('../src/pipeline-data.js');
+  const observations = localReviewReportJson.observations.rag;
+  assert.equal(PIPELINE.dots.length, localReviewReportJson.provenance.review_count);
+  assert.deepEqual(PIPELINE.cases.map(({ id }) => id), ['undercooked-centers', 'parking-abstention']);
+  for (const pipelineCase of PIPELINE.cases) {
+    const observed = observations.find(({ case_id: id }) => id === pipelineCase.id);
+    assert.ok(observed, `${pipelineCase.id} must be in the report`);
+    assert.equal(pipelineCase.retrieved.length, localReviewReportJson.configuration.evidence_limit);
+    pipelineCase.retrieved.forEach((review, index) => assert.ok(observed.retrieved_source_ids[index].startsWith(review.id), `${pipelineCase.id} retrieval order`));
+    assert.equal(pipelineCase.hits.length, 5);
+    assert.equal(pipelineCase.bert[0][0], '[CLS]');
+    assert.equal(pipelineCase.bert.at(-1)[0], '[SEP]');
+  }
+  const answered = PIPELINE.cases[0];
+  const answeredReport = observations.find(({ case_id: id }) => id === answered.id);
+  assert.equal(answeredReport.outcome, 'answered');
+  assert.equal(answered.cited, answeredReport.cited_source_ids.length);
+  assert.equal(answered.stream.join(''), answeredReport.answer.split('\n\nNote')[0]);
+  const abstained = PIPELINE.cases[1];
+  const abstainedReport = observations.find(({ case_id: id }) => id === abstained.id);
+  assert.equal(abstainedReport.outcome, 'model_abstention_confirmed_after_repair');
+  assert.equal(abstainedReport.repair_attempted, true);
+  assert.equal(abstainedReport.cited_source_ids.length, 0);
+  assert.equal(abstained.answer, abstainedReport.answer);
+});
+
+test('hero pipeline has a still fallback, a pause control and stops when not watched', async () => {
+  const pipelineJs = await readFile(new URL('../src/pipeline.js', import.meta.url), 'utf8');
+  const figure = html.match(/<figure class="pipeline"[\s\S]*?<\/figure>/)?.[0] ?? '';
+  assert.ok(figure.includes('class="p-static"'), 'Still frame for no JavaScript and reduced motion');
+  assert.match(figure, /data-pipe-toggle[^>]*aria-label="Play the pipeline animation"[^>]*hidden/);
+  assert.match(figure, /aria-describedby="pipeline-description"/);
+  assert.match(figure, /evidence\/local-review-intelligence-evaluation-report\.json/);
+  assert.match(mainJs, /import '\.\/pipeline\.js';/);
+  assert.match(pipelineJs, /prefers-reduced-motion: reduce/);
+  assert.match(pipelineJs, /visibilitychange/);
+  assert.match(pipelineJs, /IntersectionObserver/);
+  assert.doesNotMatch(pipelineJs, /setInterval|innerHTML\s*=\s*[^;]*\+\s*(?:location|document\.cookie)/);
+  assert.match(css, /\.pipeline\.is-paused \.pipe-stage \*/);
+});
