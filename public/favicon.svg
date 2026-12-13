@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
   <title id="title">Joshua Nwachinemere monogram</title>
-  <desc id="desc">A black JN monogram on the portfolio yellow tile</desc>
-  <rect width="64" height="64" rx="14" fill="#f2c200"/>
+  <desc id="desc">A black JN monogram on the portfolio moss tile</desc>
+  <rect width="64" height="64" rx="14" fill="#C7D5B2"/>
   <text x="32" y="42" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="700" letter-spacing="-1.5" fill="#111110">JN</text>
 </svg>
