@@ -12,12 +12,12 @@ import {
 test('loads the reviewed detailed evidence document with stable metadata', () => {
   assert.deepEqual(detailedEvidenceMetadata(), {
     schemaVersion: 1,
-    kbVersion: '2026.08.03-v1',
-    researchCutoff: '2026-08-03',
-    count: 76,
+    kbVersion: '2026.12.13-v1',
+    researchCutoff: '2026-12-13',
+    count: 78,
   });
-  assert.equal(detailedEvidenceRecords.length, 76);
-  assert.equal(new Set(detailedEvidenceRecords.map(({ id }) => id)).size, 76);
+  assert.equal(detailedEvidenceRecords.length, 78);
+  assert.equal(new Set(detailedEvidenceRecords.map(({ id }) => id)).size, 78);
 });
 
 test('production evidence citations do not depend on the review deployment', () => {

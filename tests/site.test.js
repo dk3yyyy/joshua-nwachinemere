@@ -59,6 +59,7 @@ const pullRequestUrls = [
   'https://github.com/vega/altair/pull/4089',
   'https://github.com/faststream-community/faststream_fastapi/pull/2',
   'https://github.com/calkit/calkit/pull/1028',
+  'https://github.com/microsoft/agent-framework/pull/7391',
 ];
 const contactEmail = 'joshua0nwachinemere@gmail.com';
 const retiredEmail = 'josh0victor@outlook.com';
@@ -107,7 +108,7 @@ test('hero and availability copy are exact and direct', () => {
   assert.equal((html.match(/class="hero-project"/g) || []).length, 3);
   assert.equal(html.includes('<a class="button button-primary" href="#work">View selected work</a>'), true);
   assert.match(html, /<a class="button button-secondary" href="%BASE_URL%Joshua_Nwachinemere_CV\.pdf" target="_blank" rel="noreferrer">Download CV<\/a>/);
-  assert.match(html, /<p class="hero-note"><b>5<\/b> projects <span aria-hidden="true">·<\/span> <b>12<\/b> upstream PRs <span aria-hidden="true">·<\/span> <b>5<\/b> essays<\/p>/);
+  assert.match(html, /<p class="hero-note"><b>5<\/b> projects <span aria-hidden="true">·<\/span> <b>13<\/b> upstream PRs <span aria-hidden="true">·<\/span> <b>5<\/b> essays<\/p>/);
 });
 
 test('production remains indexable while HTML revalidation stays enabled', () => {
@@ -223,14 +224,14 @@ test('adds honest, accessible visual product evidence without the rejected contr
   assert.doesNotMatch(textOnly, /INSUFFICIENT_EVIDENCE/);
 });
 
-test('keeps the repository URLs and all twelve contribution rows visible', () => {
+test('keeps the repository URLs and all thirteen contribution rows visible', () => {
   for (const url of repositoryUrls.concat(['https://volyxlens.pages.dev/'])) {
     assert.ok(html.includes(url), `Missing ${url}`);
   }
   for (const url of pullRequestUrls) assert.ok(html.includes(url), `Missing ${url}`);
-  assert.equal((html.match(/class="contribution-row"/g) || []).length, 12);
-  assert.equal(pullRequestUrls.filter((url) => html.includes(url)).length, 12);
-  assert.ok(textOnly.includes('Twelve pull requests accepted by other maintainers. Every row opens the accepted pull request, not a screenshot of one.'));
+  assert.equal((html.match(/class="contribution-row"/g) || []).length, 13);
+  assert.equal(pullRequestUrls.filter((url) => html.includes(url)).length, 13);
+  assert.ok(textOnly.includes('Thirteen pull requests accepted by other maintainers. Every row opens the accepted pull request, not a screenshot of one.'));
   const contributionSection = html.match(/<section[^>]+id="contributions"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(contributionSection, /<details|\shidden(?:=|\s)/i);
 });
@@ -254,8 +255,12 @@ test('includes the approved background, contact, and footer copy', () => {
   for (const heading of ['Background', 'Let’s build something that can be checked.']) {
     assert.ok(textOnly.includes(heading));
   }
-  assert.ok(textOnly.includes('VolyxAI product work'));
-  assert.ok(textOnly.includes('Independent engineering'));
+  assert.ok(textOnly.includes('Founder, VolyxAI'));
+  assert.ok(textOnly.includes('November 2025–September 2026'));
+  assert.ok(textOnly.includes('Freelance IT support'));
+  assert.ok(textOnly.includes('Python automation, freelance'));
+  assert.ok(!/\b(?:November 2025|2023)–present\b/.test(textOnly));
+  assert.ok(textOnly.includes('I’m based in the UK and finishing an MSc in Artificial Intelligence at Northumbria University in September 2027.'));
   assert.ok(textOnly.includes('I’m looking for AI Engineer or Applied AI Engineer work on Python services, retrieval and context systems, multimodal or voice workflows, and evaluation.'));
   assert.ok(!textOnly.includes('Open to part-time work during study'));
   assert.ok(!textOnly.includes('future full-time graduate roles'));
@@ -315,7 +320,7 @@ test('shows a focused and verifiable certification set', () => {
   const certificationSection = html.match(/<div class="credential-links certifications">[\s\S]*?<\/div>/)?.[0] ?? '';
   const expected = [
     ['Scientific Computing with Python', 'https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7'],
-    ['Google AI Specialization', 'https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30'],
+    ['Google AI Professional Certificate', 'https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30'],
     ['Model Context Protocol: Advanced Topics', 'https://verify.skilljar.com/c/fwqra86yief7'],
   ];
   assert.ok(certificationSection, 'Missing certifications block');
@@ -324,7 +329,7 @@ test('shows a focused and verifiable certification set', () => {
     assert.ok(certificationSection.includes(name), `Missing credential named ${name}`);
     assert.ok(certificationSection.includes(`href="${url}"`), `Missing verification URL: ${url}`);
   }
-  assert.doesNotMatch(certificationSection, /Google AI Professional Certificate|Google Cybersecurity|Claude Code in Action|Introduction to Model Context Protocol|AI Fluency/i);
+  assert.doesNotMatch(certificationSection, /Google AI Specialization|Google Cybersecurity|Claude Code in Action|Introduction to Model Context Protocol|AI Fluency/i);
 });
 
 test('forbids the retired concept, unsupported claims, and unapproved projects', () => {
