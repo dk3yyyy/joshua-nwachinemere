@@ -20,8 +20,8 @@ typography frames it.
 | `--muted` | `#64645d` | secondary copy, metadata |
 | `--border` | `#e7e4dd` | default rules |
 | `--border-strong` | `#d8d4cb` | card edges, controls |
-| `--accent` | `#f2c200` | highlight, filled primary action, logo tile |
-| `--accent-deep` | `#d5a900` | accent borders, progress fill |
+| `--accent` | `#C7D5B2` | highlight, filled primary action, logo tile |
+| `--accent-deep` | `#66784E` | accent borders, progress fill |
 | `--field` | `#f4f2ec` | dotted preview fields, quiet panels |
 
 Yellow is a highlighter, not a surface. It appears on the word `checked.`, the
