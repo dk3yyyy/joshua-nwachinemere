@@ -203,7 +203,7 @@ test('project maturity and evaluation evidence remain exact', () => {
 
 test('adds honest, accessible visual product evidence without the rejected control token', async () => {
   const expectedMedia = [
-    ['project-lens', '%BASE_URL%images/volyx-lens-current-b895e2a7.jpg', 'Current Volyx Lens landing page with the app-chrome hero and a cited answer'],
+    ['project-lens', '%BASE_URL%images/volyx-lens-current-e3d14fb2.jpg', 'Current Volyx Lens landing page with the app-chrome hero and a cited answer'],
     ['project-local-ai', '%BASE_URL%images/local-review-intelligence-dashboard-ef7c0e0e.jpg', 'Local Review Intelligence dashboard with review metrics and an inspectable review table'],
     ['project-football', '%BASE_URL%images/football-forecasting-dashboard-12cff076.jpg', 'Football Forecasting Lab match-intelligence dashboard with synthetic demo provenance and fixture probabilities'],
   ];
@@ -214,7 +214,7 @@ test('adds honest, accessible visual product evidence without the rejected contr
     assert.ok(project.includes(`alt="${alt}"`), `Missing descriptive alt text for ${projectId}`);
     assert.match(project, /<figcaption[\s\S]+<\/figcaption>/);
   }
-  const lensImage = await stat(new URL('../public/images/volyx-lens-current-b895e2a7.jpg', import.meta.url));
+  const lensImage = await stat(new URL('../public/images/volyx-lens-current-e3d14fb2.jpg', import.meta.url));
   const localDashboardImage = await stat(new URL('../public/images/local-review-intelligence-dashboard-ef7c0e0e.jpg', import.meta.url));
   const footballDashboardImage = await stat(new URL('../public/images/football-forecasting-dashboard-12cff076.jpg', import.meta.url));
   assert.ok(lensImage.size > 10_000);

@@ -8,7 +8,7 @@ PUBLIC = ROOT / "public"
 IMAGES = PUBLIC / "images"
 
 PROJECT_IMAGES = [
-    "volyx-lens-context-aperture.jpg",
+    "volyx-lens-current-e3d14fb2.jpg",
     "local-review-intelligence-dashboard-5b174ed3.jpg",
     "football-forecasting-dashboard-12cff076.jpg",
 ]
