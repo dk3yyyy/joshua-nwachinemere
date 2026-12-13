@@ -148,7 +148,7 @@ test('includes a grounded corner chatbot with an accessible popup and explicit s
   assert.match(assistant, /id="assistant-panel"/);
   assert.match(assistant, /role="dialog"/);
   assert.match(assistant, /aria-modal="false"/);
-  assert.match(assistant, /<h2 id="assistant-title">Ask Joshua<\/h2>/);
+  assert.match(assistant, /<h2 id="assistant-title" tabindex="-1">Ask Joshua<\/h2>/);
   assert.match(assistant, /class="assistant-close"/);
   assert.match(assistant, /role="log"/);
   assert.match(assistant, /aria-live="polite"/);
@@ -443,4 +443,14 @@ test('hero pipeline has a still fallback, a pause control and stops when not wat
   assert.match(pipelineJs, /IntersectionObserver/);
   assert.doesNotMatch(pipelineJs, /setInterval|innerHTML\s*=\s*[^;]*\+\s*(?:location|document\.cookie)/);
   assert.match(css, /\.pipeline\.is-paused \.pipe-stage \*/);
+});
+
+test('the assistant never triggers iOS Safari focus zoom', () => {
+  const touchRule = css.match(/@media \(hover: none\) and \(pointer: coarse\), \(max-width: 620px\) \{\s*\.assistant-input-row textarea \{ font-size: (\d+)px/);
+  assert.ok(touchRule, 'Touch screens need their own question-box font size');
+  assert.ok(Number(touchRule[1]) >= 16, 'iOS zooms into fields under 16px');
+  assert.doesNotMatch(html, /name="viewport"[^>]*(?:maximum-scale|user-scalable=no)/, 'Pinch zoom must stay available');
+  assert.match(html, /<h2 id="assistant-title" tabindex="-1">Ask Joshua<\/h2>/);
+  assert.match(mainJs, /touchScreen\.matches && assistantTitle\) assistantTitle\.focus/);
+  assert.doesNotMatch(mainJs, /if \(open\) window\.requestAnimationFrame\(\(\) => assistantInput\?\.focus\(\)\)/);
 });

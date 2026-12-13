@@ -74,12 +74,21 @@ const assistantInput = document.querySelector('#assistant-question');
 const assistantConversation = document.querySelector('#assistant-conversation');
 const assistantSubmit = assistantForm?.querySelector('button[type="submit"]');
 
+// On touch screens, focusing the question box opens the keyboard over the panel
+// before anyone has chosen to type, so focus goes to the panel's heading instead.
+const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)');
+const assistantTitle = document.querySelector('#assistant-title');
+
 function setAssistantOpen(open, { restoreFocus = false } = {}) {
   if (!assistantLauncher || !assistantPanel) return;
   assistantLauncher.setAttribute('aria-expanded', String(open));
   assistantPanel.hidden = !open;
-  if (open) window.requestAnimationFrame(() => assistantInput?.focus());
-  else if (restoreFocus) assistantLauncher.focus();
+  if (open) {
+    window.requestAnimationFrame(() => {
+      if (touchScreen.matches && assistantTitle) assistantTitle.focus({ preventScroll: true });
+      else assistantInput?.focus();
+    });
+  } else if (restoreFocus) assistantLauncher.focus();
 }
 
 assistantLauncher?.addEventListener('click', () => {
@@ -212,7 +221,9 @@ async function askAssistant(question) {
     appendMessage(failure);
   } finally {
     setAssistantBusy(false);
-    assistantInput?.focus();
+    // Keep typing flowing on a keyboard; on touch screens close the keyboard so the answer is visible.
+    if (touchScreen.matches) assistantInput?.blur();
+    else assistantInput?.focus();
   }
 }
 
