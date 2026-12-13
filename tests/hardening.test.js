@@ -18,10 +18,14 @@ test('ships the purpose-built v9 social card and complete icon metadata', async 
     'public/og-card-v11.png',
     'public/favicon.ico',
     'public/apple-touch-icon.png',
-    'public/icons/icon-192.png',
-    'public/icons/icon-512.png',
     'public/site.webmanifest',
   ]) assert.equal(await exists(path), true, `Missing ${path}`);
+
+  const manifest = JSON.parse(await read('public/site.webmanifest'));
+  for (const icon of manifest.icons) {
+    assert.match(icon.src, /^\/icons\/icon-\d+-[0-9a-f]{8}\.png$/, `${icon.src} needs a content hash: these are served immutable`);
+    assert.equal(await exists(`public${icon.src}`), true, `Missing public${icon.src}`);
+  }
 
   const card = await read('public/og-card-v11.png', null);
   assert.equal(card.subarray(1, 4).toString(), 'PNG');
