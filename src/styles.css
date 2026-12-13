@@ -553,8 +553,8 @@ html:not([data-enhanced]) .menu-button { display: none; }
    pipeline, looping between two evaluation cases. Sits on the page, on
    the same dotted field as the project previews, rather than in a box.
    ===================================================================== */
-:root { --dot: #d4d0c7; --screen-off: #e2dfd6; --screen-on: #ffffff; }
-@media (prefers-color-scheme: dark) { :root { --dot: #3a3730; --screen-off: #141412; --screen-on: #24231e; } }
+:root { --dot: #d4d0c7; --screen-off: #e2dfd6; --screen-on: #ffffff; --key: #2b2a26; }
+@media (prefers-color-scheme: dark) { :root { --dot: #3a3730; --screen-off: #141412; --screen-on: #24231e; --key: #0b0b0a; } }
 
 .hero-copy { min-width: 0; }
 .pipeline { position: relative; min-width: 0; margin: 34px auto 0; width: min(100%, 640px); text-align: left; }
@@ -579,12 +579,19 @@ html:not([data-enhanced]) .menu-button { display: none; }
 /* laptop */
 .p-laptop-wrap { position: relative; width: min(100%, 76cqw); aspect-ratio: 440 / 290; container-type: inline-size; }
 .p-laptop { display: block; width: 100%; height: 100%; overflow: visible; }
-.p-laptop .shell { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; stroke-linejoin: round; }
-.p-laptop .screen { fill: var(--screen-on); stroke: var(--border-strong); stroke-width: 1; }
-.p-laptop .key { fill: var(--field); stroke: var(--border-strong); stroke-width: .8; }
+/* A slim MacBook: thin bezels with a camera notch, a barely visible hinge, dark keys,
+   a large trackpad and a thin wedge-shaped base. */
+.p-laptop .shell { fill: var(--surface); stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; }
+.p-laptop .screen { fill: var(--screen-on); stroke: var(--border-strong); stroke-width: .9; }
+.p-laptop .cam-notch { fill: var(--surface); stroke: var(--border-strong); stroke-width: .9; }
+.p-laptop .camera { fill: var(--border-strong); }
+.p-laptop .hinge { fill: var(--field); stroke: var(--ink); stroke-width: 1; }
+.p-laptop .lip { fill: var(--field); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.p-laptop .notch { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linecap: round; }
+.p-laptop .key { fill: var(--key); stroke: var(--border-strong); stroke-width: .35; }
 .p-laptop .pad { fill: none; stroke: var(--border-strong); stroke-width: .9; }
-.p-laptop .enter { fill: var(--accent); stroke: var(--accent-deep); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
-.p-screen { position: absolute; left: 18.64%; top: 6.9%; width: 62.73%; height: 55.86%; padding: 3.2cqw 3.4cqw; overflow: hidden; color: var(--ink); font: 500 clamp(8px, 2.75cqw, 13px)/1.5 var(--mono); }
+.p-laptop .enter { fill: var(--accent); stroke: var(--accent-deep); stroke-width: .8; transform-box: fill-box; transform-origin: center; }
+.p-screen { position: absolute; left: 15.91%; top: 4.83%; width: 68.18%; height: 61.03%; padding: 3.2cqw 3.4cqw; overflow: hidden; color: var(--ink); font: 500 clamp(8px, 2.75cqw, 13px)/1.5 var(--mono); }
 .p-screen p { margin: 0; overflow-wrap: anywhere; }
 .p-sign { color: var(--accent-deep); }
 .p-typed span { white-space: pre-wrap; }
