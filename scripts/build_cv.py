@@ -36,9 +36,11 @@ DOCX_PATH = PUBLIC / "Joshua_Nwachinemere_CV.docx"
 PDF_PATH = PUBLIC / "Joshua_Nwachinemere_CV.pdf"
 
 NAME = "JOSHUA NWACHINEMERE"
-HEADLINE = "AI Engineer | Python, Retrieval Systems, Multimodal AI & ML Evaluation"
+HEADLINE = "AI Engineer | LLM Applications, RAG and IT Support"
 EMAIL = "joshua0nwachinemere@gmail.com"
-PHONE = "+234 913 148 0096"
+PHONE = "+44 7344 403642"
+LOCATION = "Newcastle upon Tyne"
+WORK_RIGHT = "Right to work in the UK: Student visa"
 
 GITHUB_URL = "https://github.com/dk3yyyy"
 LINKEDIN_URL = "https://www.linkedin.com/in/joshua-nwachinemere"
@@ -47,135 +49,206 @@ PORTFOLIO_LABEL = re.sub(r"^https?://", "", PORTFOLIO_URL)
 URL_PATTERN = re.compile(r"https://[^\s|]+")
 
 SUMMARY = (
-    "AI Engineer building Python systems for retrieval, multimodal inference, speech, model APIs, and ML evaluation. "
-    "Built local review intelligence with citation validation and benchmarked evaluation, a privacy-oriented macOS "
-    "assistant, and a temporal forecasting pipeline. Contributed twelve merged fixes and tests across AI and data "
-    "infrastructure projects, including OpenAI Agents SDK and Pydantic AI Harness."
+    "AI engineer building Python systems for retrieval-augmented generation (RAG), multimodal inference and model "
+    "evaluation, with hands-on IT support experience. Founded VolyxAI, a controlled AI workflow product with human "
+    "approval and audit built in; released a cross-platform desktop AI assistant; and had 13 pull requests merged "
+    "into projects including the OpenAI Agents SDK and Microsoft Agent Framework. Studying MSc Artificial "
+    "Intelligence at Northumbria University."
 )
+
+SKILLS = [
+    "Languages: Python, SQL, JavaScript (Electron), Swift",
+    "LLM and retrieval: RAG, semantic retrieval, BM25, ChromaDB, LangChain, citation validation, structured outputs, "
+    "provider routing, multimodal inference, voice AI; OpenAI, Anthropic, Gemini and Azure AI Foundry APIs, Ollama, "
+    "Deepgram, whisper.cpp",
+    "ML and evaluation: retrieval benchmarking, temporal (rolling-origin) evaluation, scikit-learn, XGBoost, pandas, "
+    "feature engineering",
+    "Backend and infrastructure: FastAPI, asyncio, REST APIs, n8n, webhooks, SQLAlchemy, Streamlit, PostgreSQL, "
+    "SQLite, Redis, Docker, GitHub Actions, Linux, pytest",
+    "IT support: first-line support, ticket logging, hardware troubleshooting, OS installation, software set-up, "
+    "user accounts, network and cloud troubleshooting, asset records",
+]
 
 EXPERIENCE = [
     {
-        "role": "AI Engineer",
-        "org": "VolyxAI | Independent AI product development",
-        "date": "Nov 2025 - Present",
+        "role": "Founder, VolyxAI",
+        "org": "",
+        "date": "Nov 2025 - Sept 2026",
         "bullets": [
-            "Build applied AI systems integrating retrieval, multimodal inputs, voice workflows, model APIs, and structured outputs.",
-            "Develop Python services and n8n workflows with webhooks, validation, retries, logging, human approval, and provider fallback.",
+            "Founded VolyxAI to build controlled AI workflows for operations teams in logistics, business operations, "
+            "hospitality, transport and aviation, covering intake, scheduling, document collection and follow-up.",
+            "Designed a configurable autonomy model, set per workflow and per step: AI drafts only, AI runs with human "
+            "approval, or AI runs within limits the customer sets.",
+            "Built approval gates and guardrails so consequential actions (bookings, prices, contract terms, invoices, "
+            "payments) stop for a named approver, with an audit trail of what ran, who approved it and when; AI never "
+            "makes safety or maintenance decisions.",
+            "Developed the Python services and n8n workflows behind it: retrieval, multimodal and voice inputs, "
+            "structured outputs, webhooks, validation, retries, logging and provider fallback.",
         ],
         "tools": "Python, FastAPI, n8n, REST APIs, webhooks, Azure AI Foundry, OpenAI-compatible APIs, PostgreSQL, Redis",
     },
     {
-        "role": "Python Automation Developer",
-        "org": "Freelance | Independent paid client work",
-        "date": "Jan 2023 - Present",
+        "role": "Freelance IT Support Technician, Nigeria",
+        "org": "",
+        "date": "May 2025 - Sept 2026",
         "bullets": [
-            "Developed streaming utilities for large text datasets, including domain filtering, deduplication, splitting, and list curation.",
-            "Built Telegram integrations and asynchronous services using PostgreSQL, Redis, and Docker; integrated external APIs with explicit error handling, rate limits, and operational logging.",
-            "Developed licensing and key-management components for proprietary Python tools, and published reusable command-line utilities for splitting and sorting large text datasets.",
+            "First point of contact for small businesses and individuals with technical issues; logged problems and "
+            "resolved hardware and software faults.",
+            "Diagnosed and repaired computers, monitors, printers, mobile phones and peripheral devices.",
+            "Installed operating systems, configured standard software, created user accounts and set up new "
+            "workstations.",
+            "Fixed cloud storage problems, moved client files to the cloud, diagnosed internet and local network "
+            "faults, and repaired and updated company websites.",
+            "Kept accurate records of IT assets, serial numbers and equipment assignments; ordered replacement parts "
+            "and prepared IT equipment for despatch.",
         ],
-        "tools": "Python, scripting, asyncio, Telegram Bot API, aiohttp, PostgreSQL, Redis, Docker, REST APIs",
-    },
-]
-
-OPEN_SOURCE_CONTRIBUTIONS = [
-    {
-        "name": "OpenAI Agents Python SDK | Merged PR #3991",
-        "stack": "Python, WebSockets, retry policies, pytest | Jul 2026",
-        "bullets": ["Made transient pre-response WebSocket server errors follow the SDK's retry policy while preserving non-transient handling and replay-safety checks. PR: https://github.com/openai/openai-agents-python/pull/3991"],
+        "tools": "Windows, hardware diagnostics, OS installation, networking, cloud storage, user accounts, asset records",
     },
     {
-        "name": "Pydantic AI Harness | Merged PR #503",
-        "stack": "Python, agent recovery, Code Mode, pytest | Jul 2026",
-        "bullets": ["Surfaced unexpected Code Mode execution failures to the model as retries after resetting invalid session state, enabling recovery from lost imports and variables. PR: https://github.com/pydantic/pydantic-ai-harness/pull/503"],
-    },
-    {
-        "name": "Mellea | Merged PR #1471",
-        "stack": "Python, OpenTelemetry tracing, async tests, pytest | Jul 2026",
-        "bullets": ["Added deterministic mocked-backend tests for async span timing, context propagation, token usage, span lifetime, and consecutive generations. PR: https://github.com/generative-computing/mellea/pull/1471"],
-    },
-    {
-        "name": "FastStream | Merged PR #2961",
-        "stack": "Python, FastAPI compatibility, dependency injection, pytest | Jul 2026",
-        "bullets": ["Restored FastAPI 0.140 compatibility for slotted Dependant objects while retaining native dependency fields and FastStream schema metadata. PR: https://github.com/ag2ai/faststream/pull/2961"],
-    },
-    {
-        "name": "Pydantic AI Harness | Merged PR #520",
-        "stack": "Python, media decoding, URL-safe base64, pytest | Aug 2026",
-        "bullets": ["Decoded URL-safe binary media payloads before provider calls, with regression coverage for both alphabets. PR: https://github.com/pydantic/pydantic-ai-harness/pull/520"],
-    },
-    {
-        "name": "FastStream | Merged PR #2984",
-        "stack": "Python, AnyIO, exception groups, pytest | Aug 2026",
-        "bullets": ["Prevented handler exceptions from leaking past the AnyIO task boundary while preserving cancellation. PR: https://github.com/ag2ai/faststream/pull/2984"],
-    },
-    {
-        "name": "FastStream | Merged PR #2976",
-        "stack": "Python, Redis streams, consumer groups, pytest | Aug 2026",
-        "bullets": ["Consumed entries that already existed when a Redis consumer group was created, closing a silent message-loss path. PR: https://github.com/ag2ai/faststream/pull/2976"],
-    },
-    {
-        "name": "Mellea | Merged PR #1469",
-        "stack": "Python, Hugging Face workers, stream timeouts | Jul 2026",
-        "bullets": ["Stopped generation workers when a stream timed out instead of leaving the worker running. PR: https://github.com/generative-computing/mellea/pull/1469"],
-    },
-    {
-        "name": "Additional verified upstream merges | 4 of 12 merged PRs",
-        "stack": "Correctness, dependency errors, schema generation, workflow scoping | Jul 2026",
+        "role": "Python Automation Developer, Freelance (paid client work)",
+        "org": "",
+        "date": "Jan 2023 - Sept 2026",
         "bullets": [
-            "Apache Arrow Rust: https://github.com/apache/arrow-rs/pull/10486 | Altair: https://github.com/vega/altair/pull/4089 | FastStream FastAPI: https://github.com/faststream-community/faststream_fastapi/pull/2 | Calkit: https://github.com/calkit/calkit/pull/1028",
+            "Delivered Python tooling to client requirements, including streaming utilities for large text datasets "
+            "(filtering, deduplication, splitting).",
+            "Built Telegram integrations and async services (aiohttp, PostgreSQL, Redis, Docker) with explicit error "
+            "handling, rate limiting and logging.",
+            "Developed licensing and key-management components for proprietary Python tools; published reusable "
+            "command-line utilities for large text datasets.",
         ],
+        "tools": "Python, asyncio, aiohttp, Telegram Bot API, PostgreSQL, Redis, Docker, REST APIs",
     },
 ]
 
 PROJECTS = [
     {
-        "name": "Local Review Intelligence | Local Retrieval & Evaluation",
-        "stack": "Python, Ollama, ChromaDB, LangChain, Streamlit",
+        "name": "Volyx Lens | Privacy-first cross-platform AI assistant",
+        "stack": "JavaScript, Electron, Swift, Azure AI Foundry",
         "bullets": [
-            "Built a local-first review intelligence application with adaptive CSV mapping, content-addressed Chroma storage, reconciled indexing, a Streamlit dashboard, and an installable CLI.",
-            "Implemented stable source IDs, validated citations, bounded answer repair, safe abstention, and a versioned 30-case evaluation comparing semantic retrieval with BM25.",
-            "Source: https://github.com/dk3yyyy/local_AI_agent",
-        ],
-    },
-    {
-        "name": "Volyx Lens | Privacy-First Context-Aware AI Assistant",
-        "stack": "JavaScript, Electron, Swift, Azure AI Foundry, Multimodal APIs",
-        "bullets": [
-            "Built and hardened a privacy-oriented macOS assistant combining selected screen context, microphone input, meeting audio, local OCR, relevance-ranked retrieval, and multiple AI providers.",
-            "Implemented bounded context memory, provider routing, explicit data-sharing controls, sandboxed Electron boundaries, automated tests, secret scanning, and release checks.",
+            "Built and released (v0.9.0, Apache 2.0) an Electron assistant for macOS, Windows and Linux, combining "
+            "selected screen context, separate microphone and meeting-audio transcription, and structured meeting "
+            "notes.",
+            "Routes requests directly to 9 response and 6 transcription providers, including local Ollama and "
+            "whisper.cpp, with fast/smart model tiers, fallback, and bounded, relevance-ranked context (hash and "
+            "visual deduplication; local OCR on macOS).",
+            "Hardened with a sandboxed renderer, keychain-backed secrets and explicit data-sharing and cost "
+            "confirmations; automated tests, secret scanning and cross-platform release CI with checksums and SBOMs.",
             "Source: https://github.com/dk3yyyy/volyx-lens",
         ],
     },
     {
-        "name": "Football Forecasting Lab | Temporal ML Evaluation Pipeline",
-        "stack": "Python, XGBoost, scikit-learn, FastAPI, Streamlit, SQLAlchemy",
+        "name": "Local Review Intelligence | Local RAG and evaluation",
+        "stack": "Python, Ollama, ChromaDB, LangChain, Streamlit",
         "bullets": [
-            "Built data scrapers, temporal feature engineering, XGBoost outcome and Poisson goal models, a FastAPI service, and a Streamlit dashboard.",
-            "Evaluated with rolling-origin testing across 1,140 Premier League matches: 53.77% outcome accuracy versus a 56.70% bookmaker-implied benchmark; the model did not outperform the benchmark.",
+            "Built a local-first RAG application for review data: adaptive CSV mapping, content-addressed ChromaDB "
+            "storage with reconciled indexing, Streamlit dashboard and installable CLI.",
+            "Implemented stable source IDs, validated citations, bounded answer repair and safe abstention; compared "
+            "semantic retrieval with BM25 on a versioned 30-case evaluation set.",
+            "Source: https://github.com/dk3yyyy/local_AI_agent",
+        ],
+    },
+    {
+        "name": "Football Forecasting Lab | Temporal ML evaluation pipeline",
+        "stack": "Python, XGBoost, scikit-learn, FastAPI, SQLAlchemy, Streamlit",
+        "bullets": [
+            "Built scrapers, temporal feature engineering, XGBoost outcome and Poisson goal models, a FastAPI "
+            "service and a Streamlit dashboard.",
+            "Rolling-origin evaluation on 1,140 Premier League matches: 53.77% outcome accuracy against a 56.70% "
+            "bookmaker-implied benchmark; reported that the model did not outperform it.",
             "Source: https://github.com/dk3yyyy/football_predictor",
+        ],
+    },
+    {
+        "name": "Bug Hunter | AI pull request reviewer (Hacktoberfest 2026)",
+        "stack": "Python, Gemini",
+        "bullets": [
+            "Open-source tool that reviews pull requests for bugs using Gemini or other models and posts structured "
+            "reports; built for the GDG Sunderland Hacktoberfest AI Hack Day.",
+            "Source: https://github.com/dk3yyyy/bug-hunter",
         ],
     },
 ]
 
-SKILLS = [
-    "Languages: Python, SQL",
-    "AI Engineering: retrieval, multimodal inference, voice AI, structured outputs, provider routing, model evaluation",
-    "Models & Providers: Azure AI Foundry, OpenAI-compatible APIs, Deepgram",
-    "ML & Data: scikit-learn, XGBoost, pandas, feature engineering, temporal evaluation",
-    "Backend & Automation: FastAPI, asyncio, REST APIs, n8n, webhooks, SQLAlchemy",
-    "Data & Infrastructure: PostgreSQL, SQLite, Redis, Docker, GitHub Actions, Linux",
-]
-
-CERTIFICATIONS = [
-    {"text": "Scientific Computing with Python Developer Certification | freeCodeCamp | May 2026", "url": "https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7"},
-    {"text": "Google AI Professional Certificate | Google/Coursera | February 2026", "url": "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"},
-    {"text": "Model Context Protocol: Advanced Topics | Anthropic training | March 2026", "url": "https://verify.skilljar.com/c/fwqra86yief7"},
+OPEN_SOURCE_CONTRIBUTIONS = [
+    {
+        "name": "OpenAI Agents Python SDK #3991",
+        "stack": "",
+        "bullets": [
+            "Pre-response WebSocket server errors now follow the SDK retry policy, with replay safety preserved. "
+            "https://github.com/openai/openai-agents-python/pull/3991",
+        ],
+    },
+    {
+        "name": "Microsoft Agent Framework #7391",
+        "stack": "",
+        "bullets": [
+            "Stopped excluded tool results re-entering compaction summaries, avoiding extra token use. "
+            "https://github.com/microsoft/agent-framework/pull/7391",
+        ],
+    },
+    {
+        "name": "Pydantic AI Harness #503, #520",
+        "stack": "",
+        "bullets": [
+            "Code Mode failures surfaced to the model as retries after resetting session state, so agents recover "
+            "from lost imports and variables; fixed URL-safe base64 decoding of binary payloads. "
+            "https://github.com/pydantic/pydantic-ai-harness/pull/503",
+        ],
+    },
+    {
+        "name": "Mellea #1469, #1471",
+        "stack": "",
+        "bullets": [
+            "Stopped Hugging Face generation workers on stream timeout; added OpenTelemetry tracing tests covering "
+            "async span timing, context propagation and token usage. "
+            "https://github.com/generative-computing/mellea/pull/1471",
+        ],
+    },
+    {
+        "name": "FastStream #2961, #2976, #2984 and FastStream FastAPI #2",
+        "stack": "",
+        "bullets": [
+            "FastAPI 0.140 support, Redis consumer-group and AnyIO fixes. "
+            "https://github.com/ag2ai/faststream/pull/2984",
+        ],
+    },
+    {
+        "name": "Also merged: Apache Arrow Rust #10486, Altair #4089, Calkit #1028",
+        "stack": "",
+        "bullets": [
+            "Nullability validation for ListView children, clearer JupyterChart dependency errors, and scoped "
+            "single-item runs. https://github.com/apache/arrow-rs/pull/10486",
+        ],
+    },
 ]
 
 EDUCATION = [
-    "MSc Artificial Intelligence · Northumbria University · September 2026 intake",
-    "Bachelor of Technology (BTech), Mathematics · Federal University of Technology, Owerri (FUTO) · 2016–2021",
+    {
+        "line": "MSc Artificial Intelligence, Northumbria University | Sept 2026 - Sept 2027 (expected)",
+        "detail": "Relevant modules: AI and Digital Technology (KV7003), Programming with Python (KV7008). KV7003 "
+        "consultancy proposal for Grainger Market, Newcastle: footfall forecasting and an expert-system discovery "
+        "engine to help shoppers find stalls and give smaller traders fair visibility.",
+    },
+    {
+        "line": "BTech Mathematics, Federal University of Technology, Owerri (FUTO), Nigeria | 2016 - 2021",
+        "detail": "",
+    },
 ]
+
+CERTIFICATIONS = [
+    {"text": "Google AI Professional Certificate, Google / Coursera, Feb 2026", "url": "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"},
+    {"text": "Model Context Protocol: Advanced Topics, Anthropic, Mar 2026", "url": "https://verify.skilljar.com/c/fwqra86yief7"},
+    {"text": "Scientific Computing with Python, freeCodeCamp, May 2026", "url": "https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7"},
+]
+
+SECTION_HEADINGS = {
+    "profile": "PROFILE",
+    "skills": "CORE SKILLS",
+    "experience": "EXPERIENCE",
+    "projects": "SELECTED AI AND ML PROJECTS",
+    "contributions": "OPEN-SOURCE CONTRIBUTIONS (13 MERGED PULL REQUESTS, JUL - AUG 2026)",
+    "education": "EDUCATION AND CERTIFICATIONS",
+}
 
 
 def configure_docx() -> Any:
@@ -239,16 +312,21 @@ def add_docx_contact(doc: Document) -> None:
     first.alignment = WD_ALIGN_PARAGRAPH.CENTER
     first.paragraph_format.space_after = Pt(0)
     add_hyperlink(first, EMAIL, f"mailto:{EMAIL}")
-    first.add_run(f" | {PHONE}")
+    first.add_run(f" | {PHONE} | {LOCATION}")
 
     second = doc.add_paragraph()
     second.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    second.paragraph_format.space_after = Pt(4)
+    second.paragraph_format.space_after = Pt(0)
     add_hyperlink(second, "github.com/dk3yyyy", GITHUB_URL)
     second.add_run(" | ")
     add_hyperlink(second, "linkedin.com/in/joshua-nwachinemere", LINKEDIN_URL)
     second.add_run(" | ")
     add_hyperlink(second, PORTFOLIO_LABEL, PORTFOLIO_URL)
+
+    third = doc.add_paragraph()
+    third.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    third.paragraph_format.space_after = Pt(4)
+    third.add_run(WORK_RIGHT)
 
 
 def add_docx_heading(doc: Document, text: str) -> None:
@@ -333,6 +411,14 @@ def update_extended_properties(path: Path) -> None:
         if os.path.exists(temp): os.unlink(temp)
 
 
+def add_docx_entry(doc: Any, title: str, subtitle: str, bullets: Sequence[str]) -> None:
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(0)
+    p.add_run(title).bold = True
+    add_docx_stack(doc, subtitle)
+    add_docx_bullets(doc, bullets)
+
+
 def build_docx(output_path: Path = DOCX_PATH) -> None:
     doc = configure_docx()
     p = doc.add_paragraph()
@@ -351,55 +437,40 @@ def build_docx(output_path: Path = DOCX_PATH) -> None:
 
     add_docx_contact(doc)
 
-    add_docx_heading(doc, "PROFILE")
+    add_docx_heading(doc, SECTION_HEADINGS["profile"])
     p = doc.add_paragraph(SUMMARY)
     p.paragraph_format.space_after = Pt(2)
 
-    add_docx_heading(doc, "SELECTED AI & ML PROJECTS")
-    for project in PROJECTS:
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(project["name"])
-        r.bold = True
-        add_docx_stack(doc, project["stack"])
-        add_docx_bullets(doc, project["bullets"])
+    add_docx_heading(doc, SECTION_HEADINGS["skills"])
+    add_docx_bullets(doc, SKILLS)
 
-    add_docx_heading(doc, "OPEN-SOURCE CONTRIBUTIONS")
-    for contribution in OPEN_SOURCE_CONTRIBUTIONS:
-        if contribution["name"].startswith("Mellea"):
-            doc.add_page_break()
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(contribution["name"])
-        r.bold = True
-        add_docx_stack(doc, contribution["stack"])
-        add_docx_bullets(doc, contribution["bullets"])
-
-    add_docx_heading(doc, "EXPERIENCE")
+    add_docx_heading(doc, SECTION_HEADINGS["experience"])
     for item in EXPERIENCE:
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(0)
-        r = p.add_run(item["role"])
-        r.bold = True
+        p.add_run(item["role"]).bold = True
         p.add_run(f" | {item['date']}").italic = True
-        p = doc.add_paragraph(item["org"])
-        p.paragraph_format.space_after = Pt(0)
+        if item["org"]:
+            add_docx_stack(doc, item["org"])
         add_docx_bullets(doc, item["bullets"])
+
+    doc.add_page_break()
+    add_docx_heading(doc, SECTION_HEADINGS["projects"])
+    for project in PROJECTS:
+        add_docx_entry(doc, project["name"], project["stack"], project["bullets"])
+
+    add_docx_heading(doc, SECTION_HEADINGS["contributions"])
+    for contribution in OPEN_SOURCE_CONTRIBUTIONS:
+        add_docx_entry(doc, contribution["name"], contribution["stack"], contribution["bullets"])
+
+    add_docx_heading(doc, SECTION_HEADINGS["education"])
+    for item in EDUCATION:
         p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(2)
-        r = p.add_run("Key tools: ")
-        r.bold = True
-        p.add_run(item["tools"])
-
-    add_docx_heading(doc, "CORE SKILLS")
-    add_docx_bullets(doc, SKILLS)
-
-    add_docx_heading(doc, "EDUCATION")
-    for line in EDUCATION:
-        p = doc.add_paragraph(line)
         p.paragraph_format.space_after = Pt(0)
-
-    add_docx_heading(doc, "CERTIFICATIONS & TRAINING")
+        p.add_run(item["line"]).bold = True
+        if item["detail"]:
+            p = doc.add_paragraph(item["detail"])
+            p.paragraph_format.space_after = Pt(2)
     add_docx_bullets(doc, CERTIFICATIONS)
 
     doc.save(output_path)
@@ -412,15 +483,15 @@ def pdf_styles():
         "name": ParagraphStyle("CVName", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=16, leading=18, alignment=TA_CENTER, spaceAfter=2),
         "headline": ParagraphStyle("CVHeadline", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.5, leading=12, alignment=TA_CENTER, spaceAfter=2),
         "contact": ParagraphStyle("CVContact", parent=styles["Normal"], fontName="Helvetica", fontSize=8.1, leading=10, alignment=TA_CENTER, spaceAfter=5),
-        "section": ParagraphStyle("CVSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=colors.HexColor("#111111"), spaceBefore=10, spaceAfter=5, borderWidth=0, borderPadding=0),
+        "section": ParagraphStyle("CVSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11.5, leading=14, textColor=colors.HexColor("#111111"), spaceBefore=7, spaceAfter=3, borderWidth=0, borderPadding=0),
         "closing_section": ParagraphStyle("CVClosingSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=colors.HexColor("#111111"), spaceBefore=5, spaceAfter=3, borderWidth=0, borderPadding=0),
-        "role": ParagraphStyle("CVRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.8, leading=13.5, spaceBefore=5, spaceAfter=1.5),
-        "org": ParagraphStyle("CVOrg", parent=styles["Normal"], fontName="Helvetica-Oblique", fontSize=10, leading=12.5, spaceAfter=1.5),
-        "body": ParagraphStyle("CVBody", parent=styles["Normal"], fontName="Helvetica", fontSize=10.7, leading=13.7, spaceAfter=2.5),
+        "role": ParagraphStyle("CVRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.4, leading=12.6, spaceBefore=4, spaceAfter=1.5, keepWithNext=True),
+        "org": ParagraphStyle("CVOrg", parent=styles["Normal"], fontName="Helvetica-Oblique", fontSize=10, leading=12.5, spaceAfter=1.5, keepWithNext=True),
+        "body": ParagraphStyle("CVBody", parent=styles["Normal"], fontName="Helvetica", fontSize=10.1, leading=12.2, spaceAfter=1.8),
         "tools": ParagraphStyle("CVTools", parent=styles["Normal"], fontName="Helvetica", fontSize=9.9, leading=12.5, spaceAfter=5),
         "contribution_role": ParagraphStyle("CVContributionRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10, leading=11.5, spaceBefore=3, spaceAfter=.5),
-        "contribution_body": ParagraphStyle("CVContributionBody", parent=styles["Normal"], fontName="Helvetica", fontSize=10.2, leading=12, spaceAfter=1),
-        "credential": ParagraphStyle("CVCredential", parent=styles["Normal"], fontName="Helvetica", fontSize=10, leading=11.5, spaceAfter=0),
+        "contribution_body": ParagraphStyle("CVContributionBody", parent=styles["Normal"], fontName="Helvetica", fontSize=9.9, leading=11.5, spaceAfter=0.8),
+        "credential": ParagraphStyle("CVCredential", parent=styles["Normal"], fontName="Helvetica", fontSize=9.7, leading=11.2, spaceAfter=0),
     }
 
 
@@ -460,18 +531,18 @@ def draw_later_page_header(canvas, document) -> None:
 def build_pdf(output_path: Path = PDF_PATH) -> None:
     styles = pdf_styles()
     contact_markup = (
-        f'<link href="mailto:{EMAIL}" color="#1155CC">{EMAIL}</link> | {PHONE}<br/>'
+        f'<link href="mailto:{EMAIL}" color="#1155CC">{EMAIL}</link> | {PHONE} | {LOCATION}<br/>'
         f'<link href="{GITHUB_URL}" color="#1155CC">github.com/dk3yyyy</link> | '
         f'<link href="{LINKEDIN_URL}" color="#1155CC">linkedin.com/in/joshua-nwachinemere</link> | '
-        f'<link href="{PORTFOLIO_URL}" color="#1155CC">{PORTFOLIO_LABEL}</link>'
+        f'<link href="{PORTFOLIO_URL}" color="#1155CC">{PORTFOLIO_LABEL}</link><br/>{WORK_RIGHT}'
     )
     doc = SimpleDocTemplate(
         str(output_path),
         pagesize=A4,
-        leftMargin=14 * mm,
-        rightMargin=14 * mm,
-        topMargin=14 * mm,
-        bottomMargin=10 * mm,
+        leftMargin=12 * mm,
+        rightMargin=12 * mm,
+        topMargin=11 * mm,
+        bottomMargin=8 * mm,
         title="Joshua Nwachinemere CV",
         author="Joshua Nwachinemere",
     )
@@ -479,40 +550,38 @@ def build_pdf(output_path: Path = PDF_PATH) -> None:
         Paragraph(NAME, styles["name"]),
         Paragraph(HEADLINE, styles["headline"]),
         Paragraph(contact_markup, styles["contact"]),
-        Paragraph("PROFILE", styles["section"]),
+        Paragraph(SECTION_HEADINGS["profile"], styles["section"]),
         Paragraph(SUMMARY, styles["body"]),
-        Paragraph("SELECTED AI & ML PROJECTS", styles["section"]),
+        Paragraph(SECTION_HEADINGS["skills"], styles["section"]),
+        bullet_list(SKILLS, styles["body"]),
+        Paragraph(SECTION_HEADINGS["experience"], styles["section"]),
     ]
+    for item in EXPERIENCE:
+        story.append(Paragraph(f"{item['role']} | {item['date']}", styles["role"]))
+        if item["org"]:
+            story.append(Paragraph(item["org"], styles["org"]))
+        story.append(bullet_list(item["bullets"], styles["body"]))
+
+    story.append(PageBreak())
+    story.append(Paragraph(SECTION_HEADINGS["projects"], styles["section"]))
     for project in PROJECTS:
         story.append(Paragraph(project["name"], styles["role"]))
         if project["stack"]:
             story.append(Paragraph(project["stack"], styles["org"]))
         story.append(bullet_list(project["bullets"], styles["body"]))
 
-    story.append(Paragraph("OPEN-SOURCE CONTRIBUTIONS", styles["section"]))
+    story.append(Paragraph(SECTION_HEADINGS["contributions"], styles["closing_section"]))
     for contribution in OPEN_SOURCE_CONTRIBUTIONS:
-        if contribution["name"].startswith("Mellea"):
-            story.append(PageBreak())
         story.append(Paragraph(contribution["name"], styles["contribution_role"]))
         if contribution["stack"]:
             story.append(Paragraph(contribution["stack"], styles["org"]))
         story.append(bullet_list(contribution["bullets"], styles["contribution_body"]))
 
-    story.append(Paragraph("EXPERIENCE", styles["section"]))
-    for item in EXPERIENCE:
-        story.append(Paragraph(f"{item['role']} | {item['date']}", styles["role"]))
-        story.append(Paragraph(item["org"], styles["org"]))
-        story.append(bullet_list(item["bullets"], styles["body"]))
-        story.append(Paragraph(f"<b>Key tools:</b> {item['tools']}", styles["tools"]))
-
-    story.append(Paragraph("CORE SKILLS", styles["section"]))
-    story.append(bullet_list(SKILLS, styles["body"]))
-
-    story.append(Paragraph("EDUCATION", styles["closing_section"]))
-    for line in EDUCATION:
-        story.append(Paragraph(line, styles["credential"]))
-
-    story.append(Paragraph("CERTIFICATIONS & TRAINING", styles["closing_section"]))
+    story.append(Paragraph(SECTION_HEADINGS["education"], styles["closing_section"]))
+    for item in EDUCATION:
+        story.append(Paragraph(f"<b>{item['line']}</b>", styles["credential"]))
+        if item["detail"]:
+            story.append(Paragraph(item["detail"], styles["credential"]))
     story.append(bullet_list(CERTIFICATIONS, styles["credential"]))
 
     doc.build(story, onLaterPages=draw_later_page_header)

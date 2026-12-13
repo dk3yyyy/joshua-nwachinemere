@@ -142,7 +142,7 @@ export const evidence = Object.freeze([
     title: 'Certifications and training',
     href: '#background',
     keywords: 'certification certifications certificate credential credentials training course freecodecamp google coursera anthropic mcp scientific computing',
-    text: 'The portfolio lists Scientific Computing with Python from freeCodeCamp, the Google AI Specialization from Google and Coursera, and Model Context Protocol: Advanced Topics from Anthropic training. Each credential links to public verification.',
+    text: 'The portfolio lists Scientific Computing with Python from freeCodeCamp, the Google AI Professional Certificate from Google and Coursera, and Model Context Protocol: Advanced Topics from Anthropic training. Each credential links to public verification.',
   },
   {
     id: 'contact',
