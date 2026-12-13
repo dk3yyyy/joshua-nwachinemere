@@ -11,6 +11,7 @@
   --accent: #C7D5B2;
   --accent-deep: #66784E;
   --accent-ink: #141414;
+  --accent-hover: #B6C89D;
   --display: 'Cal Sans', Archivo, Arial, sans-serif;
   --sans: Archivo, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -37,7 +38,7 @@ h1 { max-width: 14ch; margin: 0 0 13px; font-family: var(--display); font-size: 
 h1 mark { padding: .04em .12em .08em; color: var(--accent-ink); background: var(--accent); border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .lede { max-width: 40ch; margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 17px; color: var(--accent-ink); border: 1px solid var(--accent-deep); border-radius: 10px; background: var(--accent); box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); font-size: 12px; font-weight: 650; text-decoration: none; }
-.button:hover { background: #ffd21a; }
+.button:hover { background: var(--accent-hover, #B6C89D); }
 .button:focus-visible, .brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .foot a { color: inherit; text-underline-offset: 3px; }
 .foot { display: flex; justify-content: space-between; gap: 16px; margin: 0; padding: 13px 18px; border-top: 1px solid var(--border); }
@@ -61,5 +62,6 @@ h1 mark { padding: .04em .12em .08em; color: var(--accent-ink); background: var(
     --border-strong: #3d3a32;
     --accent: #A9BD8D;
     --accent-deep: #8CA173;
+    --accent-hover: #BCCFA2;
   }
 }
