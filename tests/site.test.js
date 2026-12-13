@@ -394,7 +394,7 @@ test('CV and identity artifacts remain intact', async () => {
 });
 
 test('uses the approved JN monogram favicon in the portfolio visual system', () => {
-  assert.match(html, /<link rel="icon" href="\/favicon\.svg\?v=7" type="image\/svg\+xml" \/>/);
+  assert.match(html, /<link rel="icon" href="\/favicon\.svg\?v=8" type="image\/svg\+xml" \/>/);
   assert.match(favicon, /<title id="title">Joshua Nwachinemere monogram<\/title>/);
   assert.match(favicon, /<desc id="desc">A black JN monogram on the portfolio moss tile<\/desc>/);
   assert.match(favicon, /fill="#C7D5B2"/);

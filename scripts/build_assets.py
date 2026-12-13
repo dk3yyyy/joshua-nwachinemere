@@ -1,6 +1,5 @@
 from pathlib import Path
 
-import cairosvg
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -15,22 +14,15 @@ PROJECT_IMAGES = [
 
 
 def build_icons() -> None:
-    icons = PUBLIC / "icons"
-    icons.mkdir(exist_ok=True)
-    source = PUBLIC / "favicon.svg"
-    outputs = [
-        (180, PUBLIC / "apple-touch-icon.png"),
-        (192, icons / "icon-192.png"),
-        (512, icons / "icon-512.png"),
-    ]
-    for size, destination in outputs:
-        cairosvg.svg2png(
-            url=str(source),
-            write_to=str(destination),
-            output_width=size,
-            output_height=size,
-        )
-    with Image.open(icons / "icon-512.png") as image:
+    """Write favicon.ico from the 512px render.
+
+    The PNGs themselves come from scripts/render_icons.mjs, which appends a
+    content hash to their names because the manifest serves them immutable.
+    """
+    matches = sorted((PUBLIC / "icons").glob("icon-512-*.png"))
+    if not matches:
+        raise SystemExit("no hashed 512 icon: run `node scripts/render_icons.mjs` first")
+    with Image.open(matches[0]) as image:
         image.save(
             PUBLIC / "favicon.ico",
             format="ICO",
