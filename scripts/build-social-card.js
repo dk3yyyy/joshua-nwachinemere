@@ -26,7 +26,7 @@ try {
   if (overflow.some((value) => value !== 0)) {
     throw new Error(`Social card overflowed its canvas: ${overflow.join(', ')}`);
   }
-  await page.screenshot({ path: 'public/og-card-v10.png' });
+  await page.screenshot({ path: 'public/og-card-v11.png' });
 } finally {
   await browser.close();
 }
