@@ -797,6 +797,8 @@ html:not([data-enhanced]) .menu-button { display: none; }
 }
 @container (max-width: 440px) {
   .p-scene .p-note { display: none; }
+  .p-card { gap: 5px; padding: 9px; }
+  .p-block { gap: 4px; padding: .42em .65em; }
   .p-stream-text { min-height: 5.2em; }
   .p-layers i:nth-child(n+5) { display: none; }
   .p-flow li { grid-template-columns: 4.6em minmax(0, 1fr); }
