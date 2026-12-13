@@ -66,3 +66,27 @@ console.log(`[site-origin] rewrote ${changed} file(s) to ${origin}`);
 if (remaining.length) {
   console.log(`[site-origin] still referencing ${DEFAULT_ORIGIN}: ${remaining.map(({ file }) => file).join(', ')}`);
 }
+
+// Rewriting the origin also rewrites the URLs inside the inline JSON-LD block,
+// which changes that script's hash. The CSP in _headers is computed from the
+// source HTML, so without this step production would serve a hash that does not
+// cover the script it ships, and the structured data would be blocked.
+const headersPath = resolve(outputDirectory, '_headers');
+const indexPath = resolve(outputDirectory, 'index.html');
+try {
+  const { readFile: read } = await import('node:fs/promises');
+  const { createHash } = await import('node:crypto');
+  const [headers, html] = await Promise.all([read(headersPath, 'utf8'), read(indexPath, 'utf8')]);
+  const inline = html.match(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/);
+  if (inline) {
+    const digest = createHash('sha256').update(inline[1]).digest('base64');
+    if (!headers.includes(digest)) {
+      const updated = headers.replace(/'sha256-[^']+'/, `'sha256-${digest}'`);
+      await writeFile(headersPath, updated);
+      console.log(`[site-origin] refreshed the CSP hash to sha256-${digest}`);
+    }
+  }
+} catch (error) {
+  console.error(`[site-origin] could not refresh the CSP hash: ${error.message}`);
+  process.exitCode = 1;
+}
