@@ -26,6 +26,7 @@
   --accent-deep: #66784E;
   --accent-ink: #141414;
   --accent-soft: #EDF2E4;
+  --accent-hover: #B6C89D;
   --field: #f4f2ec;
   --display: 'Cal Sans', Archivo, Arial, sans-serif;
   --sans: Archivo, Arial, sans-serif;
@@ -97,7 +98,7 @@ button, input, textarea { font: inherit; }
   color: var(--accent-ink); background: var(--accent); border-color: var(--accent-deep);
   box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .14), 0 7px 18px rgba(80, 64, 0, .12);
 }
-.button-primary:hover { background: #ffd21a; }
+.button-primary:hover { background: var(--accent-hover); }
 .button-secondary { color: var(--ink); background: var(--surface); border-color: var(--border-strong); }
 .button-secondary:hover { background: var(--field); }
 .button-small { min-height: 38px; padding: 9px 15px; font-size: 13px; }
@@ -307,6 +308,7 @@ h1 {
     --accent: #A9BD8D;
     --accent-deep: #8CA173;
     --accent-soft: #2B3322;
+    --accent-hover: #BCCFA2;
     --field: #1f1e1a;
   }
 
@@ -496,7 +498,7 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
 .assistant-input-row textarea { width: 100%; min-height: 42px; max-height: 104px; resize: none; padding: 9px 8px; color: var(--ink); border: 0; outline: 0; background: transparent; font: 400 13px/1.4 var(--sans); }
 .assistant-input-row textarea::placeholder { color: var(--muted); }
 .assistant-submit { min-width: 86px; min-height: 42px; padding: 7px 12px; color: var(--accent-ink); border: 1px solid var(--accent-deep); border-radius: 8px; background: var(--accent); cursor: pointer; font-size: 11px; font-weight: 650; }
-.assistant-submit:hover { background: #ffd21a; }
+.assistant-submit:hover { background: var(--accent-hover); }
 .assistant-submit:disabled { cursor: wait; opacity: .55; }
 .assistant-note, .assistant-noscript { margin: 7px 3px 0; color: var(--muted); font-size: 8px; line-height: 1.45; }
 .assistant-launcher:focus-visible, .assistant-close:focus-visible, .assistant-suggestions button:focus-visible, .assistant-submit:focus-visible, .assistant-citations a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
