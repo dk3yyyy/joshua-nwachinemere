@@ -1,11 +1,11 @@
 # DESIGN.md — portfolio visual system
 
-Status: current for the 2026 yellow editorial rebuild. Source of truth for tokens
+Status: current for the 2026 moss editorial rebuild. Source of truth for tokens
 is `src/styles.css`; this file records the decisions behind them.
 
 ## World
 
-An off-white ground with near-black type and one yellow signal. The page is
+An off-white ground with near-black type and one moss signal. The page is
 centred, editorial and deliberately held to a single light surface. There is no
 glass, no dark theme toggle and no generated texture. The work leads; the
 typography frames it.
@@ -44,7 +44,7 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
 
 ## Components
 
-- **Masthead**: sticky 64px bar, yellow JN tile, quiet nav, black contact pill.
+- **Masthead**: sticky 64px bar, moss JN tile, quiet nav, black contact pill.
 - **Hero**: two columns from 1100px. Left: status line, two-line display with
   highlight, lede, three project links, primary and secondary action, compact
   proof line. Right: the pipeline, drawn straight onto the page over the same
@@ -52,7 +52,7 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   a one-line caption, a small pause button, the case name and a link to the
   evaluation report. Below 1100px the columns stack; on phones the pipeline
   sits between the headline and the lede so it is still on the first screen.
-- **Project cards**: dotted preview field, yellow category tag, numbered title,
+- **Project cards**: dotted preview field, moss category tag, numbered title,
   short description, footer with stack and plain-text links.
 - **Additional work**: two ruled rows under the three featured cards.
 - **Evidence**: three cards with small, inspectable mock panels and a results
@@ -62,7 +62,7 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
 - **Writing and background**: essay list on the left, compact background card on
   the right.
 - **Closing**: centred invitation to email, CV, LinkedIn and GitHub.
-- **Assistant**: white popup with yellow seal tile, restrained message bubbles
+- **Assistant**: white popup with moss seal tile, restrained message bubbles
   and an explicit busy state.
 
 ## Motion
