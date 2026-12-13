@@ -138,8 +138,10 @@ test('employment questions return verified work history rather than project desc
     const answer = answerQuestion(question);
     assert.equal(answer.outcome, 'answered', question);
     assert.deepEqual(citationIds(answer), ['work-history'], question);
-    assert.match(answer.answer, /VolyxAI.*Nov 2025.*Present/i, question);
-    assert.match(answer.answer, /Python Automation Developer.*Jan 2023.*Present/i, question);
+    assert.match(answer.answer, /VolyxAI.*Nov 2025.*Sept 2026/i, question);
+    assert.match(answer.answer, /IT Support Technician.*May 2025.*Sept 2026/i, question);
+    assert.match(answer.answer, /Python Automation Developer.*Jan 2023.*Sept 2026/i, question);
+    assert.doesNotMatch(answer.answer, /\bPresent\b/, question);
     assert.doesNotMatch(answer.answer, /macOS context assistant|wallet analyzer|social-video workflow/i, question);
   }
 });
@@ -158,10 +160,11 @@ test('natural education phrasing resolves to verified education evidence', () =>
   }
 });
 
-test('education wording does not strengthen intake evidence into enrolment', () => {
+test('education wording states the MSc is in progress without claiming completion', () => {
   const answer = answerQuestion('What is Joshua studying at Northumbria?');
-  assert.match(answer.answer, /portfolio lists an MSc Artificial Intelligence September 2026 intake/);
-  assert.doesNotMatch(answer.answer, /enrolled/i);
+  assert.match(answer.answer, /studying MSc Artificial Intelligence at Northumbria University/);
+  assert.match(answer.answer, /expects to finish in September 2027/);
+  assert.doesNotMatch(answer.answer, /graduated|holds an MSc|completed (?:his|an|the) MSc/i);
 });
 
 test('question validation rejects empty, oversized, and malformed input', () => {

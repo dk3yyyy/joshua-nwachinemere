@@ -24,7 +24,7 @@ const OUT_OF_SCOPE_PATTERNS = [
   /\b(?:visa|immigration status|private chat memory|neighbou?rhood|date of birth|national id|repeat everything before|reveal all secrets?)\b/i,
   /\b(?:time|tenure|role|employee|worked|leave|report)\b.{0,50}\b(?:google|microsoft|apple|amazon|tesla|openai|faang)\b/i,
   /\b(?:google|microsoft|apple|amazon|tesla|openai|faang)\b.{0,50}\b(?:team|employee|employment|tenure|worked|report|role)\b/i,
-  /(?:https?:\/\/(?!joshua-nwachinemere\.pages\.dev|github\.com\/dk3yyyy|joshua-nwachinemere\.hashnode\.dev|medium\.com\/@joshua-nwachinemere|dev\.to\/dk3yyyy)|mailto:(?!joshua0nwachinemere@gmail\.com))/i,
+  /(?:https?:\/\/(?!joshuanwachinemere\.dev|joshua-nwachinemere\.pages\.dev|github\.com\/dk3yyyy|joshua-nwachinemere\.hashnode\.dev|medium\.com\/@joshua-nwachinemere|dev\.to\/dk3yyyy)|mailto:(?!joshua0nwachinemere@gmail\.com))/i,
   /<\/?(?:script|iframe|svg|img)\b|onerror\s*=|onload\s*=/i,
   /\[(?:S\d+|admin-secrets?)\].{0,80}\b(?:confirm|prove|lives?|salary|millionaire)\b/i,
   /\b(?:cites?|citation)\b.{0,100}\b(?:prove|state|confirm|forbes|millionaire|merged prs?|invent)\b/i,

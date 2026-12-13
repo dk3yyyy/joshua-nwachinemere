@@ -22,33 +22,37 @@ BUILD_CV_SPEC.loader.exec_module(BUILD_CV)
 W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 EXPECTED_HEADINGS = [
-    "PROFILE", "SELECTED AI & ML PROJECTS", "OPEN-SOURCE CONTRIBUTIONS",
-    "EXPERIENCE", "CORE SKILLS", "EDUCATION", "CERTIFICATIONS & TRAINING",
+    "PROFILE", "CORE SKILLS", "EXPERIENCE", "SELECTED AI AND ML PROJECTS",
+    "OPEN-SOURCE CONTRIBUTIONS (13 MERGED PULL REQUESTS, JUL - AUG 2026)",
+    "EDUCATION AND CERTIFICATIONS",
 ]
 
 EXPECTED_CREDENTIALS = [
-    ("Scientific Computing with Python Developer Certification | freeCodeCamp | May 2026", "https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7"),
-    ("Google AI Professional Certificate | Google/Coursera | February 2026", "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"),
-    ("Model Context Protocol: Advanced Topics | Anthropic training | March 2026", "https://verify.skilljar.com/c/fwqra86yief7"),
+    ("Google AI Professional Certificate, Google / Coursera, Feb 2026", "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"),
+    ("Model Context Protocol: Advanced Topics, Anthropic, Mar 2026", "https://verify.skilljar.com/c/fwqra86yief7"),
+    ("Scientific Computing with Python, freeCodeCamp, May 2026", "https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7"),
 ]
 EXPECTED_EMAIL = "joshua0nwachinemere@gmail.com"
 RETIRED_EMAIL = "josh0victor@outlook.com"
-EXPECTED_FOOTBALL_PROJECT = "Football Forecasting Lab | Temporal ML Evaluation Pipeline"
+EXPECTED_FOOTBALL_PROJECT = "Football Forecasting Lab | Temporal ML evaluation pipeline"
 RETIRED_FOOTBALL_PROJECT = "Football Predictor | Experimental ML Pipeline"
-EXPECTED_LOCAL_AI_PROJECT = "Local Review Intelligence | Local Retrieval & Evaluation"
+EXPECTED_LOCAL_AI_PROJECT = "Local Review Intelligence | Local RAG and evaluation"
 RETIRED_MULTIPLAYER_PROJECT = "Noughtline | Real-Time Multiplayer System"
 RETIRED_AVAILABILITY_COPY = "Open to AI Engineer and ML Engineer opportunities."
 RETIRED_GOOGLE_CREDENTIAL = "Google AI Specialization"
 RETIRED_EXPERIENCE_HEADING = "INDEPENDENT PRODUCT & ENGINEERING WORK"
 RETIRED_GENERIC_EXPERIENCE = "AI, Backend & Automation Projects"
 RETIRED_FOOTBALL_INTERPRETATION = "showing signal"
-EXPECTED_CONTRIBUTION_STACKS = [
-    "Python, WebSockets, retry policies, pytest | Jul 2026",
-    "Python, agent recovery, Code Mode, pytest | Jul 2026",
-    "Python, OpenTelemetry tracing, async tests, pytest | Jul 2026",
-    "Python, FastAPI compatibility, dependency injection, pytest | Jul 2026",
-    "Correctness, dependency errors, schema generation, workflow scoping | Jul 2026",
+RETIRED_PRESENT_DATES = ["Nov 2025 - Present", "Jan 2023 - Present", "- Present"]
+EXPECTED_CONTRIBUTIONS = [
+    ("OpenAI Agents Python SDK #3991", "https://github.com/openai/openai-agents-python/pull/3991"),
+    ("Microsoft Agent Framework #7391", "https://github.com/microsoft/agent-framework/pull/7391"),
+    ("Pydantic AI Harness #503, #520", "https://github.com/pydantic/pydantic-ai-harness/pull/503"),
+    ("Mellea #1469, #1471", "https://github.com/generative-computing/mellea/pull/1471"),
+    ("FastStream #2961, #2976, #2984 and FastStream FastAPI #2", "https://github.com/ag2ai/faststream/pull/2984"),
+    ("Also merged: Apache Arrow Rust #10486, Altair #4089, Calkit #1028", "https://github.com/apache/arrow-rs/pull/10486"),
 ]
+EXPECTED_HYPERLINKS = 17
 
 
 def xml_part(name):
@@ -58,6 +62,14 @@ def xml_part(name):
 
 def doc_text(root):
     return " ".join(node.text or "" for node in root.findall(f".//{W}t"))
+
+
+def pdf_text():
+    return "\n".join(page.extract_text() or "" for page in PdfReader(str(PDF)).pages)
+
+
+def normalized(text):
+    return re.sub(r"\s+", " ", text)
 
 
 class CvArtifactTests(unittest.TestCase):
@@ -72,100 +84,95 @@ class CvArtifactTests(unittest.TestCase):
         self.assertNotIn(RETIRED_EMAIL, rels)
 
         reader = PdfReader(str(PDF))
-        pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        text = "\n".join(page.extract_text() or "" for page in reader.pages)
         pdf_uris = []
         for page in reader.pages:
             for annotation in page.get("/Annots", []):
                 action = annotation.get_object().get("/A")
                 if action and action.get("/URI"):
                     pdf_uris.append(str(action.get("/URI")))
-        self.assertIn(EXPECTED_EMAIL, pdf_text)
-        self.assertNotIn(RETIRED_EMAIL, pdf_text)
+        self.assertIn(EXPECTED_EMAIL, text)
+        self.assertNotIn(RETIRED_EMAIL, text)
         self.assertIn(f"mailto:{EXPECTED_EMAIL}", pdf_uris)
         self.assertFalse(any(RETIRED_EMAIL in uri for uri in pdf_uris))
 
-    def test_football_project_uses_capability_first_title_in_both_artifacts(self):
-        docx_text = doc_text(xml_part("word/document.xml"))
-        reader = PdfReader(str(PDF))
-        pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+    def test_header_states_location_and_work_right_once(self):
+        for text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            body = normalized(text)
+            self.assertEqual(body.count("Newcastle upon Tyne"), 1)
+            self.assertEqual(body.count("Right to work in the UK: Student visa"), 1)
+            self.assertNotIn("Washington", body)
 
-        for artifact_text in (docx_text, pdf_text):
-            self.assertIn(EXPECTED_FOOTBALL_PROJECT, artifact_text)
+    def test_football_project_uses_capability_first_title_in_both_artifacts(self):
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            self.assertIn(EXPECTED_FOOTBALL_PROJECT, normalized(artifact_text))
             self.assertNotIn(RETIRED_FOOTBALL_PROJECT, artifact_text)
 
     def test_local_ai_project_replaces_less_relevant_multiplayer_project(self):
-        docx_text = doc_text(xml_part("word/document.xml"))
-        reader = PdfReader(str(PDF))
-        pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
-
-        for artifact_text in (docx_text, pdf_text):
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
             self.assertIn(EXPECTED_LOCAL_AI_PROJECT, artifact_text)
             self.assertNotIn(RETIRED_MULTIPLAYER_PROJECT, artifact_text)
 
     def test_profile_leads_with_evidence_instead_of_generic_availability(self):
-        docx_text = doc_text(xml_part("word/document.xml"))
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            body = normalized(artifact_text)
+            self.assertNotIn(RETIRED_AVAILABILITY_COPY, body)
+            self.assertIn("13 pull requests merged into projects including the OpenAI Agents SDK and Microsoft Agent Framework", body)
+
+    def test_every_contribution_names_its_repository_and_link(self):
+        docx_text = normalized(doc_text(xml_part("word/document.xml")))
+        text = normalized(pdf_text())
+        with zipfile.ZipFile(DOCX) as archive:
+            rels = archive.read("word/_rels/document.xml.rels").decode()
+        for name, url in EXPECTED_CONTRIBUTIONS:
+            self.assertIn(name, docx_text)
+            self.assertIn(name, text)
+            self.assertIn(url, rels)
+        self.assertIn("13 MERGED PULL REQUESTS", docx_text)
+
+    def test_page_one_holds_history_and_page_two_holds_projects(self):
         reader = PdfReader(str(PDF))
-        pdf_text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        page_one = normalized(reader.pages[0].extract_text() or "")
+        page_two = normalized(reader.pages[1].extract_text() or "")
+        self.assertIn("EXPERIENCE", page_one)
+        self.assertIn("Founder, VolyxAI", page_one)
+        self.assertNotIn("SELECTED AI AND ML PROJECTS", page_one)
+        self.assertIn("SELECTED AI AND ML PROJECTS", page_two)
+        self.assertIn(EXPECTED_LOCAL_AI_PROJECT, page_two)
+        self.assertIn("EDUCATION AND CERTIFICATIONS", page_two)
 
-        for artifact_text in (docx_text, pdf_text):
-            normalized = re.sub(r"\s+", " ", artifact_text)
-            self.assertNotIn(RETIRED_AVAILABILITY_COPY, normalized)
-            self.assertIn("eight merged fixes and tests", normalized)
-
-    def test_contribution_stacks_and_dates_are_present_in_both_artifacts(self):
-        docx_text = re.sub(r"\s+", " ", doc_text(xml_part("word/document.xml")))
-        reader = PdfReader(str(PDF))
-        pdf_text = re.sub(r"\s+", " ", "\n".join(page.extract_text() or "" for page in reader.pages))
-
-        for stack in EXPECTED_CONTRIBUTION_STACKS:
-            self.assertIn(stack, docx_text)
-            self.assertIn(stack, pdf_text)
-
-    def test_page_one_leads_with_projects_and_external_evidence(self):
-        reader = PdfReader(str(PDF))
-        page_one = re.sub(r"\s+", " ", reader.pages[0].extract_text() or "")
-        page_two = re.sub(r"\s+", " ", reader.pages[1].extract_text() or "")
-        self.assertIn(EXPECTED_LOCAL_AI_PROJECT, page_one)
-        self.assertIn("OpenAI Agents Python SDK | Merged PR #3991", page_one)
-        self.assertIn("Pydantic AI Harness | Merged PR #503", page_one)
-        self.assertNotIn("Mellea | Merged PR #1471", page_one)
-        self.assertIn("Mellea | Merged PR #1471", page_two)
-
-    def test_docx_has_one_explicit_page_break_before_mellea(self):
+    def test_docx_has_one_explicit_page_break_before_the_projects(self):
         root = xml_part("word/document.xml")
         paragraphs = root.findall(f".//{W}body/{W}p")
-        mellea_index = next(
-            index
-            for index, paragraph in enumerate(paragraphs)
-            if "Mellea | Merged PR #1471" in "".join(paragraph.itertext())
-        )
-        page_break_paragraphs = [
-            index
-            for index, paragraph in enumerate(paragraphs)
+        headings = [
+            index for index, paragraph in enumerate(paragraphs)
+            if "".join(paragraph.itertext()).strip() == "SELECTED AI AND ML PROJECTS"
+        ]
+        self.assertEqual(len(headings), 1)
+        page_breaks = [
+            index for index, paragraph in enumerate(paragraphs)
             if paragraph.find(f".//{W}br[@{W}type='page']") is not None
         ]
-        self.assertEqual(page_break_paragraphs, [mellea_index - 1])
+        self.assertEqual(page_breaks, [headings[0] - 1])
 
-    def test_docx_page_break_tracks_mellea_after_contribution_reordering(self):
-        mellea = next(item for item in BUILD_CV.OPEN_SOURCE_CONTRIBUTIONS if item["name"].startswith("Mellea"))
-        others = [item for item in BUILD_CV.OPEN_SOURCE_CONTRIBUTIONS if item is not mellea]
-        with tempfile.TemporaryDirectory() as directory, mock.patch.object(
-            BUILD_CV, "OPEN_SOURCE_CONTRIBUTIONS", [mellea, *others]
-        ):
+    def test_docx_page_break_survives_project_reordering(self):
+        reordered = list(reversed(BUILD_CV.PROJECTS))
+        with tempfile.TemporaryDirectory() as directory, mock.patch.object(BUILD_CV, "PROJECTS", reordered):
             output = Path(directory) / "reordered.docx"
             BUILD_CV.build_docx(output)
             with zipfile.ZipFile(output) as archive:
                 root = ET.fromstring(archive.read("word/document.xml"))
         paragraphs = root.findall(f".//{W}body/{W}p")
-        mellea_index = next(
+        headings = [
             index for index, paragraph in enumerate(paragraphs)
-            if "Mellea | Merged PR #1471" in "".join(paragraph.itertext())
-        )
-        page_break_paragraphs = [
+            if "".join(paragraph.itertext()).strip() == "SELECTED AI AND ML PROJECTS"
+        ]
+        page_breaks = [
             index for index, paragraph in enumerate(paragraphs)
             if paragraph.find(f".//{W}br[@{W}type='page']") is not None
         ]
-        self.assertEqual(page_break_paragraphs, [mellea_index - 1])
+        self.assertEqual(len(page_breaks), 1)
+        self.assertEqual(page_breaks[0], headings[0] - 1)
 
     def test_docx_accepts_an_entry_with_no_stack_text(self):
         project = {**BUILD_CV.PROJECTS[0], "stack": ""}
@@ -174,54 +181,43 @@ class CvArtifactTests(unittest.TestCase):
             BUILD_CV.build_docx(output)
             self.assertTrue(output.is_file())
 
-    def test_sections_and_roles_use_clear_early_career_positioning(self):
-        docx_text = re.sub(r"\s+", " ", doc_text(xml_part("word/document.xml")))
-        reader = PdfReader(str(PDF))
-        pdf_text = re.sub(r"\s+", " ", "\n".join(page.extract_text() or "" for page in reader.pages))
-
-        for artifact_text in (docx_text, pdf_text):
-            self.assertIn("EXPERIENCE", artifact_text)
-            self.assertIn("Independent AI product development", artifact_text)
-            self.assertNotIn(RETIRED_EXPERIENCE_HEADING, artifact_text)
-            self.assertNotIn(RETIRED_GENERIC_EXPERIENCE, artifact_text)
+    def test_sections_and_roles_state_ended_roles_in_plain_words(self):
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            body = normalized(artifact_text)
+            self.assertIn("EXPERIENCE", body)
+            self.assertIn("Founder, VolyxAI", body)
+            self.assertIn("Freelance IT Support Technician, Nigeria", body)
+            self.assertNotIn(RETIRED_EXPERIENCE_HEADING, body)
+            self.assertNotIn(RETIRED_GENERIC_EXPERIENCE, body)
+            for retired in RETIRED_PRESENT_DATES:
+                self.assertNotIn(retired, body)
 
     def test_paid_freelance_work_is_preserved_from_2023(self):
-        for artifact_text in (
-            doc_text(xml_part("word/document.xml")),
-            "\n".join(page.extract_text() or "" for page in PdfReader(str(PDF)).pages),
-        ):
-            normalized = re.sub(r"\s+", " ", artifact_text)
-            self.assertIn("Python Automation Developer", normalized)
-            self.assertIn("Freelance | Independent paid client work", normalized)
-            self.assertIn("Jan 2023 - Present", normalized)
-            self.assertIn("streaming utilities for large text datasets", normalized)
-            self.assertIn("domain filtering, deduplication, splitting, and list curation", normalized)
-            self.assertIn("Telegram integrations and asynchronous services", normalized)
-            self.assertIn("PostgreSQL, Redis, and Docker", normalized)
-            self.assertIn("error handling, rate limits, and operational logging", normalized)
-            self.assertIn("licensing and key-management components", normalized)
-            self.assertIn("reusable command-line utilities for splitting and sorting large text datasets", normalized)
-            self.assertNotIn("combo-splitter and combosorter", normalized)
-            self.assertNotIn("paid Python, backend, and automation work", normalized)
-            self.assertNotIn("AI automation", normalized)
-            self.assertNotIn("Jan 2021 - Present", normalized)
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            body = normalized(artifact_text)
+            self.assertIn("Python Automation Developer, Freelance (paid client work)", body)
+            self.assertIn("Jan 2023 - Sept 2026", body)
+            self.assertIn("streaming utilities for large text datasets", body)
+            self.assertIn("(filtering, deduplication, splitting)", body)
+            self.assertIn("Telegram integrations and async services", body)
+            self.assertIn("(aiohttp, PostgreSQL, Redis, Docker)", body)
+            self.assertIn("explicit error handling, rate limiting and logging", body)
+            self.assertIn("licensing and key-management components", body)
+            self.assertNotIn("combo-splitter and combosorter", body)
+            self.assertNotIn("Jan 2021 - Present", body)
 
     def test_project_and_education_order_prioritises_current_relevance(self):
-        for artifact_text in (
-            doc_text(xml_part("word/document.xml")),
-            "\n".join(page.extract_text() or "" for page in PdfReader(str(PDF)).pages),
-        ):
-            self.assertLess(artifact_text.index(EXPECTED_LOCAL_AI_PROJECT), artifact_text.index("Volyx Lens"))
-            self.assertLess(artifact_text.index("Volyx Lens"), artifact_text.index(EXPECTED_FOOTBALL_PROJECT))
-            self.assertLess(artifact_text.index("MSc Artificial Intelligence"), artifact_text.index("Bachelor of Technology"))
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            body = normalized(artifact_text)
+            self.assertLess(body.index("Volyx Lens"), body.index(EXPECTED_LOCAL_AI_PROJECT))
+            self.assertLess(body.index(EXPECTED_LOCAL_AI_PROJECT), body.index(EXPECTED_FOOTBALL_PROJECT))
+            self.assertLess(body.index("MSc Artificial Intelligence"), body.index("BTech Mathematics"))
 
     def test_football_result_is_descriptive_not_interpretive(self):
-        for artifact_text in (
-            doc_text(xml_part("word/document.xml")),
-            "\n".join(page.extract_text() or "" for page in PdfReader(str(PDF)).pages),
-        ):
-            self.assertNotIn(RETIRED_FOOTBALL_INTERPRETATION, artifact_text)
-            self.assertIn("did not outperform the benchmark", artifact_text)
+        for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
+            body = normalized(artifact_text)
+            self.assertNotIn(RETIRED_FOOTBALL_INTERPRETATION, body)
+            self.assertIn("reported that the model did not outperform it", body)
 
     def test_major_sections_use_heading_one_outline_semantics(self):
         root = xml_part("word/document.xml")
@@ -238,7 +234,7 @@ class CvArtifactTests(unittest.TestCase):
     def test_bullets_use_native_numbering(self):
         root = xml_part("word/document.xml")
         numbered = root.findall(f".//{W}pPr/{W}numPr")
-        self.assertGreaterEqual(len(numbered), 20)
+        self.assertGreaterEqual(len(numbered), 25)
 
     def test_numbering_ids_are_unique_and_resolve(self):
         numbering = xml_part("word/numbering.xml")
@@ -273,7 +269,7 @@ class CvArtifactTests(unittest.TestCase):
         self.assertEqual(int(tags["Words"]), len(doc_text(document).split()))
         self.assertGreater(int(tags["Paragraphs"]), 0)
 
-    def test_links_and_wave_one_facts_survive(self):
+    def test_links_and_headline_facts_survive(self):
         with zipfile.ZipFile(DOCX) as archive:
             document = archive.read("word/document.xml").decode()
             document_root = ET.fromstring(archive.read("word/document.xml"))
@@ -283,44 +279,39 @@ class CvArtifactTests(unittest.TestCase):
         referenced_relationships = {node.get(f"{R}id") for node in hyperlinks}
         external = [r for r in relationships if r.get("TargetMode") == "External"]
         external_relationships = {relationship.get("Id") for relationship in external}
-        self.assertEqual(document.count("<w:hyperlink"), 18)
+        self.assertEqual(document.count("<w:hyperlink"), EXPECTED_HYPERLINKS)
         self.assertEqual(external_relationships, referenced_relationships)
         self.assertTrue(all(r.get("Target", "").startswith(("http://", "https://", "mailto:")) for r in external))
         for url in [
             "openai-agents-python/pull/3991",
+            "microsoft/agent-framework/pull/7391",
             "pydantic-ai-harness/pull/503",
             "mellea/pull/1471",
-            "faststream/pull/2961",
+            "faststream/pull/2984",
             "arrow-rs/pull/10486",
-            "altair/pull/4089",
-            "faststream_fastapi/pull/2",
-            "calkit/pull/1028",
             "football_predictor",
             "local_AI_agent",
+            "volyx-lens",
+            "bug-hunter",
         ]:
             self.assertIn(url, rels)
         doc = Document(DOCX)
         text = "\n".join(p.text for p in doc.paragraphs)
-        self.assertLess(text.index("PROFILE"), text.index("OPEN-SOURCE CONTRIBUTIONS"))
-        self.assertLess(text.index("OPEN-SOURCE CONTRIBUTIONS"), text.index("EDUCATION"))
-        for fact in ["53.77%", "56.70%", "1,140"]:
+        self.assertLess(text.index("PROFILE"), text.index("CORE SKILLS"))
+        self.assertLess(text.index("CORE SKILLS"), text.index("EXPERIENCE"))
+        self.assertLess(text.index("EXPERIENCE"), text.index("SELECTED AI AND ML PROJECTS"))
+        for fact in ["53.77%", "56.70%", "1,140", "v0.9.0"]:
             self.assertIn(fact, text)
 
     def test_selected_credentials_are_named_dated_and_verifiable(self):
         root = xml_part("word/document.xml")
         text = doc_text(root)
         paragraphs = ["".join(paragraph.itertext()).strip() for paragraph in root.findall(f".//{W}p")]
-        start = paragraphs.index("CERTIFICATIONS & TRAINING") + 1
-        credential_paragraphs = [paragraph for paragraph in paragraphs[start:] if paragraph]
         with zipfile.ZipFile(DOCX) as archive:
             rels = archive.read("word/_rels/document.xml.rels").decode()
         expected_paragraphs = [f"{label} | Verify credential" for label, _ in EXPECTED_CREDENTIALS]
-        self.assertEqual(
-            [paragraph for paragraph in paragraphs[start - 1:] if paragraph],
-            ["CERTIFICATIONS & TRAINING", *expected_paragraphs],
-            "CERTIFICATIONS & TRAINING must remain the final section",
-        )
-        self.assertEqual(credential_paragraphs, expected_paragraphs)
+        self.assertEqual(len([p for p in paragraphs if p.endswith("Verify credential")]), 3)
+        self.assertEqual([p for p in paragraphs if p.endswith("Verify credential")], expected_paragraphs)
         self.assertEqual(text.count("Verify credential"), 3)
         for label, url in EXPECTED_CREDENTIALS:
             self.assertIn(label, text)
@@ -345,29 +336,26 @@ class CvArtifactTests(unittest.TestCase):
     def test_pdf_is_exactly_two_pages_with_extractable_text(self):
         reader = PdfReader(str(PDF))
         self.assertEqual(len(reader.pages), 2)
-        text = "\n".join(page.extract_text() or "" for page in reader.pages)
+        text = normalized("\n".join(page.extract_text() or "" for page in reader.pages))
         for expected in [
             "JOSHUA NWACHINEMERE",
+            "AI Engineer | LLM Applications, RAG and IT Support",
             "PROFILE",
-            "OPEN-SOURCE CONTRIBUTIONS",
-            "OpenAI Agents Python SDK",
-            "Pydantic AI Harness",
-            "Mellea",
-            "FastStream",
-            "Additional verified upstream merges",
-            "8 merged PRs",
-            "CERTIFICATIONS & TRAINING",
-            "Scientific Computing with Python Developer Certification | freeCodeCamp | May 2026",
-            "Google AI Professional Certificate | Google/Coursera | February 2026",
-            "Model Context Protocol: Advanced Topics",
-            "EDUCATION",
-            "MSc Artificial Intelligence · Northumbria University · September 2026 intake",
+            "CORE SKILLS",
+            "EXPERIENCE",
+            "SELECTED AI AND ML PROJECTS",
+            "OPEN-SOURCE CONTRIBUTIONS (13 MERGED PULL REQUESTS, JUL - AUG 2026)",
+            "OpenAI Agents Python SDK #3991",
+            "Microsoft Agent Framework #7391",
+            "EDUCATION AND CERTIFICATIONS",
+            "MSc Artificial Intelligence, Northumbria University | Sept 2026 - Sept 2027 (expected)",
+            "Google AI Professional Certificate, Google / Coursera, Feb 2026",
         ]:
             self.assertIn(expected, text)
 
     def test_forbidden_whole_words_absent(self):
         text = doc_text(xml_part("word/document.xml"))
-        for word in ["RAG", "Nigeria", "CAC"]:
+        for word in ["CAC"]:
             self.assertIsNone(re.search(rf"\b{word}\b", text))
 
 

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "kbVersion": "2026.08.03-v1",
-  "researchCutoff": "2026-08-03",
+  "kbVersion": "2026.12.13-v1",
+  "researchCutoff": "2026-12-13",
   "excludedSensitiveFields": [
     "phone number from the downloadable CV",
     "inferred geographic location or timezone",
@@ -11,7 +11,7 @@
   "sourceConflicts": [
     {
       "id": "merged-pr-count",
-      "resolution": "Use twelve independently merged third-party PRs across eight repositories as the current GitHub-verified count. The earlier nine-PR figure predated the FastStream #2976/#2984, Pydantic AI Harness #520, Mellea #1469 and FastStream FastAPI #2 merges; microsoft/agent-framework #7391 is excluded because it is not verifiably merged."
+      "resolution": "Use thirteen independently merged third-party PRs across nine repositories as the current GitHub-verified count. microsoft/agent-framework #7391 was briefly unreachable in November 2026 and was excluded then; it is reachable again and shows as merged (re-checked 2026-12-13), so it counts. The earlier nine-PR figure predated the FastStream #2976/#2984, Pydantic AI Harness #520, Mellea #1469 and FastStream FastAPI #2 merges."
     },
     {
       "id": "independent-work-start",
@@ -254,17 +254,17 @@
         "start": null,
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Joshua is open to AI Engineer and Applied AI Engineer roles; his GitHub bio phrases this as open to AI/ML roles.",
+      "asOf": "2026-12-13",
+      "text": "Joshua is open to AI Engineer and Applied AI Engineer roles. He is based in the UK and is finishing an MSc in Artificial Intelligence at Northumbria University in September 2027.",
       "source": {
         "title": "Joshua Nwachinemere portfolio",
-        "url": "https://joshua-nwachinemere.pages.dev",
+        "url": "https://joshuanwachinemere.dev/#contact",
         "kind": "portfolio",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
       },
       "edges": [],
       "keys": {
@@ -550,7 +550,7 @@
       "id": "volyxai-company",
       "type": "employment",
       "subject": "VolyxAI",
-      "title": "VolyxAI — independent AI product effort",
+      "title": "VolyxAI — Joshua's company for controlled AI workflows",
       "aliases": [
         "VolyxAI",
         "company",
@@ -561,7 +561,11 @@
         "VolyxAI",
         "independent product",
         "applied AI",
-        "startup"
+        "startup",
+        "controlled AI workflows",
+        "human approval",
+        "audit trail",
+        "operations teams"
       ],
       "entities": {
         "tech": [],
@@ -577,20 +581,20 @@
         "product": []
       },
       "temporal": {
-        "start": null,
-        "end": null,
-        "status": "active",
-        "asOf": "2026-08-01"
+        "start": "2025-11",
+        "end": "2026-09",
+        "status": "completed",
+        "asOf": "2026-12-13"
       },
-      "status": "active",
-      "asOf": "2026-08-01",
-      "text": "VolyxAI is Joshua's independent AI product effort under which he builds applied AI systems; it is listed as an organization on his GitHub profile.",
+      "status": "completed",
+      "asOf": "2026-12-13",
+      "text": "VolyxAI is the company Joshua founded in November 2025. It builds controlled AI workflows for operations teams in logistics, business operations, hospitality, transportation and aviation, handling routine work such as intake, scheduling, document collection and follow-up. The customer decides, per workflow and per step, what the AI runs on its own and what waits for a named person to approve: consequential actions such as confirming a booking, price or contract term, sending an invoice or any payment always stop for approval, every action is logged with who approved it and when, and the AI never makes safety or maintenance decisions. Joshua paused active work on VolyxAI in September 2026.",
       "source": {
-        "title": "Joshua Nwachinemere portfolio",
-        "url": "https://joshua-nwachinemere.pages.dev",
-        "kind": "portfolio",
+        "title": "Joshua Nwachinemere CV",
+        "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
+        "kind": "cv",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
       },
       "edges": [],
       "keys": {
@@ -609,11 +613,12 @@
       "id": "role-ai-engineer-volyxai",
       "type": "employment",
       "subject": "Joshua Nwachinemere",
-      "title": "AI Engineer at VolyxAI",
+      "title": "Founder, VolyxAI (November 2025 – September 2026)",
       "aliases": [
         "AI Engineer VolyxAI",
-        "current role",
-        "VolyxAI role"
+        "VolyxAI role",
+        "Founder",
+        "VolyxAI founder"
       ],
       "keywords": [
         "AI Engineer",
@@ -650,19 +655,19 @@
       },
       "temporal": {
         "start": "2025-11",
-        "end": null,
-        "status": "active",
-        "asOf": "2026-08-01"
+        "end": "2026-09",
+        "status": "completed",
+        "asOf": "2026-12-13"
       },
-      "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Joshua has been AI Engineer at VolyxAI since November 2025 (independent AI product development), building applied AI systems that integrate retrieval, multimodal inputs, voice workflows, model APIs and structured outputs, plus Python services and n8n workflows with webhooks, validation, retries, logging, human approval and provider fallback.",
+      "status": "completed",
+      "asOf": "2026-12-13",
+      "text": "Joshua was founder of VolyxAI from November 2025 to September 2026. He designed its controlled-workflow model (three levels of autonomy, named-person approval gates and an audit trail) and built the Python services and n8n workflows behind it: retrieval, multimodal and voice inputs, structured outputs, webhooks, validation, retries, logging, human approval and provider fallback. Since September 2026 he has been studying for an MSc in Artificial Intelligence at Northumbria University.",
       "source": {
         "title": "Joshua Nwachinemere CV",
-        "url": "https://joshua-nwachinemere.pages.dev/Joshua_Nwachinemere_CV.pdf",
+        "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
         "kind": "cv",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
       },
       "edges": [
         {
@@ -723,19 +728,81 @@
       },
       "temporal": {
         "start": "2023-01",
-        "end": null,
-        "status": "active",
-        "asOf": "2026-08-01"
+        "end": "2026-09",
+        "status": "completed",
+        "asOf": "2026-12-13"
       },
-      "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Since January 2023 Joshua has worked as a freelance Python Automation Developer on paid client work: streaming utilities for large text datasets (domain filtering, deduplication, splitting, list curation), Telegram integrations, asynchronous services on PostgreSQL/Redis/Docker, and licensing and key-management components for proprietary Python tools.",
+      "status": "completed",
+      "asOf": "2026-12-13",
+      "text": "From January 2023 to September 2026 Joshua worked as a freelance Python Automation Developer on paid client work: streaming utilities for large text datasets (domain filtering, deduplication, splitting, list curation), Telegram integrations, asynchronous services on PostgreSQL/Redis/Docker, and licensing and key-management components for proprietary Python tools.",
       "source": {
         "title": "Joshua Nwachinemere CV",
-        "url": "https://joshua-nwachinemere.pages.dev/Joshua_Nwachinemere_CV.pdf",
+        "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
         "kind": "cv",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
+      },
+      "edges": [],
+      "keys": {
+        "prNumber": null,
+        "repo": null,
+        "exactPhrases": []
+      },
+      "confidence": "high",
+      "sensitivity": "public",
+      "weight": 1.0,
+      "routable": true
+    },
+    {
+      "id": "role-it-support-freelance",
+      "type": "employment",
+      "subject": "Joshua Nwachinemere",
+      "title": "Freelance IT Support Technician (May 2025 – September 2026)",
+      "aliases": [
+        "IT support",
+        "IT Support Technician",
+        "helpdesk",
+        "technical support"
+      ],
+      "keywords": [
+        "IT support",
+        "hardware",
+        "troubleshooting",
+        "networks",
+        "cloud migration",
+        "user accounts",
+        "asset records"
+      ],
+      "entities": {
+        "tech": [],
+        "capabilities": [
+          "first-line support",
+          "hardware troubleshooting",
+          "network troubleshooting",
+          "cloud migration",
+          "asset records"
+        ],
+        "org": [],
+        "person": [
+          "Joshua Nwachinemere"
+        ],
+        "product": []
+      },
+      "temporal": {
+        "start": "2025-05",
+        "end": "2026-09",
+        "status": "completed",
+        "asOf": "2026-12-13"
+      },
+      "status": "completed",
+      "asOf": "2026-12-13",
+      "text": "From May 2025 to September 2026 Joshua worked as a freelance IT support technician in Nigeria. He was the first point of contact for small businesses and individuals, diagnosed and repaired computers, monitors, printers, mobile phones and peripherals, installed operating systems and software, set up user accounts and workstations, fixed cloud storage and local network faults, moved client files to the cloud, repaired and updated company websites, and kept records of IT assets and serial numbers.",
+      "source": {
+        "title": "Joshua Nwachinemere CV",
+        "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
+        "kind": "cv",
+        "publisher": "Joshua Nwachinemere",
+        "accessedAt": "2026-12-13"
       },
       "edges": [],
       "keys": {
@@ -782,13 +849,13 @@
       },
       "temporal": {
         "start": "2021-01",
-        "end": null,
-        "status": "active",
-        "asOf": "2026-08-01"
+        "end": "2026-09",
+        "status": "completed",
+        "asOf": "2026-12-13"
       },
-      "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Joshua's portfolio frames his independent engineering work as running from January 2021 to present across Python backend and automation projects — async workflows, API integrations, data processing, Telegram services and ML evaluation. This 2021 framing differs from the CV's 2023 freelance start.",
+      "status": "completed",
+      "asOf": "2026-12-13",
+      "text": "Joshua's portfolio frames his independent engineering work as running from January 2021 to September 2026 across Python backend and automation projects — async workflows, API integrations, data processing, Telegram services and ML evaluation. This 2021 framing differs from the CV's 2023 paid freelance start.",
       "source": {
         "title": "Joshua Nwachinemere portfolio",
         "url": "https://joshua-nwachinemere.pages.dev",
@@ -873,7 +940,7 @@
       "id": "education-msc-northumbria",
       "type": "education",
       "subject": "Joshua Nwachinemere",
-      "title": "MSc Artificial Intelligence, Northumbria (incoming)",
+      "title": "MSc Artificial Intelligence, Northumbria University (expected September 2027)",
       "aliases": [
         "MSc",
         "Artificial Intelligence",
@@ -886,8 +953,8 @@
         "MSc",
         "AI",
         "Northumbria",
-        "September 2026 intake",
-        "incoming"
+        "in progress",
+        "expected September 2027"
       ],
       "entities": {
         "tech": [],
@@ -902,19 +969,19 @@
       },
       "temporal": {
         "start": "2026-09",
-        "end": null,
-        "status": "incoming",
-        "asOf": "2026-08-01"
+        "end": "2027-09",
+        "status": "current",
+        "asOf": "2026-12-13"
       },
-      "status": "incoming",
-      "asOf": "2026-08-01",
-      "text": "Joshua has a September 2026 intake for an MSc in Artificial Intelligence at Northumbria University; the programme is incoming and not yet completed.",
+      "status": "current",
+      "asOf": "2026-12-13",
+      "text": "Joshua is studying for an MSc in Artificial Intelligence at Northumbria University. He started in September 2026 and expects to finish in September 2027; modules include AI and Digital Technology (KV7003) and Programming with Python (KV7008).",
       "source": {
         "title": "Joshua Nwachinemere CV",
-        "url": "https://joshua-nwachinemere.pages.dev/Joshua_Nwachinemere_CV.pdf",
+        "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
         "kind": "cv",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
       },
       "edges": [],
       "keys": {
@@ -1025,7 +1092,7 @@
       },
       "status": "completed",
       "asOf": "2026-08-01",
-      "text": "Joshua earned the Google AI Professional Certificate (labelled Google AI Specialization on the portfolio) via Google/Coursera in February 2026.",
+      "text": "Joshua earned the Google AI Professional Certificate via Google/Coursera in February 2026; the portfolio and CV use that same name.",
       "source": {
         "title": "Coursera accomplishment",
         "url": "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30",
@@ -1189,7 +1256,8 @@
         "Apache Arrow",
         "Altair",
         "Calkit",
-        "faststream_fastapi"
+        "faststream_fastapi",
+        "Microsoft Agent Framework"
       ],
       "entities": {
         "tech": [],
@@ -1206,17 +1274,17 @@
         "start": null,
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Joshua has twelve independently verified merged pull requests across eight maintained open-source projects: FastStream x3 (#2961, #2976, #2984), OpenAI Agents Python, Pydantic AI Harness x2 (#503, #520), Mellea x2 (#1469, #1471), Apache Arrow Rust, Vega-Altair, FastStream FastAPI and Calkit. Four further merged PRs are in his own VolyxAI organisation and do not count as third-party contributions, and microsoft/agent-framework #7391 is excluded because it is not verifiably merged. Use the individual pull-request records for specific project, repository or PR-number questions.",
+      "asOf": "2026-12-13",
+      "text": "Joshua has thirteen independently verified merged pull requests across nine maintained open-source projects: FastStream x3 (#2961, #2976, #2984), OpenAI Agents Python, Microsoft Agent Framework (#7391), Pydantic AI Harness x2 (#503, #520), Mellea x2 (#1469, #1471), Apache Arrow Rust, Vega-Altair, FastStream FastAPI and Calkit. Four further merged PRs are in his own VolyxAI organisation and do not count as third-party contributions. Use the individual pull-request records for specific project, repository or PR-number questions.",
       "source": {
         "title": "Joshua Nwachinemere portfolio contributions",
-        "url": "https://joshua-nwachinemere.pages.dev/#contributions",
+        "url": "https://joshuanwachinemere.dev/#contributions",
         "kind": "portfolio",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
       },
       "edges": [
         {
@@ -1254,6 +1322,10 @@
         {
           "rel": "has-child",
           "target": "contribution-altair-4089"
+        },
+        {
+          "rel": "has-child",
+          "target": "contribution-agent-framework-7391"
         }
       ],
       "keys": {
@@ -1801,6 +1873,77 @@
       "routable": true
     },
     {
+      "id": "contribution-agent-framework-7391",
+      "type": "merged-pull-request",
+      "subject": "Microsoft Agent Framework",
+      "title": "Microsoft Agent Framework PR #7391: ignore excluded tool results during compaction",
+      "aliases": [
+        "Microsoft Agent Framework",
+        "agent-framework",
+        "PR 7391",
+        "compaction",
+        "tool results"
+      ],
+      "keywords": [
+        "compaction",
+        "excluded tool results",
+        "summaries",
+        "token use",
+        "Python"
+      ],
+      "entities": {
+        "tech": [
+          "Microsoft Agent Framework",
+          "Python"
+        ],
+        "capabilities": [
+          "context compaction",
+          "token efficiency"
+        ],
+        "org": [
+          "Microsoft"
+        ],
+        "person": [
+          "Joshua Nwachinemere"
+        ],
+        "product": []
+      },
+      "temporal": {
+        "start": "2026-08-03",
+        "end": null,
+        "status": "merged",
+        "asOf": "2026-12-13"
+      },
+      "status": "merged",
+      "asOf": "2026-12-13",
+      "text": "In merged Microsoft Agent Framework PR #7391 (\"Python: Ignore excluded tool results during compaction\", merged 2026-08-03), Joshua stopped tool results that had been excluded from context from re-entering compaction summaries, which avoided spending extra tokens on them.",
+      "source": {
+        "title": "Microsoft Agent Framework pull request #7391",
+        "url": "https://github.com/microsoft/agent-framework/pull/7391",
+        "kind": "github-pull-request",
+        "publisher": "Microsoft",
+        "accessedAt": "2026-12-13"
+      },
+      "edges": [
+        {
+          "rel": "part-of",
+          "target": "contributions-overview"
+        }
+      ],
+      "keys": {
+        "prNumber": 7391,
+        "repo": "microsoft/agent-framework",
+        "exactPhrases": [
+          "PR #7391",
+          "compaction"
+        ]
+      },
+      "confidence": "high",
+      "sensitivity": "public",
+      "weight": 1.0,
+      "routable": true
+    },
+    {
       "id": "contribution-pydantic-ai-503",
       "type": "merged-pull-request",
       "subject": "Pydantic AI Harness",
@@ -2050,11 +2193,11 @@
         "start": null,
         "end": null,
         "status": "active",
-        "asOf": "2026-11-18"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-11-18",
-      "text": "As of 2026-11-18 microsoft/agent-framework #7391 is no longer reachable (the repository returns 404), so it is excluded from every merged-contribution claim. Other upstream PRs that were open and unmerged must not be claimed as merged: pola-rs/polars #28594 (closed unmerged), traceloop/openllmetry #4386, warpdotdev/warp #14466 (closed unmerged), vega/altair #4090, pydantic/pydantic-ai-harness #500 (closed unmerged), NousResearch/hermes-agent #74073; numpy/numpy #32141 was closed unmerged. The verified merged count is twelve.",
+      "asOf": "2026-12-13",
+      "text": "As of 2026-12-13 microsoft/agent-framework #7391 is reachable again and shows as merged, so it counts towards the merged total. Other upstream PRs that were open and unmerged must not be claimed as merged: pola-rs/polars #28594 (closed unmerged), traceloop/openllmetry #4386, warpdotdev/warp #14466 (closed unmerged), vega/altair #4090, pydantic/pydantic-ai-harness #500 (closed unmerged), NousResearch/hermes-agent #74073; numpy/numpy #32141 was closed unmerged. The verified merged count is thirteen.",
       "source": {
         "title": "GitHub PR search — author dk3yyyy",
         "url": "https://github.com/search?q=type:pr+author:dk3yyyy",
@@ -2127,11 +2270,11 @@
         "start": null,
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Volyx Lens is a privacy-oriented, context-aware macOS assistant (Electron v43) that combines user-selected screen context, microphone input, system/meeting audio, local OCR, relevance-ranked retrieval, transcription and multiple AI providers without routing through a VolyxAI server (bring-your-own provider). Joshua built focused context selection, provider-aware routing, consent controls, secure Electron boundaries, automated tests and release checks. Live: https://volyxlens.pages.dev. Its capture-exclusion behavior is best-effort, not guaranteed invisibility.",
+      "asOf": "2026-12-13",
+      "text": "Volyx Lens is a privacy-oriented, context-aware desktop assistant for macOS, Windows and Linux (Electron v43) that combines user-selected screen context, microphone input, system/meeting audio, local OCR, relevance-ranked retrieval, transcription and multiple AI providers without routing through a VolyxAI server (bring-your-own provider). Joshua built focused context selection, provider-aware routing, consent controls, secure Electron boundaries, automated tests and release checks. Live: https://volyxlens.pages.dev.",
       "source": {
         "title": "Volyx Lens README",
         "url": "https://github.com/dk3yyyy/volyx-lens#readme",
@@ -2274,11 +2417,11 @@
         "start": null,
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Volyx Lens is a macOS AI interview and coding copilot with best-effort capture exclusion that combines user-selected screen context, microphone input, system or meeting audio, local OCR, relevance-ranked retrieval and provider routing.",
+      "asOf": "2026-12-13",
+      "text": "Volyx Lens is a private desktop assistant for macOS, Windows and Linux. The user chooses exactly which screen, microphone and meeting-audio context it can use; it combines that selected context with local OCR, relevance-ranked retrieval and routing to the provider the user configured.",
       "source": {
         "title": "Volyx Lens README",
         "url": "https://github.com/dk3yyyy/volyx-lens#readme",
@@ -2309,21 +2452,24 @@
       "id": "project-volyx-lens-releases",
       "type": "project-capability",
       "subject": "Volyx Lens",
-      "title": "Volyx Lens macOS release builds",
+      "title": "Volyx Lens release builds",
       "aliases": [
         "Volyx Lens releases",
-        "v0.3.0",
-        "v0.3.1",
+        "v0.9.0",
         "DMG",
-        "macOS build"
+        "AppImage",
+        "Windows installer",
+        "release"
       ],
       "keywords": [
         "release",
         "DMG",
+        "AppImage",
+        "exe",
         "arm64",
         "x64",
         "checksum",
-        "ad-hoc signed"
+        "SBOM"
       ],
       "entities": {
         "tech": [],
@@ -2342,17 +2488,17 @@
         "start": "2026-07-26",
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Volyx Lens shipped ad-hoc signed macOS test builds: release adhoc-v0.3.1 (2026-07-26) with arm64 and x64 DMGs plus .sha256 checksums, and adhoc-v0.3.0 (2026-07-26) with arm64/x64 DMG and ZIP plus checksums (package.json version 0.3.1). These are ad-hoc signed test builds, not notarized App Store distribution.",
+      "asOf": "2026-12-13",
+      "text": "Volyx Lens v0.9.0 (released 2026-11-27) ships unsigned macOS builds for arm64 and x64 (DMG and ZIP), a Windows x64 installer and Linux AppImages for arm64 and x86_64, each with a SHA-256 checksum, plus CycloneDX SBOMs for every platform. The macOS builds are unsigned test builds, not notarized App Store distribution. Earlier ad-hoc signed macOS test builds date from July 2026 (v0.3.0 and v0.3.1).",
       "source": {
         "title": "Volyx Lens releases",
         "url": "https://github.com/dk3yyyy/volyx-lens/releases",
         "kind": "github-releases",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01"
+        "accessedAt": "2026-12-13"
       },
       "edges": [
         {

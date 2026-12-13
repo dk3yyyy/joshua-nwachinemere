@@ -402,7 +402,7 @@ test('direct product evidence bypasses model prose and unknown citations', async
   const body = await response.json();
   assert.equal(body.mode, 'evidence-routed');
   assert.deepEqual(body.evidenceIds, ['volyx-lens']);
-  assert.match(body.answer, /macOS context assistant/);
+  assert.match(body.answer, /desktop context assistant for macOS, Windows and Linux/);
   assert.doesNotMatch(body.answer, /Fabricated private claim/);
   assert.equal(calls, 0);
 });
