@@ -5,8 +5,8 @@
 import { PIPELINE } from './pipeline-data.js';
 
 const STEPS = {
-  1: { title: 'Press Enter', text: 'A real question from my evaluation set goes in.' },
-  2: { title: 'The command', text: 'The app receives the question and starts the pipeline.' },
+  1: { title: 'The question', text: 'A real question from my evaluation set is typed into the app.' },
+  2: { title: 'Press Enter', text: 'Enter sends it into the pipeline; the island lights up while it runs.' },
   3: { title: 'Tokenisation', text: 'Text becomes tokens, often pieces of words, and each token becomes a number.' },
   4: { title: 'Embedding', text: 'mxbai-embed-large turns the token IDs into one vector of 1,024 numbers.' },
   5: { title: 'Retrieval', text: ['The 5 reviews closest in meaning come back from 123.', 'The 5 closest come back, but none of them mention parking.'] },
@@ -16,8 +16,9 @@ const STEPS = {
 };
 
 // One loop: case 1 from the keyboard, then case 2 from tokenisation. Durations in ms.
+// The question starts typing immediately, so the first frame is never an empty screen.
 const SEQUENCE = [
-  [0, 1, 1700], [0, 2, 2700], [0, 3, 3400], [0, 4, 2700], [0, 5, 3100], [0, 6, 2900], [0, 7, 4100], [0, 8, 4600],
+  [0, 1, 2300], [0, 2, 2000], [0, 3, 3400], [0, 4, 2700], [0, 5, 3100], [0, 6, 2900], [0, 7, 4100], [0, 8, 4600],
   [1, 3, 3000], [1, 4, 2500], [1, 5, 3300], [1, 6, 2800], [1, 7, 2900], [1, 8, 5800],
 ];
 
@@ -35,7 +36,8 @@ function cloud(c) {
     const right = x >= qx;
     return `<g class="p-hit"><circle cx="${x}" cy="${y}" r="4.2"/><text x="${right ? x + 7 : x - 7}" y="${y + 3.5}" text-anchor="${right ? 'start' : 'end'}">${rank + 1}</text></g>`;
   }).join('');
-  return `<svg class="p-cloud" viewBox="0 0 360 150" aria-hidden="true">${dots}${links}${marks}<g class="p-query"><circle cx="${qx}" cy="${qy}" r="8"/><circle cx="${qx}" cy="${qy}" r="3"/></g></svg>`;
+  const ping = `<circle class="p-ping" cx="${qx}" cy="${qy}" r="8"/>`;
+  return `<svg class="p-cloud" viewBox="0 0 360 150" aria-hidden="true">${dots}${ping}${links}${marks}<g class="p-query"><circle cx="${qx}" cy="${qy}" r="8"/><circle cx="${qx}" cy="${qy}" r="3"/></g></svg>`;
 }
 
 function attention(tokens) {
@@ -115,7 +117,7 @@ function renderCase(c, caseIndex) {
 
   return `
     <div class="p-scene p-scene--laptop" data-steps="1 2">
-      <div class="p-laptop-wrap">${PIPELINE.laptop}<div class="p-screen"><p><span class="p-sign">$</span> <span class="p-typed">${typed}</span><span class="p-cursor"></span></p></div></div>
+      <div class="p-laptop-wrap">${PIPELINE.laptop}<div class="p-screen"><p><span class="p-sign">$</span> <span class="p-typed">${typed}</span><span class="p-newline"></span><span class="p-cursor"></span></p></div></div>
     </div>
     <div class="p-scene p-scene--tokens" data-steps="3">
       <p class="p-sentence">${esc(c.question)}</p>
@@ -125,8 +127,8 @@ function renderCase(c, caseIndex) {
     <div class="p-scene p-scene--embed" data-steps="4">
       <div class="p-ids">${ids}</div>
       <div class="p-model"><strong>mxbai-embed-large</strong><small>24 transformer layers</small></div>
-      <canvas class="p-vector" width="512" height="96" data-seed="${caseIndex + 7}"></canvas>
-      <p class="p-note"><b>One vector of 1,024 numbers.</b> Shades are illustrative.</p>
+      <div class="p-vector-wrap"><canvas class="p-vector" width="512" height="96" data-seed="${caseIndex + 7}"></canvas></div>
+      <p class="p-note"><b>One vector of <span data-count>1,024</span> numbers.</b> Shades are illustrative.</p>
     </div>
     <div class="p-scene p-scene--retrieve" data-steps="5">
       ${cloud(c)}
@@ -191,9 +193,14 @@ export function initPipeline(root) {
   let current = -1;
   let renderedCase = -1;
   let running = false;
-  let userPaused = false;
+  let userPaused = false; // the visitor pressed pause
+  let optedIn = false; // a reduced-motion visitor pressed play
   let visible = false;
   let breaks = [];
+  let counter = null;
+  let typedSpans = [];
+  let streamSpans = [];
+  const revealed = new WeakMap();
 
   const indexAt = (time) => {
     let i = 0;
@@ -209,6 +216,9 @@ export function initPipeline(root) {
     }
     stage.querySelectorAll('canvas').forEach(drawVector);
     breaks = [...stage.querySelectorAll('.p-stream-text br')];
+    counter = stage.querySelector('[data-count]');
+    typedSpans = [...stage.querySelectorAll('.p-typed span')];
+    streamSpans = [...stage.querySelectorAll('.p-stream-text span')];
     caseLabel.textContent = `Real case ${caseIndex + 1} of 2: ${PIPELINE.cases[caseIndex].id}`;
   }
 
@@ -220,6 +230,8 @@ export function initPipeline(root) {
     stage.dataset.step = '';
     void stage.offsetWidth; // restart this step's animations
     stage.dataset.step = String(step);
+    if (step === 1) reveal(typedSpans, 0);
+    if (step === 7) reveal(streamSpans, 0, { newest: true });
     for (const scene of stage.querySelectorAll('.p-scene')) {
       scene.classList.toggle('is-active', scene.dataset.steps.split(' ').includes(String(step)));
     }
@@ -231,6 +243,18 @@ export function initPipeline(root) {
     text.textContent = pick(STEPS[step].text, caseIndex);
   }
 
+  // Typing and token streaming are driven from the timeline rather than by dozens of
+  // tiny CSS animations, so pausing can never strand a character half-shown.
+  function reveal(spans, count, { newest = false } = {}) {
+    const shown = Math.max(0, Math.min(spans.length, count));
+    if (revealed.get(spans) === shown) return;
+    revealed.set(spans, shown);
+    spans.forEach((span, index) => {
+      span.classList.toggle('is-on', index < shown);
+      if (newest) span.classList.toggle('is-newest', index === shown - 1);
+    });
+  }
+
   function tick(now) {
     if (!running) return;
     if (last !== null) elapsed += now - last;
@@ -239,33 +263,28 @@ export function initPipeline(root) {
     const i = indexAt(elapsed);
     if (i !== current) setIndex(i);
     const [, step, duration] = SEQUENCE[i];
-    segments[step - 1]?.style.setProperty('--p', Math.min(1, (elapsed - starts[i]) / duration));
-    if (step === 7 && breaks.length) {
-      const shown = (elapsed - starts[i] - 500) / 55;
+    const into = elapsed - starts[i];
+    segments[step - 1]?.style.setProperty('--p', Math.min(1, into / duration));
+    if (step === 4 && counter) {
+      // Count up while the vector fills in (1.3s to 2.2s into the step).
+      const share = Math.min(1, Math.max(0, (into - 1300) / 900));
+      counter.textContent = Math.round(1024 * share).toLocaleString('en-GB');
+    }
+    if (step === 1) reveal(typedSpans, Math.floor((into - 100) / 24) + 1);
+    if (step === 7) {
+      const shown = (into - 500) / 55;
+      reveal(streamSpans, Math.floor(shown) + 1, { newest: true });
       breaks.forEach((br) => br.classList.toggle('is-on', shown >= Number(br.dataset.at)));
     }
     frame = window.requestAnimationFrame(tick);
   }
 
-  function run() {
-    if (running || userPaused || !visible || reduced.matches || document.hidden) return;
-    running = true;
-    last = null;
-    root.classList.remove('is-paused');
-    frame = window.requestAnimationFrame(tick);
-  }
-
-  function halt() {
-    running = false;
-    window.cancelAnimationFrame(frame);
-    root.classList.add('is-paused');
-  }
-
-  function setToggle() {
-    const paused = userPaused || reduced.matches;
-    toggle.setAttribute('aria-label', paused ? 'Play the pipeline animation' : 'Pause the pipeline animation');
-    toggle.dataset.state = paused ? 'paused' : 'playing';
-  }
+  // One rule decides whether the timeline runs, so the button, the paused styling and
+  // the motion can never disagree: motion is allowed (no reduced-motion preference, or
+  // the visitor opted in), the visitor has not paused it, and it is on screen in a
+  // visible tab.
+  const motionAllowed = () => !reduced.matches || optedIn;
+  const shouldRun = () => motionAllowed() && !userPaused && visible && !document.hidden;
 
   function goLive() {
     root.classList.add('is-live');
@@ -273,8 +292,9 @@ export function initPipeline(root) {
   }
 
   function goStatic() {
-    halt();
-    root.classList.remove('is-live');
+    running = false;
+    window.cancelAnimationFrame(frame);
+    root.classList.remove('is-live', 'is-paused');
     stage.innerHTML = staticFrame;
     stage.dataset.step = '';
     renderedCase = -1;
@@ -286,56 +306,56 @@ export function initPipeline(root) {
     segments.forEach((segment) => segment.style.setProperty('--p', 1));
   }
 
-  toggle.hidden = false;
-  toggle.addEventListener('click', () => {
-    if (reduced.matches && !root.classList.contains('is-live')) {
-      // Motion only when the visitor asks for it.
-      userPaused = false;
+  function sync() {
+    const run = shouldRun();
+    if (run && !running) {
       goLive();
-      reduced.matches && root.classList.add('is-opted-in');
+      running = true;
+      last = null;
+      frame = window.requestAnimationFrame(tick);
+    } else if (!run && running) {
       running = false;
-      runAnyway();
-    } else if (running) {
-      userPaused = true;
-      halt();
-    } else {
-      userPaused = false;
-      if (reduced.matches) runAnyway(); else { goLive(); run(); }
+      window.cancelAnimationFrame(frame);
     }
-    setToggle();
-  });
-
-  function runAnyway() {
-    if (running || !visible || document.hidden) return;
-    running = true;
-    last = null;
-    root.classList.remove('is-paused');
-    frame = window.requestAnimationFrame(tick);
+    root.classList.toggle('is-paused', !run);
+    // The button shows the visitor's choice, not whether the animation happens to be
+    // off screen right now.
+    const playing = motionAllowed() && !userPaused;
+    toggle.dataset.state = playing ? 'playing' : 'paused';
+    toggle.setAttribute('aria-label', playing ? 'Pause the pipeline animation' : 'Play the pipeline animation');
+    toggle.title = playing ? 'Pause' : 'Play';
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) halt();
-    else if (root.classList.contains('is-opted-in')) runAnyway();
-    else run();
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => {
+    if (!motionAllowed()) {
+      optedIn = true; // motion only when a reduced-motion visitor asks for it
+      userPaused = false;
+      goLive();
+    } else {
+      userPaused = !userPaused;
+    }
+    sync();
   });
+
+  document.addEventListener('visibilitychange', sync);
 
   const observer = new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
-    if (!visible) halt();
-    else if (root.classList.contains('is-opted-in') && !userPaused) runAnyway();
-    else run();
+    sync();
   }, { threshold: 0.2 });
   observer.observe(stage);
 
   reduced.addEventListener('change', () => {
-    root.classList.remove('is-opted-in');
+    optedIn = false;
+    userPaused = false;
     if (reduced.matches) goStatic();
-    else { goLive(); run(); }
-    setToggle();
+    else goLive();
+    sync();
   });
 
   if (!reduced.matches) goLive();
-  setToggle();
+  sync();
 }
 
 const pipelineRoot = document.querySelector('[data-pipeline]');

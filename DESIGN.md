@@ -45,13 +45,15 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
 ## Components
 
 - **Masthead**: sticky 64px bar, moss JN tile, quiet nav, black contact pill.
-- **Hero**: two columns from 1100px. Left: status line, two-line display with
+- **Hero**: two columns from 1024px. Left: status line, two-line display with
   highlight, lede, three project links, primary and secondary action, compact
-  proof line. Right: the pipeline, drawn straight onto the page over the same
-  dotted field as the project previews, with a thin eight-part progress line,
-  a one-line caption, a small pause button, the case name and a link to the
-  evaluation report. Below 1100px the columns stack; on phones the pipeline
-  sits between the headline and the lede so it is still on the first screen.
+  proof line. Right: a small "A real evaluation run, step by step" label, then
+  the pipeline drawn straight onto the page over the same dotted field as the
+  project previews, with a thin eight-part progress line, a one-line caption, a
+  small play/pause button, the case name and a link to the evaluation report.
+  Whenever the hero stacks (below 1024px) the pipeline sits right after the
+  headline so both are on the first screen; phones drop the label and the
+  project links.
 - **Project cards**: dotted preview field, moss category tag, numbered title,
   short description, footer with stack and plain-text links.
 - **Additional work**: two ruled rows under the three featured cards.
@@ -75,10 +77,21 @@ check) and `parking-abstention` (tokenisation to an abstention check), about
 45 seconds in total. Every token ID, review, answer and outcome is real; only
 the dot positions and vector shades are illustrative, and the page says so.
 
+The opening never shows an empty screen: the question starts typing within a
+quarter of a second, then Enter is pressed, the cursor drops to a new line and
+the Dynamic Island widens with a green activity dot while the pipeline runs.
+Each technical step gets one moment of emphasis: the pieces of "undercooked"
+pulse as their token IDs land, the IDs flow into the embedding model before the
+vector fills in with a shine and a count to 1,024, and a search ring spreads
+from the query before the five hits land and the other 118 reviews fade back.
 Each element enters in 250–350ms with ease-out and leaves faster with ease-in;
 staggers are 50–110ms; the citation check is the deliberate peak and ending.
-It pauses when scrolled off screen or when the tab is hidden, and the pause
-button stops it outright (WCAG 2.2.2). With `prefers-reduced-motion`, or
+Typing and token streaming are driven by the timeline, not by per-character CSS
+animations, so pausing can never strand a character.
+One rule decides whether it runs: motion is allowed, the visitor has not paused
+it, and it is on screen in a visible tab. So it pauses off screen and in hidden
+tabs, the pause button stops it outright (WCAG 2.2.2), and the button always
+shows the visitor's choice; paused, it becomes a filled play button. With `prefers-reduced-motion`, or
 without JavaScript, the finished citation check shows as a still frame and
 plays only if the visitor presses play. Otherwise the only transitions are
 short hover lifts on cards and links, and the assistant's open/close state.
