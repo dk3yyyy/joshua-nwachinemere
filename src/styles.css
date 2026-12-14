@@ -842,6 +842,13 @@ html:not([data-enhanced]) .menu-button { display: none; }
   .hero-projects { order: 5; }
   .hero-actions { order: 6; }
   .hero-note { order: 7; }
+  /* The fixed assistant pill sits in the bottom-right corner, which is exactly where
+     the pipeline's controls land once the columns stack. Use the phone arrangement
+     (rail, then play button, then caption) and pack the meta row left. */
+  .pipe-foot { grid-template-columns: auto minmax(0, 1fr); margin-top: 10px; }
+  .pipe-rail { order: -2; }
+  .pipe-toggle { order: -1; }
+  .pipe-meta { justify-content: flex-start; }
 }
 @media (max-width: 620px) {
   .hero-actions { width: 100%; }
@@ -852,9 +859,6 @@ html:not([data-enhanced]) .menu-button { display: none; }
   .pipeline { margin-top: 14px; }
   .pipe-stage { height: 318px; }
   .pipe-stage::before { inset: -6px -10px; }
-  .pipe-foot { grid-template-columns: auto minmax(0, 1fr); margin-top: 10px; }
-  .pipe-rail { order: -2; }
-  .pipe-toggle { order: -1; }
   .pipe-caption { min-height: 0; font-size: 12.5px; }
   .hero-projects { display: none; }
   .hero-lede { margin-top: 20px; }
