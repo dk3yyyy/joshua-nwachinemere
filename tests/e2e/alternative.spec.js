@@ -96,7 +96,10 @@ test('assistant opens, answers from local evidence, and closes accessibly', asyn
   await input.fill('What is Joshua’s home address?');
   await page.keyboard.press('Control+Enter');
   await expect(assistant.getByText(/can’t answer that from the verified evidence/)).toBeVisible();
-  await expect(input).toBeFocused();
+  // Keyboards and mice return to the box; touch screens close the keyboard so the answer shows.
+  const touchScreen = await page.evaluate(() => matchMedia('(hover: none) and (pointer: coarse)').matches);
+  if (touchScreen) await expect(input).not.toBeFocused();
+  else await expect(input).toBeFocused();
   await expect(input).toHaveValue('');
 
   await page.keyboard.press('Escape');
@@ -117,10 +120,19 @@ test('responsive layout keeps the page and major regions inside the viewport', a
     await expect(page.locator('.contribution-row')).toHaveCount(13);
     const layout = await page.evaluate(() => ({
       heroHeight: document.querySelector('.hero').getBoundingClientRect().height,
+      headlineTop: document.querySelector('.hero h1').getBoundingClientRect().top,
+      pipelineBottom: document.querySelector('.pipe-stage').getBoundingClientRect().bottom,
       cardColumns: getComputedStyle(document.querySelector('.project-grid')).gridTemplateColumns.split(' ').length,
       ledgerColumns: getComputedStyle(document.querySelector('.ledger')).gridTemplateColumns.split(' ').length,
     }));
-    expect(layout.heroHeight).toBeLessThan(760);
+    if (width >= 1024) {
+      // Side by side: words and pipeline share one compact first screen.
+      expect(layout.heroHeight).toBeLessThan(760);
+    } else {
+      // Stacked: the headline and the whole pipeline still fit the first screen.
+      expect(layout.headlineTop).toBeGreaterThanOrEqual(0);
+      expect(layout.pipelineBottom).toBeLessThanOrEqual(900);
+    }
     expect(layout.cardColumns).toBe(width >= 1024 ? 3 : width >= 768 ? 2 : 1);
     expect(layout.ledgerColumns).toBe(width >= 900 ? 2 : 1);
     await testInfo.attach(`portfolio-${width}`, { body: await page.screenshot(), contentType: 'image/png' });
@@ -150,7 +162,8 @@ test('all content remains available without JavaScript', async ({ browser }) => 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Python systems that show their work.');
   for (const project of projects) {
-    await expect(page.getByText(project, { exact: true }).first()).toBeVisible();
+    // Phones hide the hero's project shortcuts; the projects themselves must still show.
+    await expect(page.getByText(project, { exact: true }).filter({ visible: true }).first()).toBeVisible();
   }
   await expect(page.locator('[data-assistant]')).toBeHidden();
   await context.close();
