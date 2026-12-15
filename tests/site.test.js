@@ -430,6 +430,41 @@ test('hero pipeline shows two real evaluation cases whose figures match the publ
   assert.equal(abstained.answer, abstainedReport.answer);
 });
 
+test('hero pipeline hit labels never print over each other', async () => {
+  const { cloud } = await import('../src/pipeline.js');
+  const { PIPELINE } = await import('../src/pipeline-data.js');
+  const width = 5.6;
+  for (const pipelineCase of PIPELINE.cases) {
+    const svg = cloud(pipelineCase);
+    const labels = [...svg.matchAll(/<text x="([\d.]+)" y="([\d.]+)" text-anchor="(start|end)">(\d+)<\/text>/g)].map(([, x, y, anchor, n]) => {
+      const left = anchor === 'start' ? Number(x) : Number(x) - width;
+      return { n, left, right: left + width, top: Number(y) - 7.6, bottom: Number(y) + 2.8 };
+    });
+    assert.equal(labels.length, 5);
+    for (const label of labels) {
+      assert.ok(label.left >= 0 && label.right <= 360 && label.top >= 0 && label.bottom <= 150, `label ${label.n} stays inside the cloud`);
+    }
+    for (let i = 0; i < labels.length; i += 1) {
+      for (let j = i + 1; j < labels.length; j += 1) {
+        const a = labels[i];
+        const b = labels[j];
+        const overlapping = Math.min(a.right, b.right) > Math.max(a.left, b.left) && Math.min(a.bottom, b.bottom) > Math.max(a.top, b.top);
+        assert.ok(!overlapping, `labels ${a.n} and ${b.n} overlap in ${pipelineCase.id}`);
+      }
+    }
+  }
+});
+
+test('the phone launcher stays compact and the last ledger row keeps the stacked layout', () => {
+  const start = css.indexOf('.assistant-widget { right: 14px');
+  const phone = css.slice(css.lastIndexOf('@media', start), start + 700);
+  assert.match(phone, /@media \(max-width: 620px\)/);
+  assert.match(phone, /\.assistant-launcher \{ width: 46px/);
+  assert.match(phone, /\.assistant-launcher > span:last-child \{ display: none; \}/);
+  assert.doesNotMatch(css, /max-height: 820px/);
+  assert.doesNotMatch(css, /\.ledger-list li:last-child a \{/);
+});
+
 test('hero pipeline has a still fallback, a pause control and stops when not watched', async () => {
   const pipelineJs = await readFile(new URL('../src/pipeline.js', import.meta.url), 'utf8');
   const figure = html.match(/<figure class="pipeline"[\s\S]*?<\/figure>/)?.[0] ?? '';

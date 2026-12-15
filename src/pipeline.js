@@ -25,16 +25,47 @@ const SEQUENCE = [
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pick = (value, caseIndex) => (Array.isArray(value) ? value[caseIndex] : value);
 
-function cloud(c) {
+// Room a one-digit hit label takes in the 360-unit cloud, measured from the rendered
+// 8.5px text: labels of hits lying close together would otherwise print over each other.
+const HIT_LABEL = { width: 5.6, height: 10.4 };
+
+function labelBox(x, y, side, dy) {
+  const anchor = x + (side === 'right' ? 7 : -7);
+  const left = side === 'right' ? anchor : anchor - HIT_LABEL.width;
+  const top = y + dy - 7.6;
+  return { left, right: left + HIT_LABEL.width, top, bottom: top + HIT_LABEL.height };
+}
+
+// First free spot for a hit number: the side away from the query, then the other side,
+// each tried level with the dot, above it, and below it, kept inside the cloud.
+function labelSpot(x, y, qx, placed) {
+  const sides = x >= qx ? ['right', 'left'] : ['left', 'right'];
+  for (const dy of [3.5, -5, 11]) {
+    for (const side of sides) {
+      const box = labelBox(x, y, side, dy);
+      if (box.left < 2 || box.right > 358 || box.top < 1 || box.bottom > 148) continue;
+      const clash = placed.some((other) => Math.min(box.right, other.right) > Math.max(box.left, other.left)
+        && Math.min(box.bottom, other.bottom) > Math.max(box.top, other.top));
+      if (!clash) return { side, dy, box };
+    }
+  }
+  const side = sides[0];
+  return { side, dy: 3.5, box: labelBox(x, y, side, 3.5) };
+}
+
+export function cloud(c) {
   const [qx, qy] = c.query;
   const hits = c.hits.map((index) => PIPELINE.dots[index]);
   const dots = PIPELINE.dots
     .map(([x, y], index) => (c.hits.includes(index) ? '' : `<circle class="p-dot" cx="${x}" cy="${y}" r="2.6"/>`))
     .join('');
   const links = hits.map(([x, y]) => `<line class="p-link" x1="${qx}" y1="${qy}" x2="${x}" y2="${y}" pathLength="1"/>`).join('');
+  const placed = [];
   const marks = hits.map(([x, y], rank) => {
-    const right = x >= qx;
-    return `<g class="p-hit"><circle cx="${x}" cy="${y}" r="4.2"/><text x="${right ? x + 7 : x - 7}" y="${y + 3.5}" text-anchor="${right ? 'start' : 'end'}">${rank + 1}</text></g>`;
+    const spot = labelSpot(x, y, qx, placed);
+    placed.push(spot.box);
+    const anchor = spot.side === 'right' ? x + 7 : x - 7;
+    return `<g class="p-hit"><circle cx="${x}" cy="${y}" r="4.2"/><text x="${+anchor.toFixed(1)}" y="${+(y + spot.dy).toFixed(1)}" text-anchor="${spot.side === 'right' ? 'start' : 'end'}">${rank + 1}</text></g>`;
   }).join('');
   const ping = `<circle class="p-ping" cx="${qx}" cy="${qy}" r="8"/>`;
   return `<svg class="p-cloud" viewBox="0 0 360 150" aria-hidden="true">${dots}${ping}${links}${marks}<g class="p-query"><circle cx="${qx}" cy="${qy}" r="8"/><circle cx="${qx}" cy="${qy}" r="3"/></g></svg>`;
@@ -358,5 +389,7 @@ export function initPipeline(root) {
   sync();
 }
 
-const pipelineRoot = document.querySelector('[data-pipeline]');
-if (pipelineRoot && typeof IntersectionObserver === 'function') initPipeline(pipelineRoot);
+if (typeof document !== 'undefined') {
+  const pipelineRoot = document.querySelector('[data-pipeline]');
+  if (pipelineRoot && typeof IntersectionObserver === 'function') initPipeline(pipelineRoot);
+}
