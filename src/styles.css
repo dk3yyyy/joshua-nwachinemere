@@ -372,8 +372,6 @@ h1 {
 }
 
 @media (min-width: 901px) {
-  .ledger-list li:last-child a { grid-template-columns: 22px minmax(0, 1fr) minmax(0, 38%); }
-  .ledger-list li:last-child small { grid-column: 3; grid-row: 1; align-self: center; margin-top: 0; overflow: visible; text-overflow: clip; white-space: normal; text-align: right; }
 }
 
 @media (min-width: 700px) and (max-width: 900px) {
@@ -518,9 +516,8 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
 @media (max-width: 620px) {
   .assistant-widget { right: 14px; bottom: max(14px, env(safe-area-inset-bottom)); }
   .assistant-panel { width: calc(100vw - 28px); max-height: calc(100dvh - 146px); }
-}
-
-@media (max-width: 620px) and (max-height: 820px) {
+  /* The full pill covers the hero buttons on the first screen, so on every phone it
+     keeps its mark and drops the label, not only on short screens. */
   .assistant-launcher { width: 46px; padding: 4px; justify-content: center; }
   .assistant-launcher > span:last-child { display: none; }
   .assistant-launcher-mark { width: 36px; height: 36px; }
