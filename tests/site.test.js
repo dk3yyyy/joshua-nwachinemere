@@ -15,6 +15,8 @@ const packageJson = JSON.parse(await readFile(new URL('../package.json', import.
 const socialCard = await readFile(new URL('../public/og-card-v11.png', import.meta.url));
 const localReviewReport = await readFile(new URL('../public/evidence/local-review-intelligence-evaluation-report.json', import.meta.url));
 const localReviewReportJson = JSON.parse(localReviewReport);
+const localReviewHybridReport = await readFile(new URL('../public/evidence/local-review-intelligence-hybrid-report.json', import.meta.url));
+const localReviewHybridJson = JSON.parse(localReviewHybridReport);
 
 const siteUrl = 'https://joshua-nwachinemere.pages.dev/';
 const socialCardUrl = `${siteUrl}og-card-v11.png`;
@@ -181,6 +183,13 @@ test('project maturity and evaluation evidence remain exact', () => {
   assert.ok(textOnly.includes('30-case retrieval benchmark'));
   assert.ok(textOnly.includes('0.913'));
   assert.ok(textOnly.includes('0.770'));
+  assert.ok(textOnly.includes('0.923'));
+  assert.ok(textOnly.includes('45.09'));
+  assert.match(html, /href="%BASE_URL%evidence\/local-review-intelligence-hybrid-report\.json"[^>]*>View hybrid evaluation results \(JSON\)<\/a>/);
+  assert.equal(createHash('sha256').update(localReviewHybridReport).digest('hex'), 'fd4595041ce9bab81175fc9f29983698c663402395e1af96fb300db543890f65');
+  assert.equal(localReviewHybridJson.results.hybrid_retrieval.recall_at_k, 0.9233333333333333);
+  assert.equal(localReviewHybridJson.results.semantic_retrieval.recall_at_k, 0.9133333333333333);
+  assert.equal(localReviewHybridJson.results.rag.answer_success_rate, 0.96);
   assert.ok(textOnly.includes('Nothing is captured until you switch it on.'));
   assert.match(html, /href="%BASE_URL%evidence\/local-review-intelligence-evaluation-report\.json"[^>]*>View evaluation results \(JSON\)<\/a>/);
   assert.equal(createHash('sha256').update(localReviewReport).digest('hex'), '2e2f76e4d74b6ddedb1e37039fbd603d10116d14e01849f04b1df94530193341');

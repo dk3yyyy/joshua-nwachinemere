@@ -2716,18 +2716,18 @@
         "start": null,
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-13"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Local Review Intelligence is Joshua's clearest RAG and evaluation project. Its clean 30-case benchmark (25 answerable + 5 abstention) measured Semantic Recall@5 of 0.913 against 0.770 for BM25, with answer success and citation validity of 0.880 (semantic hit_rate@5=1.0, MRR@5=0.96).",
+      "asOf": "2026-12-13",
+      "text": "Local Review Intelligence is Joshua's clearest RAG and evaluation project. Its 30-case benchmark (25 answerable + 5 abstention) measured Recall@5 of 0.923 hybrid and Semantic Recall@5 of 0.913 against 0.770 for BM25; structured JSON answers raised answer success and citation validity from 0.840 to 0.960.",
       "source": {
         "title": "Local Review Intelligence evaluation report",
-        "url": "https://joshua-nwachinemere.pages.dev/evidence/local-review-intelligence-evaluation-report.json",
+        "url": "https://joshua-nwachinemere.pages.dev/evidence/local-review-intelligence-hybrid-report.json",
         "kind": "evaluation-artifact",
         "publisher": "Joshua Nwachinemere",
-        "accessedAt": "2026-08-01",
-        "commit": "25b65ff"
+        "accessedAt": "2026-12-13",
+        "commit": "6f83813"
       },
       "edges": [
         {
@@ -2741,7 +2741,8 @@
         "exactPhrases": [
           "Recall@5",
           "0.913",
-          "BM25"
+          "BM25",
+          "0.923"
         ]
       },
       "confidence": "verified",

@@ -65,7 +65,7 @@ export const evidence = Object.freeze([
     title: 'Local Review Intelligence',
     href: '#project-local-ai',
     keywords: 'local review intelligence rag retrieval semantic bm25 citations citation evaluation chroma ollama streamlit typer csv dataset vector grounded privacy benchmark',
-    text: 'Local Review Intelligence is a local-first RAG system for adaptable CSV datasets, semantic retrieval and grounded answers with inspectable citations. Its clean 30-case benchmark measured Semantic Recall@5 of 0.913 versus 0.770 for BM25, with answer success and citation validity of 0.880.',
+    text: 'Local Review Intelligence is a local-first RAG system for adaptable CSV datasets, semantic and hybrid retrieval, and grounded answers with inspectable citations. Its 30-case benchmark measured Recall@5 of 0.923 hybrid and Semantic Recall@5 of 0.913 versus 0.770 for BM25; structured JSON answers raised answer success and citation validity from 0.84 to 0.96.',
   },
   {
     id: 'football-forecasting',
