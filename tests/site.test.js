@@ -12,12 +12,12 @@ const wranglerConfig = await readFile(new URL('../wrangler.jsonc', import.meta.u
 const assistantDocs = await readFile(new URL('../docs/portfolio-assistant.md', import.meta.url), 'utf8');
 const pagesWorkerBuildScript = await readFile(new URL('../scripts/build-pages-worker.mjs', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const socialCard = await readFile(new URL('../public/og-card-v11.png', import.meta.url));
+const socialCard = await readFile(new URL('../public/og-card-v12.png', import.meta.url));
 const localReviewReport = await readFile(new URL('../public/evidence/local-review-intelligence-evaluation-report.json', import.meta.url));
 const localReviewReportJson = JSON.parse(localReviewReport);
 
 const siteUrl = 'https://joshua-nwachinemere.pages.dev/';
-const socialCardUrl = `${siteUrl}og-card-v11.png`;
+const socialCardUrl = `${siteUrl}og-card-v12.png`;
 const projectNames = [
   'Volyx Lens',
   'Local Review Intelligence',
@@ -102,7 +102,7 @@ test('follows the system light and dark themes without a manual control', () => 
 
 test('hero and availability copy are exact and direct', () => {
   assert.ok(html.includes('<p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>'));
-  assert.match(html, /<h1 id="hero-title">Python systems that <mark>show their work\.<\/mark><\/h1>/);
+  assert.match(html, /<h1 id="hero-title">Smart systems that <mark>show their work\.<\/mark><\/h1>/);
   assert.ok(textOnly.includes('Retrieval, context and evaluation. I build systems whose answers can be inspected, then ship the checks that prove it.'));
   assert.match(html, /<div class="hero-projects" role="group" aria-label="Selected projects">/);
   assert.equal((html.match(/class="hero-project"/g) || []).length, 3);
@@ -360,7 +360,7 @@ test('preserves private functional email, base-safe CV, canonical, and structure
   assert.match(html, /"@type": "Person"/);
 });
 
-test('publishes production-aligned social metadata and the approved v9 landing-page card', () => {
+test('publishes production-aligned social metadata and the approved landing-page card', () => {
   assert.equal(socialCard.subarray(1, 4).toString(), 'PNG');
   assert.equal(socialCard.readUInt32BE(16), 1200);
   assert.equal(socialCard.readUInt32BE(20), 630);
@@ -370,10 +370,10 @@ test('publishes production-aligned social metadata and the approved v9 landing-p
   assert.match(html, /<meta property="og:image:type" content="image\/png"/);
   assert.match(html, /<meta property="og:image:width" content="1200"/);
   assert.match(html, /<meta property="og:image:height" content="630"/);
-  assert.match(html, /<meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer building Python systems that show their work"/);
+  assert.match(html, /<meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer building smart systems that show their work"/);
   assert.ok(html.includes(`<meta name="twitter:image" content="${socialCardUrl}"`));
-  assert.match(html, /<meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer building Python systems that show their work"/);
-  assert.doesNotMatch(html, /og-card-v[1-8]\.png/);
+  assert.match(html, /<meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer building smart systems that show their work"/);
+  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[01])\.png/);
 });
 
 test('all external new-tab links are protected and fragments resolve uniquely', () => {
