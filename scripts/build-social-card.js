@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { resolve } from 'node:path';
 
 const browser = await chromium.launch({ headless: true });
-const cardHost = (process.env.SITE_ORIGIN || 'https://joshua-nwachinemere.pages.dev')
+const cardHost = (process.env.SITE_ORIGIN || 'https://joshuanwachinemere.dev')
   .trim()
   .replace(/^https?:\/\//, '')
   .replace(/\/+$/, '');
@@ -12,7 +12,7 @@ try {
     viewport: { width: 1200, height: 630 },
     deviceScaleFactor: 1,
   });
-  const source = pathToFileURL(resolve('design/social-card-v13.html')).href;
+  const source = pathToFileURL(resolve('design/social-card-v14.html')).href;
   await page.goto(source, { waitUntil: 'networkidle' });
   await page.evaluate((host) => {
     const label = document.querySelector('.card-url') || [...document.querySelectorAll('p')].find((node) => /\.(?:dev|pages\.dev)$/.test(node.textContent.trim()));
@@ -26,7 +26,7 @@ try {
   if (overflow.some((value) => value !== 0)) {
     throw new Error(`Social card overflowed its canvas: ${overflow.join(', ')}`);
   }
-  await page.screenshot({ path: 'public/og-card-v13.png' });
+  await page.screenshot({ path: 'public/og-card-v14.png' });
 } finally {
   await browser.close();
 }
