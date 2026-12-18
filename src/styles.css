@@ -730,6 +730,19 @@ html:not([data-enhanced]) .menu-button { display: none; }
 .pipe-meta span { font-family: var(--mono); }
 .pipe-meta .text-link { margin: 0; font-size: 11.5px; }
 
+/* Hand-drawn arrow rising from the space below to the evaluation report link. */
+.pipe-eval { position: relative; display: inline-block; }
+.pipe-meta .pipe-eval { font-family: inherit; }
+.eval-arrow { position: absolute; left: -118px; top: calc(100% - 18px); width: 140px; height: 72px; overflow: visible; pointer-events: none; }
+.eval-arrow path { fill: none; stroke: #8CA173; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+html[data-motion] .eval-arrow .eval-shaft { stroke-dasharray: 160; stroke-dashoffset: 160; animation: eval-arrow-draw .9s cubic-bezier(.65, 0, .35, 1) .4s forwards; }
+html[data-motion] .eval-arrow .eval-head { stroke-dasharray: 30; stroke-dashoffset: 30; animation: eval-arrow-draw .25s ease-out 1.25s forwards; }
+html[data-motion] .pipe-eval .text-link { text-decoration-color: var(--border-strong); animation: eval-link-lit .4s ease 1.45s forwards; }
+@keyframes eval-arrow-draw { to { stroke-dashoffset: 0; } }
+@keyframes eval-link-lit { to { text-decoration-color: #8CA173; } }
+@media (max-width: 450px) { .eval-arrow { left: -2px; transform: scaleX(-1); } }
+@media (prefers-reduced-motion: reduce) { .eval-arrow .eval-shaft, .eval-arrow .eval-head { stroke-dashoffset: 0; animation: none; } }
+
 /* ---------- motion, one step at a time ---------- */
 @keyframes p-rise { from { opacity: 0; transform: translateY(7px); } }
 @keyframes p-fade { from { opacity: 0; } }

@@ -571,3 +571,12 @@ test('scroll animations play once and never hide content without motion', async 
   assert.match(css, /\.p-typed span \{ white-space: normal; \}/);
   assert.match(css, /\.pipe-caption \{ margin-right: 54px; \}/);
 });
+
+
+test('a hand-drawn arrow points at the evaluation report link', () => {
+  assert.match(html, /class="pipe-eval"><a class="text-link" href="%BASE_URL%evaluation\/">Open the evaluation report<\/a><svg class="eval-arrow"/);
+  assert.match(html, /d="M8 64 C 46 72, 98 62, 128 22"/);
+  assert.match(css, /html\[data-motion\] \.eval-arrow \.eval-shaft \{/);
+  assert.match(css, /@media \(max-width: 450px\) \{ \.eval-arrow \{ left: -2px; transform: scaleX\(-1\); \} \}/);
+  assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.eval-arrow \.eval-shaft, \.eval-arrow \.eval-head \{ stroke-dashoffset: 0; animation: none; \} \}/);
+});

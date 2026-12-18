@@ -53,7 +53,9 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   proof line. Right: a small "A real evaluation run, step by step" label, then
   the pipeline drawn straight onto the page over the same dotted field as the
   project previews, with a thin eight-part progress line, a one-line caption, a
-  small play/pause button, the case name and a link to the evaluation report.
+  small play/pause button, the case name and a link to the evaluation report,
+  with a hand-drawn arrow rising from the space below to point at that link
+  (drawn once when motion is allowed, otherwise already drawn).
   Whenever the hero stacks (below 1024px) the pipeline sits right after the
   headline so both are on the first screen; phones drop the label and the
   project links.
