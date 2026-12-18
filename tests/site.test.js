@@ -178,7 +178,7 @@ test('project maturity and evaluation evidence remain exact', () => {
     assert.ok(textOnly.includes(label), `Expected maturity label: ${label}`);
   }
   assert.equal((html.match(/class="project-card-link"/g) || []).length, 3);
-  assert.ok(textOnly.includes('30-case retrieval benchmark'));
+  assert.ok(textOnly.includes('Recall@5 on 30 labelled questions'));
   assert.ok(textOnly.includes('0.913'));
   assert.ok(textOnly.includes('0.770'));
   assert.ok(textOnly.includes('Nothing is captured until you switch it on.'));
@@ -231,7 +231,7 @@ test('keeps the repository URLs and all thirteen contribution rows visible', () 
   for (const url of pullRequestUrls) assert.ok(html.includes(url), `Missing ${url}`);
   assert.equal((html.match(/class="contribution-row"/g) || []).length, 13);
   assert.equal(pullRequestUrls.filter((url) => html.includes(url)).length, 13);
-  assert.ok(textOnly.includes('Thirteen pull requests accepted by other maintainers. Every row opens the accepted pull request, not a screenshot of one.'));
+  assert.ok(textOnly.includes('Fixes accepted by other maintainers, including OpenAI and Microsoft. Every row opens the accepted pull request, not a screenshot of one.'));
   const contributionSection = html.match(/<section[^>]+id="contributions"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(contributionSection, /<details|\shidden(?:=|\s)/i);
 });
@@ -515,4 +515,41 @@ test('the hero word rotates only through phrases the projects back, and only whi
   assert.match(source, /classList\.contains\('is-paused'\)/);
   assert.match(source, /visibilitychange/);
   assert.doesNotMatch(source, /setInterval/);
+});
+
+
+test('review pass: real evidence vignettes, current numbers and fair wording', () => {
+  // the citation vignette shows a real Local Review answer, not a code example
+  assert.match(html, /Guests report a cold center \[1\], unmelted cheese \[2\] and a doughy crust \[3\]\./);
+  assert.doesNotMatch(html, /The retry limit moved into config\.js/);
+  assert.match(html, /data-count-to="0\.923"/);
+  assert.match(html, /within three points of bookmaker closing odds \(56\.70%\)/);
+  assert.doesNotMatch(html, /so it did not beat the market/);
+  // open source leads with who merged the work, Microsoft second
+  assert.match(html, /<p class="ledger-names">OpenAI<br>Microsoft<br>Pydantic<br>Apache Arrow<\/p>/);
+  assert.doesNotMatch(html, /class="ledger-number"/);
+  const order = [...html.matchAll(/class="contribution-row" href="([^"]+)"/g)].map((m) => m[1]);
+  assert.match(order[0], /openai-agents-python\/pull\/3991$/);
+  assert.match(order[1], /microsoft\/agent-framework\/pull\/7391$/);
+  // Bug Hunter (AI) before the Telegram downloader; MSc first in Background
+  assert.ok(html.indexOf('id="project-bug-hunter"') < html.indexOf('id="project-downloader"'));
+  const bg = html.slice(html.indexOf('id="background"'));
+  assert.ok(bg.indexOf('MSc Artificial Intelligence') < bg.indexOf('Founder, VolyxAI'));
+  assert.equal((html.match(/class="card-metric"/g) || []).length, 3);
+  assert.doesNotMatch(html, /class="writing-arrow"/);
+});
+
+test('scroll animations play once and never hide content without motion', async () => {
+  const reveal = await readFile(new URL('../src/reveal.js', import.meta.url), 'utf8');
+  const main = await readFile(new URL('../src/main.js', import.meta.url), 'utf8');
+  assert.match(main, /import '\.\/reveal\.js';/);
+  assert.match(reveal, /prefers-reduced-motion: reduce/);
+  assert.match(reveal, /observer\.unobserve\(entry\.target\)/);
+  assert.doesNotMatch(reveal, /setInterval/);
+  // hidden states exist only behind html[data-motion], which reduced motion never sets
+  for (const rule of css.match(/[^}]*opacity: 0[^}]*\}/g).filter((r) => /\.reveal|is-in/.test(r))) {
+    assert.match(rule, /html\[data-motion\]/, rule);
+  }
+  assert.match(css, /\.p-typed span \{ white-space: normal; \}/);
+  assert.match(css, /\.pipe-caption \{ padding-right: 54px; \}/);
 });

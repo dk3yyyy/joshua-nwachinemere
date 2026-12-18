@@ -155,10 +155,12 @@ h1 {
 .hero-word-line { display: block; }
 .hero-word { display: inline-block; white-space: nowrap; }
 .hero-word.is-enhanced { position: relative; height: 1.25em; overflow: hidden; vertical-align: bottom; transition: width .5s cubic-bezier(.16, 1, .3, 1); }
-.hero-word-layer { position: absolute; top: 0; left: 0; white-space: nowrap; line-height: 1.25em; transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .35s ease; }
-.hero-word-layer.is-current { transform: translateY(0); opacity: 1; }
-.hero-word-layer.is-below { transform: translateY(105%); opacity: 0; transition: none; }
-.hero-word-layer.is-above { transform: translateY(-105%); opacity: 0; }
+/* The words slide through the clipped slot at full colour, never half-faded, so the
+   headline keeps full contrast at every frame. */
+.hero-word-layer { position: absolute; top: 0; left: 0; white-space: nowrap; line-height: 1.25em; transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.hero-word-layer.is-current { transform: translateY(0); }
+.hero-word-layer.is-below { transform: translateY(110%); transition: none; }
+.hero-word-layer.is-above { transform: translateY(-110%); }
 @media (prefers-reduced-motion: reduce) { .hero-word.is-enhanced, .hero-word-layer { transition: none; } }
 .hero h1 mark { padding: .02em .13em .04em; color: #141414; background: var(--accent); border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .section-heading mark, .closing mark {
@@ -616,7 +618,8 @@ html:not([data-enhanced]) .menu-button { display: none; }
 .p-screen { position: absolute; left: 15.45%; top: 4.14%; width: 69.09%; height: 62.41%; padding: 3.9cqw 3.4cqw 3.2cqw; overflow: hidden; color: var(--ink); font: 500 clamp(8px, 2.75cqw, 13px)/1.5 var(--mono); }
 .p-screen p { margin: 0; overflow-wrap: anywhere; }
 .p-sign { color: var(--accent-deep); }
-.p-typed span { white-space: pre-wrap; }
+/* Spaces collapse normally, so a line never starts with a stray space when the command wraps. */
+.p-typed span { white-space: normal; }
 .p-newline { display: inline-block; width: 100%; height: 0; }
 .p-cursor { display: inline-block; width: .55em; height: 1.05em; margin-left: 1px; vertical-align: -.2em; background: var(--accent-deep); }
 
@@ -884,3 +887,96 @@ html:not([data-enhanced]) .menu-button { display: none; }
 @media (forced-colors: active) {
   .p-cite, .p-rank, .p-tick, .p-chip.is-piece, .p-laptop .enter { forced-color-adjust: none; color: CanvasText; background: Canvas; border: 1px solid CanvasText; }
 }
+
+
+/* ------------------------------------------------------------------
+   Review pass: key numbers, merged ticks, essay arrows, evidence
+   vignettes and one-shot scroll animations.
+   Motion only runs when html[data-motion] is set (JavaScript on and no
+   reduced-motion preference); otherwise everything shows its final state.
+   ------------------------------------------------------------------ */
+.card-body > p.card-metric { display: inline-flex; align-items: center; gap: 7px; width: auto; min-height: 0; margin: 10px 0 0; padding: 5px 9px; border: 1px solid var(--border-strong); border-radius: 999px; color: var(--ink); font: 550 10px/1.2 var(--mono); letter-spacing: .01em; white-space: nowrap; }
+.card-body > p.card-metric::before { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%; background: var(--accent-deep); content: ""; }
+
+.ledger-intro > p.ledger-names:not(.ledger-kicker):not(.ledger-number) { max-width: none; margin: 0; color: var(--ink); font-family: var(--display); font-size: 30px; font-weight: 400; line-height: 1.04; letter-spacing: -.035em; }
+.ledger-list a { grid-template-columns: 22px minmax(0, 1fr) auto; }
+.merged-tick { grid-column: 3; grid-row: 1 / span 2; align-self: center; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); position: relative; }
+.merged-tick::after { position: absolute; left: 5.5px; top: 3px; width: 4px; height: 7px; border: solid #141414; border-width: 0 1.6px 1.6px 0; transform: rotate(45deg); content: ""; }
+
+
+.mini-row > span:first-child { display: inline-flex; align-items: center; gap: 7px; }
+.mini-switch { position: relative; flex: 0 0 auto; width: 16px; height: 9px; border-radius: 9px; background: var(--border-strong); }
+.mini-switch::after { position: absolute; top: 1.5px; left: 1.5px; width: 6px; height: 6px; border-radius: 50%; background: #fff; content: ""; }
+.mini-switch.is-on { background: var(--accent-deep); }
+.mini-switch.is-on::after { transform: translateX(7px); }
+.mini-verified { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: var(--ink); font: 600 10px/1 var(--sans); }
+.mini-verified svg { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--accent); fill: none; stroke: #141414; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.mini-panel--answer .mini-answer { font-size: 12px; }
+
+.metric-line { display: grid; grid-template-columns: 58px minmax(0, 1fr) 42px; align-items: center; gap: 9px; margin-top: 9px; }
+.metric-line > span { color: var(--muted-strong); font: 550 9px/1 var(--mono); }
+.metric-line .metric-bar { display: block; height: 6px; margin: 0; }
+.metric-line .metric-bar i { width: calc(var(--v) * 100%); transform-origin: left; }
+.metric-line--muted .metric-bar i { background: var(--muted); }
+.metric-line strong { color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; }
+.metric-line--muted strong { color: var(--muted); }
+
+@media (hover: hover) and (pointer: fine) {
+  .preview-window img { transition: transform .7s cubic-bezier(.16, 1, .3, 1); }
+  .project-card:hover .preview-window img { transform: scale(1.035); }
+}
+
+@media (max-width: 620px) {
+  /* keep the hero caption clear of the floating "Ask Joshua" button */
+  .pipe-caption { padding-right: 54px; }
+}
+
+/* --- one-shot entrances --- */
+html[data-motion] .reveal { opacity: 0; transform: translateY(16px); }
+html[data-motion] .reveal.is-in { opacity: 1; transform: none; transition: opacity .55s ease var(--d, 0ms), transform .7s cubic-bezier(.16, 1, .3, 1) var(--d, 0ms); }
+
+/* evidence: switches turn on in order, the live state follows */
+html[data-motion] .evidence-card.reveal:not(.is-in) .mini-switch.is-on { background: var(--border-strong); }
+html[data-motion] .evidence-card.reveal:not(.is-in) .mini-switch.is-on::after { transform: none; }
+html[data-motion] .evidence-card.reveal:not(.is-in) .mini-state--on { opacity: 0; }
+html[data-motion] .evidence-card.is-in .mini-switch.is-on { animation: ev-switch .35s ease both; animation-delay: calc(var(--d, 0ms) + .45s + var(--row, 0) * .4s); }
+html[data-motion] .evidence-card.is-in .mini-switch.is-on::after { animation: ev-knob .35s cubic-bezier(.16, 1, .3, 1) both; animation-delay: calc(var(--d, 0ms) + .45s + var(--row, 0) * .4s); }
+html[data-motion] .evidence-card.is-in .mini-state--on { animation: ev-in .3s ease both; animation-delay: calc(var(--d, 0ms) + .75s + var(--row, 0) * .4s); }
+.mini-row:nth-of-type(1) { --row: 0; }
+.mini-row:nth-of-type(2) { --row: 1; }
+
+/* evidence: the answer arrives, sources light up, then the check is drawn */
+html[data-motion] .evidence-card.reveal:not(.is-in) :is(.mini-answer, .mini-sources span, .mini-verified) { opacity: 0; }
+html[data-motion] .evidence-card.is-in .mini-answer { animation: ev-in .4s ease both; animation-delay: calc(var(--d, 0ms) + .4s); }
+html[data-motion] .evidence-card.is-in .mini-sources span { animation: ev-pop .35s cubic-bezier(0, 0, .2, 1) both; }
+html[data-motion] .evidence-card.is-in .mini-sources span:nth-child(1) { animation-delay: calc(var(--d, 0ms) + .85s); }
+html[data-motion] .evidence-card.is-in .mini-sources span:nth-child(2) { animation-delay: calc(var(--d, 0ms) + 1.05s); }
+html[data-motion] .evidence-card.is-in .mini-sources span:nth-child(3) { animation-delay: calc(var(--d, 0ms) + 1.25s); }
+html[data-motion] .evidence-card.is-in .mini-verified { animation: ev-in .3s ease both; animation-delay: calc(var(--d, 0ms) + 1.55s); }
+.mini-verified path { stroke-dasharray: 16; }
+html[data-motion] .evidence-card.reveal:not(.is-in) .mini-verified path { stroke-dashoffset: 16; }
+html[data-motion] .evidence-card.is-in .mini-verified path { animation: ev-draw .45s ease both; animation-delay: calc(var(--d, 0ms) + 1.7s); }
+
+/* evidence: bars grow while the numbers count up */
+html[data-motion] .evidence-card.reveal:not(.is-in) .metric-line .metric-bar i { transform: scaleX(0); }
+html[data-motion] .evidence-card.is-in .metric-line .metric-bar i { animation: ev-grow .9s cubic-bezier(.16, 1, .3, 1) both; }
+html[data-motion] .evidence-card.is-in .metric-line:nth-of-type(1) .metric-bar i { animation-delay: calc(var(--d, 0ms) + .4s); }
+html[data-motion] .evidence-card.is-in .metric-line:nth-of-type(2) .metric-bar i { animation-delay: calc(var(--d, 0ms) + .55s); }
+html[data-motion] .evidence-card.is-in .metric-line:nth-of-type(3) .metric-bar i { animation-delay: calc(var(--d, 0ms) + .7s); }
+
+/* open source: each row lands, then its merged tick */
+html[data-motion] .contribution-row.reveal:not(.is-in) .merged-tick { transform: scale(0); }
+html[data-motion] .contribution-row.is-in .merged-tick { animation: ev-pop .4s cubic-bezier(0, 0, .2, 1) both; animation-delay: calc(var(--d, 0ms) + .3s); }
+
+/* contact: the highlight sweeps across "checked." like a marker */
+html[data-motion] .closing-inner.reveal mark { background: linear-gradient(var(--accent), var(--accent)) no-repeat left / 0% 100%; color: var(--ink); transition: background-size .8s cubic-bezier(.16, 1, .3, 1) .45s, color .25s ease .75s; }
+html[data-motion] .closing-inner.reveal.is-in mark { background-size: 100% 100%; color: #141414; }
+
+@keyframes ev-in { from { opacity: 0; transform: translateY(5px); } }
+@keyframes ev-pop { from { opacity: 0; transform: scale(.4); } 70% { transform: scale(1.12); } }
+@keyframes ev-switch { from { background: var(--border-strong); } }
+@keyframes ev-knob { from { transform: none; } }
+@keyframes ev-draw { from { stroke-dashoffset: 16; } to { stroke-dashoffset: 0; } }
+@keyframes ev-grow { from { transform: scaleX(0); } }
+
+@media print { html[data-motion] .reveal { opacity: 1 !important; transform: none !important; } }

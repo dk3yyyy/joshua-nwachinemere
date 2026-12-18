@@ -83,3 +83,23 @@ test.describe('reduced motion hero word', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'I build intelligent AI systems.' })).toBeVisible();
   });
 });
+
+test('evidence cards play once on scroll and land on the real numbers', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('#evidence').scrollIntoViewIfNeeded();
+  await page.locator('#evidence .evidence-card').nth(2).scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-count-to="0.923"]')).toHaveText('0.923', { timeout: 5000 });
+  await expect(page.locator('[data-count-time="6"]')).toHaveText('00:06', { timeout: 5000 });
+  await expect(page.locator('.mini-verified')).toHaveCSS('opacity', '1', { timeout: 5000 });
+});
+
+test.describe('reduced motion page', () => {
+  test('shows every section in its final state without scrolling animation', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('./');
+    expect(await page.evaluate(() => document.documentElement.dataset.motion)).toBeUndefined();
+    await page.locator('#contact').scrollIntoViewIfNeeded();
+    await expect(page.locator('.closing-inner')).toHaveCSS('opacity', '1');
+    await expect(page.locator('[data-count-to="0.923"]')).toHaveText('0.923');
+  });
+});

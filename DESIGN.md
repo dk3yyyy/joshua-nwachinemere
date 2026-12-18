@@ -99,6 +99,14 @@ without JavaScript, the finished citation check shows as a still frame and
 plays only if the visitor presses play. Otherwise the only transitions are
 short hover lifts on cards and links, and the assistant's open/close state.
 
+Below the hero, motion is one-shot: sections, cards and rows rise in the first
+time they scroll into view, and the three evidence cards act out their point
+(switches turn on and the microphone timer runs; sources light up and the check
+is drawn; benchmark bars grow while their numbers count up). Open-source rows
+land with a merged tick and the contact highlight sweeps across "checked.".
+Nothing loops, content already on screen at load never hides, and with reduced
+motion or without JavaScript every element is simply in its final state.
+
 ## States
 
 Hover: 1–3px lift, border darkens, link underlines. Focus: 2px ink ring with 3px
