@@ -45,7 +45,10 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
 ## Components
 
 - **Masthead**: sticky 64px bar, moss JN tile, quiet nav, black contact pill.
-- **Hero**: two columns from 1024px. Left: status line, two-line display with
+- **Hero**: two columns from 1024px. Left: status line, a small "I build" above a
+  two-line display: a word that rotates through phrases the projects back
+  (Intelligent, Context-aware, Self-checking, Privacy-first, Human-guided,
+  Well-tested), moving only while the pipeline plays, then "AI systems." in the
   highlight, lede, three project links, primary and secondary action, compact
   proof line. Right: a small "A real evaluation run, step by step" label, then
   the pipeline drawn straight onto the page over the same dotted field as the

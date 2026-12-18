@@ -102,8 +102,8 @@ test('follows the system light and dark themes without a manual control', () => 
 
 test('hero and availability copy are exact and direct', () => {
   assert.ok(html.includes('<p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>'));
-  assert.match(html, /<h1 id="hero-title">Smart systems that <mark>show their work\.<\/mark><\/h1>/);
-  assert.ok(textOnly.includes('Retrieval, context and evaluation. I build systems whose answers can be inspected, then ship the checks that prove it.'));
+  assert.match(html, /<h1 id="hero-title"><span class="hero-kicker">I build<\/span> <span class="sr-only">intelligent AI systems\.<\/span><span class="hero-word-line" aria-hidden="true"><span class="hero-word" data-hero-word>Intelligent<\/span><\/span> <mark aria-hidden="true">AI systems\.<\/mark><\/h1>/);
+  assert.ok(textOnly.includes('Retrieval, context and evaluation, with answers you can inspect and the checks that prove them.'));
   assert.match(html, /<div class="hero-projects" role="group" aria-label="Selected projects">/);
   assert.equal((html.match(/class="hero-project"/g) || []).length, 3);
   assert.equal(html.includes('<a class="button button-primary" href="#work">View selected work</a>'), true);
@@ -500,4 +500,19 @@ test('the email button offers the address when no mail app answers', () => {
   assert.match(mainJs, /replace\(\/\^mailto:\/, ''\)\.split\('\?'\)\[0\]/);
   assert.match(mainJs, /navigator\.clipboard\.writeText\(address\)/);
   assert.match(css, /\.email-fallback\[hidden\] \{ display: none; \}/);
+});
+
+
+test('the hero word rotates only through phrases the projects back, and only while the hero is playing', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const source = await readFile(new URL('../src/hero-words.js', import.meta.url), 'utf8');
+  const main = await readFile(new URL('../src/main.js', import.meta.url), 'utf8');
+  const { HERO_WORDS } = await import('../src/hero-words.js');
+  assert.deepEqual(HERO_WORDS, ['Intelligent', 'Context-aware', 'Self-checking', 'Privacy-first', 'Human-guided', 'Well-tested']);
+  assert.match(main, /import '\.\/hero-words\.js';/);
+  // Shares the pipeline's state: its pause button, off-screen pausing and reduced motion.
+  assert.match(source, /classList\.contains\('is-live'\)/);
+  assert.match(source, /classList\.contains\('is-paused'\)/);
+  assert.match(source, /visibilitychange/);
+  assert.doesNotMatch(source, /setInterval/);
 });
