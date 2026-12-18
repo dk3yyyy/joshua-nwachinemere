@@ -19,6 +19,7 @@ function inspect(link) {
   jump.textContent = 'Open it in the full list';
   inspector.append(jump);
   inspector.hidden = false;
+  inspector.scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
 }
 tiles?.addEventListener('click', (event) => {
   const link = event.target.closest('.tile');

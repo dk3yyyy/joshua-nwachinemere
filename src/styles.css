@@ -870,9 +870,14 @@ html[data-motion] .pipe-eval .text-link { text-decoration-color: var(--border-st
   .pipe-rail { order: -2; }
   .pipe-toggle { order: -1; }
   .pipe-meta { justify-content: flex-start; }
+  /* The stacked hero centres its headline, so the rotating word is centred in its slot too. */
+  .hero-word-layer { left: 50%; }
+  .hero-word-layer.is-current { transform: translate(-50%, 0); }
+  .hero-word-layer.is-below { transform: translate(-50%, 110%); }
+  .hero-word-layer.is-above { transform: translate(-50%, -110%); }
 }
 @media (max-width: 620px) {
-  .hero-actions { width: 100%; }
+  .hero-actions { width: 100%; padding-right: 46px; }
   /* phones: headline, pipeline and caption all on the first screen */
   .hero { padding-top: 26px; }
   .hero .availability { margin-bottom: 12px; }
@@ -1010,4 +1015,8 @@ html[data-motion] .closing-inner.reveal.is-in mark { background-size: 100% 100%;
   html[data-motion] .merged-tick { transform: none !important; animation: none !important; }
   html[data-motion] .mini-verified path { stroke-dashoffset: 0 !important; animation: none !important; }
   html[data-motion] .closing-inner.reveal mark { background-size: 100% 100% !important; color: #141414 !important; transition: none !important; }
+}
+
+@media (max-width: 360px) {
+  .assistant-input-row textarea { min-height: 62px; }
 }
