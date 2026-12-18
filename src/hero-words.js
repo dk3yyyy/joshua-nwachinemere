@@ -21,11 +21,22 @@ export function initHeroWords(slot, pipelineRoot) {
   // anything to the page that could widen it.
   const context = document.createElement('canvas').getContext('2d');
 
+  const fill = (layer, word) => {
+    const kicker = document.createElement('span');
+    kicker.className = 'hero-kicker';
+    kicker.textContent = 'I build';
+    const text = document.createElement('span');
+    text.className = 'hero-word-text';
+    text.textContent = word;
+    layer.replaceChildren(kicker, text);
+  };
+
   const current = document.createElement('span');
   const incoming = document.createElement('span');
   current.className = 'hero-word-layer is-current';
   incoming.className = 'hero-word-layer is-below';
-  current.textContent = HERO_WORDS[0];
+  fill(current, HERO_WORDS[0]);
+  fill(incoming, HERO_WORDS[1]);
   slot.textContent = '';
   slot.append(current, incoming);
   slot.classList.add('is-enhanced');
@@ -42,13 +53,19 @@ export function initHeroWords(slot, pipelineRoot) {
     const spacing = parseFloat(style.letterSpacing) || 0;
     return Math.ceil(context.measureText(word).width + spacing * word.length);
   };
-  // The slot is always as wide as the longest word, so an incoming longer word is
-  // never clipped mid-transition and the headline never re-wraps.
-  const fit = () => { slot.style.width = `${Math.max(...HERO_WORDS.map(widthOf))}px`; };
+  // The slot is as wide as the longest word plus the "I build" prefix, so an incoming
+  // longer word is never clipped mid-transition and the headline never re-wraps.
+  const fit = () => {
+    const kicker = slot.querySelector('.hero-kicker');
+    const prefix = kicker
+      ? kicker.getBoundingClientRect().width + (parseFloat(getComputedStyle(kicker).marginRight) || 0)
+      : 0;
+    slot.style.width = `${Math.ceil(Math.max(...HERO_WORDS.map(widthOf)) + prefix)}px`;
+  };
 
   function step() {
     index = (index + 1) % HERO_WORDS.length;
-    back.textContent = HERO_WORDS[index];
+    fill(back, HERO_WORDS[index]);
     back.className = 'hero-word-layer is-below';
     void back.offsetWidth; // start the incoming word from below
     front.className = 'hero-word-layer is-above';
