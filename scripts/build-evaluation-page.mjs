@@ -80,7 +80,7 @@ export async function buildEvaluationPage() {
     const answer = o.abstained || !o.answer ? '' : `<div class="answer"><p class="label">Answer shown</p><p>${esc(o.answer).replace(/\n+/g, '<br>')}</p></div>`;
     return `<article class="case case--${row.kind}" id="case-${esc(o.case_id)}">
           <header class="case-head"><span class="case-n">${String(row.n).padStart(2, '0')}</span><div><h3>${esc(row.meta.question)}</h3><p class="case-meta"><span>${esc(row.meta.category.replace('-', ' '))}</span><span>${row.meta.expected_action === 'abstain' ? 'should be declined' : 'should be answered'}</span><span>${seconds(o.latency_ms)}</span></p></div><p class="pill pill--${row.kind}">${esc(OUTCOMES[row.kind].label)}</p></header>
-          <details><summary>Retrieved reviews${row.relevantCount ? ` · ${row.found} of ${row.relevantCount} relevant found` : ''}${o.repair_attempted ? ' · one repair' : ''}</summary>
+          <details><summary><span class="chev" aria-hidden="true"></span><span>Retrieved reviews${row.relevantCount ? ` · ${row.found} of ${row.relevantCount} relevant found` : ''}${o.repair_attempted ? ' · one repair' : ''}</span></summary>
             <ol class="reviews">${reviewList(o)}</ol>
             ${answer}
             <p class="case-note">${esc(OUTCOMES[row.kind].note)}${o.initial_failure_reason ? ` First reply: ${esc(o.initial_failure_reason.replace(/_/g, ' '))}.` : ''}</p>

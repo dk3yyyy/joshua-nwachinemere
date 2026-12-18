@@ -59,3 +59,9 @@ test('the page works under the site CSP and without JavaScript', () => {
   // Every case is in the HTML itself, so nothing depends on JavaScript to be read.
   assert.equal((page.match(/<article class="case case--/g) || []).length, report.results.rag.case_count);
 });
+
+
+test('case disclosures use the custom chevron summary', () => {
+  const count = (page.match(/<summary><span class="chev" aria-hidden="true"><\/span><span>Retrieved reviews/g) || []).length;
+  assert.equal(count, 30);
+});
