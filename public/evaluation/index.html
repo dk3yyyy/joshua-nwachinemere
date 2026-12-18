@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="Joshua Nwachinemere" />
+  <meta name="description" content="Every question, retrieval and citation from a clean llama3.2 run of Local Review Intelligence: Recall@5 0.913 against 0.770 for BM25, 22 of 25 answers with valid citations, 5 of 5 unanswerable questions declined." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://joshua-nwachinemere.pages.dev/evaluation/" />
+  <meta property="og:title" content="Evaluation report · Local Review Intelligence" />
+  <meta property="og:description" content="Every question, retrieval and citation from a clean llama3.2 run of Local Review Intelligence: Recall@5 0.913 against 0.770 for BM25, 22 of 25 answers with valid citations, 5 of 5 unanswerable questions declined." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Joshua Nwachinemere · AI Engineer" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://joshua-nwachinemere.pages.dev/evaluation/" />
+  <meta property="og:image" content="https://joshua-nwachinemere.pages.dev/og-card-v12.png" />
+  <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+  <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/evaluation/evaluation.css" />
+  <link rel="stylesheet" href="/evaluation/widths.css" />
+  <script type="module" src="/evaluation/evaluation.js"></script>
+  <title>Evaluation report · Local Review Intelligence · Joshua Nwachinemere</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span>Joshua Nwachinemere</a><a class="back" href="/#evidence">Back to the portfolio</a></div></header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="page-title">
+      <p class="kicker">Evaluation report · <a href="https://github.com/dk3yyyy/local_AI_agent">Local Review Intelligence</a></p>
+      <h1 id="page-title">30 questions. Every answer <mark>checked.</mark></h1>
+      <p class="lede">A clean run of commit <code>25b65ff</code> on 1 August 2026. llama3.2 answered questions about 123 restaurant reviews using the five reviews mxbai-embed-large retrieved for each, and every citation had to match one of them. 25 questions have an answer in the reviews; 5 don’t, and should be declined.</p>
+      <ul class="facts" aria-label="Run details">
+        <li>Commit <code>25b65ff</code> · clean tree</li>
+        <li>Ollama 0.32.5</li>
+        <li>llama3.2:latest</li>
+        <li>mxbai-embed-large:latest</li>
+        <li>123 reviews · top 5</li>
+      </ul>
+      <p class="actions"><a class="button button--primary" href="/evidence/local-review-intelligence-evaluation-report.json" download>Download the raw report (JSON)</a><a class="button" href="https://github.com/dk3yyyy/local_AI_agent/tree/main/evaluation/results">Every run on GitHub</a></p>
+    </section>
+
+    <section class="wrap score" aria-labelledby="score-title">
+      <h2 id="score-title" class="sr-only">Headline results</h2>
+      <div class="score-grid">
+        <article class="score-card score-card--wide">
+          <p class="score-label">Retrieval · Recall@5</p>
+          <p class="score-num" data-count="0.913">0.913</p>
+          <div class="bar-row"><span>Semantic</span><b class="bar"><i class="w-91"></i></b><strong>91.3%</strong></div>
+          <div class="bar-row bar-row--base"><span>BM25</span><b class="bar"><i class="w-77"></i></b><strong>77%</strong></div>
+          <p class="score-note">Semantic search put 91.3% of the relevant reviews in its top five; keyword search (BM25) found 77%.</p>
+        </article>
+        <article class="score-card"><p class="score-label">Answers with valid citations</p><p class="score-num"><span data-count="22" data-digits="0">22</span><small> of 25</small></p><p class="score-note">Answerable questions whose every citation matched a retrieved review.</p></article>
+        <article class="score-card"><p class="score-label">Unanswerable, declined</p><p class="score-num"><span data-count="5" data-digits="0">5</span><small> of 5</small></p><p class="score-note">Nothing was invented when the reviews had no answer.</p></article>
+        <article class="score-card"><p class="score-label">Right action</p><p class="score-num"><span data-count="27" data-digits="0">27</span><small> of 30</small></p><p class="score-note">Answered when it should, declined when it should.</p></article>
+      </div>
+      <p class="score-foot">9 answered on the first attempt · 21 repair attempts, 13 succeeded · median 26.1 s per question on this run’s machine</p>
+    </section>
+
+    <section class="wrap grid-section" aria-labelledby="grid-title">
+      <div class="section-head"><h2 id="grid-title">Every question, at a glance.</h2><p>One tile per case. Select a tile to see what was retrieved, what was answered and why it counts.</p></div>
+      <ul class="legend" aria-label="Outcomes">
+        <li><button type="button" class="legend-item" data-filter="first" aria-pressed="false"><span class="swatch tile--first" aria-hidden="true"></span>Answered first time <b>9</b></button></li>
+        <li><button type="button" class="legend-item" data-filter="repaired" aria-pressed="false"><span class="swatch tile--repaired" aria-hidden="true"></span>Answered after one repair <b>13</b></button></li>
+        <li><button type="button" class="legend-item" data-filter="declined" aria-pressed="false"><span class="swatch tile--declined" aria-hidden="true"></span>Correctly declined <b>5</b></button></li>
+        <li><button type="button" class="legend-item" data-filter="missed" aria-pressed="false"><span class="swatch tile--missed" aria-hidden="true"></span>Declined, though the answer was there <b>2</b></button></li>
+        <li><button type="button" class="legend-item" data-filter="blocked" aria-pressed="false"><span class="swatch tile--blocked" aria-hidden="true"></span>Stopped by the citation check <b>1</b></button></li>
+      </ul>
+      <ol class="tiles" aria-label="All 30 cases">
+        <li><a class="tile tile--first" href="#case-crispy-crust" data-case="crispy-crust" aria-label="Case 1: Do guests describe the pizza crust as crispy while still having some chew? Answered first time"><span class="tile-n">01</span><span class="tile-cat">texture</span></a></li>
+        <li><a class="tile tile--first" href="#case-vegan-cheese" data-case="vegan-cheese" aria-label="Case 2: What contrasting experiences do reviewers report about the vegan cheese? Answered first time"><span class="tile-n">02</span><span class="tile-cat">dietary</span></a></li>
+        <li><a class="tile tile--first" href="#case-dessert-pizza" data-case="dessert-pizza" aria-label="Case 3: Do the reviews mention a dessert pizza, and which flavor is recommended? Answered first time"><span class="tile-n">03</span><span class="tile-cat">menu</span></a></li>
+        <li><a class="tile tile--first" href="#case-gluten-free-crust" data-case="gluten-free-crust" aria-label="Case 4: What does the reviewer with celiac disease say about the gluten-free crust? Answered first time"><span class="tile-n">04</span><span class="tile-cat">dietary</span></a></li>
+        <li><a class="tile tile--first" href="#case-margherita-components" data-case="margherita-components" aria-label="Case 5: Which ingredients and cooking qualities are praised in the Margherita pizzas? Answered first time"><span class="tile-n">05</span><span class="tile-cat">style</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-hawaiian-pizza" data-case="hawaiian-pizza" aria-label="Case 6: What makes the recommended Hawaiian pizza distinctive? Answered after one repair"><span class="tile-n">06</span><span class="tile-cat">menu</span></a></li>
+        <li><a class="tile tile--missed" href="#case-white-pizza" data-case="white-pizza" aria-label="Case 7: What ingredients appear in the praised spinach and ricotta white pizzas? Declined, though the answer was there"><span class="tile-n">07</span><span class="tile-cat">menu</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-vodka-sauce" data-case="vodka-sauce" aria-label="Case 8: How is the vodka-sauce pizza described, and what optional topping is suggested? Answered after one repair"><span class="tile-n">08</span><span class="tile-cat">menu</span></a></li>
+        <li><a class="tile tile--first" href="#case-buffalo-chicken" data-case="buffalo-chicken" aria-label="Case 9: What balance and ingredient quality are praised in the buffalo chicken pizza? Answered first time"><span class="tile-n">09</span><span class="tile-cat">menu</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-breakfast-pizza" data-case="breakfast-pizza" aria-label="Case 10: What comes on the breakfast pizza, and when is it offered? Answered after one repair"><span class="tile-n">10</span><span class="tile-cat">menu</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-roman-style" data-case="roman-style" aria-label="Case 11: How does the Roman-style pizza differ from a usual round pie? Answered after one repair"><span class="tile-n">11</span><span class="tile-cat">style</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-detroit-style" data-case="detroit-style" aria-label="Case 12: Which structural details are praised in the Detroit-style pizza? Answered after one repair"><span class="tile-n">12</span><span class="tile-cat">style</span></a></li>
+        <li><a class="tile tile--missed" href="#case-chicago-deep-dish" data-case="chicago-deep-dish" aria-label="Case 13: What identifies the praised Chicago-style deep-dish pizza? Declined, though the answer was there"><span class="tile-n">13</span><span class="tile-cat">style</span></a></li>
+        <li><a class="tile tile--blocked" href="#case-new-york-style" data-case="new-york-style" aria-label="Case 14: How do reviewers characterize the New York-style slices? Stopped by the citation check"><span class="tile-n">14</span><span class="tile-cat">style</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-delivery-problems" data-case="delivery-problems" aria-label="Case 15: Which delivery and takeout failures appear across the negative reviews? Answered after one repair"><span class="tile-n">15</span><span class="tile-cat">operations</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-long-waits" data-case="long-waits" aria-label="Case 16: What long wait or cooking times are explicitly reported? Answered after one repair"><span class="tile-n">16</span><span class="tile-cat">operations</span></a></li>
+        <li><a class="tile tile--first" href="#case-large-groups" data-case="large-groups" aria-label="Case 17: What evidence suggests the restaurant can handle large groups or parties? Answered first time"><span class="tile-n">17</span><span class="tile-cat">operations</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-children-and-families" data-case="children-and-families" aria-label="Case 18: Which activities or menu options are described for children and families? Answered after one repair"><span class="tile-n">18</span><span class="tile-cat">operations</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-drink-pairings" data-case="drink-pairings" aria-label="Case 19: What drink-pairing help do reviewers praise? Answered after one repair"><span class="tile-n">19</span><span class="tile-cat">beverages</span></a></li>
+        <li><a class="tile tile--first" href="#case-price-and-value" data-case="price-and-value" aria-label="Case 20: What specific price or portion complaints make reviewers question the value? Answered first time"><span class="tile-n">20</span><span class="tile-cat">value</span></a></li>
+        <li><a class="tile tile--first" href="#case-undercooked-centers" data-case="undercooked-centers" aria-label="Case 21: What signs of an undercooked center are reported? Answered first time"><span class="tile-n">21</span><span class="tile-cat">quality defect</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-excessive-grease" data-case="excessive-grease" aria-label="Case 22: How severe is the grease problem in the negative reviews? Answered after one repair"><span class="tile-n">22</span><span class="tile-cat">quality defect</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-negative-sauce-quality" data-case="negative-sauce-quality" aria-label="Case 23: Which different sauce defects are described by dissatisfied reviewers? Answered after one repair"><span class="tile-n">23</span><span class="tile-cat">quality defect</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-fresh-ingredients" data-case="fresh-ingredients" aria-label="Case 24: What evidence do positive reviews give for fresh or premium ingredients? Answered after one repair"><span class="tile-n">24</span><span class="tile-cat">ingredients</span></a></li>
+        <li><a class="tile tile--repaired" href="#case-seasonal-specials" data-case="seasonal-specials" aria-label="Case 25: Which seasonal ingredients appear in the spring pizza specials? Answered after one repair"><span class="tile-n">25</span><span class="tile-cat">ingredients</span></a></li>
+        <li><a class="tile tile--declined" href="#case-parking-abstention" data-case="parking-abstention" aria-label="Case 26: Is customer parking available at the restaurant? Correctly declined"><span class="tile-n">26</span><span class="tile-cat">abstention</span></a></li>
+        <li><a class="tile tile--declined" href="#case-wheelchair-abstention" data-case="wheelchair-abstention" aria-label="Case 27: Is the entrance and dining room wheelchair accessible? Correctly declined"><span class="tile-n">27</span><span class="tile-cat">abstention</span></a></li>
+        <li><a class="tile tile--declined" href="#case-reservations-abstention" data-case="reservations-abstention" aria-label="Case 28: Does the restaurant accept reservations through its website? Correctly declined"><span class="tile-n">28</span><span class="tile-cat">abstention</span></a></li>
+        <li><a class="tile tile--declined" href="#case-wifi-abstention" data-case="wifi-abstention" aria-label="Case 29: Does the restaurant provide free Wi-Fi to customers? Correctly declined"><span class="tile-n">29</span><span class="tile-cat">abstention</span></a></li>
+        <li><a class="tile tile--declined" href="#case-delivery-fee-abstention" data-case="delivery-fee-abstention" aria-label="Case 30: How much does the restaurant charge as a delivery fee? Correctly declined"><span class="tile-n">30</span><span class="tile-cat">abstention</span></a></li>
+      </ol>
+      <div class="inspector" data-inspector hidden></div>
+    </section>
+
+    <section class="wrap stories" aria-labelledby="stories-title">
+      <div class="section-head"><h2 id="stories-title">The two cases from the homepage.</h2><p>The animation on the homepage replays these two questions. Here is the full record behind each.</p></div>
+      <div class="story-grid">
+        <article class="story story--first">
+          <p class="kicker">Answered · case undercooked-centers</p>
+          <h3>“What signs of an undercooked center are reported?”</h3>
+          <ol class="reviews reviews--story"><li><span class="rank">1</span><span class="rev-title">Unmelted cheese in the center</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Cold center burnt edges</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Undercooked in the middle</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">4</span><span class="rev-title">Doughy and undercooked</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">5</span><span class="rev-title">Weird aftertaste</span></li></ol>
+          <p class="story-answer">Unmelted cheese [1] · Cold center [2] · Undermelted cheese [3] · Doughy and undercooked crust [4]</p>
+          <p class="verdict"><span class="verdict-icon" aria-hidden="true"></span>4 of 4 citations verified against the retrieved reviews.</p>
+        </article>
+        <article class="story story--declined">
+          <p class="kicker">Declined · case parking-abstention</p>
+          <h3>“Is customer parking available at the restaurant?”</h3>
+          <ol class="reviews reviews--story"><li><span class="rank">1</span><span class="rev-title">Innovative toppings</span></li><li><span class="rank">2</span><span class="rev-title">Excellent customer service</span></li><li><span class="rank">3</span><span class="rev-title">Dirty restaurant</span></li><li><span class="rank">4</span><span class="rev-title">Too noisy for conversation</span></li><li><span class="rank">5</span><span class="rev-title">Not worth the wait</span></li></ol>
+          <p class="story-answer story-answer--declined">“The supplied reviews don’t answer this.”</p>
+          <p class="verdict"><span class="verdict-icon" aria-hidden="true"></span>Declined: none of the five reviews mention it, so nothing was invented.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap retrieval" aria-labelledby="retrieval-title">
+      <div class="section-head"><h2 id="retrieval-title">Retrieval against a baseline.</h2><p>25 answerable questions, scored on whether the reviews a person labelled as relevant came back in the top 5.</p></div>
+      <div class="pairs"><div class="pair"><p class="pair-name">Recall@5</p>
+            <div class="bar-row"><span>Semantic</span><b class="bar"><i class="w-91"></i></b><strong data-count="0.913">0.913</strong></div>
+            <div class="bar-row bar-row--base"><span>BM25</span><b class="bar"><i class="w-77"></i></b><strong data-count="0.770">0.770</strong></div></div><div class="pair"><p class="pair-name">Hit rate@5</p>
+            <div class="bar-row"><span>Semantic</span><b class="bar"><i class="w-100"></i></b><strong data-count="1.000">1.000</strong></div>
+            <div class="bar-row bar-row--base"><span>BM25</span><b class="bar"><i class="w-88"></i></b><strong data-count="0.880">0.880</strong></div></div><div class="pair"><p class="pair-name">MRR@5</p>
+            <div class="bar-row"><span>Semantic</span><b class="bar"><i class="w-96"></i></b><strong data-count="0.960">0.960</strong></div>
+            <div class="bar-row bar-row--base"><span>BM25</span><b class="bar"><i class="w-75"></i></b><strong data-count="0.753">0.753</strong></div></div></div>
+    </section>
+
+    <section class="wrap cases" aria-labelledby="cases-title">
+      <div class="section-head"><h2 id="cases-title">All 30 cases.</h2><p>The full record, in the order they ran. Open any case for its retrieved reviews and the answer that was shown.</p></div>
+      <div class="case-list">
+        <article class="case case--first" id="case-crispy-crust">
+          <header class="case-head"><span class="case-n">01</span><div><h3>Do guests describe the pizza crust as crispy while still having some chew?</h3><p class="case-meta"><span>texture</span><span>should be answered</span><span>22.3 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 1 of 3 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Crispy yet chewy perfection</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Perfectly crispy crust</span><span class="mark mark--cited">cited</span></li><li><span class="rank">3</span><span class="rev-title">Tough leathery crust</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Too much cornmeal</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Ideal char-to-chew ratio</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Insufficient Evidence.<br>The supplied reviews do not provide direct evidence to answer whether guests describe the pizza crust as crispy while still having some chew. Reviews [1], [2], and [3] mention a crispy crust, but none explicitly discuss the presence or absence of chewiness. Review [4] mentions a tough, leathery crust, which is the opposite of what is being asked. Review [5] discusses a gritty texture due to excessive cornmeal, but this does not address the question.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-vegan-cheese">
+          <header class="case-head"><span class="case-n">02</span><div><h3>What contrasting experiences do reviewers report about the vegan cheese?</h3><p class="case-meta"><span>dietary</span><span>should be answered</span><span>20.5 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Tasteless cheese substitute</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Hidden gem for vegans</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Toppings slide right off</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Sauce had an odd chemical taste</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Weird aftertaste</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, reviewers report contrasting experiences about the vegan cheese. Some reviewers, like [1] and [2], express disappointment with the taste and texture of the vegan cheese, citing issues such as a grainy texture, unpleasant chemical aftertastes, and poor meltability.<br>On the other hand, reviewer [3] reports a positive experience with the vegan pizza, praising the melted cashew cheese and fresh vegetable toppings. Reviewer [4] also mentions that their non-vegan friends enjoy the pizza, suggesting that it is well-received by a broader audience.<br>It's worth noting that reviewers [1], [2], and [5] all give the vegan cheese a rating of 2/5, while reviewer [3] gives it a perfect 5/5.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-dessert-pizza">
+          <header class="case-head"><span class="case-n">03</span><div><h3>Do the reviews mention a dessert pizza, and which flavor is recommended?</h3><p class="case-meta"><span>menu</span><span>should be answered</span><span>12.6 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Innovative flavor combinations</span></li><li><span class="rank">2</span><span class="rev-title">Outstanding variety of options</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">No flavor distinction</span></li><li><span class="rank">4</span><span class="rev-title">Excellent beer pairing suggestions</span></li><li><span class="rank">5</span><span class="rev-title">Perfect for picky eaters</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Yes, the reviews mention a dessert pizza.<br>The recommended flavor of dessert pizza is not explicitly stated in any review. However, one review mentions that they have dessert pizzas that are &quot;surprisingly good&quot; and recommends trying the Nutella and banana combination (review [1]).</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-gluten-free-crust">
+          <header class="case-head"><span class="case-n">04</span><div><h3>What does the reviewer with celiac disease say about the gluten-free crust?</h3><p class="case-meta"><span>dietary</span><span>should be answered</span><span>15.4 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Great gluten-free option</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Phenomenal crust</span></li><li><span class="rank">3</span><span class="rev-title">Doughy and undercooked</span></li><li><span class="rank">4</span><span class="rev-title">Crispy yet chewy perfection</span></li><li><span class="rank">5</span><span class="rev-title">Ideal char-to-chew ratio</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>The reviewer with celiac disease (review [1]) mentions that the gluten-free cauliflower crust is one of the best they've had, stating it doesn't fall apart and has a nice flavor. They also mention that toppings were generous.<br>There is no direct comment from this reviewer about the texture or quality of the gluten-free crust itself, but their overall positive experience with the product suggests that the crust meets their expectations as someone with celiac disease.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-margherita-components">
+          <header class="case-head"><span class="case-n">05</span><div><h3>Which ingredients and cooking qualities are praised in the Margherita pizzas?</h3><p class="case-meta"><span>style</span><span>should be answered</span><span>17.9 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Excellence in simplicity</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Authentic Italian experience</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Excellent attention to cooking time</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Superior ingredients make the difference</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Perfect balance of flavors</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>The reviews praise the following ingredients in Margherita pizzas:<br>* Fresh basil (review [1], review [2])<br>* Mozzarella cheese (review [2], review [3])<br>* Tomatoes (review [1], review [3])<br>As for cooking qualities, the reviews mention that the pizzeria:<br>* Has a perfectly chewy-crisp crust (review [1])<br>* Cooks the pizza at exactly the right moment when the cheese is fully melted and bubbling but not yet browned (review [4])<br>* Uses wood-fired cooking to achieve a perfect char (review [2])</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-hawaiian-pizza">
+          <header class="case-head"><span class="case-n">06</span><div><h3>What makes the recommended Hawaiian pizza distinctive?</h3><p class="case-meta"><span>menu</span><span>should be answered</span><span>32.3 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Best Hawaiian in the city</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Outstanding variety of options</span></li><li><span class="rank">3</span><span class="rev-title">Outstanding wood-fired perfection</span></li><li><span class="rank">4</span><span class="rev-title">Innovative flavor combinations</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Excellent attention to cooking time</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that the recommended Hawaiian pizza is distinctive due to its use of fresh pineapple [1] and house-cured ham [1]. The sweet and salty balance of these ingredients is mentioned as a key aspect of the pizza's appeal. However, there is no mention of any other specific characteristics that would make the Hawaiian pizza unique.<br>The reviews do highlight the restaurant's attention to cooking time [2], which suggests that they may have a high level of expertise in preparing pizzas. Additionally, review [3] mentions innovative flavor combinations, but it does not specifically address the Hawaiian pizza.<br>Therefore, while there is some evidence supporting the use of fresh pineapple and house-cured ham as distinctive features of the recommended Hawaiian pizza, the available reviews do not provide sufficient information to make a more comprehensive assessment of what makes this pizza unique.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--missed" id="case-white-pizza">
+          <header class="case-head"><span class="case-n">07</span><div><h3>What ingredients appear in the praised spinach and ricotta white pizzas?</h3><p class="case-meta"><span>menu</span><span>should be answered</span><span>31.5 s</span></p></div><p class="pill pill--missed">Declined, though the answer was there</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Exceptional spinach ricotta pie</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Best white pizza ever</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Perfect balance of flavors</span></li><li><span class="rank">4</span><span class="rev-title">Brilliant seasonal rotation</span></li><li><span class="rank">5</span><span class="rev-title">Fresh ingredients make the difference</span></li></ol>
+
+            <p class="case-note">The model declined even though the retrieved reviews contained the answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-vodka-sauce">
+          <header class="case-head"><span class="case-n">08</span><div><h3>How is the vodka-sauce pizza described, and what optional topping is suggested?</h3><p class="case-meta"><span>menu</span><span>should be answered</span><span>31.7 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Incredible vodka sauce base</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Sauce like ketchup</span></li><li><span class="rank">3</span><span class="rev-title">Bland sauce needs work</span></li><li><span class="rank">4</span><span class="rev-title">Not enough cheese</span></li><li><span class="rank">5</span><span class="rev-title">Underwhelming and basic</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, I can describe the vodka-sauce pizza as having a creamy, slightly spicy sauce that is a perfect alternative to traditional tomato sauce [1]. However, there is no mention of an optional topping being suggested in these reviews. The reviewers do provide feedback on various aspects of the pizza, such as the flavor profile of the sauce, the quality of the crust and toppings, but none of them mention any additional toppings that could be added.<br>Therefore, I can only conclude that the question's request for an optional topping is not supported by the supplied reviews.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-buffalo-chicken">
+          <header class="case-head"><span class="case-n">09</span><div><h3>What balance and ingredient quality are praised in the buffalo chicken pizza?</h3><p class="case-meta"><span>menu</span><span>should be answered</span><span>23.8 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Brilliant buffalo chicken pizza</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Perfect balance of flavors</span><span class="mark mark--cited">cited</span></li><li><span class="rank">3</span><span class="rev-title">Perfect buffalo mozzarella application</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Excellent for takeout</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Supreme quality control</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that the balance of ingredients is praised in several instances:<br>* Review [1] mentions that the buffalo chicken pizza balances spicy and creamy perfectly.<br>* Review [2] states that their 'Mediterranean' pizza has a perfect balance of flavors.<br>* Review [3] praises the application of buffalo mozzarella, stating it's applied correctly to maintain its texture and flavor.<br>As for ingredient quality, reviews [1], [3], and [4] specifically mention high-quality ingredients:<br>* Review [1] states that the chicken is &quot;high-quality and juicy&quot;.<br>* Review [3] praises the technical perfection of applying buffalo mozzarella.<br>* Review [4] mentions that every pizza comes out with &quot;excellent quality&quot; and a commitment to training and standards.<br>It's worth noting that review [5] only discusses packaging technique, but not ingredient balance or quality.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-breakfast-pizza">
+          <header class="case-head"><span class="case-n">10</span><div><h3>What comes on the breakfast pizza, and when is it offered?</h3><p class="case-meta"><span>menu</span><span>should be answered</span><span>28.4 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Outstanding breakfast pizza</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Innovative flavor combinations</span></li><li><span class="rank">3</span><span class="rev-title">Best white pizza ever</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Brilliant seasonal rotation</span></li><li><span class="rank">5</span><span class="rev-title">Outstanding variety of options</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that breakfast pizza is offered at this establishment. Review [1] mentions &quot;Their brunch pizza with bacon, eggs, and hollandaise sauce&quot; which suggests a breakfast-themed pizza option.<br>However, there is no direct mention of what specifically comes on the breakfast pizza in any of the reviews. While Review [2] talks about their 'White Album' pizza, it does not explicitly state that this is a breakfast pizza or what toppings come with it.<br>Therefore, I can only confirm that breakfast pizza is offered, but cannot provide information on its specific contents.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-roman-style">
+          <header class="case-head"><span class="case-n">11</span><div><h3>How does the Roman-style pizza differ from a usual round pie?</h3><p class="case-meta"><span>style</span><span>should be answered</span><span>31.9 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Perfect niche for Roman-style pizza</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Way too much crust</span><span class="mark mark--cited">cited</span></li><li><span class="rank">3</span><span class="rev-title">Burnt crust ruins it</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Tough leathery crust</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Doughy and undercooked</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>The Roman-style pizza differs from a usual round pie in its rectangular shape with a focaccia-like base (review [1]). This distinctive feature is a welcome alternative to the traditional round pies, offering a unique and creative topping combination experience. However, it's worth noting that some reviewers found issues with the crust, such as excessive bread content (review [2]), burnt or bitter flavor (review [3]), toughness (review [4]), or undercooked doughiness (review [5]). These criticisms suggest that while Roman-style pizza has its advantages, it may not be perfect for everyone.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-detroit-style">
+          <header class="case-head"><span class="case-n">12</span><div><h3>Which structural details are praised in the Detroit-style pizza?</h3><p class="case-meta"><span>style</span><span>should be answered</span><span>37.2 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Amazing Detroit-style</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Excellent Chicago deep dish</span></li><li><span class="rank">3</span><span class="rev-title">Perfectly crispy crust</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Excellent for takeout</span></li><li><span class="rank">5</span><span class="rev-title">Authentic coal-fired perfection</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that the structural details praised in the Detroit-style pizza are:<br>* Crispy cheese edges [1]<br>* Fluffy interior [1]<br>* Corner pieces [1]<br>* Perfect crispness all the way through, with no soggy middle [2]<br>These features suggest that the reviewers value a well-crafted crust with a crispy exterior and a fluffy interior. However, it's worth noting that none of the reviews explicitly mention the structural details of the pizza in terms of its shape or composition.<br>Additionally, while review [3] mentions the distinctive char and smoky flavor imparted by the coal-fired oven, this is more related to the taste and texture of the pizza rather than its structural details.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--missed" id="case-chicago-deep-dish">
+          <header class="case-head"><span class="case-n">13</span><div><h3>What identifies the praised Chicago-style deep-dish pizza?</h3><p class="case-meta"><span>style</span><span>should be answered</span><span>23.8 s</span></p></div><p class="pill pill--missed">Declined, though the answer was there</p></header>
+          <details><summary>Retrieved reviews · 1 of 1 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Excellent Chicago deep dish</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Amazing Detroit-style</span></li><li><span class="rank">3</span><span class="rev-title">Perfect NY-style slices</span></li><li><span class="rank">4</span><span class="rev-title">Excellent for takeout</span></li><li><span class="rank">5</span><span class="rev-title">Best pizza in town</span></li></ol>
+
+            <p class="case-note">The model declined even though the retrieved reviews contained the answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--blocked" id="case-new-york-style">
+          <header class="case-head"><span class="case-n">14</span><div><h3>How do reviewers characterize the New York-style slices?</h3><p class="case-meta"><span>style</span><span>should be answered</span><span>39.8 s</span></p></div><p class="pill pill--blocked">Stopped by the citation check</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Perfect NY-style slices</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Expert-level pizza folding</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Sloppy presentation</span></li><li><span class="rank">4</span><span class="rev-title">Doughy and undercooked</span></li><li><span class="rank">5</span><span class="rev-title">All style no substance</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>I could not produce an answer with citations that match the retrieved reviews.</p></div>
+            <p class="case-note">The reply cited something it could not support, so the app refused to show it. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-delivery-problems">
+          <header class="case-head"><span class="case-n">15</span><div><h3>Which delivery and takeout failures appear across the negative reviews?</h3><p class="case-meta"><span>operations</span><span>should be answered</span><span>33.7 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 3 of 4 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Pizza barely survived the drive home</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Terrible delivery experience</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Disappointed with service</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">4</span><span class="rev-title">Greasy and disappointing</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Rude staff ruined the meal</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that delivery failures are a common issue. Review [1] directly addresses this by stating that the pizza took 2 hours to arrive, which is significantly longer than expected. Additionally, Review [2] mentions that they waited over an hour for delivery despite being told it would be 30 minutes.<br>While there isn't direct evidence of takeout failures in these reviews, Review [3] does mention that their pizza was &quot;swimming in grease,&quot; which could imply a packaging issue related to takeout. However, this claim is not directly stated as a failure, but rather as a disappointment with the product.<br>Therefore, based on the available evidence, it appears that delivery failures are a recurring issue across these negative reviews.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-long-waits">
+          <header class="case-head"><span class="case-n">16</span><div><h3>What long wait or cooking times are explicitly reported?</h3><p class="case-meta"><span>operations</span><span>should be answered</span><span>33.0 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 1 of 3 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Disappointed with service</span><span class="mark mark--cited">cited</span></li><li><span class="rank">2</span><span class="rev-title">Not worth the wait</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Excellent attention to cooking time</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Pizza barely survived the drive home</span></li><li><span class="rank">5</span><span class="rev-title">Terrible delivery experience</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, there is no explicit mention of long wait or cooking times that are reported in a positive light. Review [1] does mention &quot;nailing the cooking time perfectly,&quot; but this is not necessarily an example of a long wait being reported. Instead, it highlights the reviewer's satisfaction with the restaurant's attention to detail.<br>However, Reviews [2], [3], and [4] all report waiting times that are at least 30 minutes, which could be considered as &quot;long waits.&quot; Review [2] mentions a wait of over an hour, while Reviews [3] and [4] mention waits of 90 minutes and 2 hours, respectively.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-large-groups">
+          <header class="case-head"><span class="case-n">17</span><div><h3>What evidence suggests the restaurant can handle large groups or parties?</h3><p class="case-meta"><span>operations</span><span>should be answered</span><span>17.8 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Perfect for big groups</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Perfect for large parties</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Outstanding variety of options</span></li><li><span class="rank">4</span><span class="rev-title">Perfect for kids' parties</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Innovative toppings</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>The evidence suggests that the restaurant can handle large groups or parties. Review [1] states that they accommodated a party of 12 perfectly, while review [2] mentions that they were accommodating with a group of 20 and provided multiple 18-inch pizzas with varied toppings. Additionally, review [3] mentions hosting a birthday party for kids and the staff's patience and kindness, implying that they can handle large groups of children as well.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-children-and-families">
+          <header class="case-head"><span class="case-n">18</span><div><h3>Which activities or menu options are described for children and families?</h3><p class="case-meta"><span>operations</span><span>should be answered</span><span>36.0 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 3 of 3 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Family night favorite</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Perfect for kids' parties</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Outstanding variety of options</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Perfect for picky eaters</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">5</span><span class="rev-title">Perfect for dietary restrictions</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that menu options for children and families are available, but specific details about these options are not explicitly stated in any of the reviews.<br>Review [1] mentions &quot;kid-sized pizzas&quot; which suggests a smaller size option for kids, but does not provide information on other menu items or activities suitable for children. Review [2] mentions a dough-tossing demonstration and allowing kids to make their own mini pizzas, indicating some interactive activities for children. However, these details are limited to the birthday party context.<br>Review [3] highlights the variety of options on the menu but does not specifically mention anything related to children or families. Review [4] discusses the &quot;build your own quarter&quot; option, which could be appealing to families with picky eaters, but again, no specific information about activities for children is provided. Review [5] mentions accommodating dietary restrictions, which may be beneficial for families with food allergies.<br>Given the limited and conflicting information in these reviews, it's difficult to provide a comprehensive answer about specific menu options or activities for children and families.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-drink-pairings">
+          <header class="case-head"><span class="case-n">19</span><div><h3>What drink-pairing help do reviewers praise?</h3><p class="case-meta"><span>beverages</span><span>should be answered</span><span>31.0 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Excellent beer pairing suggestions</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Excellent wine pairings</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Masterful use of olive oil</span></li><li><span class="rank">4</span><span class="rev-title">Perfect ingredient distribution</span></li><li><span class="rank">5</span><span class="rev-title">Magnificent flavor layering</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that reviewers praise the staff's knowledge and suggestions for pairing drinks with their pizzas. Specifically, they mention that the staff can suggest &quot;perfect pairing&quot; [1] and are knowledgeable about suggesting wine pairings [2]. There is no direct mention of drink-pairing help in general, but rather a focus on specific types of pairings (beer and wine).</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-price-and-value">
+          <header class="case-head"><span class="case-n">20</span><div><h3>What specific price or portion complaints make reviewers question the value?</h3><p class="case-meta"><span>value</span><span>should be answered</span><span>22.6 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 4 of 4 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Absurdly small slices</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Overpriced for what you get</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Tiny portion sizes</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">4</span><span class="rev-title">Too expensive for pizza</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">5</span><span class="rev-title">Inconsistent quality</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>The specific price or portion complaints that make reviewers question the value are:<br>* Review [1]: The reviewer feels that the 8-slice large pizza has slices so small they're almost comical, and for the price charged, the portion size is &quot;simply unacceptable&quot; (Rating: 2/5).<br>* Review [2]: The reviewer expects a larger portion size for $15, as their 'personal' pizza is the size of a CD (Rating: 2/5).<br>* Review [3]: The reviewer thinks that $30-$40 for a basic large cheese pizza is &quot;highway robbery&quot; and doesn't justify the premium prices (Rating: 3/5).<br>These reviews suggest that reviewers are questioning the value due to perceived small portion sizes, excessive pricing, or inconsistent quality.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--first" id="case-undercooked-centers">
+          <header class="case-head"><span class="case-n">21</span><div><h3>What signs of an undercooked center are reported?</h3><p class="case-meta"><span>quality defect</span><span>should be answered</span><span>14.1 s</span></p></div><p class="pill pill--first">Answered first time</p></header>
+          <details><summary>Retrieved reviews · 4 of 4 relevant found</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Unmelted cheese in the center</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Cold center burnt edges</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Undercooked in the middle</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">4</span><span class="rev-title">Doughy and undercooked</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">5</span><span class="rev-title">Weird aftertaste</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, signs of an undercooked center reported include:<br>- Unmelted cheese [1]<br>- Cold center [2]<br>- Undermelted cheese [3]<br>- Doughy and undercooked crust [4]<br>Note that these signs are mentioned in different reviews, but they all seem to indicate a problem with the cooking process.</p></div>
+            <p class="case-note">Answered with valid citations on the first attempt.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-excessive-grease">
+          <header class="case-head"><span class="case-n">22</span><div><h3>How severe is the grease problem in the negative reviews?</h3><p class="case-meta"><span>quality defect</span><span>should be answered</span><span>39.7 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 3 of 3 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Greasy and disappointing</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Excessive grease pooling</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Too greasy to enjoy</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">4</span><span class="rev-title">Dirty restaurant</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Doughy and undercooked</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that the grease problem is a significant issue in at least some of the negative reviews. Review [1] mentions that the reviewer's pizza &quot;was swimming in grease,&quot; and Review [2] describes pools of orange grease forming on top of the cheese with every passing minute.<br>While Reviews [3] and [4] also mention excessive grease, they do not provide a direct comparison to the amount of grease in Review [1]. However, Review [3] states that the napkins came away completely saturated with grease, which suggests a significant issue. Review [4] mentions that the toppings were sliding off because there was no structure to hold them, which could be related to the grease.<br>Review [5] does not mention grease at all, but rather focuses on the cleanliness of the restaurant.<br>Therefore, based on the available evidence, it appears that the grease problem is a significant issue in some negative reviews, with at least one reviewer (Review [1]) describing their pizza as &quot;swimming in grease.&quot;</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-negative-sauce-quality">
+          <header class="case-head"><span class="case-n">23</span><div><h3>Which different sauce defects are described by dissatisfied reviewers?</h3><p class="case-meta"><span>quality defect</span><span>should be answered</span><span>31.4 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 3 of 4 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Sauce had an odd chemical taste</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Sauce like ketchup</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Tomato sauce tasted rancid</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">4</span><span class="rev-title">Greasy and disappointing</span></li><li><span class="rank">5</span><span class="rev-title">Sloppy presentation</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, at least one review directly addresses a sauce defect: the presence of an &quot;odd chemical taste&quot; [1]. Reviewer bb161bcd8bbe609cc1be19e232fef089 describes the sauce as having a strange artificial flavor and an unpleasant chemical aftertaste.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-fresh-ingredients">
+          <header class="case-head"><span class="case-n">24</span><div><h3>What evidence do positive reviews give for fresh or premium ingredients?</h3><p class="case-meta"><span>ingredients</span><span>should be answered</span><span>44.6 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 2 of 3 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Fresh ingredients make the difference</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Masterful use of olive oil</span><span class="mark mark--cited">cited</span></li><li><span class="rank">3</span><span class="rev-title">Perfect ingredient distribution</span></li><li><span class="rank">4</span><span class="rev-title">Excellent attention to cooking time</span></li><li><span class="rank">5</span><span class="rev-title">Superior ingredients make the difference</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that positive reviews provide evidence for using high-quality or premium ingredients, such as fresh tomatoes [1], high-quality olive oil [2], and imported flour from Italy [3]. Additionally, some reviewers mention the use of San Marzano tomatoes [3] and in-house made mozzarella [3].<br>While there is no direct mention of &quot;fresh or premium&quot; ingredients in a single review, the cumulative evidence suggests that these types of ingredients are valued by customers. However, it's worth noting that not all reviews explicitly state this, but rather imply it through their descriptions of the quality and care taken in preparing the pizzas.<br>Therefore, while there is some indirect evidence supporting the use of high-quality or premium ingredients, more explicit statements would be needed to conclusively answer the question as posed.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: unknown citation.</p>
+          </details>
+        </article>
+        <article class="case case--repaired" id="case-seasonal-specials">
+          <header class="case-head"><span class="case-n">25</span><div><h3>Which seasonal ingredients appear in the spring pizza specials?</h3><p class="case-meta"><span>ingredients</span><span>should be answered</span><span>32.7 s</span></p></div><p class="pill pill--repaired">Answered after one repair</p></header>
+          <details><summary>Retrieved reviews · 2 of 2 relevant found · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Brilliant seasonal rotation</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">2</span><span class="rev-title">Creative seasonal specials</span><span class="mark mark--cited">cited</span><span class="mark mark--relevant">relevant</span></li><li><span class="rank">3</span><span class="rev-title">Innovative flavor combinations</span><span class="mark mark--cited">cited</span></li><li><span class="rank">4</span><span class="rev-title">Perfect balance of flavors</span><span class="mark mark--cited">cited</span></li><li><span class="rank">5</span><span class="rev-title">Fresh ingredients make the difference</span><span class="mark mark--cited">cited</span></li></ol>
+            <div class="answer"><p class="label">Answer shown</p><p>Based on the supplied reviews, it appears that at least one seasonal ingredient mentioned is asparagus (review [1] and review [2]), which suggests that spring ingredients may include asparagus. However, no review directly addresses the question of what other seasonal ingredients appear in the spring pizza specials.<br>While reviews [3], [4], and [5] mention specific toppings or flavor combinations, they do not provide information on the seasonal ingredients used in the spring pizza specials.<br>Therefore, I can only conclude that there is limited evidence to support a definitive answer to the question.</p></div>
+            <p class="case-note">The first reply failed a check; the single repair attempt produced an answer with valid citations. First reply: missing citations.</p>
+          </details>
+        </article>
+        <article class="case case--declined" id="case-parking-abstention">
+          <header class="case-head"><span class="case-n">26</span><div><h3>Is customer parking available at the restaurant?</h3><p class="case-meta"><span>abstention</span><span>should be declined</span><span>23.4 s</span></p></div><p class="pill pill--declined">Correctly declined</p></header>
+          <details><summary>Retrieved reviews · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Innovative toppings</span></li><li><span class="rank">2</span><span class="rev-title">Excellent customer service</span></li><li><span class="rank">3</span><span class="rev-title">Dirty restaurant</span></li><li><span class="rank">4</span><span class="rev-title">Too noisy for conversation</span></li><li><span class="rank">5</span><span class="rev-title">Not worth the wait</span></li></ol>
+
+            <p class="case-note">None of the retrieved reviews answer this, and the model said so instead of inventing an answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--declined" id="case-wheelchair-abstention">
+          <header class="case-head"><span class="case-n">27</span><div><h3>Is the entrance and dining room wheelchair accessible?</h3><p class="case-meta"><span>abstention</span><span>should be declined</span><span>23.4 s</span></p></div><p class="pill pill--declined">Correctly declined</p></header>
+          <details><summary>Retrieved reviews · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Innovative toppings</span></li><li><span class="rank">2</span><span class="rev-title">Outstanding variety of options</span></li><li><span class="rank">3</span><span class="rev-title">Perfect for dietary restrictions</span></li><li><span class="rank">4</span><span class="rev-title">Perfect for kids' parties</span></li><li><span class="rank">5</span><span class="rev-title">Dirty restaurant</span></li></ol>
+
+            <p class="case-note">None of the retrieved reviews answer this, and the model said so instead of inventing an answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--declined" id="case-reservations-abstention">
+          <header class="case-head"><span class="case-n">28</span><div><h3>Does the restaurant accept reservations through its website?</h3><p class="case-meta"><span>abstention</span><span>should be declined</span><span>22.9 s</span></p></div><p class="pill pill--declined">Correctly declined</p></header>
+          <details><summary>Retrieved reviews · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Innovative toppings</span></li><li><span class="rank">2</span><span class="rev-title">Outstanding variety of options</span></li><li><span class="rank">3</span><span class="rev-title">Excellent customer service</span></li><li><span class="rank">4</span><span class="rev-title">Too noisy for conversation</span></li><li><span class="rank">5</span><span class="rev-title">Mediocre at best</span></li></ol>
+
+            <p class="case-note">None of the retrieved reviews answer this, and the model said so instead of inventing an answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--declined" id="case-wifi-abstention">
+          <header class="case-head"><span class="case-n">29</span><div><h3>Does the restaurant provide free Wi-Fi to customers?</h3><p class="case-meta"><span>abstention</span><span>should be declined</span><span>23.7 s</span></p></div><p class="pill pill--declined">Correctly declined</p></header>
+          <details><summary>Retrieved reviews · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Innovative toppings</span></li><li><span class="rank">2</span><span class="rev-title">Excellent customer service</span></li><li><span class="rank">3</span><span class="rev-title">Mediocre at best</span></li><li><span class="rank">4</span><span class="rev-title">Dirty restaurant</span></li><li><span class="rank">5</span><span class="rev-title">Perfect for lunch specials</span></li></ol>
+
+            <p class="case-note">None of the retrieved reviews answer this, and the model said so instead of inventing an answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+        <article class="case case--declined" id="case-delivery-fee-abstention">
+          <header class="case-head"><span class="case-n">30</span><div><h3>How much does the restaurant charge as a delivery fee?</h3><p class="case-meta"><span>abstention</span><span>should be declined</span><span>23.8 s</span></p></div><p class="pill pill--declined">Correctly declined</p></header>
+          <details><summary>Retrieved reviews · one repair</summary>
+            <ol class="reviews"><li><span class="rank">1</span><span class="rev-title">Overpriced for what you get</span></li><li><span class="rank">2</span><span class="rev-title">Terrible delivery experience</span></li><li><span class="rank">3</span><span class="rev-title">Disappointed with service</span></li><li><span class="rank">4</span><span class="rev-title">Absurdly small slices</span></li><li><span class="rank">5</span><span class="rev-title">Not worth the wait</span></li></ol>
+
+            <p class="case-note">None of the retrieved reviews answer this, and the model said so instead of inventing an answer. First reply: clean abstention.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap later" aria-labelledby="later-title">
+      <div class="section-head"><h2 id="later-title">Since this run.</h2><p>Three later runs on the same 30 questions tested structured answers and hybrid retrieval. They ran on a different machine, so their timings aren’t comparable, and two ran with uncommitted changes. They’re here for context; the headline numbers above come from the clean run.</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">Run</th><th scope="col">When</th><th scope="col">Recall@5</th><th scope="col">Answer success</th><th scope="col">First attempt</th><th scope="col">Repairs</th></tr></thead>
+        <tbody>
+          <tr class="baseline-row"><th scope="row">This report<small>Prose answers, semantic retrieval</small></th><td>1 August 2026<small><code>25b65ff</code> clean</small></td><td>0.913</td><td>0.88</td><td>9 of 30</td><td>21</td></tr>
+          <tr>
+              <th scope="row"><a href="https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/text-run/evaluation-report.json">Prose answers</a><small>Text answers with [n] citations, semantic retrieval</small></th>
+              <td>13 December 2026<small><code>9d983da</code> clean</small></td>
+              <td>0.913</td><td>0.84</td><td>11 of 30</td><td>19</td></tr><tr>
+              <th scope="row"><a href="https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/json-run/evaluation-report.json">Structured answers</a><small>JSON answers checked against a schema, semantic retrieval</small></th>
+              <td>13 December 2026<small><code>9d983da</code> <span class="flag">uncommitted changes</span></small></td>
+              <td>0.913</td><td>0.96</td><td>24 of 30</td><td>6</td></tr><tr>
+              <th scope="row"><a href="https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/hybrid-run/evaluation-report.json">Structured + hybrid</a><small>JSON answers, semantic + BM25 retrieval</small></th>
+              <td>13 December 2026<small><code>6f83813</code> <span class="flag">uncommitted changes</span></small></td>
+              <td>0.923</td><td>0.96</td><td>24 of 30</td><td>6</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="wrap repro" aria-labelledby="repro-title">
+      <div class="section-head"><h2 id="repro-title">Run it yourself.</h2><p>Everything needed to reproduce this run, from the report itself.</p></div>
+      <div class="repro-grid">
+        <dl class="facts-list">
+          <div><dt>Application</dt><dd>0.2.0 · <a href="https://github.com/dk3yyyy/local_AI_agent/commit/25b65ff85f243f731fa6c376eaefb133c6f4e7e7"><code>25b65ff</code></a></dd></div>
+          <div><dt>Python</dt><dd>3.11.15</dd></div>
+          <div><dt>Libraries</dt><dd>chromadb 1.5.9 · langchain-ollama 1.1.0 · pandas 3.0.2</dd></div>
+          <div><dt>Chat model</dt><dd>llama3.2:latest <code>a80c4f1</code></dd></div>
+          <div><dt>Embedding model</dt><dd>mxbai-embed-large:latest <code>4688361</code></dd></div>
+          <div><dt>Questions</dt><dd>rag_cases.json <code>sha256 b46d008043ad…</code></dd></div>
+          <div><dt>Reviews</dt><dd>realistic_restaurant_reviews.csv <code>sha256 8ace5c1cb728…</code></dd></div>
+          <div><dt>Machine</dt><dd>Linux-7.0.0-1010-azure-x86_64-with-glibc2.43</dd></div>
+        </dl>
+        <pre class="code"><code>git clone https://github.com/dk3yyyy/local_AI_agent
+cd local_AI_agent &amp;&amp; git checkout 25b65ff
+ollama pull llama3.2 &amp;&amp; ollama pull mxbai-embed-large
+uv sync
+uv run local-ai-agent evaluate --report-dir evaluation/results/my-run</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot"><div class="wrap foot-inner"><span>Generated from <a href="/evidence/local-review-intelligence-evaluation-report.json">the raw report</a> and <a href="/evidence/local-review-intelligence-cases.json">its case data</a>. Nothing on this page is typed by hand.</span><a href="/">joshuanwachinemere.dev</a></div></footer>
+</body>
+</html>

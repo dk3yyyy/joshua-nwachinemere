@@ -184,7 +184,7 @@ test('project maturity and evaluation evidence remain exact', () => {
   assert.ok(textOnly.includes('0.913'));
   assert.ok(textOnly.includes('0.770'));
   assert.ok(textOnly.includes('Nothing is captured until you switch it on.'));
-  assert.match(html, /href="%BASE_URL%evidence\/local-review-intelligence-hybrid-evaluation-report\.json"[^>]*>View evaluation results \(JSON\)<\/a>/);
+  assert.match(html, /href="%BASE_URL%evaluation\/">Read the evaluation report<\/a>/);
   assert.equal(createHash('sha256').update(localReviewReport).digest('hex'), '2e2f76e4d74b6ddedb1e37039fbd603d10116d14e01849f04b1df94530193341');
   assert.equal(localReviewReportJson.schema_version, 3);
   assert.equal(localReviewReportJson.provenance.git_commit, '25b65ff85f243f731fa6c376eaefb133c6f4e7e7');
@@ -239,7 +239,7 @@ test('keeps the repository URLs and all thirteen contribution rows visible', () 
   for (const url of pullRequestUrls) assert.ok(html.includes(url), `Missing ${url}`);
   assert.equal((html.match(/class="contribution-row"/g) || []).length, 13);
   assert.equal(pullRequestUrls.filter((url) => html.includes(url)).length, 13);
-  assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft. Every row opens the accepted pull request, not a screenshot of one.'));
+  assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft.'));
   const contributionSection = html.match(/<section[^>]+id="contributions"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(contributionSection, /<details|\shidden(?:=|\s)/i);
 });
@@ -479,7 +479,7 @@ test('hero pipeline has a still fallback, a pause control and stops when not wat
   assert.ok(figure.includes('class="p-static"'), 'Still frame for no JavaScript and reduced motion');
   assert.match(figure, /data-pipe-toggle[^>]*aria-label="Play the pipeline animation"[^>]*hidden/);
   assert.match(figure, /aria-describedby="pipeline-description"/);
-  assert.match(figure, /evidence\/local-review-intelligence-evaluation-report\.json/);
+  assert.match(figure, /href="%BASE_URL%evaluation\/">Open the evaluation report<\/a>/);
   assert.match(mainJs, /import '\.\/pipeline\.js';/);
   assert.match(pipelineJs, /prefers-reduced-motion: reduce/);
   assert.match(pipelineJs, /visibilitychange/);
@@ -540,7 +540,7 @@ test('review pass: real evidence vignettes, current numbers and fair wording', (
   // open source leads with who merged the work, Microsoft second
   assert.match(html, /<p class="ledger-names">OpenAI<br>Microsoft<br>Pydantic<br>Apache Arrow<\/p>/);
   assert.match(html, /<h3>merged my contributions<\/h3>/);
-  assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft. Every row opens the accepted pull request, not a screenshot of one.'));
+  assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft.'));
   assert.doesNotMatch(html, /class="ledger-number"/);
   const order = [...html.matchAll(/class="contribution-row" href="([^"]+)"/g)].map((m) => m[1]);
   assert.match(order[0], /openai-agents-python\/pull\/3991$/);

@@ -158,6 +158,13 @@ function handleFocusIn(event) {
   if (mq?.matches) return;
   const el = event.target instanceof Element ? event.target.closest('.reveal') : null;
   if (!el) return;
+  // Only keyboard focus jumps the entrance. A mouse press focuses the link too, and
+  // moving the row between mousedown and mouseup would swallow the click.
+  try {
+    if (!event.target.matches(':focus-visible')) return;
+  } catch {
+    return;
+  }
   observer?.unobserve(el);
   if (el.classList.contains('evidence-card')) play(el, { stagger: false });
   else el.classList.add('is-in');

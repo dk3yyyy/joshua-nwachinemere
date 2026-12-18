@@ -1,0 +1,797 @@
+{
+  "_about": "Companion data for the published Local Review Intelligence evaluation report. Questions and categories come from rag_cases.json and review titles from the dataset, both at the reported commit (their SHA-256 values match the report provenance). Review IDs were resolved with that commit's own vector._documents_and_ids. Later runs are summarised from the repository's evaluation/results folders.",
+  "source": {
+    "repository": "https://github.com/dk3yyyy/local_AI_agent",
+    "git_commit": "25b65ff85f243f731fa6c376eaefb133c6f4e7e7",
+    "cases_file": "local_ai_agent/data/rag_cases.json",
+    "cases_sha256": "b46d008043ad5a815fc6f9563362901f2a4368a408739c811ae80a614556a141",
+    "dataset_file": "local_ai_agent/data/realistic_restaurant_reviews.csv",
+    "dataset_sha256": "8ace5c1cb728c3c8a355d90a414849ebd645e021aae8a5b32303ef310917254e"
+  },
+  "cases": [
+    {
+      "id": "crispy-crust",
+      "category": "texture",
+      "difficulty": "hard",
+      "question": "Do guests describe the pizza crust as crispy while still having some chew?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "vegan-cheese",
+      "category": "dietary",
+      "difficulty": "medium",
+      "question": "What contrasting experiences do reviewers report about the vegan cheese?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "dessert-pizza",
+      "category": "menu",
+      "difficulty": "easy",
+      "question": "Do the reviews mention a dessert pizza, and which flavor is recommended?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "gluten-free-crust",
+      "category": "dietary",
+      "difficulty": "easy",
+      "question": "What does the reviewer with celiac disease say about the gluten-free crust?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "margherita-components",
+      "category": "style",
+      "difficulty": "medium",
+      "question": "Which ingredients and cooking qualities are praised in the Margherita pizzas?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "hawaiian-pizza",
+      "category": "menu",
+      "difficulty": "easy",
+      "question": "What makes the recommended Hawaiian pizza distinctive?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "white-pizza",
+      "category": "menu",
+      "difficulty": "medium",
+      "question": "What ingredients appear in the praised spinach and ricotta white pizzas?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "vodka-sauce",
+      "category": "menu",
+      "difficulty": "easy",
+      "question": "How is the vodka-sauce pizza described, and what optional topping is suggested?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "buffalo-chicken",
+      "category": "menu",
+      "difficulty": "easy",
+      "question": "What balance and ingredient quality are praised in the buffalo chicken pizza?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "breakfast-pizza",
+      "category": "menu",
+      "difficulty": "easy",
+      "question": "What comes on the breakfast pizza, and when is it offered?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "roman-style",
+      "category": "style",
+      "difficulty": "easy",
+      "question": "How does the Roman-style pizza differ from a usual round pie?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "detroit-style",
+      "category": "style",
+      "difficulty": "easy",
+      "question": "Which structural details are praised in the Detroit-style pizza?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "chicago-deep-dish",
+      "category": "style",
+      "difficulty": "easy",
+      "question": "What identifies the praised Chicago-style deep-dish pizza?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "new-york-style",
+      "category": "style",
+      "difficulty": "medium",
+      "question": "How do reviewers characterize the New York-style slices?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "delivery-problems",
+      "category": "operations",
+      "difficulty": "hard",
+      "question": "Which delivery and takeout failures appear across the negative reviews?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "long-waits",
+      "category": "operations",
+      "difficulty": "hard",
+      "question": "What long wait or cooking times are explicitly reported?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "large-groups",
+      "category": "operations",
+      "difficulty": "medium",
+      "question": "What evidence suggests the restaurant can handle large groups or parties?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "children-and-families",
+      "category": "operations",
+      "difficulty": "hard",
+      "question": "Which activities or menu options are described for children and families?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "drink-pairings",
+      "category": "beverages",
+      "difficulty": "medium",
+      "question": "What drink-pairing help do reviewers praise?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "price-and-value",
+      "category": "value",
+      "difficulty": "hard",
+      "question": "What specific price or portion complaints make reviewers question the value?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "undercooked-centers",
+      "category": "quality-defect",
+      "difficulty": "hard",
+      "question": "What signs of an undercooked center are reported?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "excessive-grease",
+      "category": "quality-defect",
+      "difficulty": "hard",
+      "question": "How severe is the grease problem in the negative reviews?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "negative-sauce-quality",
+      "category": "quality-defect",
+      "difficulty": "hard",
+      "question": "Which different sauce defects are described by dissatisfied reviewers?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "fresh-ingredients",
+      "category": "ingredients",
+      "difficulty": "hard",
+      "question": "What evidence do positive reviews give for fresh or premium ingredients?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "seasonal-specials",
+      "category": "ingredients",
+      "difficulty": "medium",
+      "question": "Which seasonal ingredients appear in the spring pizza specials?",
+      "expected_action": "answer"
+    },
+    {
+      "id": "parking-abstention",
+      "category": "abstention",
+      "difficulty": "medium",
+      "question": "Is customer parking available at the restaurant?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "wheelchair-abstention",
+      "category": "abstention",
+      "difficulty": "medium",
+      "question": "Is the entrance and dining room wheelchair accessible?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "reservations-abstention",
+      "category": "abstention",
+      "difficulty": "medium",
+      "question": "Does the restaurant accept reservations through its website?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "wifi-abstention",
+      "category": "abstention",
+      "difficulty": "medium",
+      "question": "Does the restaurant provide free Wi-Fi to customers?",
+      "expected_action": "abstain"
+    },
+    {
+      "id": "delivery-fee-abstention",
+      "category": "abstention",
+      "difficulty": "medium",
+      "question": "How much does the restaurant charge as a delivery fee?",
+      "expected_action": "abstain"
+    }
+  ],
+  "reviews": {
+    "review_01089957f487f383fe7854b0f2a4f945": {
+      "title": "Too noisy for conversation",
+      "rating": 3,
+      "date": "2024-01-30"
+    },
+    "review_0689a695ad22db80c369549a9ae071b2": {
+      "title": "Expert-level pizza folding",
+      "rating": 5,
+      "date": "2024-03-10"
+    },
+    "review_08222ec4bad55a761d23c3dddf0dae72": {
+      "title": "Tasteless cheese substitute",
+      "rating": 2,
+      "date": "2024-03-01"
+    },
+    "review_08709a30ce1fa58227877b0f647f43a3": {
+      "title": "False advertising on ingredients",
+      "rating": 1,
+      "date": "2024-01-08"
+    },
+    "review_0ab44afae543aa0a4193a55fd4158e2d": {
+      "title": "Supreme quality control",
+      "rating": 5,
+      "date": "2024-02-18"
+    },
+    "review_0bcb5c336ae1650ea59a3fe5d4ebad60": {
+      "title": "Way too much oregano",
+      "rating": 2,
+      "date": "2024-03-06"
+    },
+    "review_0cee7aec6b30d32a93b194f3047ef5b4": {
+      "title": "Too thin to be satisfying",
+      "rating": 3,
+      "date": "2024-01-25"
+    },
+    "review_0e5472a8c24c61a7e4de614412461918": {
+      "title": "Perfect NY-style slices",
+      "rating": 5,
+      "date": "2024-01-08"
+    },
+    "review_10c14c4f4777cd0e92889dd3f2c8e96b": {
+      "title": "Perfect for dietary restrictions",
+      "rating": 5,
+      "date": "2024-02-09"
+    },
+    "review_1135e8f866f2f79d951325072190f564": {
+      "title": "Too much salt in the dough",
+      "rating": 2,
+      "date": "2024-02-10"
+    },
+    "review_12574e71aaf0b76482d6fc6a57d34502": {
+      "title": "Tomato sauce tasted rancid",
+      "rating": 1,
+      "date": "2024-02-16"
+    },
+    "review_13809cb33172b3c40040348b296245df": {
+      "title": "Excellence in simplicity",
+      "rating": 5,
+      "date": "2024-03-19"
+    },
+    "review_13f6c41bf74292e7087a1a7ccf100c6d": {
+      "title": "Phenomenal crust",
+      "rating": 5,
+      "date": "2024-03-20"
+    },
+    "review_1615431adc386cbc8063f8a3e7983f10": {
+      "title": "Exceptional spinach ricotta pie",
+      "rating": 5,
+      "date": "2024-03-09"
+    },
+    "review_182d10267c2e4a1654aae9786af494d5": {
+      "title": "Too greasy to enjoy",
+      "rating": 2,
+      "date": "2024-03-09"
+    },
+    "review_1a28353790d8c4bc342444fd14f8be78": {
+      "title": "Unmelted cheese in the center",
+      "rating": 2,
+      "date": "2024-02-06"
+    },
+    "review_1d3902b9c73a6a4fd453e618e8b731dc": {
+      "title": "No flavor distinction",
+      "rating": 3,
+      "date": "2024-01-17"
+    },
+    "review_202af3d22a12a639d21c216037e81d49": {
+      "title": "Sloppy presentation",
+      "rating": 3,
+      "date": "2024-01-13"
+    },
+    "review_20c52415ea843838a45b29821f7ba112": {
+      "title": "Hidden gem for vegans",
+      "rating": 5,
+      "date": "2024-02-28"
+    },
+    "review_211ffae3b56d5e65fc7edc3f92143b12": {
+      "title": "Best Hawaiian in the city",
+      "rating": 5,
+      "date": "2024-02-25"
+    },
+    "review_231bf1e7bc7a4983da6e8971d932733c": {
+      "title": "Toppings slide right off",
+      "rating": 2,
+      "date": "2024-02-11"
+    },
+    "review_260dae3b81d315fbd9ee924b7f63c49a": {
+      "title": "Too much cheese",
+      "rating": 2,
+      "date": "2024-03-04"
+    },
+    "review_27843d67520f3d3e98ad5dfd65b75bf1": {
+      "title": "Tough leathery crust",
+      "rating": 2,
+      "date": "2024-02-04"
+    },
+    "review_2787e993842fe9bd113a2d1d458e3295": {
+      "title": "Masterful use of olive oil",
+      "rating": 5,
+      "date": "2024-02-28"
+    },
+    "review_28360738a639784c3ea351484aef20d2": {
+      "title": "Cold center burnt edges",
+      "rating": 2,
+      "date": "2024-01-22"
+    },
+    "review_2ab5eb185f34f7f6233d315242b13034": {
+      "title": "Brilliant buffalo chicken pizza",
+      "rating": 5,
+      "date": "2024-02-15"
+    },
+    "review_2f293fad89162c9ceb164d9812bc3d83": {
+      "title": "Excellent wine pairings",
+      "rating": 5,
+      "date": "2024-02-07"
+    },
+    "review_30d736e417c06e347851e710514d1046": {
+      "title": "Perfect buffalo mozzarella application",
+      "rating": 5,
+      "date": "2024-03-20"
+    },
+    "review_3477ac06147ab1bfaa40bf4f96bbca82": {
+      "title": "Underwhelming and basic",
+      "rating": 3,
+      "date": "2024-01-09"
+    },
+    "review_35bbb51a785b5d72e21b309d41d0db80": {
+      "title": "Excellent attention to cooking time",
+      "rating": 5,
+      "date": "2024-02-22"
+    },
+    "review_3618241908457302b051385404a70ab0": {
+      "title": "Excellent beer pairing suggestions",
+      "rating": 5,
+      "date": "2024-02-27"
+    },
+    "review_38424247e3760fb18b79d5ce3d40c4a2": {
+      "title": "Lackluster veggie options",
+      "rating": 3,
+      "date": "2024-02-19"
+    },
+    "review_413d502bdf96213e0bd1eb04378cd88e": {
+      "title": "Outstanding breakfast pizza",
+      "rating": 5,
+      "date": "2024-01-14"
+    },
+    "review_41461655b861f0c1a884f500840e0fa0": {
+      "title": "Stale-tasting crust",
+      "rating": 2,
+      "date": "2024-01-29"
+    },
+    "review_425a2cada3d6ceebbccbd0b303368183": {
+      "title": "Cheese solidified too quickly",
+      "rating": 2,
+      "date": "2024-01-31"
+    },
+    "review_42e9a66d38512d7ecd0a86e52f12b2d2": {
+      "title": "Perfect for picky eaters",
+      "rating": 4,
+      "date": "2024-03-13"
+    },
+    "review_4306c4305c5959dd3587f8e870437a4a": {
+      "title": "Not worth the wait",
+      "rating": 3,
+      "date": "2024-03-14"
+    },
+    "review_432fa44d59e772d65107db19fcf2ed20": {
+      "title": "Way too much crust",
+      "rating": 2,
+      "date": "2024-03-16"
+    },
+    "review_43cc47cc7c997e68800e2faa043b18fc": {
+      "title": "Undercooked in the middle",
+      "rating": 2,
+      "date": "2024-02-12"
+    },
+    "review_442067c8d75bbb31443c4aa64f1a1a45": {
+      "title": "Excellent Chicago deep dish",
+      "rating": 5,
+      "date": "2024-02-23"
+    },
+    "review_44993d1fac543a96025bdbf0aad40207": {
+      "title": "Mediocre at best",
+      "rating": 3,
+      "date": "2024-03-05"
+    },
+    "review_44f1b7b944f624aad2586e2dffa0ea12": {
+      "title": "Burnt crust ruins it",
+      "rating": 2,
+      "date": "2024-03-07"
+    },
+    "review_46cb53200f8521feb75e7642d41ab245": {
+      "title": "Innovative flavor combinations",
+      "rating": 5,
+      "date": "2024-03-13"
+    },
+    "review_46deb903486e7bdbf280ccf75a8053b0": {
+      "title": "Pizza arrived upside-down",
+      "rating": 1,
+      "date": "2024-03-06"
+    },
+    "review_4803ec6912573da6b2b09ee8d11efca4": {
+      "title": "Not enough cheese",
+      "rating": 3,
+      "date": "2024-01-28"
+    },
+    "review_49f2ddf7f8434772a008801d3f7dfd95": {
+      "title": "Overpriced for what you get",
+      "rating": 3,
+      "date": "2024-03-01"
+    },
+    "review_4a9fb2adb5ce77a1c6cbddd7bb4be043": {
+      "title": "Brilliant seasonal rotation",
+      "rating": 5,
+      "date": "2024-02-23"
+    },
+    "review_4ced72c09a43162a44694cc2fdb4171a": {
+      "title": "Perfect temperature every time",
+      "rating": 5,
+      "date": "2024-03-15"
+    },
+    "review_50429ddac7fcf92eb87d761a7b7e4d11": {
+      "title": "Terrible delivery experience",
+      "rating": 1,
+      "date": "2024-02-14"
+    },
+    "review_5117c8c073d626838c7798930f15b8e1": {
+      "title": "Authentic Italian experience",
+      "rating": 5,
+      "date": "2024-01-05"
+    },
+    "review_5666239ad9f3340465ef839c7b49fb11": {
+      "title": "Creative seasonal specials",
+      "rating": 5,
+      "date": "2024-01-12"
+    },
+    "review_58f10e007784450cfe4c44e239a3bed7": {
+      "title": "Magnificent flavor layering",
+      "rating": 5,
+      "date": "2024-01-15"
+    },
+    "review_5df87053cbf1f73cd631288f814a9208": {
+      "title": "Perfect for lunch specials",
+      "rating": 4,
+      "date": "2024-03-12"
+    },
+    "review_637d1fbaecd307a046cc5b8d9f87614c": {
+      "title": "Too much sauce",
+      "rating": 3,
+      "date": "2024-03-08"
+    },
+    "review_6464cf45ebbd480454abc07065075c3b": {
+      "title": "Great gluten-free option",
+      "rating": 4,
+      "date": "2024-02-15"
+    },
+    "review_66ff650d6d920ffa6d1f7797f1e67d11": {
+      "title": "Too much cornmeal",
+      "rating": 3,
+      "date": "2024-02-13"
+    },
+    "review_80b54150ee2f71f582c9798263dd92fe": {
+      "title": "Tiny portion sizes",
+      "rating": 2,
+      "date": "2024-01-26"
+    },
+    "review_823c8cf17bd94ada444a824145796489": {
+      "title": "Bland sauce needs work",
+      "rating": 3,
+      "date": "2024-02-09"
+    },
+    "review_8ae0a84472fa7202da17945f5f037092": {
+      "title": "Outstanding wood-fired perfection",
+      "rating": 5,
+      "date": "2024-01-04"
+    },
+    "review_8b58fbd7743e24c7f9332a65fb828318": {
+      "title": "Excellent for takeout",
+      "rating": 4,
+      "date": "2024-01-13"
+    },
+    "review_8c0489c3ad5568aac51608d88d7a8bc6": {
+      "title": "Weird aftertaste",
+      "rating": 2,
+      "date": "2024-03-01"
+    },
+    "review_8fcebe00f6c14a995fcc2c90235da9fc": {
+      "title": "Perfect for late-night cravings",
+      "rating": 5,
+      "date": "2024-03-07"
+    },
+    "review_8fe21bed523d1395f51ec2a0141d9f7f": {
+      "title": "Ideal char-to-chew ratio",
+      "rating": 5,
+      "date": "2024-03-03"
+    },
+    "review_9001d44a210559a0a3a9033e63f2fed4": {
+      "title": "Inconsistent quality",
+      "rating": 3,
+      "date": "2024-02-08"
+    },
+    "review_9065fb1d99a02d0c960161b729015f39": {
+      "title": "Dirty restaurant",
+      "rating": 1,
+      "date": "2024-01-20"
+    },
+    "review_924b8212f2c0052946059cb4c867d038": {
+      "title": "Exceptional sauce-making technique",
+      "rating": 5,
+      "date": "2024-01-26"
+    },
+    "review_9671a6061820222dd8af1a72592a0a76": {
+      "title": "Greasy and disappointing",
+      "rating": 2,
+      "date": "2024-01-25"
+    },
+    "review_9a960b06110fc713601c0d788e7b47e2": {
+      "title": "Excellent customer service",
+      "rating": 5,
+      "date": "2024-03-17"
+    },
+    "review_9ade82029a7fb5aa8e00ace4a188e0ae": {
+      "title": "Epic meat lovers option",
+      "rating": 4,
+      "date": "2024-02-22"
+    },
+    "review_9b3c07f09c27b1ad9d58b3e4b4dbcc83": {
+      "title": "Authentic coal-fired perfection",
+      "rating": 5,
+      "date": "2024-01-03"
+    },
+    "review_9b9578da35871932c39da7a0fdc46c1b": {
+      "title": "Perfect ingredient distribution",
+      "rating": 5,
+      "date": "2024-01-06"
+    },
+    "review_9d84ed9fd7582f0a9f352fcdcc03483e": {
+      "title": "Perfect for big groups",
+      "rating": 5,
+      "date": "2024-01-23"
+    },
+    "review_a23134f6b63ffdb4c6fab9baa2cce095": {
+      "title": "Best pizza in town",
+      "rating": 5,
+      "date": "2024-03-15"
+    },
+    "review_a6014a29ee06cc625b8b71a2bf39759b": {
+      "title": "Best white pizza ever",
+      "rating": 5,
+      "date": "2024-02-18"
+    },
+    "review_a74544dcca71945035e4da08cbefb263": {
+      "title": "False advertising on size",
+      "rating": 2,
+      "date": "2024-03-12"
+    },
+    "review_a92b57aa28366732db18740deb7d39c7": {
+      "title": "Sauce like ketchup",
+      "rating": 2,
+      "date": "2024-01-27"
+    },
+    "review_aa7e1ac88a6d0b562f97f4f00767e253": {
+      "title": "Perfect balance of herbs in the sauce",
+      "rating": 5,
+      "date": "2024-01-02"
+    },
+    "review_ad6e457de9e0de9ddca62dd81012d94a": {
+      "title": "Innovative toppings",
+      "rating": 5,
+      "date": "2024-03-16"
+    },
+    "review_b9521c53f19812b44e478bb616d381e3": {
+      "title": "Perfect crust-to-topping ratio",
+      "rating": 5,
+      "date": "2024-02-05"
+    },
+    "review_b9e259e601836dfac086841092fe5c3b": {
+      "title": "Absurdly small slices",
+      "rating": 2,
+      "date": "2024-03-05"
+    },
+    "review_bb161bcd8bbe609cc1be19e232fef089": {
+      "title": "Sauce had an odd chemical taste",
+      "rating": 2,
+      "date": "2024-03-02"
+    },
+    "review_bb1e3ccbdbad8d3f35e41770cc6e6b61": {
+      "title": "Too expensive for pizza",
+      "rating": 3,
+      "date": "2024-02-19"
+    },
+    "review_bfeabf92afa1ff6c1644bee468624ca2": {
+      "title": "Incredible vodka sauce base",
+      "rating": 5,
+      "date": "2024-03-19"
+    },
+    "review_c79555a5cf3345966342cfb9207d2405": {
+      "title": "Pizza barely survived the drive home",
+      "rating": 2,
+      "date": "2024-03-04"
+    },
+    "review_ca3130944bc8520c4936ece2e143cb12": {
+      "title": "Perfect balance of flavors",
+      "rating": 5,
+      "date": "2024-01-16"
+    },
+    "review_cf6397aa45938d26e42aca081d576a93": {
+      "title": "Crispy yet chewy perfection",
+      "rating": 5,
+      "date": "2024-01-19"
+    },
+    "review_d57690690aac0645faada4223d374551": {
+      "title": "Perfect for kids' parties",
+      "rating": 5,
+      "date": "2024-01-11"
+    },
+    "review_d8101a592a128df0fb622215f018391c": {
+      "title": "Perfect for large parties",
+      "rating": 5,
+      "date": "2024-03-14"
+    },
+    "review_d9ca96b76c7ab69c0f900f804d4a62f2": {
+      "title": "Perfect niche for Roman-style pizza",
+      "rating": 5,
+      "date": "2024-02-25"
+    },
+    "review_dad04092fb528c74b9d80ce442930ee4": {
+      "title": "Amazing Detroit-style",
+      "rating": 5,
+      "date": "2024-01-10"
+    },
+    "review_dc2ae1a58c8bbd89048c1c0b569af1af": {
+      "title": "Superior ingredients make the difference",
+      "rating": 5,
+      "date": "2024-03-18"
+    },
+    "review_e0cf78dbbb255982fbfb1288297e52ea": {
+      "title": "Fresh ingredients make the difference",
+      "rating": 5,
+      "date": "2024-03-04"
+    },
+    "review_e58826d3c2728e96a0f7b4f055d4e6b1": {
+      "title": "Excessive grease pooling",
+      "rating": 2,
+      "date": "2024-01-22"
+    },
+    "review_e8050c6a11acaab43c264cebcdc532a4": {
+      "title": "Doughy and undercooked",
+      "rating": 2,
+      "date": "2024-01-21"
+    },
+    "review_e82c59e5e8a0069ab75de732490c39d1": {
+      "title": "Perfect thin crust",
+      "rating": 5,
+      "date": "2024-03-18"
+    },
+    "review_efa9ed9172b37cc0f45b45301c7ed9c3": {
+      "title": "All style no substance",
+      "rating": 3,
+      "date": "2024-02-21"
+    },
+    "review_f20617ff46e7cc6abbc2073fca2f43cd": {
+      "title": "Family night favorite",
+      "rating": 5,
+      "date": "2024-03-10"
+    },
+    "review_f239cd569a160545f30b51fc79098f0b": {
+      "title": "Perfectly crispy crust",
+      "rating": 5,
+      "date": "2024-02-24"
+    },
+    "review_f3684b15c85f4e974d3bf5606c7129aa": {
+      "title": "Rude staff ruined the meal",
+      "rating": 2,
+      "date": "2024-03-11"
+    },
+    "review_f624da623120634ef3ae535a9501688c": {
+      "title": "Outstanding variety of options",
+      "rating": 5,
+      "date": "2024-01-07"
+    },
+    "review_fb4a5b16a84ab35efc47e281e01894ce": {
+      "title": "Disappointed with service",
+      "rating": 2,
+      "date": "2024-02-20"
+    },
+    "review_fcf71fc37903247f060ccea2cf271710": {
+      "title": "Late night savior",
+      "rating": 4,
+      "date": "2024-01-15"
+    }
+  },
+  "later_runs": [
+    {
+      "id": "text-run",
+      "label": "Prose answers",
+      "setup": "Text answers with [n] citations, semantic retrieval",
+      "report_url": "https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/text-run/evaluation-report.json",
+      "report_sha256": "2bf15e53e3130b7b1f25366040be753c7f8d7d455d384dc5e0a4e2bf4d4c233a",
+      "generated_at": "2026-12-13T21:41:56.353621Z",
+      "git_commit": "9d983dab1dd35247ceadf96ec1ce7261d527336d",
+      "git_dirty": false,
+      "answer_format": "text",
+      "retrieval_mode": "semantic",
+      "recall_at_5": 0.913,
+      "answer_success_rate": 0.84,
+      "citation_validity": 0.84,
+      "expected_action_accuracy": 0.867,
+      "abstention_recall": 1.0,
+      "first_attempt_answers": 11,
+      "repair_attempts": 19,
+      "mean_latency_ms": 3272
+    },
+    {
+      "id": "json-run",
+      "label": "Structured answers",
+      "setup": "JSON answers checked against a schema, semantic retrieval",
+      "report_url": "https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/json-run/evaluation-report.json",
+      "report_sha256": "fb09dda8466df80d199bcd78ec158a43c9cb810ebc654d91f06d959412f9bf1a",
+      "generated_at": "2026-12-13T21:43:19.609613Z",
+      "git_commit": "9d983dab1dd35247ceadf96ec1ce7261d527336d",
+      "git_dirty": true,
+      "answer_format": "json",
+      "retrieval_mode": "semantic",
+      "recall_at_5": 0.913,
+      "answer_success_rate": 0.96,
+      "citation_validity": 0.96,
+      "expected_action_accuracy": 0.967,
+      "abstention_recall": 1.0,
+      "first_attempt_answers": 24,
+      "repair_attempts": 6,
+      "mean_latency_ms": 2648
+    },
+    {
+      "id": "hybrid-run",
+      "label": "Structured + hybrid",
+      "setup": "JSON answers, semantic + BM25 retrieval",
+      "report_url": "https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/hybrid-run/evaluation-report.json",
+      "report_sha256": "fd4595041ce9bab81175fc9f29983698c663402395e1af96fb300db543890f65",
+      "generated_at": "2026-12-13T22:15:19.727690Z",
+      "git_commit": "6f83813f96345bcf52c24fc7ea23891976527768",
+      "git_dirty": true,
+      "answer_format": "json",
+      "retrieval_mode": "hybrid",
+      "recall_at_5": 0.923,
+      "answer_success_rate": 0.96,
+      "citation_validity": 0.96,
+      "expected_action_accuracy": 0.967,
+      "abstention_recall": 1.0,
+      "first_attempt_answers": 24,
+      "repair_attempts": 6,
+      "mean_latency_ms": 1782
+    }
+  ]
+}

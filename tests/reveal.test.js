@@ -25,7 +25,7 @@ test('reveal.js reacts to keyboard focus, printing and runtime motion changes', 
 test('styles.css keeps hidden states behind html[data-motion] and covers focus and print', async () => {
   const css = await source('styles.css');
 
-  assert.match(css, /html\[data-motion\] \.reveal:focus-within \{[^}]*opacity: 1 !important/);
+  assert.match(css, /html\[data-motion\] \.reveal:has\(:focus-visible\) \{[^}]*opacity: 1 !important/);
   assert.match(css, /i\[data-v="923"\] \{ width: 92\.3%; \}/);
   assert.match(css, /i\[data-v="913"\] \{ width: 91\.3%; \}/);
   assert.match(css, /i\[data-v="770"\] \{ width: 77%; \}/);
