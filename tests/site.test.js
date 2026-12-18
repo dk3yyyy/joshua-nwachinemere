@@ -12,25 +12,27 @@ const wranglerConfig = await readFile(new URL('../wrangler.jsonc', import.meta.u
 const assistantDocs = await readFile(new URL('../docs/portfolio-assistant.md', import.meta.url), 'utf8');
 const pagesWorkerBuildScript = await readFile(new URL('../scripts/build-pages-worker.mjs', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const socialCard = await readFile(new URL('../public/og-card-v12.png', import.meta.url));
+const socialCard = await readFile(new URL('../public/og-card-v13.png', import.meta.url));
 const localReviewReport = await readFile(new URL('../public/evidence/local-review-intelligence-evaluation-report.json', import.meta.url));
 const localReviewReportJson = JSON.parse(localReviewReport);
+const localReviewHybridReport = await readFile(new URL('../public/evidence/local-review-intelligence-hybrid-evaluation-report.json', import.meta.url));
+const localReviewHybridReportJson = JSON.parse(localReviewHybridReport);
 
 const siteUrl = 'https://joshua-nwachinemere.pages.dev/';
-const socialCardUrl = `${siteUrl}og-card-v12.png`;
+const socialCardUrl = `${siteUrl}og-card-v13.png`;
 const projectNames = [
   'Volyx Lens',
   'Local Review Intelligence',
   'Football Forecasting Lab',
-  'Telegram Social Video Downloader',
   'Bug Hunter',
+  'Telegram Social Video Downloader',
 ];
 const projectIds = [
   'project-lens',
   'project-local-ai',
   'project-football',
-  'project-downloader',
   'project-bug-hunter',
+  'project-downloader',
 ];
 const maturityLabels = [
   'Active product build',
@@ -178,11 +180,11 @@ test('project maturity and evaluation evidence remain exact', () => {
     assert.ok(textOnly.includes(label), `Expected maturity label: ${label}`);
   }
   assert.equal((html.match(/class="project-card-link"/g) || []).length, 3);
-  assert.ok(textOnly.includes('Recall@5 on 30 labelled questions'));
+  assert.ok(textOnly.includes('Recall@5 on 25 answerable cases'));
   assert.ok(textOnly.includes('0.913'));
   assert.ok(textOnly.includes('0.770'));
   assert.ok(textOnly.includes('Nothing is captured until you switch it on.'));
-  assert.match(html, /href="%BASE_URL%evidence\/local-review-intelligence-evaluation-report\.json"[^>]*>View evaluation results \(JSON\)<\/a>/);
+  assert.match(html, /href="%BASE_URL%evidence\/local-review-intelligence-hybrid-evaluation-report\.json"[^>]*>View evaluation results \(JSON\)<\/a>/);
   assert.equal(createHash('sha256').update(localReviewReport).digest('hex'), '2e2f76e4d74b6ddedb1e37039fbd603d10116d14e01849f04b1df94530193341');
   assert.equal(localReviewReportJson.schema_version, 3);
   assert.equal(localReviewReportJson.provenance.git_commit, '25b65ff85f243f731fa6c376eaefb133c6f4e7e7');
@@ -199,6 +201,12 @@ test('project maturity and evaluation evidence remain exact', () => {
     reference_term_support_proxy: 0.86,
     retrieval_recall: 0.9133333333333333,
   });
+  assert.equal(createHash('sha256').update(localReviewHybridReport).digest('hex'), 'fd4595041ce9bab81175fc9f29983698c663402395e1af96fb300db543890f65');
+  assert.equal(localReviewHybridReportJson.schema_version, 4);
+  assert.equal(localReviewHybridReportJson.results.hybrid_retrieval.recall_at_k, 0.9233333333333333);
+  assert.equal(localReviewHybridReportJson.results.semantic_retrieval.recall_at_k, 0.9133333333333333);
+  assert.equal(localReviewHybridReportJson.results.bm25_baseline.recall_at_k, 0.77);
+  assert.equal(localReviewHybridReportJson.results.rag.answer_success_rate, 0.96);
 });
 
 test('adds honest, accessible visual product evidence without the rejected control token', async () => {
@@ -231,7 +239,7 @@ test('keeps the repository URLs and all thirteen contribution rows visible', () 
   for (const url of pullRequestUrls) assert.ok(html.includes(url), `Missing ${url}`);
   assert.equal((html.match(/class="contribution-row"/g) || []).length, 13);
   assert.equal(pullRequestUrls.filter((url) => html.includes(url)).length, 13);
-  assert.ok(textOnly.includes('Fixes accepted by other maintainers, including OpenAI and Microsoft. Every row opens the accepted pull request, not a screenshot of one.'));
+  assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft. Every row opens the accepted pull request, not a screenshot of one.'));
   const contributionSection = html.match(/<section[^>]+id="contributions"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(contributionSection, /<details|\shidden(?:=|\s)/i);
 });
@@ -370,10 +378,10 @@ test('publishes production-aligned social metadata and the approved landing-page
   assert.match(html, /<meta property="og:image:type" content="image\/png"/);
   assert.match(html, /<meta property="og:image:width" content="1200"/);
   assert.match(html, /<meta property="og:image:height" content="630"/);
-  assert.match(html, /<meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer building smart systems that show their work"/);
+  assert.match(html, /<meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer building intelligent AI systems"/);
   assert.ok(html.includes(`<meta name="twitter:image" content="${socialCardUrl}"`));
-  assert.match(html, /<meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer building smart systems that show their work"/);
-  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[01])\.png/);
+  assert.match(html, /<meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer building intelligent AI systems"/);
+  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[01]|12)\.png/);
 });
 
 test('all external new-tab links are protected and fragments resolve uniquely', () => {
@@ -520,13 +528,19 @@ test('the hero word rotates only through phrases the projects back, and only whi
 
 test('review pass: real evidence vignettes, current numbers and fair wording', () => {
   // the citation vignette shows a real Local Review answer, not a code example
-  assert.match(html, /Guests report a cold center \[1\], unmelted cheese \[2\] and a doughy crust \[3\]\./);
+  assert.match(html, /The grease problem in negative reviews is severe\. \[1\]\[2\]\[3\]/);
+  assert.doesNotMatch(html, /Guests report a cold center/);
+  assert.ok(html.includes('<span>[1] review_9671a6</span><span>[2] review_e58826</span><span>[3] review_182d10</span>'));
   assert.doesNotMatch(html, /The retry limit moved into config\.js/);
   assert.match(html, /data-count-to="0\.923"/);
   assert.match(html, /within three points of bookmaker closing odds \(56\.70%\)/);
+  assert.ok(html.includes('It did not beat the bookmaker in any of the three folds (0 of 3)'));
+  assert.ok(html.includes('held-out'));
   assert.doesNotMatch(html, /so it did not beat the market/);
   // open source leads with who merged the work, Microsoft second
   assert.match(html, /<p class="ledger-names">OpenAI<br>Microsoft<br>Pydantic<br>Apache Arrow<\/p>/);
+  assert.match(html, /<h3>merged my contributions<\/h3>/);
+  assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft. Every row opens the accepted pull request, not a screenshot of one.'));
   assert.doesNotMatch(html, /class="ledger-number"/);
   const order = [...html.matchAll(/class="contribution-row" href="([^"]+)"/g)].map((m) => m[1]);
   assert.match(order[0], /openai-agents-python\/pull\/3991$/);
@@ -537,6 +551,10 @@ test('review pass: real evidence vignettes, current numbers and fair wording', (
   assert.ok(bg.indexOf('MSc Artificial Intelligence') < bg.indexOf('Founder, VolyxAI'));
   assert.equal((html.match(/class="card-metric"/g) || []).length, 3);
   assert.doesNotMatch(html, /class="writing-arrow"/);
+});
+
+test('markup has no inline style attributes', () => {
+  assert.doesNotMatch(html, /\sstyle="/);
 });
 
 test('scroll animations play once and never hide content without motion', async () => {
@@ -551,5 +569,5 @@ test('scroll animations play once and never hide content without motion', async 
     assert.match(rule, /html\[data-motion\]/, rule);
   }
   assert.match(css, /\.p-typed span \{ white-space: normal; \}/);
-  assert.match(css, /\.pipe-caption \{ padding-right: 54px; \}/);
+  assert.match(css, /\.pipe-caption \{ margin-right: 54px; \}/);
 });

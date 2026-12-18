@@ -42,7 +42,9 @@ export function initHeroWords(slot, pipelineRoot) {
     const spacing = parseFloat(style.letterSpacing) || 0;
     return Math.ceil(context.measureText(word).width + spacing * word.length);
   };
-  const fit = () => { slot.style.width = `${widthOf(HERO_WORDS[index])}px`; };
+  // The slot is always as wide as the longest word, so an incoming longer word is
+  // never clipped mid-transition and the headline never re-wraps.
+  const fit = () => { slot.style.width = `${Math.max(...HERO_WORDS.map(widthOf))}px`; };
 
   function step() {
     index = (index + 1) % HERO_WORDS.length;

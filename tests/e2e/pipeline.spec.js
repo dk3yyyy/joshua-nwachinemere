@@ -86,11 +86,94 @@ test.describe('reduced motion hero word', () => {
 
 test('evidence cards play once on scroll and land on the real numbers', async ({ page }) => {
   await page.goto('./');
+
+  // Before scrolling, motion is on and the evidence card is still hidden by it.
+  const initial = await page.evaluate(() => {
+    const card = document.querySelector('.evidence-card.reveal');
+    return {
+      motion: document.documentElement.dataset.motion,
+      hasCard: Boolean(card),
+      opacity: card ? getComputedStyle(card).opacity : null,
+    };
+  });
+  expect(initial.motion).toBe('on');
+  expect(initial.hasCard).toBe(true);
+  expect(initial.opacity).toBe('0');
+
   await page.locator('#evidence').scrollIntoViewIfNeeded();
   await page.locator('#evidence .evidence-card').nth(2).scrollIntoViewIfNeeded();
+  const card = page.locator('#evidence .evidence-card').nth(2);
+  await expect(card).toHaveClass(/is-in/, { timeout: 5000 });
+
+  // The numbers count up: catch a mid-flight value (or a CSS animation still
+  // running in the card) instead of only checking the end state.
+  const midFlight = await page.waitForFunction(() => {
+    const counter = document.querySelector('[data-count-to="0.923"]');
+    const text = counter?.textContent?.trim();
+    if (text && text !== '0.000' && text !== '0.923') return true;
+    const card = counter?.closest('.evidence-card');
+    return Boolean(card?.getAnimations({ subtree: true }).some((animation) => animation.playState === 'running'));
+  }, null, { timeout: 3000, polling: 25 }).then(() => true).catch(() => false);
+  expect(midFlight).toBe(true);
+
+  await expect(card).toHaveCSS('opacity', '1', { timeout: 5000 });
   await expect(page.locator('[data-count-to="0.923"]')).toHaveText('0.923', { timeout: 5000 });
   await expect(page.locator('[data-count-time="6"]')).toHaveText('00:06', { timeout: 5000 });
   await expect(page.locator('.mini-verified')).toHaveCSS('opacity', '1', { timeout: 5000 });
+});
+
+test('print shows the final states without waiting for the entrance', async ({ page }) => {
+  await page.goto('./');
+  await page.emulateMedia({ media: 'print' });
+
+  await expect(page.locator('.mini-answer')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.mini-verified')).toHaveCSS('opacity', '1');
+  const barTransform = await page.locator('.metric-line .metric-bar i').first()
+    .evaluate((el) => getComputedStyle(el).transform);
+  expect(['none', 'matrix(1, 0, 0, 1, 0, 0)']).toContain(barTransform);
+  await expect(page.locator('.closing-inner mark')).toHaveCSS('background-size', '100% 100%');
+  const hidden = await page.evaluate(() => [...document.querySelectorAll('.reveal:not(.is-in)')]
+    .filter((el) => getComputedStyle(el).opacity === '0').length);
+  expect(hidden).toBe(0);
+});
+
+test('without JavaScript every card and number is already final', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto('./');
+  await expect(page.locator('.evidence-card').first()).toHaveCSS('opacity', '1');
+  await expect(page.locator('[data-count-to="0.923"]')).toHaveText('0.923');
+  await expect(page.locator('[data-count-time="6"]')).toHaveText('00:06');
+  await expect(page.locator('html[data-motion]')).toHaveCount(0);
+  await context.close();
+});
+
+test('keyboard focus reveals its card at once', async ({ page }) => {
+  await page.goto('./');
+  const link = page.locator('.project-card-link').first();
+  await link.focus();
+  const revealed = await page.waitForFunction(() => {
+    const card = document.querySelector('.project-card-link')?.closest('.project-card');
+    return Boolean(card) && parseFloat(getComputedStyle(card).opacity) >= 0.9;
+  }, null, { timeout: 250, polling: 20 }).then(() => true).catch(() => false);
+  expect(revealed).toBe(true);
+});
+
+test('turning reduced motion on mid-visit settles everything at once', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('#evidence .evidence-card').nth(2).scrollIntoViewIfNeeded();
+  // Let the counter get underway so there is an animation to cancel.
+  await page.waitForFunction(() => {
+    const text = document.querySelector('[data-count-to="0.923"]')?.textContent?.trim();
+    return Boolean(text) && text !== '0.923';
+  }, null, { timeout: 3000, polling: 25 }).catch(() => {});
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+
+  await page.waitForFunction(() => !document.documentElement.dataset.motion, null, { timeout: 2000 });
+  expect(await page.evaluate(() => document.querySelectorAll('.reveal:not(.is-in)').length)).toBe(0);
+  await expect(page.locator('[data-count-to="0.923"]')).toHaveText('0.923');
+  await expect(page.locator('[data-count-time="6"]')).toHaveText('00:06');
 });
 
 test.describe('reduced motion page', () => {
