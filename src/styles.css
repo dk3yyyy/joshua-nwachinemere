@@ -149,6 +149,17 @@ h1 {
   font-weight: 400; line-height: 1.12; letter-spacing: -.022em; text-wrap: balance;
 }
 .section-heading p { max-width: 610px; margin: 17px auto 0; color: var(--muted); font-size: 15px; line-height: 1.55; }
+/* "I build" sits small above the headline; the rotating word has its own line so a
+   longer or shorter word never re-wraps the headline or moves the content below. */
+.hero-kicker { display: block; margin-bottom: .32em; color: var(--muted); font-family: var(--sans); font-size: max(17px, .34em); font-weight: 500; letter-spacing: -.005em; line-height: 1.2; }
+.hero-word-line { display: block; }
+.hero-word { display: inline-block; white-space: nowrap; }
+.hero-word.is-enhanced { position: relative; height: 1.25em; overflow: hidden; vertical-align: bottom; transition: width .5s cubic-bezier(.16, 1, .3, 1); }
+.hero-word-layer { position: absolute; top: 0; left: 0; white-space: nowrap; line-height: 1.25em; transition: transform .5s cubic-bezier(.16, 1, .3, 1), opacity .35s ease; }
+.hero-word-layer.is-current { transform: translateY(0); opacity: 1; }
+.hero-word-layer.is-below { transform: translateY(105%); opacity: 0; transition: none; }
+.hero-word-layer.is-above { transform: translateY(-105%); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hero-word.is-enhanced, .hero-word-layer { transition: none; } }
 .hero h1 mark { padding: .02em .13em .04em; color: #141414; background: var(--accent); border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .section-heading mark, .closing mark {
   padding: .02em .13em .05em; color: #141414; background: var(--accent);

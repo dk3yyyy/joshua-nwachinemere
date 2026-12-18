@@ -46,7 +46,7 @@ test('portfolio content, links, accessibility and runtime are clean', async ({ p
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
 
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Smart systems that show their work.');
+  await expect(page.getByRole('heading', { level: 1, name: 'I build intelligent AI systems.' })).toBeVisible();
   await expect(page.locator('.hero-project')).toHaveCount(3);
   await expect(page.locator('.project-card--primary')).toHaveCount(3);
   await expect(page.locator('.more-work-item')).toHaveCount(2);
@@ -160,7 +160,7 @@ test('all content remains available without JavaScript', async ({ browser }) => 
   const page = await context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Smart systems that show their work.');
+  await expect(page.getByRole('heading', { level: 1, name: 'I build intelligent AI systems.' })).toBeVisible();
   for (const project of projects) {
     // Phones hide the hero's project shortcuts; the projects themselves must still show.
     await expect(page.getByText(project, { exact: true }).filter({ visible: true }).first()).toBeVisible();
