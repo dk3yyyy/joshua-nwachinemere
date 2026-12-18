@@ -138,15 +138,15 @@ section { padding: 40px 0; }
 .pill--missed, .pill--wrong { color: var(--muted-strong); box-shadow: inset 0 0 0 1.5px var(--muted); }
 .pill--blocked { color: var(--bg); background: var(--ink); }
 .case details { padding: 0 18px 12px 64px; }
-.case summary { display: inline-flex; align-items: center; gap: 9px; width: fit-content; padding: 5px 12px 5px 6px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-strong); font-size: 12.5px; font-weight: 550; list-style: none; cursor: pointer; transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
-.case summary::-webkit-details-marker { display: none; }
-.case summary::marker { content: ""; }
-.case summary:hover { border-color: var(--border-strong); color: var(--ink); }
-.case summary .chev { display: grid; place-items: center; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--field); box-shadow: inset 0 0 0 1px var(--border-strong); transition: background-color .2s ease, box-shadow .2s ease, color .2s ease; }
-.case summary .chev::before { content: ""; width: 6px; height: 6px; margin-top: -2px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .25s var(--ease), margin .25s var(--ease); }
-.case details[open] summary { margin-bottom: 6px; color: var(--ink); }
-.case details[open] summary .chev { color: var(--accent-ink); background: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-deep); }
-.case details[open] summary .chev::before { margin-top: 3px; transform: rotate(225deg); }
+.case summary, .inspector summary { display: inline-flex; align-items: center; gap: 9px; width: fit-content; padding: 5px 12px 5px 6px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted-strong); font-size: 12.5px; font-weight: 550; list-style: none; cursor: pointer; transition: border-color .2s ease, color .2s ease, background-color .2s ease; }
+.case summary::-webkit-details-marker, .inspector summary::-webkit-details-marker { display: none; }
+.case summary::marker, .inspector summary::marker { content: ""; }
+.case summary:hover, .inspector summary:hover { border-color: var(--border-strong); color: var(--ink); }
+.case summary .chev, .inspector summary .chev { display: grid; place-items: center; flex: 0 0 auto; width: 20px; height: 20px; border-radius: 50%; background: var(--field); box-shadow: inset 0 0 0 1px var(--border-strong); transition: background-color .2s ease, box-shadow .2s ease, color .2s ease; }
+.case summary .chev::before, .inspector summary .chev::before { content: ""; width: 6px; height: 6px; margin-top: -2px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(45deg); transition: transform .25s var(--ease), margin .25s var(--ease); }
+.case details[open] summary, .inspector details[open] summary { margin-bottom: 6px; color: var(--ink); }
+.case details[open] summary .chev, .inspector details[open] summary .chev { color: var(--accent-ink); background: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-deep); }
+.case details[open] summary .chev::before, .inspector details[open] summary .chev::before { margin-top: 3px; transform: rotate(225deg); }
 .answer { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--field); font-size: 14px; }
 .answer p { margin: 0; }
 .label { margin-bottom: 6px !important; color: var(--muted); font: 600 10px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
