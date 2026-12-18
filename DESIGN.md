@@ -53,20 +53,48 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   proof line. Right: a small "A real evaluation run, step by step" label, then
   the pipeline drawn straight onto the page over the same dotted field as the
   project previews, with a thin eight-part progress line, a one-line caption, a
-  small play/pause button, the case name and a link to the evaluation report.
+  small play/pause button, the case name and a link to the evaluation report,
+  with a hand-drawn arrow rising from the space below to point at that link
+  (drawn once when motion is allowed, otherwise already drawn).
   Whenever the hero stacks (below 1024px) the pipeline sits right after the
   headline so both are on the first screen; phones drop the label and the
   project links.
 - **Project cards**: dotted preview field, moss category tag, numbered title,
-  short description, footer with stack and plain-text links.
-- **Additional work**: two ruled rows under the three featured cards.
-- **Evidence**: three cards with small, inspectable mock panels and a results
-  link for the evaluation.
-- **Open-source ledger**: two-pane sheet with a large `13`, a two-column list
-  and a profile link.
-- **Writing and background**: essay list on the left, compact background card on
-  the right.
+  short description, one key-number pill (mono, moss dot: `v0.9.0 · checksums
+  and SBOMs`, `Recall@5 0.923 vs 0.770 for BM25`, `53.77% on 1,140 held-out
+  matches`), footer with stack and plain-text links. On hover (fine pointers)
+  the card lifts and its screenshot zooms to 1.035.
+- **Additional work**: two ruled rows under the three featured cards, AI work
+  first: 04 Bug Hunter, 05 Telegram Social Video Downloader.
+- **Evidence**: three cards whose mock panels show real, checkable content:
+  Explicit context (toggle switches: Screen on, Microphone on with a timer,
+  Meeting audio off), Citations you can check (a verbatim Local Review answer,
+  "The grease problem in negative reviews is severe. [1][2][3]", its three
+  source IDs and "3 of 3 citations verified"), Evaluation with a baseline
+  (three Recall@5 bars: hybrid 0.923, semantic 0.913, BM25 0.770; answer
+  success 0.84 to 0.96; the forecasting result with the 0-of-3 folds caveat;
+  links to every run and to the evaluation report).
+- **Open-source ledger**: two-pane sheet led by who merged the work (OpenAI,
+  Microsoft, Pydantic, Apache Arrow in the display face, then "merged my
+  contributions"), never by a large count; a two-column list ordered OpenAI
+  first and Microsoft second, each row ending in a moss merged tick; a profile
+  link.
+- **Writing and background**: essay list on the left, compact background card
+  on the right, current study (MSc) first, then work newest first, then the
+  BTech.
 - **Closing**: centred invitation to email, CV, LinkedIn and GitHub.
+- **Evaluation report page** (`/evaluation/`): a standalone page, linked from the
+  hero ("Open the evaluation report") and the evidence section ("Read the
+  evaluation report"), that turns the published run into something readable:
+  hero ("30 questions. Every answer checked." with run facts as pills and a
+  raw-JSON download), four headline cards (Recall@5 with its BM25 bar, valid
+  answers, declined unanswerables, right action), a 30-tile grid coloured by
+  outcome with a filterable legend and an inspector for each tile, the two
+  homepage cases in full, retrieval-vs-baseline bars, every case with its
+  retrieved reviews and answer, later runs with their provenance, and a
+  reproduce block. It is generated from the report JSON and its companion
+  case data by `scripts/build-evaluation-page.mjs` (run before every build);
+  nothing on it is typed by hand, and a test fails if it drifts from the data.
 - **Assistant**: white popup with moss seal tile, restrained message bubbles
   and an explicit busy state.
 
@@ -99,6 +127,14 @@ without JavaScript, the finished citation check shows as a still frame and
 plays only if the visitor presses play. Otherwise the only transitions are
 short hover lifts on cards and links, and the assistant's open/close state.
 
+Below the hero, motion is one-shot: sections, cards and rows rise in the first
+time they scroll into view, and the three evidence cards act out their point
+(switches turn on and the microphone timer runs; sources light up and the check
+is drawn; benchmark bars grow while their numbers count up). Open-source rows
+land with a merged tick and the contact highlight sweeps across "checked.".
+Nothing loops, content already on screen at load never hides, and with reduced
+motion or without JavaScript every element is simply in its final state.
+
 ## States
 
 Hover: 1–3px lift, border darkens, link underlines. Focus: 2px ink ring with 3px
@@ -108,6 +144,14 @@ lazily with intrinsic dimensions reserved.
 
 ## Truth constraints
 
-All figures are the existing verified claims: five projects, thirteen merged
-upstream PRs, five essays, the 30-case retrieval evaluation and the 1,140-match
-forecasting evaluation. No invented metrics, customers or outcomes.
+All figures are verified claims, and each links to where it came from: five
+projects, thirteen merged upstream PRs (shown by name, not led by the count),
+five essays, the 30-case Local Review evaluation (Recall@5 hybrid 0.923,
+semantic 0.913, BM25 0.770; structured answers raised answer success from 0.84
+to 0.96, all in the repository's evaluation runs; the hero animates the
+published 25b65ff run) and the 1,140-match forecasting evaluation (53.77%,
+against a 45.09% baseline and 56.70% bookmaker closing odds, with 0 of 3 folds
+beating the bookmaker). A number only appears next to a link that shows it. The
+evaluation page discloses provenance as recorded: later runs made with
+uncommitted changes are labelled so, and timings from different machines are not
+compared. No invented metrics, customers or outcomes.

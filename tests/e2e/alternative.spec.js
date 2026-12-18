@@ -89,7 +89,7 @@ test('assistant opens, answers from local evidence, and closes accessibly', asyn
   await expect(assistant.getByRole('heading', { name: 'Ask Joshua' })).toBeVisible();
 
   await assistant.getByRole('button', { name: 'RAG and evaluation' }).click();
-  await expect(assistant.getByText(/Semantic Recall@5 of 0\.913/)).toBeVisible();
+  await expect(assistant.getByText(/Hybrid Recall@5 of 0\.923/)).toBeVisible();
   await expect(assistant.getByRole('link', { name: /Local Review Intelligence/ })).toHaveAttribute('href', '#project-local-ai');
 
   const input = assistant.getByLabel('Ask a question about Joshua');
