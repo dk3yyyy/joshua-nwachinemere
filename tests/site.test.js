@@ -104,7 +104,7 @@ test('follows the system light and dark themes without a manual control', () => 
 
 test('hero and availability copy are exact and direct', () => {
   assert.ok(html.includes('<p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>'));
-  assert.match(html, /<h1 id="hero-title"><span class="hero-kicker">I build<\/span> <span class="sr-only">intelligent AI systems\.<\/span><span class="hero-word-line" aria-hidden="true"><span class="hero-word" data-hero-word>Intelligent<\/span><\/span> <mark aria-hidden="true">AI systems\.<\/mark><\/h1>/);
+  assert.match(html, /<h1 id="hero-title"><span class="sr-only">I build intelligent AI systems\.<\/span><span class="hero-word-line" aria-hidden="true"><span class="hero-word" data-hero-word><span class="hero-kicker">I build<\/span>Intelligent<\/span><\/span> <mark aria-hidden="true">AI systems\.<\/mark><\/h1>/);
   assert.ok(textOnly.includes('Retrieval, context and evaluation, with answers you can inspect and the checks that prove them.'));
   assert.match(html, /<div class="hero-projects" role="group" aria-label="Selected projects">/);
   assert.equal((html.match(/class="hero-project"/g) || []).length, 3);

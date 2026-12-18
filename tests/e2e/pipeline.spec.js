@@ -60,12 +60,12 @@ test.describe('reduced motion', () => {
   });
 });
 
-const heroWord = (page) => page.locator('[data-hero-word] .hero-word-layer.is-current').textContent();
+const heroWord = (page) => page.locator('[data-hero-word] .hero-word-layer.is-current .hero-word-text').textContent();
 
 test('the hero word changes while the hero plays and stops when it is paused', async ({ page }) => {
   await page.goto('./');
-  await expect(page.locator('[data-hero-word] .hero-word-layer.is-current')).toHaveText('Intelligent');
-  await expect(page.locator('[data-hero-word] .hero-word-layer.is-current')).not.toHaveText('Intelligent', { timeout: 4000 });
+  await expect(page.locator('[data-hero-word] .hero-word-layer.is-current .hero-word-text')).toHaveText('Intelligent');
+  await expect(page.locator('[data-hero-word] .hero-word-layer.is-current .hero-word-text')).not.toHaveText('Intelligent', { timeout: 4000 });
 
   await page.locator('[data-pipe-toggle]').click();
   await page.waitForTimeout(600);
@@ -79,7 +79,7 @@ test.describe('reduced motion hero word', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('./');
     await page.waitForTimeout(3500);
-    await expect(page.locator('[data-hero-word] .hero-word-layer.is-current')).toHaveText('Intelligent');
+    await expect(page.locator('[data-hero-word] .hero-word-layer.is-current .hero-word-text')).toHaveText('Intelligent');
     await expect(page.getByRole('heading', { level: 1, name: 'I build intelligent AI systems.' })).toBeVisible();
   });
 });
