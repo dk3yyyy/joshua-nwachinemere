@@ -94,7 +94,7 @@ export async function buildEvaluationPage() {
     const verdict = row.kind === 'declined'
       ? 'Declined: none of the five reviews mention it, so nothing was invented.'
       : `${o.cited_source_ids.length} of ${o.cited_source_ids.length} citations verified against the retrieved reviews.`;
-    const answer = o.abstained ? '<p class="story-answer story-answer--declined">“The supplied reviews don’t answer this.”</p>' : `<p class="story-answer">${esc(o.answer.split('\n').filter((line) => line.trim().startsWith('-')).map((line) => line.replace(/^-\s*/, '')).join(' · '))}</p>`;
+    const answer = o.abstained ? `<p class="story-answer story-answer--declined">“${esc(o.answer)}”</p>` : `<p class="story-answer">${esc(o.answer.split('\n').filter((line) => line.trim().startsWith('-')).map((line) => line.replace(/^-\s*/, '')).join(' · '))}</p>`;
     return `<article class="story story--${row.kind}">
           <p class="kicker">${esc(heading)}</p>
           <h3>“${esc(row.meta.question)}”</h3>

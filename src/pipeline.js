@@ -7,15 +7,16 @@ import { PIPELINE } from './pipeline-data.js';
 const STEPS = {
   1: { title: 'The question', text: 'A real question, typed into the app as one command.' },
   2: { title: 'Press Enter', text: 'Enter sends it. The island lights up while the pipeline runs.' },
-  3: { title: 'Tokenisation', text: ['WordPiece cuts the text into 13 tokens. “Undercooked” is not in the 30,522-token vocabulary, so it becomes three pieces.', 'Same tokenizer, 10 tokens: is, customer, parking, available, at, the, restaurant, ?. No pieces this time.'] },
+  3: { title: 'Tokenisation', text: ['WordPiece cuts the text into 13 tokens. “Undercooked” is not in the 30,522-token vocabulary, so it becomes three pieces.', 'Same tokenizer, 10 tokens: [CLS], is, customer, parking, available, at, the, restaurant, ?, [SEP]. No pieces this time.'] },
   4: { title: 'Embedding', text: ['mxbai-embed-large runs the token IDs through 24 layers and returns one vector of 1,024 numbers.', 'mxbai-embed-large turns the new question into one vector of 1,024 numbers.'] },
-  5: { title: 'Retrieval', text: ['123 reviews sit in ChromaDB, stored whole, one vector each. Cosine distance ranks them, and the nearest 5 come back.', 'The 5 closest reviews come back. None of them mentions parking.'] },
-  6: { title: 'Prompt', text: ['Instructions, the question and those 5 reviews become one prompt, tokenised again for Llama 3.2 and its 128,256-token vocabulary.', 'Instructions, the question and those 5 reviews become one prompt, tokenised again by Llama 3.2: 8 tokens.'] },
-  7: { title: 'Language model', text: ['Llama 3.2 reads the prompt through 28 layers and writes 49 tokens, one at a time.', 'No review supports an answer, so Llama 3.2 declines: reply 1 finds no supporting review.'] },
+  5: { title: 'Retrieval', text: ['123 reviews sit in ChromaDB, stored whole, one vector each. Vector distance ranks them, and the nearest 5 come back.', 'The 5 closest reviews come back. None of them mentions parking.'] },
+  6: { title: 'Prompt', text: ['Instructions, the question and those 5 reviews become one prompt, tokenised again for Llama 3.2 and its 128,256-token vocabulary.', 'Instructions, the question and those 5 reviews become one prompt, tokenised again by Llama 3.2. The question alone is 8 tokens.'] },
+  7: { title: 'Language model', text: ['Llama 3.2 reads the prompt through 28 layers and writes 72 tokens, one at a time.', 'No review supports an answer, so Llama 3.2 declines: reply 1 finds no supporting review.'] },
   8: { title: ['Citation check', 'Abstention check'], text: ['Every [n] in the answer must match a supplied review. All 4 do; review 5 was not cited.', 'An early “no answer” is treated as suspect, so the app asks once more. Reply 2 is still nothing; the abstention is accepted.'] },
 };
 
-// The three instructions that travel with every prompt, verbatim from the app.
+// The three instructions that travel with every prompt, shortened to one line each
+// from the app's ANSWER_PROMPT (local_AI_agent/agent.py).
 const RULES = [
   'Answer only from the supplied reviews.',
   'Every factual claim cites a review number, like [1].',
@@ -32,32 +33,43 @@ const SEQUENCE = [
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pick = (value, caseIndex) => (Array.isArray(value) ? value[caseIndex] : value);
 
-// Room a one-digit hit label takes in the 360-unit cloud, measured from the rendered
-// 8.5px text: labels of hits lying close together would otherwise print over each other.
-const HIT_LABEL = { width: 5.6, height: 10.4 };
+// Room a one-digit hit label takes in the 360-unit cloud at 13px: labels of hits lying
+// close together would otherwise print over each other.
+const HIT_LABEL = { width: 8.4, height: 14 };
 
-function labelBox(x, y, side, dy) {
-  const anchor = x + (side === 'right' ? 7 : -7);
-  const left = side === 'right' ? anchor : anchor - HIT_LABEL.width;
-  const top = y + dy - 7.6;
+function labelBox(ax, ay, side) {
+  const left = side === 'right' ? ax : ax - HIT_LABEL.width;
+  const top = ay - 10;
   return { left, right: left + HIT_LABEL.width, top, bottom: top + HIT_LABEL.height };
 }
 
-// First free spot for a hit number: the side away from the query, then the other side,
-// each tried level with the dot, above it, and below it, kept inside the cloud.
-function labelSpot(x, y, qx, placed) {
-  const sides = x >= qx ? ['right', 'left'] : ['left', 'right'];
-  for (const dy of [3.5, -5, 11]) {
-    for (const side of sides) {
-      const box = labelBox(x, y, side, dy);
-      if (box.left < 2 || box.right > 358 || box.top < 1 || box.bottom > 148) continue;
-      const clash = placed.some((other) => Math.min(box.right, other.right) > Math.max(box.left, other.left)
-        && Math.min(box.bottom, other.bottom) > Math.max(box.top, other.top));
-      if (!clash) return { side, dy, box };
-    }
+// The five hits sit in a tight cluster around the query, so a label goes on the ray
+// out from the query first (clear of the cluster), then beside the dot, then across it,
+// kept inside the cloud and clear of labels already placed.
+function labelSpot(x, y, qx, qy, placed) {
+  const dx = x - qx;
+  const dy = y - qy;
+  const len = Math.hypot(dx, dy) || 1;
+  const side = dx >= 0 ? 'right' : 'left';
+  const flip = side === 'right' ? 'left' : 'right';
+  const radial = (distance, anchorSide) => ({ ax: x + (dx / len) * distance, ay: y + (dy / len) * distance, side: anchorSide });
+  const beside = (anchorSide, offset) => ({ ax: x + (anchorSide === 'right' ? 7 : -7), ay: y + offset, side: anchorSide });
+  const candidates = [
+    radial(13, side), radial(13, flip),
+    beside(side, 3.5), beside(flip, 3.5),
+    beside(side, -5), beside(flip, -5),
+    beside(side, 11), beside(flip, 11),
+    radial(21, side), radial(21, flip),
+  ];
+  for (const candidate of candidates) {
+    const box = labelBox(candidate.ax, candidate.ay, candidate.side);
+    if (box.left < 2 || box.right > 358 || box.top < 1 || box.bottom > 148) continue;
+    const clash = placed.some((other) => Math.min(box.right, other.right) > Math.max(box.left, other.left)
+      && Math.min(box.bottom, other.bottom) > Math.max(box.top, other.top));
+    if (!clash) return { ...candidate, box };
   }
-  const side = sides[0];
-  return { side, dy: 3.5, box: labelBox(x, y, side, 3.5) };
+  const fallback = { ax: x + (side === 'right' ? 7 : -7), ay: y + 3.5, side };
+  return { ...fallback, box: labelBox(fallback.ax, fallback.ay, fallback.side) };
 }
 
 export function cloud(c) {
@@ -69,56 +81,46 @@ export function cloud(c) {
   const links = hits.map(([x, y]) => `<line class="p-link" x1="${qx}" y1="${qy}" x2="${x}" y2="${y}" pathLength="1"/>`).join('');
   const placed = [];
   const marks = hits.map(([x, y], rank) => {
-    const spot = labelSpot(x, y, qx, placed);
+    const spot = labelSpot(x, y, qx, qy, placed);
     placed.push(spot.box);
-    const anchor = spot.side === 'right' ? x + 7 : x - 7;
-    return `<g class="p-hit"><circle cx="${x}" cy="${y}" r="4.2"/><text x="${+anchor.toFixed(1)}" y="${+(y + spot.dy).toFixed(1)}" text-anchor="${spot.side === 'right' ? 'start' : 'end'}">${rank + 1}</text></g>`;
+    return `<g class="p-hit"><circle cx="${x}" cy="${y}" r="3.6"/><text x="${+spot.ax.toFixed(1)}" y="${+(spot.ay + 3.2).toFixed(1)}" text-anchor="${spot.side === 'right' ? 'start' : 'end'}">${rank + 1}</text></g>`;
   }).join('');
   const ping = `<circle class="p-ping" cx="${qx}" cy="${qy}" r="8"/>`;
   return `<svg class="p-cloud" viewBox="0 0 360 150" aria-hidden="true">${dots}${ping}${links}${marks}<g class="p-query"><circle cx="${qx}" cy="${qy}" r="8"/><circle cx="${qx}" cy="${qy}" r="3"/></g></svg>`;
 }
 
-function attention(tokens) {
-  // Token boxes sized to their text; as many as fit across 360 units, then an ellipsis.
+function attention(tokens, focus = []) {
+  // Every token of the question in one row, sized to its text, in the film's 500-unit space.
   const words = tokens.map(([t]) => t.trim());
-  const widthOf = (t) => Math.max(26, t.length * 6.1 + 12);
-  const gap = 6;
-  const shown = [];
-  let used = 0;
-  for (const word of words) {
-    const w = widthOf(word);
-    if (used + w + gap + widthOf('…') > 360) break;
-    shown.push(word);
-    used += w + gap;
-  }
-  shown.push('…');
-  const widths = shown.map(widthOf);
-  const total = widths.reduce((a, b) => a + b, 0) + gap * (shown.length - 1);
-  let x = (360 - total) / 2;
+  const widthOf = (t) => Math.max(28, t.length * 6.4 + 14);
+  const gap = 8;
+  const widths = words.map(widthOf);
+  const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
+  let x = Math.max(0, (500 - total) / 2);
   const xs = widths.map((w) => { const centre = x + w / 2; x += w + gap; return centre; });
-  const last = shown.length - 2;
+  const last = words.length - 2;
   const pairs = [[1, 0], [2, 1], [3, 1], [last, last - 1], [last, 1], [last - 1, 2], [last, 0], [2, 0]]
     .filter(([a, b]) => a !== b && a >= 0 && b >= 0 && a <= last && b <= last);
   const arcs = pairs.map(([a, b]) => {
     const h = 12 + Math.abs(a - b) * 7;
     return `<path class="p-arc" d="M${xs[a].toFixed(1)} 50 Q${((xs[a] + xs[b]) / 2).toFixed(1)} ${50 - h} ${xs[b].toFixed(1)} 50"/>`;
   }).join('');
-  const boxes = shown.map((t, i) => `<g class="p-tok"><rect x="${(xs[i] - widths[i] / 2).toFixed(1)}" y="52" width="${widths[i].toFixed(1)}" height="22" rx="5"/><text x="${xs[i].toFixed(1)}" y="67" text-anchor="middle">${esc(t)}</text></g>`).join('');
-  return `<svg class="p-attn" viewBox="0 0 360 76" aria-hidden="true">${arcs}${boxes}</svg>`;
+  const boxes = words.map((t, i) => `<g class="p-tok${focus.includes(t) ? ' is-piece' : ''}"><rect x="${(xs[i] - widths[i] / 2).toFixed(1)}" y="54" width="${widths[i].toFixed(1)}" height="22" rx="5"/><text x="${xs[i].toFixed(1)}" y="69" text-anchor="middle">${esc(t)}</text></g>`).join('');
+  return `<svg class="p-attn" viewBox="0 0 500 80" aria-hidden="true">${arcs}${boxes}</svg>`;
 }
 
 function renderCase(c, caseIndex) {
   const command = `local-ai-agent ask "${c.question}"`;
   const typed = [...command].map((ch) => `<span>${esc(ch)}</span>`).join('');
-  const focusBert = c.focus ? c.focus.bert : [];
-  const focusLlama = (c.focus ? c.focus.llama : []).map((t) => t.trim());
+  const focusBert = Array.isArray(c.focus && c.focus.bert) ? c.focus.bert : [];
+  const focusLlama = (Array.isArray(c.focus && c.focus.llama) ? c.focus.llama : []).map((t) => t.trim());
   const chips = c.bert.map(([t, id]) => {
     const kind = t.startsWith('[') ? ' is-special' : (focusBert.includes(t) ? ' is-piece' : '');
     return `<li class="p-chip${kind}"><span>${esc(t)}</span><b>${id}</b></li>`;
   }).join('');
-  const pieces = c.bert.filter(([t]) => t.startsWith('##'));
+  const pieces = (focusBert.length ? focusBert : c.bert.map(([t]) => t)).filter((t) => t.startsWith('##'));
   const splitWord = focusBert.join('').replace(/##/g, '');
-  const pieceLine = pieces.length
+  const pieceLine = pieces.length && splitWord
     ? `<p class="p-piece"><b>WordPiece</b> splits “${esc(splitWord)}” into ${focusBert.map((t) => esc(t)).join(' + ')}. The “##” marks a piece that continues the previous word.</p>`
     : '';
   const tokenNote = pieces.length
@@ -129,8 +131,9 @@ function renderCase(c, caseIndex) {
   const context = c.retrieved.map((r, i) => `<li><b>[${i + 1}]</b>${esc(r.title)}</li>`).join('');
   const rules = RULES.map((r) => `<p class="p-rule">${esc(r)}</p>`).join('');
   const llama = c.llama.map(([t, id]) => `<li class="p-chip${focusLlama.includes(t.trim()) ? ' is-piece' : ''}"><span>${esc(t.trim())}</span><b>${id}</b></li>`).join('');
+  const llamaFocusTokens = c.llama.map(([t]) => t).filter((t) => focusLlama.includes(t.trim()));
   const llamaNote = focusLlama.length > 1
-    ? `Tokenised again by Llama 3.2, which has its own 128,256-token vocabulary: <b>“${esc(splitWord)}” becomes ${focusLlama.length} pieces</b> here, ${focusLlama.map((t) => `‘ ${esc(t)}’`).join(' + ')}.`
+    ? `Tokenised again by Llama 3.2, which has its own 128,256-token vocabulary: <b>“${esc(splitWord)}” becomes ${focusLlama.length} pieces</b> here, ${llamaFocusTokens.map((t) => `‘${esc(t)}’`).join(' + ')}.`
     : `Tokenised again by Llama 3.2, which has its own 128,256-token vocabulary: <b>${c.llama.length} tokens</b> for this question.`;
   const modelBars = '<i></i>'.repeat(24);
   const layers = '<i></i>'.repeat(28);
@@ -138,9 +141,11 @@ function renderCase(c, caseIndex) {
   let stream;
   let check;
   if (c.abstain) {
-    stream = '<p class="p-stream-head"><b>Llama 3.2, reply 1</b><span>no supporting review</span></p><p class="p-declines"><span class="p-x" aria-hidden="true">–</span>Declines to answer: none of the 5 reviews mention parking.</p>';
+    const hitCount = c.retrieved.length;
+    const subject = c.check && c.check.term ? c.check.term : 'the question';
+    stream = `<p class="p-stream-head"><b>Llama 3.2, reply 1</b><span>no supporting review</span></p><p class="p-declines"><span class="p-x" aria-hidden="true">–</span>Declines to answer: none of the ${hitCount} reviews mention ${esc(subject)}.</p>`;
     check = `<ol class="p-flow">
-        <li><b>Reply 1</b><span>No answer found in the 5 retrieved reviews.</span></li>
+        <li><b>Reply 1</b><span>No answer found in the ${hitCount} retrieved reviews.</span></li>
         <li><b>Repair</b><span>An early “no answer” is treated as suspect, so the app asks once more.</span></li>
         <li><b>Reply 2</b><span>Still no answer. Abstention confirmed.</span></li>
       </ol>
@@ -193,13 +198,14 @@ function renderCase(c, caseIndex) {
         ${cloud(c)}
         <div class="p-retrieve-side">
           <ol class="p-rows">${hits}</ol>
-          <p class="p-note"><b>123 reviews</b>, stored whole, one vector each, no chunking. ChromaDB ranks them by cosine distance. Positions are illustrative.</p>
+          <p class="p-note"><b>123 reviews</b>, stored whole, one vector each, no chunking. ChromaDB ranks them by vector distance. Positions are illustrative.</p>
           ${c.check ? `<p class="p-pcheck"><span>“${esc(c.check.term)}”</span><b>${esc(c.check.text)}</b></p>` : ''}
         </div>
       </div>
     </div>
     <div class="p-scene p-scene--prompt" data-steps="6">
       <div class="p-card">
+        <p class="p-label">Prompt</p>
         <div class="p-block"><span>Instructions</span>${rules}</div>
         <div class="p-block"><span>Question</span><p>${esc(c.question)}</p></div>
         <div class="p-block"><span>Retrieved reviews</span><ol class="p-context">${context}</ol></div>
@@ -210,7 +216,7 @@ function renderCase(c, caseIndex) {
     <div class="p-scene p-scene--model" data-steps="7">
       <div class="p-lm">
         <div class="p-layers"><strong>Llama 3.2</strong><small>28 layers</small><div class="p-lbars">${layers}</div></div>
-        <div class="p-lm-main">${attention(c.llama)}<div class="p-stream">${stream}</div></div>
+        <div class="p-lm-main">${attention(c.llama, focusLlama)}<div class="p-stream">${stream}</div></div>
       </div>
     </div>
     <div class="p-scene p-scene--check" data-steps="8">${check}</div>`;
@@ -336,7 +342,7 @@ export function initPipeline(root) {
     }
     if (step === 1) reveal(typedSpans, Math.floor((into - 100) / 24) + 1);
     if (step === 7) {
-      const shown = (into - 500) / 55;
+      const shown = (into - 500) / 46;
       reveal(streamSpans, Math.floor(shown) + 1, { newest: true });
       breaks.forEach((br) => br.classList.toggle('is-on', shown >= Number(br.dataset.at)));
     }
@@ -361,6 +367,7 @@ export function initPipeline(root) {
     root.classList.remove('is-live', 'is-paused');
     stage.innerHTML = staticFrame;
     stage.dataset.step = '';
+    delete stage.dataset.case;
     renderedCase = -1;
     current = -1;
     elapsed = 0;
