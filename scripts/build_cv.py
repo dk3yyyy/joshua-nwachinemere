@@ -44,7 +44,7 @@ WORK_RIGHT = "Right to work in the UK: Student visa"
 
 GITHUB_URL = "https://github.com/dk3yyyy"
 LINKEDIN_URL = "https://www.linkedin.com/in/joshua-nwachinemere"
-PORTFOLIO_URL = os.environ.get("SITE_ORIGIN", "https://joshua-nwachinemere.pages.dev").rstrip("/")
+PORTFOLIO_URL = os.environ.get("SITE_ORIGIN", "https://joshuanwachinemere.dev").rstrip("/")
 PORTFOLIO_LABEL = re.sub(r"^https?://", "", PORTFOLIO_URL)
 URL_PATTERN = re.compile(r"https://[^\s|]+")
 

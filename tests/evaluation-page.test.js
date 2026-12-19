@@ -43,6 +43,18 @@ test('headline numbers on the page come from the report', () => {
   assert.match(page, /Commit <code>25b65ff<\/code> · clean tree/);
 });
 
+test('headline counts are labelled as final, with the first-attempt figures beside them', () => {
+  const o = report.observations.rag;
+  const expected = new Map(data.cases.map((c) => [c.id, c.expected_action]));
+  const firstAnswered = o.filter((x) => expected.get(x.case_id) !== 'abstain' && x.outcome === 'answered').length;
+  const firstDeclined = o.filter((x) => expected.get(x.case_id) === 'abstain' && x.outcome.startsWith('model_abstention') && x.initial_failure_reason === 'clean_abstention').length;
+  assert.match(page, new RegExp(`First attempt: <b>${firstAnswered} of 25</b>`));
+  assert.match(page, new RegExp(`First attempt: <b>${firstDeclined} of 5</b>`));
+  assert.match(page, new RegExp(`First attempt: <b>${firstAnswered + firstDeclined} of 30</b>`));
+  assert.match(page, /Final count after the one repair attempt/);
+  assert.ok(page.includes('Figures above are final counts, after at most one repair attempt'));
+});
+
 test('later runs are shown with honest provenance', () => {
   for (const run of data.later_runs) {
     assert.ok(page.includes(run.report_url));

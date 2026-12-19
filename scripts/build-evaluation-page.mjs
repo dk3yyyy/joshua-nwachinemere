@@ -53,6 +53,10 @@ export async function buildEvaluationPage() {
     return { n: index + 1, observation, meta, kind, found, relevantCount: relevant.size };
   });
   const counts = Object.fromEntries(Object.keys(OUTCOMES).map((kind) => [kind, rows.filter((row) => row.kind === kind).length]));
+  // First-attempt figures, so the final counts below can be read against them.
+  const firstAnswered = counts.first;
+  const firstDeclined = rows.filter((row) => row.kind === 'declined' && row.observation.initial_failure_reason === 'clean_abstention').length;
+  const firstRight = firstAnswered + firstDeclined;
 
   const { results, diagnostics, timing, provenance, configuration } = report;
   const rag = results.rag;
@@ -180,11 +184,11 @@ export async function buildEvaluationPage() {
           <div class="bar-row bar-row--base"><span>BM25</span><b class="bar"><i class="w-${Math.round(bm25.recall_at_k * 100)}"></i></b><strong>${pct(bm25.recall_at_k)}</strong></div>
           <p class="score-note">Semantic search put ${pct(semantic.recall_at_k)} of the relevant reviews in its top five; keyword search (BM25) found ${pct(bm25.recall_at_k)}.</p>
         </article>
-        <article class="score-card"><p class="score-label">Answers with valid citations</p><p class="score-num"><span data-count="${answered}" data-digits="0">${answered}</span><small> of ${answerable}</small></p><p class="score-note">Answerable questions whose every citation matched a retrieved review.</p></article>
-        <article class="score-card"><p class="score-label">Unanswerable, declined</p><p class="score-num"><span data-count="${declinedRight}" data-digits="0">${declinedRight}</span><small> of ${rag.abstention_case_count}</small></p><p class="score-note">Nothing was invented when the reviews had no answer.</p></article>
-        <article class="score-card"><p class="score-label">Right action</p><p class="score-num"><span data-count="${rightAction}" data-digits="0">${rightAction}</span><small> of ${rag.case_count}</small></p><p class="score-note">Answered when it should, declined when it should.</p></article>
+        <article class="score-card"><p class="score-label">Answers with valid citations</p><p class="score-num"><span data-count="${answered}" data-digits="0">${answered}</span><small> of ${answerable}</small></p><p class="score-first">First attempt: <b>${firstAnswered} of ${answerable}</b></p><p class="score-note">Final count after the one repair attempt. An answer counts only if every citation matched a retrieved review.</p></article>
+        <article class="score-card"><p class="score-label">Unanswerable, declined</p><p class="score-num"><span data-count="${declinedRight}" data-digits="0">${declinedRight}</span><small> of ${rag.abstention_case_count}</small></p><p class="score-first">First attempt: <b>${firstDeclined} of ${rag.abstention_case_count}</b></p><p class="score-note">Final count after the one repair attempt. Nothing was invented when the reviews had no answer.</p></article>
+        <article class="score-card"><p class="score-label">Right action</p><p class="score-num"><span data-count="${rightAction}" data-digits="0">${rightAction}</span><small> of ${rag.case_count}</small></p><p class="score-first">First attempt: <b>${firstRight} of ${rag.case_count}</b></p><p class="score-note">Final count after the one repair attempt: answered when it should, declined when it should.</p></article>
       </div>
-      <p class="score-foot">${diagnostics.outcomes.answered ?? 0} answered on the first attempt · ${diagnostics.repair_attempt_count} repair attempts, ${diagnostics.repair_success_count} succeeded · median ${seconds(timing.rag_median_latency_ms)} per question on this run’s machine</p>
+      <p class="score-foot">Figures above are final counts, after at most one repair attempt · ${diagnostics.repair_attempt_count} repair attempts, ${diagnostics.repair_success_count} succeeded · median ${seconds(timing.rag_median_latency_ms)} per question on this run’s machine</p>
     </section>
 
     <section class="wrap grid-section" aria-labelledby="grid-title">

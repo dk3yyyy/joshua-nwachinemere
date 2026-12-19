@@ -243,8 +243,9 @@ h1 {
 .mini-sources { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 11px; }
 .mini-sources span { padding: 4px 6px; border: 1px solid var(--border); border-radius: 4px; color: var(--muted); font: 500 8px/1 var(--mono); }
 .metric-panel { display: flex; width: 100%; max-width: 255px; flex-direction: column; justify-content: center; padding: 16px; border: 1px solid rgba(17,17,16,.18); border-radius: 10px; background: #fff; box-shadow: 0 16px 28px -22px rgba(0,0,0,.45); }
-.metric-bar { height: 5px; margin: 7px 0 10px; overflow: hidden; border-radius: 99px; background: #f1efe8; }
+.metric-bar { height: 5px; margin: 5px 0 7px; overflow: hidden; border-radius: 99px; background: #f1efe8; }
 .metric-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent-deep); }
+.metric-source { margin: 5px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.35; text-wrap: pretty; }
 .evidence-body { padding: 18px 20px 21px; }
 .evidence-icon { display: inline-grid; width: 25px; height: 25px; place-items: center; color: var(--accent-ink); background: var(--accent); border-radius: 7px; font-size: 13px; font-weight: 700; }
 .evidence-body h3 { margin: 13px 0 7px; font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
@@ -995,7 +996,7 @@ html[data-motion] .pipe-eval .text-link { text-decoration-color: var(--border-st
 .mini-verified svg { width: 14px; height: 14px; padding: 2px; border-radius: 50%; background: var(--accent); fill: none; stroke: #141414; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mini-panel--answer .mini-answer { font-size: 12px; }
 
-.metric-line { display: grid; grid-template-columns: 58px minmax(0, 1fr) 50px; align-items: center; gap: 9px; margin-top: 9px; }
+.metric-line { display: grid; grid-template-columns: 58px minmax(0, 1fr) 50px; align-items: center; gap: 9px; margin-top: 4px; }
 .metric-line > span { color: var(--muted-strong); font: 550 9px/1 var(--mono); }
 .metric-line .metric-bar { display: block; height: 6px; margin: 0; }
 .metric-line .metric-bar i { transform-origin: left; }
@@ -1003,7 +1004,7 @@ html[data-motion] .pipe-eval .text-link { text-decoration-color: var(--border-st
 .metric-line .metric-bar i[data-v="913"] { width: 91.3%; }
 .metric-line .metric-bar i[data-v="770"] { width: 77%; }
 .metric-line--muted .metric-bar i { background: var(--muted); }
-.metric-line strong { color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; }
+.metric-line strong { color: var(--ink); font-family: var(--display); font-size: 17px; font-weight: 400; letter-spacing: -.02em; line-height: 1; text-align: right; font-variant-numeric: tabular-nums; }
 .metric-line--muted strong { color: var(--muted); }
 
 @media (hover: hover) and (pointer: fine) {
