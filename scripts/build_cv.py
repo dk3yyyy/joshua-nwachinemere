@@ -149,11 +149,11 @@ PROJECTS = [
     },
     {
         "name": "Football Forecasting Lab | Temporal ML evaluation pipeline",
-        "stack": "Python, XGBoost, scikit-learn, FastAPI, SQLAlchemy, Streamlit",
+        "stack": "Python, scikit-learn, SciPy, FastAPI, SQLAlchemy, Streamlit",
         "bullets": [
-            "Built scrapers, temporal feature engineering, XGBoost outcome and Poisson goal models, a FastAPI "
-            "service and a Streamlit dashboard.",
-            "Rolling-origin evaluation on 1,140 Premier League matches: 53.77% outcome accuracy against a 56.70% "
+            "Built scrapers, temporal feature engineering, online team ratings with a Poisson goal model "
+            "and a regularised logistic outcome classifier, a FastAPI service and a Streamlit dashboard.",
+            "Rolling-origin evaluation on 1,520 Premier League matches: 53.03% outcome accuracy against a 55.03% "
             "bookmaker-implied benchmark; reported that the model did not outperform it.",
             "Source: https://github.com/dk3yyyy/football_predictor",
         ],

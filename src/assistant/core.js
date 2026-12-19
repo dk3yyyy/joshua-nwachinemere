@@ -71,8 +71,8 @@ export const evidence = Object.freeze([
     id: 'football-forecasting',
     title: 'Football Forecasting Lab',
     href: '#project-football',
-    keywords: 'football forecasting model machine learning ml temporal rolling origin xgboost poisson calibration leakage accuracy benchmark matches fastapi streamlit evaluated evaluation',
-    text: 'Football Forecasting Lab is a leakage-aware forecasting pipeline with chronological train, calibration and frozen test windows. Joshua built the data pipeline, temporal features, model evaluation, FastAPI service and Streamlit interface. It was evaluated across 1,140 rolling-origin test matches with 53.77% accuracy against a 56.70% bookmaker benchmark.',
+    keywords: 'football forecasting model machine learning ml temporal rolling origin team ratings poisson logistic calibration leakage accuracy benchmark matches fastapi streamlit evaluated evaluation',
+    text: 'Football Forecasting Lab is a leakage-aware forecasting pipeline with chronological train, calibration and frozen test windows. Joshua built the data pipeline, temporal features, a team-ratings model with a Poisson goal model and a logistic outcome classifier, the FastAPI service and Streamlit interface. Its rolling-origin Premier League benchmark covers 1,520 test matches over four seasons to 2025-26: 53.03% accuracy, 0.9828 log loss and 0.5864 Brier against a 55.03% bookmaker benchmark. A pre-registered market experiment found the model adds no measurable information beyond pre-closing odds.',
   },
   {
     id: 'backend-projects',
