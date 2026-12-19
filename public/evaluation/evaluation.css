@@ -60,9 +60,11 @@ section { padding: 40px 0; }
 .score-label { margin: 0; color: var(--muted); font: 600 11px/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
 .score-num { margin: 12px 0 0; font: 400 clamp(44px, 5vw, 64px)/1 var(--display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .score-num small { color: var(--muted); font-size: .42em; letter-spacing: 0; }
+.score-first { margin: 14px 0 0; color: var(--muted); font: 600 11px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
+.score-first b { color: var(--ink); font-weight: 700; }
 .score-note { margin: auto 0 0; padding-top: 14px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
 .score-card--wide .score-note { margin-top: 12px; }
-.score-foot { margin: 16px 0 0; color: var(--muted); font: 500 12.5px/1.5 var(--mono); }
+.score-foot { margin: 16px 0 0; color: var(--muted); font: 500 12.5px/1.5 var(--mono); text-wrap: pretty; }
 .bar-row { display: grid; grid-template-columns: 70px minmax(0, 1fr) 54px; align-items: center; gap: 10px; margin-top: 12px; font-size: 13px; }
 .bar-row > span { color: var(--muted-strong); font: 550 11px/1 var(--mono); }
 .bar-row strong { text-align: right; font: 400 18px/1 var(--display); font-variant-numeric: tabular-nums; }
