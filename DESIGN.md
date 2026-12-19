@@ -106,20 +106,35 @@ Local Review Intelligence evaluation cases, starting on a line-drawn slim MacBoo
 Dynamic Island widens while the command runs: `undercooked-centers` (keyboard,
 command, tokenisation, embedding, retrieval, prompt, language model, citation
 check) and `parking-abstention` (tokenisation to an abstention check), about
-45 seconds in total. Every token ID, review, answer and outcome is real; only
+47 seconds in total. Every token ID, review, answer and outcome is real; only
 the dot positions and vector shades are illustrative, and the page says so.
+The counts the captions quote are the ones the page can back up: 13 and 10
+WordPiece tokens, 24 transformer layers for mxbai-embed-large, 28 for Llama 3.2,
+72 generated tokens (the full published answer), and a 64 × 16 grid that holds all 1,024 vector numbers.
 
 The opening never shows an empty screen: the question starts typing within a
 quarter of a second, then Enter is pressed, the cursor drops to a new line and
 the Dynamic Island widens with a green activity dot while the pipeline runs.
 Each technical step gets one moment of emphasis: the pieces of "undercooked"
-pulse as their token IDs land, the IDs flow into the embedding model before the
-vector fills in with a shine and a count to 1,024, and a search ring spreads
-from the query before the five hits land and the other 118 reviews fade back.
+pulse as their token IDs land and a line names what WordPiece did to the word
+("parking" plays the same role in case 2), the token/ID table feeds the
+embedding model card whose 24 layers light in a wave before the vector fills
+in with a shine and a count to 1,024, and a search ring spreads from the query
+before the five hits land, the rows arrive and the other 118 reviews fade back.
+The prompt card shows the app's instructions (shortened to one line each), with
+the second tokenisation beneath it; the language model draws all 28 layers, the
+whole question as its attention row, and case 2 ends with the "not mentioned in
+any of the 5" check.
 Each element enters in 250–350ms with ease-out and leaves faster with ease-in;
-staggers are 50–110ms; the citation check is the deliberate peak and ending.
+staggers are 25–110ms; the citation check is the deliberate peak and ending.
 Typing and token streaming are driven by the timeline, not by per-character CSS
-animations, so pausing can never strand a character.
+animations, so pausing can never strand a character. Narrow containers stack
+the paired scenes instead of hiding content: the token/ID table keeps its two
+columns, phones get all 28 layer bars in a 4 × 7 grid, and the citation check
+shows both the answer and the retrieved reviews. Phone scenes drop the long
+in-scene notes to keep the fixed stage; the illustrative disclaimer moves to the
+foot there, and the caption block reserves its tallest height so the page below
+does not move between steps.
 One rule decides whether it runs: motion is allowed, the visitor has not paused
 it, and it is on screen in a visible tab. So it pauses off screen and in hidden
 tabs, the pause button stops it outright (WCAG 2.2.2), and the button always

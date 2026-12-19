@@ -429,13 +429,43 @@ test('hero pipeline shows two real evaluation cases whose figures match the publ
   const answeredReport = observations.find(({ case_id: id }) => id === answered.id);
   assert.equal(answeredReport.outcome, 'answered');
   assert.equal(answered.cited, answeredReport.cited_source_ids.length);
-  assert.equal(answered.stream.join(''), answeredReport.answer.split('\n\nNote')[0]);
+  assert.equal(answered.stream.join(''), answeredReport.answer);
   const abstained = PIPELINE.cases[1];
   const abstainedReport = observations.find(({ case_id: id }) => id === abstained.id);
   assert.equal(abstainedReport.outcome, 'model_abstention_confirmed_after_repair');
   assert.equal(abstainedReport.repair_attempted, true);
   assert.equal(abstainedReport.cited_source_ids.length, 0);
   assert.equal(abstained.answer, abstainedReport.answer);
+});
+
+test('hero pipeline shows the real layer counts and the app instructions verbatim', async () => {
+  const pipelineJs = await readFile(new URL('../src/pipeline.js', import.meta.url), 'utf8');
+  const { PIPELINE } = await import('../src/pipeline-data.js');
+  // Llama 3.2 3B has 28 decoder layers; mxbai-embed-large is a 24-layer encoder.
+  assert.match(pipelineJs, /'<i><\/i>'\.repeat\(28\)/);
+  assert.match(pipelineJs, /'<i><\/i>'\.repeat\(24\)/);
+  assert.match(pipelineJs, /<small>28 layers<\/small>/);
+  assert.match(pipelineJs, /<small>24 transformer layers<\/small>/);
+  assert.doesNotMatch(pipelineJs, /repeat\(6\)/);
+  assert.doesNotMatch(css, /\.p-layers i:nth-child\(n\+5\)/, 'phones show every layer, not a clipped stack');
+  // The WordPiece line and the prompt instructions are the real ones.
+  assert.ok(pipelineJs.includes('Answer only from the supplied reviews.'));
+  assert.ok(pipelineJs.includes('Every factual claim cites a review number, like [1].'));
+  assert.ok(pipelineJs.includes('If the reviews do not answer it, reply INSUFFICIENT_EVIDENCE.'));
+  // The vector grid matches the vector it claims: 64 columns by 16 rows = 1,024 cells.
+  assert.match(pipelineJs, /cols = 64, rows = 16/);
+  assert.match(pipelineJs, /width="512" height="128"/);
+  // Both cases name the token count that the data holds.
+  for (const pipelineCase of PIPELINE.cases) {
+    assert.ok(pipelineJs.includes(`${pipelineCase.bert.length} tokens`), `${pipelineCase.id} token count`);
+  }
+  assert.equal(PIPELINE.cases[0].stream.length, 72);
+  assert.ok(pipelineJs.includes('72 tokens, one at a time'));
+  // Focus tokens exist on both cases, so case 2's "parking" is highlighted like case 1's pieces.
+  for (const pipelineCase of PIPELINE.cases) {
+    assert.ok(pipelineCase.focus.bert.length > 0 && pipelineCase.focus.llama.length > 0, `${pipelineCase.id} focus`);
+  }
+  assert.deepEqual(PIPELINE.cases[1].check, { term: 'parking', text: 'not mentioned in any of the 5' });
 });
 
 test('hero pipeline hit labels never print over each other', async () => {
@@ -533,8 +563,9 @@ test('review pass: real evidence vignettes, current numbers and fair wording', (
   assert.ok(html.includes('<span>[1] review_9671a6</span><span>[2] review_e58826</span><span>[3] review_182d10</span>'));
   assert.doesNotMatch(html, /The retry limit moved into config\.js/);
   assert.match(html, /data-count-to="0\.923"/);
-  assert.match(html, /within three points of bookmaker closing odds \(56\.70%\)/);
-  assert.ok(html.includes('It did not beat the bookmaker in any of the three folds (0 of 3)'));
+  assert.match(html, /53\.03% against a 44\.47% majority baseline and 55\.03% bookmaker closing odds/);
+  assert.ok(html.includes("worse than the bookmaker's in all four test seasons"));
+  assert.ok(html.includes('Hybrid Recall@5 0.923'));
   assert.ok(html.includes('held-out'));
   assert.doesNotMatch(html, /so it did not beat the market/);
   // open source leads with who merged the work, Microsoft second
