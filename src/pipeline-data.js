@@ -502,6 +502,17 @@ export const PIPELINE = {
   {
    "id": "undercooked-centers",
    "question": "What signs of an undercooked center are reported?",
+   "focus": {
+    "bert": [
+     "under",
+     "##co",
+     "##oked"
+    ],
+    "llama": [
+     "under",
+     "cooked"
+    ]
+   },
    "bert": [
     [
      "[CLS]",
@@ -693,6 +704,18 @@ export const PIPELINE = {
   {
    "id": "parking-abstention",
    "question": "Is customer parking available at the restaurant?",
+   "focus": {
+    "bert": [
+     "parking"
+    ],
+    "llama": [
+     "parking"
+    ]
+   },
+   "check": {
+    "term": "parking",
+    "text": "not mentioned in any of the 5"
+   },
    "bert": [
     [
      "[CLS]",

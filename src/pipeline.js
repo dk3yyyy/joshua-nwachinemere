@@ -5,21 +5,28 @@
 import { PIPELINE } from './pipeline-data.js';
 
 const STEPS = {
-  1: { title: 'The question', text: 'A real question from my evaluation set is typed into the app.' },
-  2: { title: 'Press Enter', text: 'Enter sends it into the pipeline; the island lights up while it runs.' },
-  3: { title: 'Tokenisation', text: 'Text becomes tokens, often pieces of words, and each token becomes a number.' },
-  4: { title: 'Embedding', text: 'mxbai-embed-large turns the token IDs into one vector of 1,024 numbers.' },
-  5: { title: 'Retrieval', text: ['The 5 reviews closest in meaning come back from 123.', 'The 5 closest come back, but none of them mention parking.'] },
-  6: { title: 'Prompt', text: 'The question and those reviews become one prompt, tokenised again for Llama 3.2.' },
-  7: { title: 'Language model', text: ['Llama 3.2 writes the answer one token at a time, citing reviews by number.', 'With no review to support an answer, the model declines.'] },
-  8: { title: ['Citation check', 'Abstention check'], text: ['Every citation must match a retrieved review. All 4 do; review 5 was not cited.', 'An early “no answer” gets one more try before it is accepted. Still none, so nothing is invented.'] },
+  1: { title: 'The question', text: 'A real question, typed into the app as one command.' },
+  2: { title: 'Press Enter', text: 'Enter sends it. The island lights up while the pipeline runs.' },
+  3: { title: 'Tokenisation', text: ['WordPiece cuts the text into 13 tokens. “Undercooked” is not in the 30,522-token vocabulary, so it becomes three pieces.', 'Same tokenizer, 10 tokens: is, customer, parking, available, at, the, restaurant, ?. No pieces this time.'] },
+  4: { title: 'Embedding', text: ['mxbai-embed-large runs the token IDs through 24 layers and returns one vector of 1,024 numbers.', 'mxbai-embed-large turns the new question into one vector of 1,024 numbers.'] },
+  5: { title: 'Retrieval', text: ['123 reviews sit in ChromaDB, stored whole, one vector each. Cosine distance ranks them, and the nearest 5 come back.', 'The 5 closest reviews come back. None of them mentions parking.'] },
+  6: { title: 'Prompt', text: ['Instructions, the question and those 5 reviews become one prompt, tokenised again for Llama 3.2 and its 128,256-token vocabulary.', 'Instructions, the question and those 5 reviews become one prompt, tokenised again by Llama 3.2: 8 tokens.'] },
+  7: { title: 'Language model', text: ['Llama 3.2 reads the prompt through 28 layers and writes 49 tokens, one at a time.', 'No review supports an answer, so Llama 3.2 declines: reply 1 finds no supporting review.'] },
+  8: { title: ['Citation check', 'Abstention check'], text: ['Every [n] in the answer must match a supplied review. All 4 do; review 5 was not cited.', 'An early “no answer” is treated as suspect, so the app asks once more. Reply 2 is still nothing; the abstention is accepted.'] },
 };
+
+// The three instructions that travel with every prompt, verbatim from the app.
+const RULES = [
+  'Answer only from the supplied reviews.',
+  'Every factual claim cites a review number, like [1].',
+  'If the reviews do not answer it, reply INSUFFICIENT_EVIDENCE.',
+];
 
 // One loop: case 1 from the keyboard, then case 2 from tokenisation. Durations in ms.
 // The question starts typing immediately, so the first frame is never an empty screen.
 const SEQUENCE = [
-  [0, 1, 2300], [0, 2, 2000], [0, 3, 3400], [0, 4, 2700], [0, 5, 3100], [0, 6, 2900], [0, 7, 4100], [0, 8, 4600],
-  [1, 3, 3000], [1, 4, 2500], [1, 5, 3300], [1, 6, 2800], [1, 7, 2900], [1, 8, 5800],
+  [0, 1, 2300], [0, 2, 2000], [0, 3, 3800], [0, 4, 3000], [0, 5, 3400], [0, 6, 2900], [0, 7, 4200], [0, 8, 4600],
+  [1, 3, 3000], [1, 4, 2500], [1, 5, 3300], [1, 6, 2800], [1, 7, 3400], [1, 8, 5800],
 ];
 
 const esc = (value) => String(value).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -103,19 +110,30 @@ function attention(tokens) {
 function renderCase(c, caseIndex) {
   const command = `local-ai-agent ask "${c.question}"`;
   const typed = [...command].map((ch) => `<span>${esc(ch)}</span>`).join('');
+  const focusBert = c.focus ? c.focus.bert : [];
+  const focusLlama = (c.focus ? c.focus.llama : []).map((t) => t.trim());
   const chips = c.bert.map(([t, id]) => {
-    const kind = t.startsWith('[') ? ' is-special' : (t.startsWith('##') || (c.bert.some(([n]) => n.startsWith('##')) && t === 'under') ? ' is-piece' : '');
+    const kind = t.startsWith('[') ? ' is-special' : (focusBert.includes(t) ? ' is-piece' : '');
     return `<li class="p-chip${kind}"><span>${esc(t)}</span><b>${id}</b></li>`;
   }).join('');
-  const pieces = c.bert.filter(([t]) => t.startsWith('##')).length;
-  const tokenNote = pieces
-    ? `<b>${c.bert.length} tokens</b> from a 30,522-token vocabulary. “Undercooked” isn’t in it, so it splits into ${pieces + 1} pieces.`
+  const pieces = c.bert.filter(([t]) => t.startsWith('##'));
+  const splitWord = focusBert.join('').replace(/##/g, '');
+  const pieceLine = pieces.length
+    ? `<p class="p-piece"><b>WordPiece</b> splits “${esc(splitWord)}” into ${focusBert.map((t) => esc(t)).join(' + ')}. The “##” marks a piece that continues the previous word.</p>`
+    : '';
+  const tokenNote = pieces.length
+    ? `<b>${c.bert.length} tokens</b> from a 30,522-token vocabulary. [CLS] and [SEP] mark the start and end.`
     : `<b>${c.bert.length} tokens</b> from a 30,522-token vocabulary, including [CLS] and [SEP], which mark the start and end.`;
-  const ids = c.bert.map(([, id]) => `<span>${id}</span>`).join('');
+  const ids = c.bert.map(([t, id]) => `<p class="p-idrow"><span>${esc(t)}</span><b>${id}</b></p>`).join('');
   const hits = c.retrieved.map((r, i) => `<li class="p-row"><span class="p-rank">${i + 1}</span><strong>${esc(r.title)}</strong><small>${esc(r.id)}</small></li>`).join('');
   const context = c.retrieved.map((r, i) => `<li><b>[${i + 1}]</b>${esc(r.title)}</li>`).join('');
-  const llama = c.llama.map(([t, id]) => `<li class="p-chip${t.trim() === 'under' || t.trim() === 'cooked' ? ' is-piece' : ''}"><span>${esc(t.trim())}</span><b>${id}</b></li>`).join('');
-  const layers = '<i></i>'.repeat(6);
+  const rules = RULES.map((r) => `<p class="p-rule">${esc(r)}</p>`).join('');
+  const llama = c.llama.map(([t, id]) => `<li class="p-chip${focusLlama.includes(t.trim()) ? ' is-piece' : ''}"><span>${esc(t.trim())}</span><b>${id}</b></li>`).join('');
+  const llamaNote = focusLlama.length > 1
+    ? `Tokenised again by Llama 3.2, which has its own 128,256-token vocabulary: <b>“${esc(splitWord)}” becomes ${focusLlama.length} pieces</b> here, ${focusLlama.map((t) => `‘ ${esc(t)}’`).join(' + ')}.`
+    : `Tokenised again by Llama 3.2, which has its own 128,256-token vocabulary: <b>${c.llama.length} tokens</b> for this question.`;
+  const modelBars = '<i></i>'.repeat(24);
+  const layers = '<i></i>'.repeat(28);
 
   let stream;
   let check;
@@ -153,32 +171,47 @@ function renderCase(c, caseIndex) {
     <div class="p-scene p-scene--tokens" data-steps="3">
       <p class="p-sentence">${esc(c.question)}</p>
       <ul class="p-chips">${chips}</ul>
+      ${pieceLine}
       <p class="p-note">${tokenNote}</p>
     </div>
     <div class="p-scene p-scene--embed" data-steps="4">
-      <div class="p-ids">${ids}</div>
-      <div class="p-model"><strong>mxbai-embed-large</strong><small>24 transformer layers</small></div>
-      <div class="p-vector-wrap"><canvas class="p-vector" width="512" height="96" data-seed="${caseIndex + 7}"></canvas></div>
-      <p class="p-note"><b>One vector of <span data-count>1,024</span> numbers.</b> Shades are illustrative.</p>
+      <div class="p-embed-top">
+        <div class="p-idwrap">
+          <p class="p-label">tokens → IDs</p>
+          <div class="p-idlist">${ids}</div>
+        </div>
+        <div class="p-model"><strong>mxbai-embed-large</strong><small>24 transformer layers</small><div class="p-mbars">${modelBars}</div></div>
+      </div>
+      <div class="p-vec">
+        <p class="p-vecline"><b data-count>1,024</b><span>numbers · one vector</span></p>
+        <div class="p-vector-wrap"><canvas class="p-vector" width="512" height="128" data-seed="${caseIndex + 7}"></canvas></div>
+      </div>
+      <p class="p-note">Shades are illustrative. Every review was embedded by the same model when the index was built.</p>
     </div>
     <div class="p-scene p-scene--retrieve" data-steps="5">
-      ${cloud(c)}
-      <ol class="p-rows">${hits}</ol>
-      <p class="p-note">123 reviews stored as vectors in ChromaDB. Positions are illustrative.</p>
+      <div class="p-retrieve">
+        ${cloud(c)}
+        <div class="p-retrieve-side">
+          <ol class="p-rows">${hits}</ol>
+          <p class="p-note"><b>123 reviews</b>, stored whole, one vector each, no chunking. ChromaDB ranks them by cosine distance. Positions are illustrative.</p>
+          ${c.check ? `<p class="p-pcheck"><span>“${esc(c.check.term)}”</span><b>${esc(c.check.text)}</b></p>` : ''}
+        </div>
+      </div>
     </div>
     <div class="p-scene p-scene--prompt" data-steps="6">
       <div class="p-card">
-        <div class="p-block"><span>Instructions</span><div class="p-bars"><i></i><i></i></div></div>
+        <div class="p-block"><span>Instructions</span>${rules}</div>
         <div class="p-block"><span>Question</span><p>${esc(c.question)}</p></div>
         <div class="p-block"><span>Retrieved reviews</span><ol class="p-context">${context}</ol></div>
       </div>
       <ul class="p-chips p-chips--small">${llama}</ul>
-      <p class="p-note">Tokenised again by Llama 3.2, which has its own 128,256-token vocabulary.</p>
+      <p class="p-note">${llamaNote}</p>
     </div>
     <div class="p-scene p-scene--model" data-steps="7">
-      <div class="p-layers">${layers}</div>
-      ${attention(c.llama)}
-      <div class="p-stream">${stream}</div>
+      <div class="p-lm">
+        <div class="p-layers"><strong>Llama 3.2</strong><small>28 layers</small><div class="p-lbars">${layers}</div></div>
+        <div class="p-lm-main">${attention(c.llama)}<div class="p-stream">${stream}</div></div>
+      </div>
     </div>
     <div class="p-scene p-scene--check" data-steps="8">${check}</div>`;
 }
@@ -190,7 +223,7 @@ function drawVector(canvas) {
   const high = css.getPropertyValue('--accent-deep').trim();
   const context = canvas.getContext('2d');
   if (!context) return;
-  const cols = 64, rows = 12, w = canvas.width / cols, h = canvas.height / rows;
+  const cols = 64, rows = 16, w = canvas.width / cols, h = canvas.height / rows;
   let seed = Number(canvas.dataset.seed) * 7919;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   context.clearRect(0, 0, canvas.width, canvas.height);
@@ -242,7 +275,7 @@ export function initPipeline(root) {
   function showCase(caseIndex) {
     stage.innerHTML = renderCase(PIPELINE.cases[caseIndex], caseIndex);
     renderedCase = caseIndex;
-    for (const selector of ['.p-typed span', '.p-scene--tokens .p-chip', '.p-ids span', '.p-link', '.p-hit', '.p-row', '.p-block', '.p-chips--small .p-chip', '.p-tok', '.p-arc', '.p-layers i', '.p-stream-text span', '.p-ans', '.p-src', '.p-flow li']) {
+    for (const selector of ['.p-typed span', '.p-scene--tokens .p-chip', '.p-idrow', '.p-mbars i', '.p-link', '.p-hit', '.p-row', '.p-block', '.p-chips--small .p-chip', '.p-tok', '.p-arc', '.p-layers i', '.p-stream-text span', '.p-ans', '.p-src', '.p-flow li']) {
       stage.querySelectorAll(selector).forEach((el, i) => el.style.setProperty('--i', i));
     }
     stage.querySelectorAll('canvas').forEach(drawVector);
@@ -332,7 +365,7 @@ export function initPipeline(root) {
     current = -1;
     elapsed = 0;
     title.textContent = 'Citation check';
-    text.textContent = 'A real run: every citation must match a retrieved review. All 4 do.';
+    text.textContent = 'Every [n] in the answer must match a supplied review. All 4 do; review 5 was not cited.';
     caseLabel.textContent = 'Real case 1 of 2: undercooked-centers';
     segments.forEach((segment) => segment.style.setProperty('--p', 1));
   }
