@@ -2839,7 +2839,7 @@
         "temporal ML pipeline"
       ],
       "keywords": [
-        "XGBoost",
+        "team ratings",
         "Poisson",
         "temporal",
         "calibration",
@@ -2850,8 +2850,8 @@
       "entities": {
         "tech": [
           "Python",
-          "XGBoost",
           "scikit-learn",
+          "SciPy",
           "FastAPI",
           "Streamlit",
           "SQLAlchemy",
@@ -2874,11 +2874,11 @@
         "start": "2025-01",
         "end": null,
         "status": "active",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-18"
       },
       "status": "active",
-      "asOf": "2026-08-01",
-      "text": "Football Forecasting Lab (repo football_predictor) is a leakage-aware temporal ML pipeline that produces calibrated Home/Draw/Away probabilities by combining an XGBoost classifier with independent-Poisson score estimates, keeping frozen backtests, live forecasts and synthetic interface data separate, served via FastAPI with a Streamlit dashboard and data scrapers plus temporal feature engineering.",
+      "asOf": "2026-12-18",
+      "text": "Football Forecasting Lab (repo football_predictor) is a leakage-aware temporal ML pipeline that produces calibrated Home/Draw/Away probabilities from online team ratings (attack and defence ratings, Elo and form), a regularised multinomial logistic classifier and independent-Poisson score estimates, keeping frozen backtests, live forecasts and synthetic interface data separate, served via FastAPI with a Streamlit dashboard and data scrapers plus temporal feature engineering.",
       "source": {
         "title": "Football Forecasting Lab README",
         "url": "https://github.com/dk3yyyy/football_predictor#readme",
@@ -2898,7 +2898,7 @@
         "exactPhrases": [
           "Football Forecasting Lab",
           "football_predictor",
-          "XGBoost"
+          "team ratings"
         ]
       },
       "confidence": "high",
@@ -2922,7 +2922,7 @@
         "temporal evaluation",
         "data leakage",
         "calibration",
-        "XGBoost",
+        "team ratings",
         "Poisson",
         "bookmaker benchmark",
         "honest negative"
@@ -2943,16 +2943,16 @@
       },
       "temporal": {
         "start": "2019",
-        "end": "2025",
+        "end": "2026",
         "status": "completed",
-        "asOf": "2026-08-01"
+        "asOf": "2026-12-18"
       },
       "status": "completed",
-      "asOf": "2026-08-01",
-      "text": "Football Forecasting Lab uses chronological training, calibration and frozen test windows to avoid temporal leakage. Its auditable rolling-origin evaluation over six Premier League seasons (2019–2025, three expanding-window folds) covered 1,140 test matches at 53.77% weighted accuracy versus a 45.09% majority baseline and a 56.70% normalized Bet365 benchmark: it beat naive accuracy/log-loss/Brier baselines in all three folds but beat the bookmaker in none, an honestly reported negative result (weighted log-loss 0.976 vs 0.949; Brier 0.580 vs 0.562).",
+      "asOf": "2026-12-18",
+      "text": "Football Forecasting Lab uses chronological training, calibration and frozen test windows to avoid temporal leakage. Its auditable rolling-origin evaluation over the 2022-23 to 2025-26 Premier League seasons (four folds, 1,520 test matches) scored 53.03% weighted accuracy, 0.9828 log loss and 0.5864 Brier against a 44.47% majority-class baseline and a 55.03% normalized Bet365 closing benchmark: it beat naive baselines but beat the bookmaker in none of the four folds, an honestly reported negative result. A pre-registered market experiment found the model adds no measurable information beyond pre-closing odds.",
       "source": {
         "title": "Football Forecasting Lab evaluation",
-        "url": "https://github.com/dk3yyyy/football_predictor/blob/main/docs/evaluation/epl-rolling-2019-2025.json",
+        "url": "https://github.com/dk3yyyy/football_predictor/blob/main/docs/evaluation/v4-rating-model.md",
         "kind": "evaluation-artifact",
         "publisher": "Joshua Nwachinemere",
         "accessedAt": "2026-08-01"
@@ -2967,9 +2967,9 @@
         "prNumber": null,
         "repo": "dk3yyyy/football_predictor",
         "exactPhrases": [
-          "1,140",
-          "53.77%",
-          "56.70%",
+          "1,520",
+          "53.03%",
+          "55.03%",
           "rolling-origin"
         ]
       },

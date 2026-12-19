@@ -62,7 +62,7 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   project links.
 - **Project cards**: dotted preview field, moss category tag, numbered title,
   short description, one key-number pill (mono, moss dot: `v0.9.0 · checksums
-  and SBOMs`, `Recall@5 0.923 vs 0.770 for BM25`, `53.77% on 1,140 held-out
+  and SBOMs`, `Recall@5 0.923 vs 0.770 for BM25`, `53.03% on 1,520 held-out
   matches`), footer with stack and plain-text links. On hover (fine pointers)
   the card lifts and its screenshot zooms to 1.035.
 - **Additional work**: two ruled rows under the three featured cards, AI work
@@ -150,9 +150,9 @@ projects, thirteen merged upstream PRs (shown by name, not led by the count),
 five essays, the 30-case Local Review evaluation (Recall@5 hybrid 0.923,
 semantic 0.913, BM25 0.770; structured answers raised answer success from 0.84
 to 0.96, all in the repository's evaluation runs; the hero animates the
-published 25b65ff run) and the 1,140-match forecasting evaluation (53.77%,
-against a 45.09% baseline and 56.70% bookmaker closing odds, with 0 of 3 folds
-beating the bookmaker). A number only appears next to a link that shows it. The
+published 25b65ff run) and the 1,520-match forecasting evaluation (53.03%,
+against a 44.47% majority baseline and 55.03% bookmaker closing odds, with 0 of
+4 folds beating the bookmaker). A number only appears next to a link that shows it. The
 evaluation page discloses provenance as recorded: later runs made with
 uncommitted changes are labelled so, and timings from different machines are not
 compared. No invented metrics, customers or outcomes.

@@ -300,7 +300,7 @@ class CvArtifactTests(unittest.TestCase):
         self.assertLess(text.index("PROFILE"), text.index("CORE SKILLS"))
         self.assertLess(text.index("CORE SKILLS"), text.index("EXPERIENCE"))
         self.assertLess(text.index("EXPERIENCE"), text.index("SELECTED AI AND ML PROJECTS"))
-        for fact in ["53.77%", "56.70%", "1,140", "v0.9.0"]:
+        for fact in ["53.03%", "55.03%", "1,520", "v0.9.0"]:
             self.assertIn(fact, text)
 
     def test_selected_credentials_are_named_dated_and_verifiable(self):
