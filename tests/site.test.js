@@ -493,6 +493,13 @@ test('hero pipeline hit labels never print over each other', async () => {
   }
 });
 
+test('phone hero actions have no one-sided gutter', () => {
+  const rule = css.match(/\.hero-actions \{[^}]*\}/g) ?? [];
+  for (const declaration of rule) {
+    assert.doesNotMatch(declaration, /padding-right|padding-left|padding:/, `one-sided padding makes the button stack look off-centre: ${declaration}`);
+  }
+});
+
 test('the phone launcher stays compact and the last ledger row keeps the stacked layout', () => {
   const start = css.indexOf('.assistant-widget { right: 14px');
   const phone = css.slice(css.lastIndexOf('@media', start), start + 700);

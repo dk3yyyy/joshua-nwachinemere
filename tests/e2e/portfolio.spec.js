@@ -206,6 +206,20 @@ test('mobile keeps the hero and project rhythm compact but readable', async ({ p
     getComputedStyle(element).gridTemplateColumns.split(' ').length
   ));
   expect(factColumns).toBe(1);
+
+  // The two hero buttons are full-width rows; they sit centred in the content
+  // column with the same gutter on both sides (no one-sided padding for the
+  // floating assistant launcher, which made the stack look left-aligned).
+  const ctaGeometry = await page.locator('.hero-actions').evaluate((element) => {
+    const buttons = [...element.querySelectorAll('.button')].map((button) => button.getBoundingClientRect());
+    return {
+      gaps: buttons.map((button) => ({ left: button.left, right: window.innerWidth - button.right })),
+      widths: buttons.map((button) => button.width),
+    };
+  });
+  expect(ctaGeometry.widths).toHaveLength(2);
+  for (const gap of ctaGeometry.gaps) expect(Math.abs(gap.left - gap.right)).toBeLessThanOrEqual(1);
+  expect(Math.abs(ctaGeometry.widths[0] - ctaGeometry.widths[1])).toBeLessThanOrEqual(1);
 });
 
 test('tablet keeps project facts compact without restoring dense hero visuals', async ({ page }, testInfo) => {
