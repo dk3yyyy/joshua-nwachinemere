@@ -916,7 +916,7 @@ html[data-motion] .pipe-eval .text-link { text-decoration-color: var(--border-st
   .hero-word-layer.is-above { transform: translate(-50%, -110%); }
 }
 @media (max-width: 620px) {
-  .hero-actions { width: 100%; padding-right: 46px; }
+  .hero-actions { width: 100%; }
   /* phones: headline, pipeline and caption all on the first screen */
   .hero { padding-top: 26px; }
   .hero .availability { margin-bottom: 12px; }
