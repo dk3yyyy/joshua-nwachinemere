@@ -80,7 +80,7 @@ test.describe('reduced motion hero word', () => {
     await page.goto('./');
     await page.waitForTimeout(3500);
     await expect(page.locator('[data-hero-word] .hero-word-layer.is-current .hero-word-text')).toHaveText('Intelligent');
-    await expect(page.getByRole('heading', { level: 1, name: 'I build intelligent AI systems.' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Joshua Nwachinemere, AI Engineer. I build intelligent AI systems.' })).toBeVisible();
   });
 });
 
