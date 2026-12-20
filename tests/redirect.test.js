@@ -22,6 +22,15 @@ test('the redirect keeps the path and query string', async () => {
   assert.equal(response.headers.get('location'), 'https://joshuanwachinemere.dev/work?from=bookmark&x=1');
 });
 
+test('the www host redirects to the apex domain permanently', async () => {
+  const response = await onRequest({
+    request: new Request('https://www.joshuanwachinemere.dev/evaluation/?ref=profile'),
+    next: passthrough,
+  });
+  assert.equal(response.status, 301);
+  assert.equal(response.headers.get('location'), 'https://joshuanwachinemere.dev/evaluation/?ref=profile');
+});
+
 test('the custom domain is served, not redirected', async () => {
   const response = await onRequest({
     request: new Request('https://joshuanwachinemere.dev/work'),

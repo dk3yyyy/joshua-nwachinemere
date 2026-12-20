@@ -104,7 +104,7 @@ test('follows the system light and dark themes without a manual control', () => 
 
 test('hero and availability copy are exact and direct', () => {
   assert.ok(html.includes('<p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>'));
-  assert.match(html, /<h1 id="hero-title"><span class="sr-only">I build intelligent AI systems\.<\/span><span class="hero-word-line" aria-hidden="true"><span class="hero-word" data-hero-word><span class="hero-kicker">I build<\/span>Intelligent<\/span><\/span> <mark aria-hidden="true">AI systems\.<\/mark><\/h1>/);
+  assert.match(html, /<h1 id="hero-title"><span class="sr-only">Joshua Nwachinemere, AI Engineer\. I build intelligent AI systems\.<\/span><span class="hero-word-line" aria-hidden="true"><span class="hero-word" data-hero-word><span class="hero-kicker">I build<\/span>Intelligent<\/span><\/span> <mark aria-hidden="true">AI systems\.<\/mark><\/h1>/);
   assert.ok(textOnly.includes('Retrieval, context and evaluation, with answers you can inspect and the checks that prove them.'));
   assert.match(html, /<div class="hero-projects" role="group" aria-label="Selected projects">/);
   assert.equal((html.match(/class="hero-project"/g) || []).length, 3);
@@ -268,7 +268,7 @@ test('includes the approved background, contact, and footer copy', () => {
   assert.ok(textOnly.includes('Freelance IT support'));
   assert.ok(textOnly.includes('Python automation, freelance'));
   assert.ok(!/\b(?:November 2025|2023)–present\b/.test(textOnly));
-  assert.ok(textOnly.includes('I’m based in the UK and finishing an MSc in Artificial Intelligence at Northumbria University in September 2027.'));
+  assert.ok(textOnly.includes('I’m Joshua Nwachinemere, an AI Engineer based in the UK, finishing an MSc in Artificial Intelligence at Northumbria University in September 2027.'));
   assert.ok(textOnly.includes('I’m looking for AI Engineer or Applied AI Engineer work on Python services, retrieval and context systems, multimodal or voice workflows, and evaluation.'));
   assert.ok(!textOnly.includes('Open to part-time work during study'));
   assert.ok(!textOnly.includes('future full-time graduate roles'));
@@ -366,6 +366,29 @@ test('preserves private functional email, base-safe CV, canonical, and structure
   assert.doesNotMatch(html, /<meta name="robots"[^>]*noindex/i);
   assert.match(html, /"@type": "ProfilePage"/);
   assert.match(html, /"@type": "Person"/);
+});
+
+test('the person graph names every verified profile and keeps the description short', () => {
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1] ?? '';
+  assert.ok(description.startsWith('Joshua Nwachinemere is an AI Engineer in the UK.'));
+  assert.ok(description.length <= 160, `meta description is ${description.length} characters`);
+
+  const jsonLd = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const person = jsonLd['@graph'].find((node) => node['@type'] === 'Person');
+  assert.equal(person.name, 'Joshua Nwachinemere');
+  assert.equal(person.alternateName, 'dk3yyyy');
+  assert.equal(person.jobTitle, 'AI Engineer');
+  assert.equal(person.identifier.propertyID, 'ORCID');
+  assert.equal(person.identifier.value, '0009-0000-7388-3586');
+  for (const url of [
+    'https://github.com/dk3yyyy',
+    'https://www.linkedin.com/in/joshua-nwachinemere/',
+    'https://joshua-nwachinemere.hashnode.dev',
+    'https://dev.to/dk3yyyy',
+    'https://medium.com/@joshua-nwachinemere',
+    'https://hackernoon.com/u/dk3yyyy',
+    'https://orcid.org/0009-0000-7388-3586',
+  ]) assert.ok(person.sameAs.includes(url), `sameAs should include ${url}`);
 });
 
 test('publishes production-aligned social metadata and the approved landing-page card', () => {
