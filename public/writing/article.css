@@ -79,6 +79,15 @@ code { font: 500 .86em var(--mono); }
 /* Code cards with copy / run controls */
 .code-block { margin: 0 0 1.3em; overflow: hidden; border: 1px solid var(--border); border-radius: 14px; background: var(--field); }
 .code-block pre { margin: 0; padding: 16px 18px; border: 0; border-radius: 0; background: transparent; }
+.code-line { display: inline-block; width: 100%; vertical-align: top; }
+.code-line.indent-4 { padding-left: 4ch; text-indent: -4ch; }
+.code-line.indent-8 { padding-left: 8ch; text-indent: -8ch; }
+.code-line.indent-12 { padding-left: 12ch; text-indent: -12ch; }
+.code-line.indent-16 { padding-left: 16ch; text-indent: -16ch; }
+.code-line.indent-20 { padding-left: 20ch; text-indent: -20ch; }
+.code-line.indent-24 { padding-left: 24ch; text-indent: -24ch; }
+.code-line.indent-28 { padding-left: 28ch; text-indent: -28ch; }
+.code-line.indent-32 { padding-left: 32ch; text-indent: -32ch; }
 .code-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 12px 8px 16px; border-bottom: 1px solid var(--border); background: var(--code-bar); }
 .code-lang { display: inline-flex; align-items: center; gap: 9px; color: var(--muted-strong); font: 600 13px/1 var(--sans); }
 .code-lang-icon { color: var(--accent-deep); font: 700 12px/1 var(--mono); letter-spacing: -.09em; }
@@ -156,6 +165,7 @@ code { font: 500 .86em var(--mono); }
   .prose { font-size: 17px; line-height: 1.68; }
   .figure { margin: 26px 0 28px; border-radius: 12px; }
   .foot-card { padding: 22px 20px; }
+  .code-block pre { padding: 14px 12px; font-size: 12.5px; white-space: pre-wrap; overflow-wrap: break-word; }
 }
 @media (max-width: 560px) {
   .toc ol { columns: 1; }

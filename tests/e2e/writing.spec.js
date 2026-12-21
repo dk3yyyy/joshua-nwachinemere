@@ -131,6 +131,7 @@ test('the A* code card copies the printed script and runs the trap-map example',
   await expect(card.locator('.code-lang')).toHaveText('</>Python');
   await expect(card.locator('.code-copy')).toHaveAttribute('aria-label', 'Copy code');
   await expect(card.locator('.code-run')).toHaveText('Run');
+  expect(await card.locator('pre').evaluate((pre) => pre.scrollWidth <= pre.clientWidth + 1), 'code should wrap instead of clipping').toBe(true);
 
   const copy = card.locator('.code-copy');
   await copy.click();

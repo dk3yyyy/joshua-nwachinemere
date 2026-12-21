@@ -43,6 +43,28 @@ const esc = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+// Split highlighted code into one block-level span per line so narrow screens
+// can soft-wrap with a hanging indent. If a highlight span crosses a newline
+// (for example a triple-quoted string), leave the markup untouched and let the
+// code block scroll horizontally instead.
+function wrapCodeLines(html) {
+  const lines = html.split('\n');
+  const wrapped = [];
+  for (const line of lines) {
+    let depth = 0;
+    for (const match of line.matchAll(/<span\b[^>]*>|<\/span>/g)) {
+      depth += match[0].startsWith('</') ? -1 : 1;
+      if (depth < 0) return null;
+    }
+    if (depth !== 0) return null;
+    const plain = line.replace(/<[^>]+>/g, '');
+    const indent = plain.match(/^ */)[0].length;
+    const cls = indent ? `code-line indent-${indent}` : 'code-line';
+    wrapped.push(`<span class="${cls}">${line}</span>`);
+  }
+  return wrapped.join('\n');
+}
+
 function jsonForScript(value) {
   return JSON.stringify(value, null, 2)
     .replace(/</g, '\\u003c')
@@ -210,6 +232,7 @@ async function readArticle(file, root) {
           return `<pre tabindex="0"><code>${esc(text)}</code></pre>\n`;
         }
         const highlighted = hljs.highlight(text, { language: info, ignoreIllegals: true }).value;
+        const rendered = wrapCodeLines(highlighted) ?? highlighted;
         const label = info.charAt(0).toUpperCase() + info.slice(1);
         const runner = info === 'python' && /astar\(grid_neighbours,\s*START,\s*GOAL,\s*manhattan\)/.test(text)
           ? 'astar-trap'
@@ -222,7 +245,7 @@ async function readArticle(file, root) {
 <span class="code-lang"><span class="code-lang-icon" aria-hidden="true">&lt;/&gt;</span>${esc(label)}</span>
 <span class="code-actions"><button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button>${runButton}<span class="code-status sr-only" role="status" aria-live="polite"></span></span>
 </div>
-<pre tabindex="0"><code class="hljs language-${esc(info)}">${highlighted}</code></pre>${runner ? '\n<div class="code-output" aria-live="polite" hidden></div>' : ''}
+<pre tabindex="0"><code class="hljs language-${esc(info)}">${rendered}</code></pre>${runner ? '\n<div class="code-output" aria-live="polite" hidden></div>' : ''}
 </div>
 `;
       },
