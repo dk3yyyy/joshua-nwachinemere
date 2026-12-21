@@ -8,6 +8,8 @@
   --accent-ink: #141414; --accent-soft: #EDF2E4; --field: #f4f2ec;
   --display: 'Cal Sans', Archivo, Arial, sans-serif; --sans: Archivo, Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, monospace; --ease: cubic-bezier(.16, 1, .3, 1);
+  --code-comment: #56624f; --code-keyword: #8e2c57; --code-string: #2e693d; --code-number: #8a4b08;
+  --code-function: #1f54a3; --code-builtin: #62399c; --code-params: #33322d; --code-punct: #55544d;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -15,6 +17,8 @@
     --bg: #111110; --surface: #191917; --ink: #f3f0e7; --muted: #a6a398; --muted-strong: #cbc7bb;
     --border: #2c2a25; --border-strong: #3d3a32; --accent: #A9BD8D; --accent-deep: #8CA173;
     --accent-soft: #2B3322; --field: #1f1e1a; color-scheme: dark;
+    --code-comment: #9eab94; --code-keyword: #ff8fa3; --code-string: #a7d6a2; --code-number: #f0b36b;
+    --code-function: #8cc8ff; --code-builtin: #d3b5ff; --code-params: #e2ded2; --code-punct: #bab6a8;
   }
 }
 
@@ -68,6 +72,16 @@ code { font: 500 .86em var(--mono); }
 .prose li::marker { color: var(--muted); font: 550 13px/1 var(--mono); }
 .prose ol li a { overflow-wrap: anywhere; }
 .prose pre { margin: 0 0 1.3em; padding: 16px 18px; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--field); font-size: 14px; line-height: 1.55; }
+.prose pre code { display: block; color: var(--ink); }
+.prose .hljs-comment, .prose .hljs-quote { color: var(--code-comment); font-style: italic; }
+.prose .hljs-keyword, .prose .hljs-selector-tag { color: var(--code-keyword); font-weight: 600; }
+.prose .hljs-string, .prose .hljs-regexp, .prose .hljs-addition, .prose .hljs-attribute { color: var(--code-string); }
+.prose .hljs-number, .prose .hljs-literal, .prose .hljs-symbol, .prose .hljs-bullet { color: var(--code-number); }
+.prose .hljs-title, .prose .hljs-title.function_, .prose .hljs-section { color: var(--code-function); }
+.prose .hljs-built_in, .prose .hljs-type, .prose .hljs-class .hljs-title { color: var(--code-builtin); }
+.prose .hljs-params, .prose .hljs-variable, .prose .hljs-template-variable { color: var(--code-params); }
+.prose .hljs-operator, .prose .hljs-punctuation { color: var(--code-punct); }
+.prose .hljs-meta, .prose .hljs-meta .hljs-string { color: var(--code-builtin); }
 .prose :not(pre) > code { padding: .12em .38em; border: 1px solid var(--border); border-radius: 6px; background: var(--field); }
 .prose .math-block { margin: 1.45em 0; padding: 15px 18px; overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--field); text-align: center; }
 .prose .math-block .katex { display: inline-block; min-width: max-content; font-size: 1.08em; }

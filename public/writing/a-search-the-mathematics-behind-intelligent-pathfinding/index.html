@@ -69,8 +69,8 @@
             "url": "https://joshua-nwachinemere.pages.dev/"
           },
           "image": "https://joshua-nwachinemere.pages.dev/images/writing/a-search-the-mathematics-behind-intelligent-pathfinding/01-weighted-directed-graph.png",
-          "wordCount": 8610,
-          "timeRequired": "PT39M",
+          "wordCount": 8690,
+          "timeRequired": "PT40M",
           "keywords": "A* search, pathfinding, heuristic search, algorithms, Dijkstra, Python",
           "isPartOf": {
             "@type": "WebSite",
@@ -93,7 +93,7 @@
         <p class="kicker">Essay · <time datetime="2026-12-21">21 December 2026</time></p>
         <h1>A* Search: The Mathematics Behind Intelligent Pathfinding</h1>
         <p class="lede">A first-principles guide to A*: when it guarantees the shortest path, a worked example, clean Python and experiments on random maps and London roads.</p>
-        <p class="byline"><span>By Joshua Nwachinemere</span><span aria-hidden="true">·</span><span>39 min read</span></p>
+        <p class="byline"><span>By Joshua Nwachinemere</span><span aria-hidden="true">·</span><span>40 min read</span></p>
       </header>
       <div class="essay-grid wrap">
         <nav class="toc" aria-label="Contents">
@@ -425,60 +425,59 @@ h_{\text{octile}} &amp;= \max(dx, dy) + (\sqrt{2} - 1)\,\min(dx, dy)
 <p>Why didn’t A* do better? The map has only 17 open cells, and Dijkstra’s algorithm explores 15 of them before reaching the goal. A perfect heuristic would expand just the 9 cells of the final path. Manhattan distance manages 13 because, from the start, it sees only half the real cost: it estimates 4, while the true cost is 8.</p>
 <h3 id="the-code">The code</h3>
 <p>Here is a complete A* in Python, using the standard library’s <code>heapq</code> as the priority queue. It reproduces the table above exactly: cost 8 after 13 expansions.</p>
-<pre tabindex="0"><code class="language-python">import heapq, math
+<pre tabindex="0"><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq, math
 
-def astar(neighbours, start, goal, h):
-    &quot;&quot;&quot;Return (path, cost, expanded). neighbours(n) yields (next_node, step_cost).&quot;&quot;&quot;
-    g = {start: 0.0}                       # best known cost from the start
-    parent = {start: None}                 # how we reached each node
-    counter = 0                            # breaks ties: first in, first out
-    frontier = [(h(start), h(start), counter, start)]   # (f, h, counter, node)
-    expanded = 0
-    while frontier:
-        f, _, _, node = heapq.heappop(frontier)
-        if f &gt; g[node] + h(node) + 1e-9:   # stale entry: a cheaper route was found later
-            continue
-        expanded += 1
-        if node == goal:                   # goal test when the node is expanded
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">astar</span>(<span class="hljs-params">neighbours, start, goal, h</span>):
+    <span class="hljs-string">&quot;&quot;&quot;Return (path, cost, expanded). neighbours(n) yields (next_node, step_cost).&quot;&quot;&quot;</span>
+    g = {start: <span class="hljs-number">0.0</span>}                       <span class="hljs-comment"># best known cost from the start</span>
+    parent = {start: <span class="hljs-literal">None</span>}                 <span class="hljs-comment"># how we reached each node</span>
+    counter = <span class="hljs-number">0</span>                            <span class="hljs-comment"># breaks ties: first in, first out</span>
+    frontier = [(h(start), h(start), counter, start)]   <span class="hljs-comment"># (f, h, counter, node)</span>
+    expanded = <span class="hljs-number">0</span>
+    <span class="hljs-keyword">while</span> frontier:
+        f, _, _, node = heapq.<span class="hljs-title function_ invoke__">heappop</span>(frontier)
+        <span class="hljs-keyword">if</span> f &gt; g[node] + h(node) + <span class="hljs-number">1e-9</span>:   <span class="hljs-comment"># stale entry: a cheaper route was found later</span>
+            <span class="hljs-keyword">continue</span>
+        expanded += <span class="hljs-number">1</span>
+        <span class="hljs-keyword">if</span> node == goal:                   <span class="hljs-comment"># goal test when the node is expanded</span>
             path = []
-            while node is not None:
-                path.append(node)
+            <span class="hljs-keyword">while</span> node <span class="hljs-keyword">is</span> <span class="hljs-keyword">not</span> <span class="hljs-literal">None</span>:
+                path.<span class="hljs-title function_ invoke__">append</span>(node)
                 node = parent[node]
-            return path[::-1], g[goal], expanded
-        for nxt, cost in neighbours(node):
+            <span class="hljs-keyword">return</span> path[::-<span class="hljs-number">1</span>], g[goal], expanded
+        <span class="hljs-keyword">for</span> nxt, cost <span class="hljs-keyword">in</span> neighbours(node):
             new_g = g[node] + cost
-            if new_g &lt; g.get(nxt, math.inf) - 1e-9:          # a cheaper route to nxt
+            <span class="hljs-keyword">if</span> new_g &lt; g.<span class="hljs-title function_ invoke__">get</span>(nxt, math.<span class="hljs-property">inf</span>) - <span class="hljs-number">1e-9</span>:          <span class="hljs-comment"># a cheaper route to nxt</span>
                 g[nxt], parent[nxt] = new_g, node
-                counter += 1
-                heapq.heappush(frontier, (new_g + h(nxt), h(nxt), counter, nxt))
-    return None, math.inf, expanded
+                counter += <span class="hljs-number">1</span>
+                heapq.<span class="hljs-title function_ invoke__">heappush</span>(frontier, (new_g + h(nxt), h(nxt), counter, nxt))
+    <span class="hljs-keyword">return</span> <span class="hljs-literal">None</span>, math.<span class="hljs-property">inf</span>, expanded
 
-# The 5x5 &quot;trap&quot; map from the worked example: S start, G goal, # wall
-ROWS = [&quot;.....&quot;,
-        &quot;.###.&quot;,
-        &quot;S..#G&quot;,
-        &quot;##.#.&quot;,
-        &quot;...#.&quot;]
+<span class="hljs-comment"># The 5x5 &quot;trap&quot; map from the worked example: S start, G goal, # wall</span>
+ROWS = [<span class="hljs-string">&quot;.....&quot;</span>,
+        <span class="hljs-string">&quot;.###.&quot;</span>,
+        <span class="hljs-string">&quot;S..#G&quot;</span>,
+        <span class="hljs-string">&quot;##.#.&quot;</span>,
+        <span class="hljs-string">&quot;...#.&quot;</span>]
 
-def find(ch):
-    return next((r, c) for r, row in enumerate(ROWS) for c, x in enumerate(row) if x == ch)
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">find</span>(<span class="hljs-params">ch</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">next</span>((r, c) <span class="hljs-keyword">for</span> r, row <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(ROWS) <span class="hljs-keyword">for</span> c, x <span class="hljs-keyword">in</span> <span class="hljs-built_in">enumerate</span>(row) <span class="hljs-keyword">if</span> x == ch)
 
-START, GOAL = find(&quot;S&quot;), find(&quot;G&quot;)
+START, GOAL = find(<span class="hljs-string">&quot;S&quot;</span>), find(<span class="hljs-string">&quot;G&quot;</span>)
 
-def grid_neighbours(cell):             # up, right, down, left; every move costs 1
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">grid_neighbours</span>(<span class="hljs-params">cell</span>):             <span class="hljs-comment"># up, right, down, left; every move costs 1</span>
     r, c = cell
-    for dr, dc in ((-1, 0), (0, 1), (1, 0), (0, -1)):
+    <span class="hljs-keyword">for</span> dr, dc <span class="hljs-keyword">in</span> ((-<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">0</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">0</span>), (<span class="hljs-number">0</span>, -<span class="hljs-number">1</span>)):
         nr, nc = r + dr, c + dc
-        if 0 &lt;= nr &lt; len(ROWS) and 0 &lt;= nc &lt; len(ROWS[0]) and ROWS[nr][nc] != &quot;#&quot;:
-            yield (nr, nc), 1
+        <span class="hljs-keyword">if</span> <span class="hljs-number">0</span> &lt;= nr &lt; <span class="hljs-built_in">len</span>(ROWS) <span class="hljs-keyword">and</span> <span class="hljs-number">0</span> &lt;= nc &lt; <span class="hljs-built_in">len</span>(ROWS[<span class="hljs-number">0</span>]) <span class="hljs-keyword">and</span> ROWS[nr][nc] != <span class="hljs-string">&quot;#&quot;</span>:
+            <span class="hljs-keyword">yield</span> (nr, nc), <span class="hljs-number">1</span>
 
-def manhattan(cell):
-    return abs(cell[0] - GOAL[0]) + abs(cell[1] - GOAL[1])
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">manhattan</span>(<span class="hljs-params">cell</span>):
+    <span class="hljs-keyword">return</span> <span class="hljs-built_in">abs</span>(cell[<span class="hljs-number">0</span>] - GOAL[<span class="hljs-number">0</span>]) + <span class="hljs-built_in">abs</span>(cell[<span class="hljs-number">1</span>] - GOAL[<span class="hljs-number">1</span>])
 
 path, cost, expanded = astar(grid_neighbours, START, GOAL, manhattan)
-print(&quot;cost:&quot;, cost, &quot;expanded:&quot;, expanded)
-print(&quot;path:&quot;, path)
-</code></pre>
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;cost:&quot;</span>, cost, <span class="hljs-string">&quot;expanded:&quot;</span>, expanded)
+<span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;path:&quot;</span>, path)</code></pre>
 <p>Two details in this code matter more than they look:</p>
 <ul>
 <li>Duplicate entries instead of updates. Python’s heapq cannot change a priority in place. So when a cheaper route to a node turns up, the code simply pushes the node again and later skips the out-of-date entry. Because that check compares costs rather than a “visited” flag, a node whose cost improves after it was expanded gets expanded again automatically. We will see why that matters shortly.</li>

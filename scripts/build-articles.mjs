@@ -18,6 +18,10 @@ import { fileURLToPath } from 'node:url';
 
 import { Marked, Renderer } from 'marked';
 import katex from 'katex';
+import hljs from 'highlight.js/lib/core';
+import python from 'highlight.js/lib/languages/python';
+
+hljs.registerLanguage('python', python);
 
 const ROOT = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev'; // rewritten to the live domain at build
@@ -198,6 +202,15 @@ async function readArticle(file, root) {
       },
       table(token) {
         return `<div class="table-wrap" tabindex="0">${Renderer.prototype.table.call(this, token)}</div>\n`;
+      },
+      code(token) {
+        const info = (token.lang || '').trim().split(/\s+/)[0].toLowerCase();
+        const text = token.text ?? '';
+        if (info && hljs.getLanguage(info)) {
+          const highlighted = hljs.highlight(text, { language: info, ignoreIllegals: true }).value;
+          return `<pre tabindex="0"><code class="hljs language-${esc(info)}">${highlighted}</code></pre>\n`;
+        }
+        return `<pre tabindex="0"><code>${esc(text)}</code></pre>\n`;
       },
       html(token) {
         return esc(token.text);

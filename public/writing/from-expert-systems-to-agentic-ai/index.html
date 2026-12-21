@@ -136,8 +136,7 @@
 <p>Knowledge was usually written as production rules of the form IF condition(s) THEN conclusion or action. A simplified illustration, not a real financial rule:</p>
 <pre tabindex="0"><code>IF   account_is_overdue
 AND  payment_not_received
-THEN flag_account_for_review
-</code></pre>
+THEN flag_account_for_review</code></pre>
 <p>MYCIN showed why keeping rules apart from the engine mattered. Its designers removed the medical rules and kept the empty reasoning machinery. The result, EMYCIN (“empty MYCIN”), became the prototype for the commercial expert-system shells of the 1980s (<a href="https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-15.pdf" target="_blank" rel="noreferrer">Buchanan &amp; Shortliffe, ch. 15</a>).</p>
 <h3 id="how-inference-worked-forward-and-backward-chaining">How inference worked: forward and backward chaining</h3>
 <p>Inference engines reasoned in one of two directions. <strong>Forward chaining</strong> is data-driven: the engine starts from known facts and keeps firing any rule whose conditions match, until nothing new can be concluded. XCON assembled computer configurations this way.</p>
