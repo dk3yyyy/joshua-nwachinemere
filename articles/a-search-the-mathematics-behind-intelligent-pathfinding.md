@@ -224,19 +224,22 @@ Here is a complete A* in Python, using the standard library’s `heapq` as the p
 ```python
 import heapq, math
 
+TOL = 1e-9
+
 def astar(neighbours, start, goal, h):
     """Return (path, cost, expanded). neighbours(n) yields (next_node, step_cost)."""
-    g = {start: 0.0}                       # best known cost from the start
-    parent = {start: None}                 # how we reached each node
-    counter = 0                            # breaks ties: first in, first out
-    frontier = [(h(start), h(start), counter, start)]   # (f, h, counter, node)
+    g = {start: 0.0}  # best known cost from the start
+    parent = {start: None}  # how we reached each node
+    counter = 0  # breaks ties: first in, first out
+    # (f, h, counter, node)
+    frontier = [(h(start), h(start), counter, start)]
     expanded = 0
     while frontier:
         f, _, _, node = heapq.heappop(frontier)
-        if f > g[node] + h(node) + 1e-9:   # stale entry: a cheaper route was found later
-            continue
+        if f > g[node] + h(node) + TOL:
+            continue  # stale: a cheaper route was found later
         expanded += 1
-        if node == goal:                   # goal test when the node is expanded
+        if node == goal:  # goal test when the node is expanded
             path = []
             while node is not None:
                 path.append(node)
@@ -244,35 +247,47 @@ def astar(neighbours, start, goal, h):
             return path[::-1], g[goal], expanded
         for nxt, cost in neighbours(node):
             new_g = g[node] + cost
-            if new_g < g.get(nxt, math.inf) - 1e-9:          # a cheaper route to nxt
+            # record only a cheaper route to nxt
+            if new_g < g.get(nxt, math.inf) - TOL:
                 g[nxt], parent[nxt] = new_g, node
                 counter += 1
-                heapq.heappush(frontier, (new_g + h(nxt), h(nxt), counter, nxt))
+                heapq.heappush(
+                    frontier,
+                    (new_g + h(nxt), h(nxt), counter, nxt),
+                )
     return None, math.inf, expanded
 
-# The 5x5 "trap" map from the worked example: S start, G goal, # wall
-ROWS = [".....",
-        ".###.",
-        "S..#G",
-        "##.#.",
-        "...#."]
+# 5x5 trap map: S start, G goal, # wall
+ROWS = [".....", ".###.", "S..#G", "##.#.", "...#."]
 
 def find(ch):
-    return next((r, c) for r, row in enumerate(ROWS) for c, x in enumerate(row) if x == ch)
+    return next(
+        (r, c)
+        for r, row in enumerate(ROWS)
+        for c, x in enumerate(row)
+        if x == ch
+    )
 
 START, GOAL = find("S"), find("G")
 
-def grid_neighbours(cell):             # up, right, down, left; every move costs 1
+def grid_neighbours(cell):
+    # up, right, down, left; every move costs 1
     r, c = cell
     for dr, dc in ((-1, 0), (0, 1), (1, 0), (0, -1)):
         nr, nc = r + dr, c + dc
-        if 0 <= nr < len(ROWS) and 0 <= nc < len(ROWS[0]) and ROWS[nr][nc] != "#":
+        if (0 <= nr < len(ROWS)
+                and 0 <= nc < len(ROWS[0])
+                and ROWS[nr][nc] != "#"):
             yield (nr, nc), 1
 
 def manhattan(cell):
-    return abs(cell[0] - GOAL[0]) + abs(cell[1] - GOAL[1])
+    return abs(cell[0] - GOAL[0]) + abs(
+        cell[1] - GOAL[1]
+    )
 
-path, cost, expanded = astar(grid_neighbours, START, GOAL, manhattan)
+path, cost, expanded = astar(
+    grid_neighbours, START, GOAL, manhattan
+)
 print("cost:", cost, "expanded:", expanded)
 print("path:", path)
 ```

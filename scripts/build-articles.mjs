@@ -234,7 +234,7 @@ async function readArticle(file, root) {
         const highlighted = hljs.highlight(text, { language: info, ignoreIllegals: true }).value;
         const rendered = wrapCodeLines(highlighted) ?? highlighted;
         const label = info.charAt(0).toUpperCase() + info.slice(1);
-        const runner = info === 'python' && /astar\(grid_neighbours,\s*START,\s*GOAL,\s*manhattan\)/.test(text)
+        const runner = info === 'python' && /astar\(\s*grid_neighbours,\s*START,\s*GOAL,\s*manhattan\s*\)/.test(text)
           ? 'astar-trap'
           : '';
         const runButton = runner
