@@ -52,7 +52,7 @@ Publish on this site first, then repost the same Markdown elsewhere with each co
 - **dev.to:** add `canonical_url: https://joshuanwachinemere.dev/writing/<slug>/` to the post's front matter (or fill in the Canonical URL field in post settings).
 - **Medium:** use *Import a story* with the essay URL, which sets the canonical link automatically.
 
-Search engines then treat the copy on your domain as the original, so keep the home-page writing list pointing only at that canonical page.
+Search engines then treat the copy on your domain as the original, so keep the home-page writing list pointing only at that canonical page. Pasting the article's Markdown keeps its figures pointed at `https://joshuanwachinemere.dev/images/writing/<slug>/...`; `public/_headers` therefore serves static files with `Cross-Origin-Resource-Policy: cross-origin` (a `same-origin` policy would make browsers block those images inside the cross-posted copies).
 
 ## Verify and build
 
