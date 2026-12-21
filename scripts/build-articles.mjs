@@ -146,6 +146,15 @@ function inlineScripts(html) {
 }
 
 const scriptHash = (source) => createHash('sha256').update(source).digest('base64');
+const assetVersions = new Map();
+async function assetVersion(root, path) {
+  const key = `${root}|${path}`;
+  if (!assetVersions.has(key)) {
+    const bytes = await readFile(new URL(path, root));
+    assetVersions.set(key, createHash('sha256').update(bytes).digest('hex').slice(0, 10));
+  }
+  return assetVersions.get(key);
+}
 
 async function readArticle(file, root) {
   const label = `articles/${file}`;
@@ -304,6 +313,10 @@ async function readArticle(file, root) {
     updated: data.updated ?? date,
     tags: data.tags ?? [],
     bodyHtml, toc: ctx.toc, images: ctx.images, faq, words, minutes,
+    assets: {
+      css: await assetVersion(root, 'public/writing/article.css'),
+      codeBlocks: await assetVersion(root, 'public/writing/code-blocks.js'),
+    },
     path: `public/writing/${slug}/index.html`,
     canonical: `${ORIGIN}/writing/${slug}/`,
   };
@@ -389,7 +402,7 @@ ${tagMeta}
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/writing/article.css" />
+  <link rel="stylesheet" href="/writing/article.css?v=${article.assets.css}" />
   <script type="application/ld+json">
 ${jsonLdBlock}
   </script>
@@ -433,7 +446,7 @@ ${article.bodyHtml}
   </main>
 
   <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 ${AUTHOR}</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
-  <script src="/writing/code-blocks.js" defer></script>
+  <script src="/writing/code-blocks.js?v=${article.assets.codeBlocks}" defer></script>
 </body>
 </html>
 `;
