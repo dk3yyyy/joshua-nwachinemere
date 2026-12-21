@@ -9,6 +9,51 @@ npm ci
 npm run dev
 ```
 
+## Write an article
+
+Self-hosted essays live in `articles/` as Markdown. Each one becomes its own page at `/writing/<slug>/` with a canonical URL, Open Graph metadata and `BlogPosting` structured data.
+
+1. Create `articles/<slug>.md` (the slug must be lowercase words joined by hyphens):
+
+   ```markdown
+   ---
+   title: "Your title"
+   slug: "your-title"
+   date: "2026-12-20"
+   description: "One or two sentences: shown under the title, in search results and on social cards."
+   tags: ["retrieval", "evaluation"]
+   ---
+
+   Opening paragraph.
+
+   ## First section
+
+   Body text with [a citation](https://example.com).
+
+   ![What the diagram shows](your-title/diagram.png "Caption · optional subtitle")
+
+   1. Reference one
+   1. Reference two
+   ```
+
+   Add `draft: true` to keep an article out of the build. `updated: "YYYY-MM-DD"` changes `dateModified`; it defaults to `date`.
+
+2. Put figures in `articles/<slug>/`. PNG and JPEG are supported. The generator copies them to `public/images/writing/<slug>/` and writes their intrinsic size into the `<img>` tags. Pipe tables, ordered and unordered lists, bold, italics, inline code and links all work; `##` headings become the page's contents list.
+
+3. Run `npm run build:articles` (it also runs before `npm run build`) and `npm run check`. The generator rewrites `public/writing/<slug>/index.html` and keeps the writing list and hero essay count in `index.html`, the essay URLs in `public/sitemap.xml` and the CSP script hashes in `public/_headers` in step. `npm run build:articles -- --check` fails when any of them is stale.
+
+Essays published elsewhere stay outbound entries in `articles/external.json`; the writing list merges both, newest first. The lines between `<!-- writing:start -->` and `<!-- writing:end -->` in `index.html` and `public/sitemap.xml` are generated, so edit the article files instead.
+
+### Cross-posting
+
+Publish on this site first, then repost the same Markdown elsewhere with each copy's canonical URL pointing at `https://joshuanwachinemere.dev/writing/<slug>/`:
+
+- **Hashnode:** in the editor's article settings, under *Are you republishing?*, choose *Add original URL* and paste the essay URL.
+- **dev.to:** add `canonical_url: https://joshuanwachinemere.dev/writing/<slug>/` to the post's front matter (or fill in the Canonical URL field in post settings).
+- **Medium:** use *Import a story* with the essay URL, which sets the canonical link automatically.
+
+Search engines then treat the copy on your domain as the original, so keep the home-page writing list pointing only at that canonical page.
+
 ## Verify and build
 
 ```bash

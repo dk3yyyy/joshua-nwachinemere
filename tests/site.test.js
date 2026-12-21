@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { parseFrontMatter } from '../scripts/build-articles.mjs';
 
 const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
 const css = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
@@ -102,7 +103,7 @@ test('follows the system light and dark themes without a manual control', () => 
   assert.doesNotMatch(mainJs, /localStorage/);
 });
 
-test('hero and availability copy are exact and direct', () => {
+test('hero and availability copy are exact and direct', async () => {
   assert.ok(html.includes('<p class="availability"><span class="availability-dot" aria-hidden="true"></span>Open to AI Engineer roles</p>'));
   assert.match(html, /<h1 id="hero-title"><span class="sr-only">Joshua Nwachinemere, AI Engineer\. I build intelligent AI systems\.<\/span><span class="hero-word-line" aria-hidden="true"><span class="hero-word" data-hero-word><span class="hero-kicker">I build<\/span>Intelligent<\/span><\/span> <mark aria-hidden="true">AI systems\.<\/mark><\/h1>/);
   assert.ok(textOnly.includes('Retrieval, context and evaluation, with answers you can inspect and the checks that prove them.'));
@@ -110,7 +111,13 @@ test('hero and availability copy are exact and direct', () => {
   assert.equal((html.match(/class="hero-project"/g) || []).length, 3);
   assert.equal(html.includes('<a class="button button-primary" href="#work">View selected work</a>'), true);
   assert.match(html, /<a class="button button-secondary" href="%BASE_URL%Joshua_Nwachinemere_CV\.pdf" target="_blank" rel="noreferrer">Download CV<\/a>/);
-  assert.match(html, /<p class="hero-note"><b>5<\/b> projects <span aria-hidden="true">·<\/span> <b>13<\/b> upstream PRs <span aria-hidden="true">·<\/span> <b>5<\/b> essays<\/p>/);
+  const externalEssays = JSON.parse(await readFile(new URL('../articles/external.json', import.meta.url), 'utf8'));
+  const localEssayFiles = (await readdir(new URL('../articles/', import.meta.url))).filter((name) => name.endsWith('.md'));
+  const localEssays = (await Promise.all(localEssayFiles.map(async (name) => parseFrontMatter(
+    await readFile(new URL(`../articles/${name}`, import.meta.url), 'utf8'), name,
+  ).data))).filter((data) => data.draft !== true);
+  const essayCount = localEssays.length + externalEssays.length;
+  assert.match(html, new RegExp(`<p class="hero-note"><b>5<\\/b> projects <span aria-hidden="true">·<\\/span> <b>13<\\/b> upstream PRs <span aria-hidden="true">·<\\/span> <b>${essayCount}<\\/b> essays<\\/p>`));
 });
 
 test('production remains indexable while HTML revalidation stays enabled', () => {
@@ -285,37 +292,38 @@ test('includes the approved background, contact, and footer copy', () => {
   assert.ok(textOnly.includes('Back to top'));
 });
 
-test('features exactly five aligned essays with canonical Hashnode links and no duplicate cross-posted platforms', () => {
+test('features every essay in the writing list, newest first, and no duplicate cross-posted platforms', async () => {
+  const externalEssays = JSON.parse(await readFile(new URL('../articles/external.json', import.meta.url), 'utf8'));
+  const articleFiles = (await readdir(new URL('../articles/', import.meta.url))).filter((name) => name.endsWith('.md'));
+  const localEssays = (await Promise.all(articleFiles.map(async (name) => {
+    const source = await readFile(new URL(`../articles/${name}`, import.meta.url), 'utf8');
+    return parseFrontMatter(source, name).data;
+  })))
+    .filter((data) => data.draft !== true)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
+    .map(({ title, slug, date }) => ({ title, href: `%BASE_URL%writing/${slug}/`, date, external: false }));
   const writingEssays = [
-    {
-      title: 'A Million-Token Context Is Not Memory',
-      href: 'https://joshua-nwachinemere.hashnode.dev/a-million-token-context-is-not-memory',
-    },
-    {
-      title: 'MCP Made Tools Connectable. It Did Not Make Them Understandable.',
-      href: 'https://joshua-nwachinemere.hashnode.dev/mcp-made-tools-connectable-it-did-not-make-them-understandable',
-    },
-    {
-      title: 'The Hidden Complexity of RAG',
-      href: 'https://joshua-nwachinemere.hashnode.dev/the-hidden-complexity-of-rag',
-    },
-    {
-      title: 'The Handoff Problem',
-      href: 'https://joshua-nwachinemere.hashnode.dev/the-handoff-problem-why-multi-model-ai-pipelines-quietly-corrupt-good-research',
-    },
-    {
-      title: 'The Two Boundaries Where Voice Agents Quietly Corrupt State',
-      href: 'https://joshua-nwachinemere.hashnode.dev/the-two-boundaries-where-voice-agents-quietly-corrupt-state',
-    },
-  ];  const writingSection = html.match(/<section[^>]+id="writing"[\s\S]*?<\/section>/)?.[0] ?? '';
+    ...localEssays,
+    ...externalEssays.map(({ title, url, date }) => ({ title, href: url, date, external: true })),
+  ].sort((a, b) => b.date.localeCompare(a.date));
+
+  const writingSection = html.match(/<section[^>]+id="writing"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.ok(writingSection, 'Missing #writing section');
   assert.equal((writingSection.match(/class="writing-item writing-row"/g) || []).length, writingEssays.length);
   const positions = writingEssays.map(({ href }) => writingSection.indexOf(href));
   assert.ok(positions.every((position) => position >= 0), 'Missing an expected essay link');
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
-  for (const { title, href } of writingEssays) {
+  writingEssays.forEach(({ title, href, external }, index) => {
     assert.ok(writingSection.includes(title), `Missing essay title: ${title}`);
-    assert.ok(writingSection.includes(`href="${href}" target="_blank" rel="noreferrer"`), `Missing protected canonical href: ${href}`);
+    const anchor = external
+      ? `<a class="writing-item writing-row" href="${href}" target="_blank" rel="noreferrer"><span>${String(index + 1).padStart(2, '0')}</span>`
+      : `<a class="writing-item writing-row" href="${href}"><span>${String(index + 1).padStart(2, '0')}</span>`;
+    assert.ok(writingSection.includes(anchor), `Unexpected writing-list row for: ${title}`);
+  });
+  const protectedHashnode = externalEssays.filter(({ url }) => url.startsWith('https://joshua-nwachinemere.hashnode.dev/'));
+  assert.ok(protectedHashnode.length >= 5, 'Existing Hashnode essays must stay linked');
+  for (const { title, url } of protectedHashnode) {
+    assert.ok(writingSection.includes(`href="${url}" target="_blank" rel="noreferrer"`), `Missing protected canonical href: ${url} (${title})`);
   }
   assert.doesNotMatch(writingSection, /medium\.com|hackernoon\.com|dev\.to/i);
   const backgroundPosition = html.indexOf('id="background"');
