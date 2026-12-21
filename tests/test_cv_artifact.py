@@ -339,7 +339,7 @@ class CvArtifactTests(unittest.TestCase):
         text = normalized("\n".join(page.extract_text() or "" for page in reader.pages))
         for expected in [
             "JOSHUA NWACHINEMERE",
-            "AI Engineer | LLM Applications, RAG and IT Support",
+            "AI Engineer | RAG, Agents & Evaluation",
             "PROFILE",
             "CORE SKILLS",
             "EXPERIENCE",

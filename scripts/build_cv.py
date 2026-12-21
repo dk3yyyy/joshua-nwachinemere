@@ -36,7 +36,7 @@ DOCX_PATH = PUBLIC / "Joshua_Nwachinemere_CV.docx"
 PDF_PATH = PUBLIC / "Joshua_Nwachinemere_CV.pdf"
 
 NAME = "JOSHUA NWACHINEMERE"
-HEADLINE = "AI Engineer | LLM Applications, RAG and IT Support"
+HEADLINE = "AI Engineer | RAG, Agents & Evaluation"
 EMAIL = "joshua0nwachinemere@gmail.com"
 PHONE = "+44 7344 403642"
 LOCATION = "Newcastle upon Tyne"

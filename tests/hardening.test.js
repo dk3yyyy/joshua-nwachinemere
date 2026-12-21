@@ -39,9 +39,10 @@ test('ships the purpose-built social card and complete icon metadata', async () 
 });
 
 test('uses responsive project imagery and self-hosted licensed fonts', async () => {
-  assert.ok((html.match(/<picture>/g) ?? []).length >= 3);
-  assert.ok((html.match(/type="image\/webp"/g) ?? []).length >= 3);
-  assert.ok((html.match(/srcset=/g) ?? []).length >= 3);
+  assert.ok((html.match(/<picture>/g) ?? []).length >= 2);
+  assert.ok((html.match(/type="image\/webp"/g) ?? []).length >= 2);
+  assert.ok((html.match(/srcset=/g) ?? []).length >= 2);
+  assert.ok(html.includes('videos/local-review-intelligence-demo.mp4'));
   assert.doesNotMatch(css, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
   for (const file of [
     'public/fonts/archivo-var.woff2',

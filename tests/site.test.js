@@ -212,7 +212,6 @@ test('project maturity and evaluation evidence remain exact', () => {
 test('adds honest, accessible visual product evidence without the rejected control token', async () => {
   const expectedMedia = [
     ['project-lens', '%BASE_URL%images/volyx-lens-current-e3d14fb2.jpg', 'Current Volyx Lens landing page with the app-chrome hero and a cited answer'],
-    ['project-local-ai', '%BASE_URL%images/local-review-intelligence-dashboard-ef7c0e0e.jpg', 'Local Review Intelligence dashboard with review metrics and an inspectable review table'],
     ['project-football', '%BASE_URL%images/football-forecasting-dashboard-12cff076.jpg', 'Football Forecasting Lab match-intelligence dashboard with synthetic demo provenance and fixture probabilities'],
   ];
   for (const [projectId, source, alt] of expectedMedia) {
@@ -222,12 +221,21 @@ test('adds honest, accessible visual product evidence without the rejected contr
     assert.ok(project.includes(`alt="${alt}"`), `Missing descriptive alt text for ${projectId}`);
     assert.match(project, /<figcaption[\s\S]+<\/figcaption>/);
   }
+  const localStart = html.indexOf('id="project-local-ai"');
+  const localProject = localStart >= 0 ? html.slice(localStart, html.indexOf('</article>', localStart)) : '';
+  assert.ok(localProject.includes('<video '), 'Missing the Local Review Intelligence demo video');
+  assert.match(localProject, /<source src="%BASE_URL%videos\/local-review-intelligence-demo\.mp4" type="video\/mp4" \/>/);
+  assert.ok(localProject.includes('poster="%BASE_URL%images/local-review-intelligence-dashboard-ef7c0e0e.jpg"'));
+  assert.ok(localProject.includes('aria-label="Silent demo of the Local Review Intelligence dashboard answering a question from cited reviews"'));
+  assert.match(localProject, /<figcaption[\s\S]+<\/figcaption>/);
   const lensImage = await stat(new URL('../public/images/volyx-lens-current-e3d14fb2.jpg', import.meta.url));
   const localDashboardImage = await stat(new URL('../public/images/local-review-intelligence-dashboard-ef7c0e0e.jpg', import.meta.url));
   const footballDashboardImage = await stat(new URL('../public/images/football-forecasting-dashboard-12cff076.jpg', import.meta.url));
+  const localDemoVideo = await stat(new URL('../public/videos/local-review-intelligence-demo.mp4', import.meta.url));
   assert.ok(lensImage.size > 10_000);
   assert.ok(localDashboardImage.size > 10_000);
   assert.ok(footballDashboardImage.size > 10_000);
+  assert.ok(localDemoVideo.size > 100_000);
   assert.doesNotMatch(html, /class="visual-link"/);
   assert.doesNotMatch(textOnly, /INSUFFICIENT_EVIDENCE/);
 });
