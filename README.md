@@ -107,6 +107,19 @@ The homepage sends `Link` headers (RFC 8288) advertising the site's machine-read
 
 `public/_headers` sets the catalog's `application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"` content type, and `scripts/set-site-origin.mjs` rewrites the catalog's URLs with the rest of the site. `tests/agent-discovery.test.js` checks the headers, the catalog and that the OpenAPI paths match the endpoint.
 
+### WebMCP
+
+`src/webmcp.js` registers two browser tools on page load, using whichever WebMCP surface the browser exposes (`window.toolManager`, `document.modelContext`, or `navigator.modelContext`):
+
+- `ask_portfolio` sends a question (up to 500 characters) to `POST /api/ask` and returns the answer with citations.
+- `open_portfolio_page` navigates to a portfolio page or homepage section.
+
+Each tool carries a description, JSON Schema input and output, and an `execute` callback. Registration passes an `AbortController` signal; `pagehide` aborts it so the browser drops the tools. `tests/webmcp.test.js` covers the tools, the AbortController path and the three manager locations.
+
+### MCP server
+
+`/.well-known/mcp/server-card.json` advertises the Streamable HTTP MCP server at `/mcp` with one capability (`tools`). `functions/mcp.js` is a stateless endpoint that handles `initialize`, `ping`, `tools/list` and `tools/call`, where `ask_portfolio` calls the same handler as `POST /api/ask`. GET returns 405. `tests/mcp-server.test.js` covers the card and JSON-RPC methods.
+
 ### Custom domain
 
 Every canonical URL, `og:url`, `og:image`, `twitter:image`, sitemap entry, robots directive and the assistant's citation base comes from one build-time switch:
