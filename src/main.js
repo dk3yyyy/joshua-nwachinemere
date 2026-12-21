@@ -3,6 +3,9 @@ import './pipeline.js';
 import './hero-words.js';
 import './reveal.js';
 import { answerQuestion, normaliseAssistantResult } from './assistant/core.js';
+import { initWebMCP } from './webmcp.js';
+
+initWebMCP();
 
 document.documentElement.dataset.enhanced = 'true';
 

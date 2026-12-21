@@ -20,6 +20,9 @@
   Cache-Control: public, max-age=3600
   Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
 
+/.well-known/mcp/server-card.json
+  Cache-Control: public, max-age=3600
+
 /api/openapi.json
   Cache-Control: public, max-age=3600
 

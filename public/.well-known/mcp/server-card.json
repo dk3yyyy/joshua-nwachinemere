@@ -1,0 +1,14 @@
+{
+  "serverInfo": {
+    "name": "joshuanwachinemere.dev portfolio",
+    "version": "1.0.0"
+  },
+  "description": "Ask questions about Joshua Nwachinemere's work, projects and background. Read-only; answers cite reviewed portfolio evidence.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://joshua-nwachinemere.pages.dev/mcp"
+  },
+  "capabilities": {
+    "tools": {}
+  }
+}
