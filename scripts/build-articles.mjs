@@ -17,6 +17,7 @@ import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { Marked, Renderer } from 'marked';
+import katex from 'katex';
 
 const ROOT = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev'; // rewritten to the live domain at build
@@ -204,6 +205,33 @@ async function readArticle(file, root) {
     },
   });
 
+  // Display equations: $$ ... $$ blocks become static MathML via KaTeX at build time.
+  // MathML needs no site JavaScript or inline styles, so it works under the site CSP
+  // and keeps the equations readable to assistive technology.
+  marked.use({
+    extensions: [{
+      name: 'mathBlock',
+      level: 'block',
+      start(src) {
+        const index = src.indexOf('$$');
+        return index < 0 ? undefined : index;
+      },
+      tokenizer(src) {
+        const match = /^\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/.exec(src);
+        if (!match) return undefined;
+        return { type: 'mathBlock', raw: match[0], text: match[1].trim() };
+      },
+      renderer(token) {
+        const html = katex.renderToString(token.text, {
+          displayMode: true,
+          output: 'mathml',
+          throwOnError: true,
+        });
+        return `<div class="math-block">${html}</div>\n`;
+      },
+    }],
+  });
+
   // Resolve and measure every figure before rendering, so the <img> elements can carry width/height.
   ctx.imageSizes = new Map();
   const figureRefs = [...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)].map((match) => match[1]);
@@ -215,7 +243,7 @@ async function readArticle(file, root) {
     ctx.imageSizes.set(href, imageSize(bytes, `${label}: ${href}`));
   }
 
-  const bodyHtml = marked.parse(body).trim();
+  const bodyHtml = marked.parse(body).trim().replace(/<pre>/g, '<pre tabindex="0">');
   const words = stripHtml(bodyHtml).split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   const faq = ctx.faq.filter((item) => item.question && item.answer);

@@ -5,6 +5,8 @@ const SLUG = 'how-neural-networks-learned-to-change-the-world';
 const ESSAY = `/writing/${SLUG}/`;
 const AGENT_SLUG = 'from-expert-systems-to-agentic-ai';
 const AGENT_ESSAY = `/writing/${AGENT_SLUG}/`;
+const ASTAR_SLUG = 'a-search-the-mathematics-behind-intelligent-pathfinding';
+const ASTAR_ESSAY = `/writing/${ASTAR_SLUG}/`;
 
 test('the home page lists the self-hosted essays first and opens one', async ({ page }) => {
   const errors = [];
@@ -17,10 +19,13 @@ test('the home page lists the self-hosted essays first and opens one', async ({ 
 
   await page.goto('./');
   const rows = page.locator('#writing .writing-row');
-  await expect(rows).toHaveCount(7);
-  await expect(rows.first()).toContainText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
+  await expect(rows).toHaveCount(8);
+  await expect(rows.first()).toContainText('A* Search: The Mathematics Behind Intelligent Pathfinding');
   await expect(rows.first()).toContainText('Essay');
-  await expect(rows.first()).toHaveAttribute('href', AGENT_ESSAY);
+  await expect(rows.first()).toHaveAttribute('href', ASTAR_ESSAY);
+  const agentRow = page.locator(`#writing .writing-row[href="${AGENT_ESSAY}"]`);
+  await expect(agentRow).toContainText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
+  await expect(agentRow).toContainText('Essay');
   const neuralRow = page.locator(`#writing .writing-row[href="${ESSAY}"]`);
   await expect(neuralRow).toContainText('How neural networks learned to change the world');
   await expect(neuralRow).toContainText('Essay');
@@ -76,6 +81,41 @@ test('the expert-systems essay renders its figures, tables, code block and schem
   expect(errors).toEqual([]);
 });
 
+test('the A* essay renders its diagrams, tables, code and typeset mathematics', async ({ page }) => {
+  const errors = [];
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(`./${ASTAR_ESSAY.slice(1)}`);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('A* Search: The Mathematics Behind Intelligent Pathfinding');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${ASTAR_ESSAY}$`));
+  await expect(page.locator('.figure')).toHaveCount(13);
+  await expect(page.locator('.prose .table-wrap')).toHaveCount(7);
+  await expect(page.locator('.prose .math-block')).toHaveCount(6);
+  await expect(page.locator('.prose pre code')).toContainText('def astar(neighbours, start, goal, h)');
+  await expect(page.locator('.prose .math-block math')).toHaveCount(6);
+  await expect(page.locator('.toc a')).toHaveCount(12);
+  await expect(page.locator('.figure img[src*="05-astar-loop-flowchart.png"]')).toHaveAttribute('alt', /More neighbours|neighbour/);
+  await expect(page.locator('.figure img[src*="05-astar-loop-flowchart.png"]')).toHaveCount(1);
+
+  const proseText = await page.locator('.prose').innerText();
+  for (const raw of ['\\sum_', '\\begin{aligned}', '\\sqrt{', '\\le ', '\\,']) {
+    expect(proseText).not.toContain(raw);
+  }
+
+  const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const post = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
+  expect(post).toMatchObject({
+    headline: 'A* Search: The Mathematics Behind Intelligent Pathfinding',
+    datePublished: '2026-12-21T00:00:00+00:00',
+  });
+  expect(post.timeRequired).toMatch(/^PT\d+M$/);
+  expect(article['@graph'].some((node) => node['@type'] === 'FAQPage')).toBe(false);
+
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('the essay page is accessible in light and dark colour schemes', async ({ page }) => {
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme });
@@ -100,7 +140,7 @@ test('contents links jump to their sections and figures actually load', async ({
 });
 
 test('no sideways scrolling on small or large screens', async ({ page }) => {
-  for (const essay of [ESSAY, AGENT_ESSAY]) {
+  for (const essay of [ESSAY, AGENT_ESSAY, ASTAR_ESSAY]) {
     for (const width of [320, 390, 768, 1024, 1366]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(`./${essay.slice(1)}`);
