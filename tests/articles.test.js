@@ -245,7 +245,8 @@ test('the A* essay renders display maths as static MathML and keeps all its figu
   assert.ok(page.includes('<pre tabindex="0"><code class="hljs language-python">'), 'Python code block should be keyboard-scrollable and build-time highlighted');
   assert.ok(page.includes('<button type="button" class="code-copy" aria-label="Copy code"'), 'code card should have a copy button');
   assert.ok(page.includes('<button type="button" class="code-run" aria-label="Run code example"'), 'code card should have a run button');
-  assert.ok(page.includes('<script src="/writing/code-blocks.js" defer></script>'), 'essay pages should load the code-block controls');
+  assert.match(page, /<link rel="stylesheet" href="\/writing\/article\.css\?v=[0-9a-f]{10}" \/>/, 'essay styles should use a content-hashed URL so stale cached CSS cannot hide new styling');
+  assert.match(page, /<script src="\/writing\/code-blocks\.js\?v=[0-9a-f]{10}" defer><\/script>/, 'essay pages should load the cache-busted code-block controls');
   assert.match(page, /<span class="hljs-keyword">def<\/span>/);
   assert.match(page, /<span class="hljs-comment"># best known cost from the start<\/span>/);
   const altOf = (file) => page.match(new RegExp(`<img src="/images/writing/${article.slug}/${file}" alt="([^"]*)"`))?.[1];
