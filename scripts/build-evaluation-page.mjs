@@ -223,7 +223,7 @@ export async function buildEvaluationPage() {
     </section>
 
     <section class="wrap later" aria-labelledby="later-title">
-      <div class="section-head"><h2 id="later-title">Since this run.</h2><p>Three later runs on the same 30 questions tested structured answers and hybrid retrieval. They ran on a different machine, so their timings aren’t comparable, and two ran with uncommitted changes. They’re here for context; the headline numbers above come from the clean run.</p></div>
+      <div class="section-head"><h2 id="later-title">Since this run.</h2><p>Four later runs on the same 30 questions tested structured answers and hybrid retrieval. They ran on different machines, so their timings aren’t comparable, and two ran with uncommitted changes. The newest repeats the hybrid setup from a clean tree on CPU-only hardware. They’re here for context; the headline numbers above come from the clean v0.2.0 run.</p></div>
       <div class="table-wrap"><table>
         <thead><tr><th scope="col">Run</th><th scope="col">When</th><th scope="col">Recall@5</th><th scope="col">Answer success</th><th scope="col">First attempt</th><th scope="col">Repairs</th></tr></thead>
         <tbody>

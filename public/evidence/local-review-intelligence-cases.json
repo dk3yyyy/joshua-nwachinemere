@@ -792,6 +792,26 @@
       "first_attempt_answers": 24,
       "repair_attempts": 6,
       "mean_latency_ms": 1782
+    },
+    {
+      "id": "hybrid-clean-run",
+      "label": "Structured + hybrid, clean rerun",
+      "setup": "JSON answers, semantic + BM25 retrieval, clean tree, CPU-only",
+      "report_url": "https://github.com/dk3yyyy/local_AI_agent/blob/main/evaluation/results/v0.2.0-d575b91-ollama-0.40.25/evaluation-report.json",
+      "report_sha256": "d24532525f12ca1816a69a487f4d2167fec7ffd991cc3418458fee3f0c85c03d",
+      "generated_at": "2026-12-21T00:44:00.289822Z",
+      "git_commit": "d575b91a40f45b52672cb683aefe42b08db23c03",
+      "git_dirty": false,
+      "answer_format": "json",
+      "retrieval_mode": "hybrid",
+      "recall_at_5": 0.923,
+      "answer_success_rate": 0.96,
+      "citation_validity": 0.96,
+      "expected_action_accuracy": 0.967,
+      "abstention_recall": 1.0,
+      "first_attempt_answers": 24,
+      "repair_attempts": 6,
+      "mean_latency_ms": 51914
     }
   ]
 }
