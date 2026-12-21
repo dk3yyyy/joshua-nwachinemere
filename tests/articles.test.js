@@ -1,0 +1,150 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+
+import { buildArticles, parseFrontMatter } from '../scripts/build-articles.mjs';
+
+const root = new URL('../', import.meta.url);
+const ORIGIN = 'https://joshua-nwachinemere.pages.dev';
+const built = await buildArticles();
+const { articles, entries, outputs } = built;
+const byPath = new Map(outputs.map((output) => [output.path, output.contents]));
+const indexHtml = byPath.get('index.html');
+const sitemap = byPath.get('public/sitemap.xml');
+const headers = byPath.get('public/_headers');
+const external = JSON.parse(await readFile(new URL('articles/external.json', root), 'utf8'));
+
+const inlineScripts = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
+const sha256 = (value) => createHash('sha256').update(value).digest('base64');
+
+test('the committed writing output is exactly what the generator builds from articles/', async () => {
+  assert.ok(articles.length >= 1, 'Expected at least one Markdown article in articles/');
+  for (const output of outputs) {
+    const current = await readFile(new URL(output.path, root)).catch(() => null);
+    assert.ok(current, `${output.path} is missing: run npm run build:articles`);
+    if (Buffer.isBuffer(output.contents)) {
+      assert.equal(Buffer.compare(current, output.contents), 0, `${output.path} is stale: run npm run build:articles`);
+    } else {
+      assert.equal(current.toString('utf8'), output.contents, `${output.path} is stale: run npm run build:articles`);
+    }
+  }
+});
+
+test('building is deterministic and front matter keeps quoted, listed and boolean values', async () => {
+  const again = await buildArticles();
+  assert.deepEqual(
+    again.outputs.map(({ path, contents }) => [path, Buffer.isBuffer(contents) ? contents.toString('base64') : contents]),
+    outputs.map(({ path, contents }) => [path, Buffer.isBuffer(contents) ? contents.toString('base64') : contents]),
+  );
+  const { data, body } = parseFrontMatter('---\ntitle: "A title"\ndraft: false\ntags: ["one", "two"]\ndate: 2026-01-02\n---\n\nHello\n', 'fixture.md');
+  assert.equal(data.title, 'A title');
+  assert.equal(data.draft, false);
+  assert.deepEqual(data.tags, ['one', 'two']);
+  assert.equal(data.date, '2026-01-02');
+  assert.match(body, /Hello/);
+  assert.throws(() => parseFrontMatter('no front matter', 'fixture.md'), /front matter/);
+});
+
+test('each local essay is a self-canonical page with BlogPosting structured data', () => {
+  for (const article of articles) {
+    const page = byPath.get(article.path);
+    const canonical = `${ORIGIN}/writing/${article.slug}/`;
+    assert.equal(article.canonical, canonical);
+    assert.ok(page.includes(`<link rel="canonical" href="${canonical}" />`), article.slug);
+    assert.ok(page.includes(`<meta property="og:url" content="${canonical}" />`), article.slug);
+    assert.ok(page.includes('<meta property="og:type" content="article" />'), article.slug);
+    assert.ok(page.includes(`<title>${article.title} · Joshua Nwachinemere</title>`), article.slug);
+    assert.ok(page.includes(`<h1>${article.title}</h1>`), article.slug);
+    assert.ok(page.includes(`<time datetime="${article.date}">`), article.slug);
+    assert.ok(page.includes(`<span>${article.minutes} min read</span>`), article.slug);
+    assert.ok(page.includes('href="/#writing"'), `${article.slug} should link back to the writing list`);
+
+    const jsonLd = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
+    assert.equal(jsonLd['@context'], 'https://schema.org');
+    assert.equal(jsonLd['@type'], 'BlogPosting');
+    assert.equal(jsonLd.headline, article.title);
+    assert.equal(jsonLd.description, article.description);
+    assert.ok(jsonLd.datePublished.startsWith(article.date));
+    assert.ok(jsonLd.dateModified.startsWith(article.updated));
+    assert.equal(jsonLd.url, canonical);
+    assert.equal(jsonLd.mainEntityOfPage['@id'], canonical);
+    assert.equal(jsonLd.author.name, 'Joshua Nwachinemere');
+    assert.equal(jsonLd.wordCount, article.words);
+    assert.equal(jsonLd.timeRequired, `PT${article.minutes}M`);
+    for (const tag of article.tags) assert.ok(page.includes(`<meta property="article:tag" content="${tag}" />`), tag);
+  }
+});
+
+test('essay bodies keep their figures, tables, contents links and external references intact', async () => {
+  for (const article of articles) {
+    const page = byPath.get(article.path);
+    const source = await readFile(new URL(`articles/${article.slug}.md`, root), 'utf8');
+    const { body } = parseFrontMatter(source, `${article.slug}.md`);
+
+    const markdownImages = [...body.matchAll(/!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)];
+    assert.equal((page.match(/<figure class="figure">/g) ?? []).length, markdownImages.length, `${article.slug}: figure count`);
+    assert.equal((page.match(/<figcaption>/g) ?? []).length, markdownImages.length, `${article.slug}: every figure needs a caption`);
+    assert.doesNotMatch(page, /<p>\s*<figure/, `${article.slug}: figures must not be wrapped in <p>`);
+    for (const [, href] of markdownImages) {
+      const name = href.split('/').pop();
+      assert.ok(page.includes(`src="/images/writing/${article.slug}/${name}"`), `${article.slug}: missing figure ${name}`);
+      const asset = outputs.find((output) => output.path === `public/images/writing/${article.slug}/${name}`);
+      assert.ok(asset, `${article.slug}: figure ${name} is not copied into public/`);
+      const sourceImage = await readFile(new URL(`articles/${href}`, root));
+      assert.equal(Buffer.compare(sourceImage, asset.contents), 0, `${article.slug}: figure ${name} drifted from its source`);
+    }
+    assert.match(page, /<img [^>]*width="\d+" height="\d+"/, `${article.slug}: figures carry intrinsic dimensions`);
+    assert.ok(page.includes('loading="lazy"') || markdownImages.length <= 1, `${article.slug}: later figures should load lazily`);
+
+    if (/^\|.*\|$/m.test(body)) {
+      assert.match(page, /<div class="table-wrap" tabindex="0"><table>/, `${article.slug}: markdown table`);
+      assert.match(page, /<\/table>\s*<\/div>/, `${article.slug}: table wrapper must close`);
+    }
+
+    const h2Count = (body.match(/^## /gm) ?? []).length;
+    const tocBlock = page.match(/<nav class="toc"[\s\S]*?<\/nav>/)?.[0] ?? '';
+    assert.equal((tocBlock.match(/<li><a href="#/g) ?? []).length, h2Count, `${article.slug}: one contents link per section`);
+    for (const [, id] of tocBlock.matchAll(/href="#([^"]+)"/g)) {
+      assert.ok(page.includes(`id="${id}"`), `${article.slug}: contents link #${id} has no target`);
+    }
+
+    const externalLinks = (body.match(/\]\(https?:\/\//g) ?? []).length;
+    assert.equal((page.match(/<a href="https?:\/\/[^"]+" target="_blank" rel="noreferrer">/g) ?? []).length, externalLinks, `${article.slug}: outbound citations open safely in a new tab`);
+    assert.doesNotMatch(page, /href="(?:javascript|data|vbscript|file):/i);
+    assert.doesNotMatch(page, /\sstyle="/, `${article.slug}: inline styles are blocked by the CSP`);
+    assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/, `${article.slug}: only the JSON-LD block may be inline`);
+  }
+});
+
+test('the home page writing list, hero count and sitemap follow the articles folder', () => {
+  assert.equal(entries.length, articles.length + external.length);
+  const dates = entries.map(({ date }) => date);
+  assert.deepEqual(dates, [...dates].sort((a, b) => b.localeCompare(a)));
+  assert.match(indexHtml, new RegExp(`<b>${entries.length}</b> essays</p>`), 'hero essay count');
+  const writingSection = indexHtml.match(/<div class="writing-list">[\s\S]*?<\/div>/)?.[0] ?? '';
+  assert.equal((writingSection.match(/class="writing-item writing-row"/g) ?? []).length, entries.length);
+  entries.forEach((entry, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    if (entry.kind === 'local') {
+      assert.ok(indexHtml.includes(`<a class="writing-item writing-row" href="%BASE_URL%writing/${entry.slug}/"><span>${number}</span>`), `Missing local row for ${entry.slug}`);
+    } else {
+      assert.ok(indexHtml.includes(`href="${entry.url}" target="_blank" rel="noreferrer"><span>${number}</span>`), `Missing external row for ${entry.url}`);
+    }
+  });
+  for (const article of articles) {
+    assert.ok(sitemap.includes(`<loc>${article.canonical}</loc>`), `sitemap is missing ${article.canonical}`);
+    assert.match(sitemap, new RegExp(`<loc>${article.canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>\\s*<lastmod>${article.updated}</lastmod>`));
+  }
+});
+
+test('the Content-Security-Policy hashes cover every inline script on the home and essay pages', () => {
+  const pages = [indexHtml, ...articles.map((article) => byPath.get(article.path))];
+  const expected = new Set(pages.flatMap((page) => inlineScripts(page)).map(sha256));
+  const scriptSrc = headers.match(/script-src ([^;]+);/)?.[1] ?? '';
+  const listed = new Set([...scriptSrc.matchAll(/'sha256-([^']+)'/g)].map((match) => match[1]));
+  assert.deepEqual([...listed].sort(), [...expected].sort(), 'public/_headers hashes must match the shipped inline scripts');
+  assert.match(scriptSrc, /^'self' /);
+  assert.match(headers, /style-src 'self';/);
+  assert.doesNotMatch(headers, /unsafe-inline/);
+});
