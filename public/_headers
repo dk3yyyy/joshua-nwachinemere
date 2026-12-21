@@ -10,9 +10,21 @@
 
 /
   Cache-Control: no-cache
+  Link: </.well-known/api-catalog>; rel="api-catalog", </api/openapi.json>; rel="service-desc"
 
 /index.html
   Cache-Control: no-cache
+  Link: </.well-known/api-catalog>; rel="api-catalog", </api/openapi.json>; rel="service-desc"
+
+/.well-known/api-catalog
+  Cache-Control: public, max-age=3600
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+
+/api/openapi.json
+  Cache-Control: public, max-age=3600
+
+/md/index.md
+  Link: </.well-known/api-catalog>; rel="api-catalog", </api/openapi.json>; rel="service-desc"
 
 /privacy
   Cache-Control: no-cache
