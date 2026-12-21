@@ -148,3 +148,11 @@ test('the Content-Security-Policy hashes cover every inline script on the home a
   assert.match(headers, /style-src 'self';/);
   assert.doesNotMatch(headers, /unsafe-inline/);
 });
+
+test('static resources stay embeddable so cross-posted copies can hotlink the essay figures', () => {
+  // Hashnode, dev.to and Medium copies load the figures straight from /images/writing/...
+  // A same-origin Cross-Origin-Resource-Policy would make browsers show them as broken.
+  assert.match(headers, /^ {2}Cross-Origin-Resource-Policy: cross-origin$/m);
+  assert.doesNotMatch(headers, /Cross-Origin-Resource-Policy: same-origin/);
+  assert.match(headers, /Cross-Origin-Opener-Policy: same-origin/);
+});
