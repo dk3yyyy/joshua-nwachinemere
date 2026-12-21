@@ -27,6 +27,8 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.61.1",
+    "highlight.js": "^11.13.0",
+    "katex": "^0.19.1",
     "marked": "^18.4.2",
     "node-html-markdown": "^2.0.0",
     "node-html-parser": "^6.1.13",

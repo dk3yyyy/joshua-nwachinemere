@@ -17,6 +17,11 @@ import { basename, dirname, extname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { Marked, Renderer } from 'marked';
+import katex from 'katex';
+import hljs from 'highlight.js/lib/core';
+import python from 'highlight.js/lib/languages/python';
+
+hljs.registerLanguage('python', python);
 
 const ROOT = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev'; // rewritten to the live domain at build
@@ -198,10 +203,60 @@ async function readArticle(file, root) {
       table(token) {
         return `<div class="table-wrap" tabindex="0">${Renderer.prototype.table.call(this, token)}</div>\n`;
       },
+      code(token) {
+        const info = (token.lang || '').trim().split(/\s+/)[0].toLowerCase();
+        const text = token.text ?? '';
+        if (!info || !hljs.getLanguage(info)) {
+          return `<pre tabindex="0"><code>${esc(text)}</code></pre>\n`;
+        }
+        const highlighted = hljs.highlight(text, { language: info, ignoreIllegals: true }).value;
+        const label = info.charAt(0).toUpperCase() + info.slice(1);
+        const runner = info === 'python' && /astar\(grid_neighbours,\s*START,\s*GOAL,\s*manhattan\)/.test(text)
+          ? 'astar-trap'
+          : '';
+        const runButton = runner
+          ? `<button type="button" class="code-run" aria-label="Run code example"><svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg><span class="code-run-label">Run</span></button>`
+          : '';
+        return `<div class="code-block"${runner ? ` data-runner="${runner}"` : ''}>
+<div class="code-bar">
+<span class="code-lang"><span class="code-lang-icon" aria-hidden="true">&lt;/&gt;</span>${esc(label)}</span>
+<span class="code-actions"><button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button>${runButton}<span class="code-status sr-only" role="status" aria-live="polite"></span></span>
+</div>
+<pre tabindex="0"><code class="hljs language-${esc(info)}">${highlighted}</code></pre>${runner ? '\n<div class="code-output" aria-live="polite" hidden></div>' : ''}
+</div>
+`;
+      },
       html(token) {
         return esc(token.text);
       },
     },
+  });
+
+  // Display equations: $$ ... $$ blocks become static MathML via KaTeX at build time.
+  // MathML needs no site JavaScript or inline styles, so it works under the site CSP
+  // and keeps the equations readable to assistive technology.
+  marked.use({
+    extensions: [{
+      name: 'mathBlock',
+      level: 'block',
+      start(src) {
+        const index = src.indexOf('$$');
+        return index < 0 ? undefined : index;
+      },
+      tokenizer(src) {
+        const match = /^\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/.exec(src);
+        if (!match) return undefined;
+        return { type: 'mathBlock', raw: match[0], text: match[1].trim() };
+      },
+      renderer(token) {
+        const html = katex.renderToString(token.text, {
+          displayMode: true,
+          output: 'mathml',
+          throwOnError: true,
+        });
+        return `<div class="math-block">${html}</div>\n`;
+      },
+    }],
   });
 
   // Resolve and measure every figure before rendering, so the <img> elements can carry width/height.
@@ -215,7 +270,7 @@ async function readArticle(file, root) {
     ctx.imageSizes.set(href, imageSize(bytes, `${label}: ${href}`));
   }
 
-  const bodyHtml = marked.parse(body).trim();
+  const bodyHtml = marked.parse(body).trim().replace(/<pre>/g, '<pre tabindex="0">');
   const words = stripHtml(bodyHtml).split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   const faq = ctx.faq.filter((item) => item.question && item.answer);
@@ -355,6 +410,7 @@ ${article.bodyHtml}
   </main>
 
   <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 ${AUTHOR}</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
+  <script src="/writing/code-blocks.js" defer></script>
 </body>
 </html>
 `;

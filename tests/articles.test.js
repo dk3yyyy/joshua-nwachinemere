@@ -228,6 +228,33 @@ test('the expert-systems essay keeps corrected alt text and continuous reference
   assert.equal((references.match(/<li>/g) ?? []).length, 35);
 });
 
+test('the A* essay renders display maths as static MathML and keeps all its figures and tables', () => {
+  const article = articles.find(({ slug }) => slug === 'a-search-the-mathematics-behind-intelligent-pathfinding');
+  assert.ok(article, 'A* essay is missing from articles/');
+  const page = byPath.get(article.path);
+  assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 13);
+  assert.equal((page.match(/<figcaption>Figure \d+ —/g) ?? []).length, 13);
+  assert.equal((page.match(/<div class="table-wrap" tabindex="0"><table>/g) ?? []).length, 7);
+  assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.equal((page.match(/<math [^>]*display="block"/g) ?? []).length, 6);
+  assert.doesNotMatch(page, /\sstyle="/, 'maths must not emit inline styles blocked by the CSP');
+  const withoutAnnotations = page.replace(/<annotation[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(withoutAnnotations, /\$\$|\\begin\{aligned\}|\\sum_|\\sqrt\{/, 'raw LaTeX must not be visible as page text');
+  assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.ok(page.includes('<div class="code-block" data-runner="astar-trap">'), 'Python code card should expose its runnable example');
+  assert.ok(page.includes('<pre tabindex="0"><code class="hljs language-python">'), 'Python code block should be keyboard-scrollable and build-time highlighted');
+  assert.ok(page.includes('<button type="button" class="code-copy" aria-label="Copy code"'), 'code card should have a copy button');
+  assert.ok(page.includes('<button type="button" class="code-run" aria-label="Run code example"'), 'code card should have a run button');
+  assert.ok(page.includes('<script src="/writing/code-blocks.js" defer></script>'), 'essay pages should load the code-block controls');
+  assert.match(page, /<span class="hljs-keyword">def<\/span>/);
+  assert.match(page, /<span class="hljs-comment"># best known cost from the start<\/span>/);
+  const altOf = (file) => page.match(new RegExp(`<img src="/images/writing/${article.slug}/${file}" alt="([^"]*)"`))?.[1];
+  assert.match(altOf('05-astar-loop-flowchart.png') ?? '', /More neighbours/);
+  assert.match(altOf('03-four-grid-heuristics.png') ?? '', /dx = 4 and dy = 2/);
+  const tocBlock = page.match(/<nav class="toc"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.ok(tocBlock.includes('href="#references">References</a>'));
+});
+
 test('static resources stay embeddable so cross-posted copies can hotlink the essay figures', () => {
   // Hashnode, dev.to and Medium copies load the figures straight from /images/writing/...
   // A same-origin Cross-Origin-Resource-Policy would make browsers show them as broken.
