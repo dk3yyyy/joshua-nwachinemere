@@ -98,6 +98,15 @@ curl -s -D - -H 'Accept: text/markdown' https://joshuanwachinemere.dev/ | head -
 
 `node scripts/build-markdown.mjs` regenerates the files from an existing `dist/`, and `tests/markdown.test.js` covers the conversion and negotiation rules.
 
+### Agent discovery
+
+The homepage sends `Link` headers (RFC 8288) advertising the site's machine-readable API description:
+
+- `</.well-known/api-catalog>; rel="api-catalog"` points to the API catalog at `public/.well-known/api-catalog` (RFC 9727). It is linkset JSON with one anchor, `https://joshuanwachinemere.dev/api/ask`, and a `service-desc` link.
+- `</api/openapi.json>; rel="service-desc"` points to the OpenAPI 3 description of the portfolio assistant endpoint (`POST /api/ask`).
+
+`public/_headers` sets the catalog's `application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"` content type, and `scripts/set-site-origin.mjs` rewrites the catalog's URLs with the rest of the site. `tests/agent-discovery.test.js` checks the headers, the catalog and that the OpenAPI paths match the endpoint.
+
 ### Custom domain
 
 Every canonical URL, `og:url`, `og:image`, `twitter:image`, sitemap entry, robots directive and the assistant's citation base comes from one build-time switch:

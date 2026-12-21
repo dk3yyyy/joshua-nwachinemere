@@ -1,0 +1,181 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Joshua Nwachinemere portfolio assistant API",
+    "version": "1.0.0",
+    "description": "Answers questions about Joshua Nwachinemere's work, projects and background from a fixed set of reviewed portfolio evidence records. The server validates the question locally; model routing, when enabled, receives fixed routing labels and reviewed evidence IDs rather than the raw question."
+  },
+  "servers": [
+    {
+      "url": "https://joshua-nwachinemere.pages.dev"
+    }
+  ],
+  "paths": {
+    "/api/ask": {
+      "post": {
+        "summary": "Ask a question about the portfolio",
+        "description": "Send a JSON body with a question of at most 500 characters. Answers cite reviewed portfolio evidence records by ID; unsupported questions return an explicit abstention.",
+        "operationId": "askPortfolio",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["question"],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "An answer or an explicit abstention assembled from reviewed portfolio evidence.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Answer"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is not JSON or the question is missing or longer than 500 characters.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "The request body is larger than 4,096 bytes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "The Content-Type is not application/json.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "The assistant rate limit has been reached.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Model routing is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "get": {
+        "summary": "This endpoint only accepts POST",
+        "operationId": "askPortfolioGet",
+        "responses": {
+          "405": {
+            "description": "GET is not supported; use POST with a JSON question.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Answer": {
+        "type": "object",
+        "required": ["outcome", "answer", "citations", "evidenceIds", "suggestedQuestions"],
+        "properties": {
+          "outcome": {
+            "type": "string",
+            "enum": ["answered", "insufficient_evidence", "invalid"]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "citations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            }
+          },
+          "evidenceIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "suggestedQuestions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "description": "Which server path produced the response, for example evidence-routed, ai-routed or abstained."
+          }
+        }
+      },
+      "Citation": {
+        "type": "object",
+        "required": ["id", "title", "href"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "href": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

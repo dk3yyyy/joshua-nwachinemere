@@ -1,0 +1,13 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://joshua-nwachinemere.pages.dev/api/ask",
+      "service-desc": [
+        {
+          "href": "https://joshua-nwachinemere.pages.dev/api/openapi.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

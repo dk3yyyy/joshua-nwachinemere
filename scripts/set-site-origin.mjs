@@ -18,6 +18,7 @@ const DEFAULT_ORIGIN = 'https://joshua-nwachinemere.pages.dev';
 const RAW_ORIGIN = process.env.SITE_ORIGIN?.trim() || '';
 const outputDirectory = resolve(process.env.PAGES_OUTPUT_DIR || 'dist');
 const REWRITABLE = new Set(['.html', '.xml', '.txt', '.json', '.webmanifest', '.js', '.css', '.svg']);
+const REWRITABLE_NAMES = new Set(['api-catalog']);
 
 if (!RAW_ORIGIN) {
   console.log(`[site-origin] SITE_ORIGIN not set; keeping ${DEFAULT_ORIGIN}`);
@@ -41,7 +42,7 @@ async function collect(directory) {
     const full = join(directory, entry);
     const info = await stat(full);
     if (info.isDirectory()) files.push(...await collect(full));
-    else if (REWRITABLE.has(extname(entry).toLowerCase())) files.push(full);
+    else if (REWRITABLE.has(extname(entry).toLowerCase()) || REWRITABLE_NAMES.has(entry)) files.push(full);
   }
   return files;
 }
