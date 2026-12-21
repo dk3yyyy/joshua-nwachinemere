@@ -165,7 +165,7 @@ code { font: 500 .86em var(--mono); }
   .prose { font-size: 17px; line-height: 1.68; }
   .figure { margin: 26px 0 28px; border-radius: 12px; }
   .foot-card { padding: 22px 20px; }
-  .code-block pre { padding: 14px 12px; font-size: 12.5px; white-space: pre-wrap; overflow-wrap: break-word; }
+  .code-block pre { padding: 14px 12px; font-size: 12.5px; white-space: pre-wrap; }
 }
 @media (max-width: 560px) {
   .toc ol { columns: 1; }
