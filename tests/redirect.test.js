@@ -55,9 +55,54 @@ test('preview deployments still serve their own build', async () => {
 });
 
 test('the assistant endpoint is untouched', async () => {
+  const apiResponse = () => new Response('{}', {
+    status: 200,
+    headers: { 'cross-origin-resource-policy': 'same-origin', 'content-type': 'application/json' },
+  });
   const response = await onRequest({
     request: new Request('https://joshuanwachinemere.dev/api/ask', { method: 'POST', body: '{}' }),
-    next: passthrough,
+    next: apiResponse,
   });
   assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'same-origin');
+});
+
+test('static assets stay embeddable cross-origin, even when the edge cache returns an older policy', async () => {
+  const staleAsset = () => new Response('png-bytes', {
+    status: 200,
+    headers: {
+      'content-type': 'image/png',
+      'cache-control': 'public, max-age=604800',
+      'cross-origin-resource-policy': 'same-origin',
+    },
+  });
+  for (const path of [
+    '/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit.png',
+    '/og-card-v14.png',
+    '/writing/how-neural-networks-learned-to-change-the-world/',
+  ]) {
+    const response = await onRequest({
+      request: new Request(`https://joshuanwachinemere.dev${path}`),
+      next: staleAsset,
+    });
+    assert.equal(response.status, 200, path);
+    assert.equal(response.headers.get('cross-origin-resource-policy'), 'cross-origin', path);
+    assert.equal(response.headers.get('cache-control'), 'public, max-age=604800', path);
+    assert.equal(await response.text(), 'png-bytes', path);
+  }
+});
+
+test('not-modified static responses keep an empty body', async () => {
+  const notModified = () => new Response(null, {
+    status: 304,
+    headers: { etag: '"abc"', 'cross-origin-resource-policy': 'same-origin' },
+  });
+  const response = await onRequest({
+    request: new Request('https://joshuanwachinemere.dev/images/writing/x/01.png'),
+    next: notModified,
+  });
+  assert.equal(response.status, 304);
+  assert.equal(response.headers.get('cross-origin-resource-policy'), 'cross-origin');
+  assert.equal(response.headers.get('etag'), '"abc"');
+  assert.equal(response.body, null);
 });
