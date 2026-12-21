@@ -191,6 +191,43 @@ test('the Content-Security-Policy hashes cover every inline script on the home a
   assert.doesNotMatch(headers, /unsafe-inline/);
 });
 
+test('the expert-systems essay keeps corrected alt text and continuous reference numbering', () => {
+  const article = articles.find(({ slug }) => slug === 'from-expert-systems-to-agentic-ai');
+  assert.ok(article, 'expert-systems essay is missing from articles/');
+  const page = byPath.get(article.path);
+  const altOf = (file) => {
+    const match = page.match(new RegExp(`<img src="/images/writing/${article.slug}/${file}" alt="([^"]*)"`));
+    assert.ok(match, `missing figure ${file}`);
+    return match[1];
+  };
+  const alt07 = altOf('07-mycin-adoption-barriers.png');
+  assert.match(alt07, /30 minutes to an hour/);
+  assert.match(alt07, /Liability is dashed because the developers did not put it first/);
+  assert.doesNotMatch(alt07, /30-minute|liability concerns kept MYCIN/i);
+
+  const alt11 = altOf('11-knowledge-graph-inference.png');
+  assert.match(alt11, /beard trim is a kind of barbering service/);
+  assert.match(alt11, /barbering service requires a licensed barber/);
+  assert.doesNotMatch(alt11, /beard trim requires a licensed barber/);
+
+  const alt21 = altOf('21-booking-assistant-stages.png');
+  assert.match(alt21, /rules check constraints and approve actions/);
+  assert.match(alt21, /people monitor and review exceptions/);
+  assert.doesNotMatch(alt21, /action approval is human review/i);
+
+  const alt22 = altOf('22-human-approval-matrix.png');
+  assert.match(alt22, /ask the customer to confirm/);
+  assert.doesNotMatch(alt22, /mid-range/i);
+
+  const alt24 = altOf('24-what-changed-what-stayed.png');
+  assert.match(alt24, /agents that run multi-step tasks/);
+  assert.doesNotMatch(alt24, /generated text/);
+
+  const references = page.slice(page.indexOf('id="references"'));
+  assert.deepEqual([...references.matchAll(/<ol(?: start="(\d+)")?>/g)].map((m) => Number(m[1] ?? 1)), [1, 15, 18, 26, 34]);
+  assert.equal((references.match(/<li>/g) ?? []).length, 35);
+});
+
 test('static resources stay embeddable so cross-posted copies can hotlink the essay figures', () => {
   // Hashnode, dev.to and Medium copies load the figures straight from /images/writing/...
   // A same-origin Cross-Origin-Resource-Policy would make browsers show them as broken.

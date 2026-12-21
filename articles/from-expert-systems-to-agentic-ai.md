@@ -121,7 +121,7 @@ David Heckerman later showed that the original definition of certainty factors w
 
 MYCIN never reached routine use, and its developers explained why in their own book. They state plainly that MYCIN “was never used routinely in patient-care settings” ([Buchanan & Shortliffe, ch. 32](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf)). They had expected rejection for mundane reasons, quite separate from the quality of its decisions.
 
-![Chart showing MYCIN's advice was rated above the faculty average, yet everyday barriers such as no felt need, a separate terminal, data typed in again, slow 30-minute consultations, staff left with no funding and liability concerns kept it out of routine patient care](from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png "MYCIN adoption barriers · decision quality versus everyday use")
+![MYCIN's advice was rated at expert level, but practical barriers kept it out of routine care: no felt need, a separate terminal, lab data typed in again, consultations of 30 minutes to an hour, and stalled maintenance. Liability is dashed because the developers did not put it first.](from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png "MYCIN adoption barriers · decision quality versus everyday use")
 
 Good advice was not enough. The practical barriers the developers named kept MYCIN out of routine use; liability, the reason most often repeated elsewhere, is dashed because the developers did not put it first.
 
@@ -183,7 +183,7 @@ An ontology defines classes, properties and axioms in a formal language. The W3C
 
 That is the difference between storing information and representing relationships that software can reason over. The illustration below uses the appointment-booking example that returns later in this article.
 
-![Knowledge graph example: stored facts say Sam is a licensed barber, beard trim requires a licensed barber, and beard trim is a kind of barbering service; a rule infers that Sam can perform a beard trim](from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png "knowledge graph · three stored facts, one rule, one inferred fact")
+![Stored facts say beard trim is a kind of barbering service, barbering service requires a licensed barber, and Sam is a licensed barber; a rule infers that Sam can perform a beard trim.](from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png "knowledge graph · three stored facts, one rule, one inferred fact")
 
 Nobody typed “Sam can perform a beard trim”. The reasoner derived it from three stored facts and one rule, and it changes automatically if any of them change.
 
@@ -326,7 +326,7 @@ This is the same instinct behind MYCIN’s certainty factors and PROSPECTOR’s 
 
 The working rule is to give each subtask to the method whose failures are acceptable for it. A business voice assistant that books appointments shows how expert-system ideas and LLM capabilities fit together in one system.
 
-![Ten stages of an appointment-booking assistant coloured by method: speech to text and intent extraction use learned models, policy lookup uses retrieval, check rules and availability use code or system-of-record APIs, and action approval is human review](from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png "booking assistant · ten stages coloured by method")
+![Ten stages coloured by method: learned models handle speech and intent, retrieval looks up policy, rules check constraints and approve actions, the calendar and booking APIs decide availability and confirm bookings, and people monitor and review exceptions.](from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png "booking assistant · ten stages coloured by method")
 
 Learned models handle the caller’s words. Rules, the calendar and the booking API decide what is true and what happens, and people review the exceptions. The table below gives the reason for each choice.
 
@@ -366,7 +366,7 @@ LLM components need held-out evaluation sets and monitoring in production. Every
 
 Require human approval for actions that are irreversible, financial, safety- or health-related, legally binding, or that disclose personal data. OWASP lists high-impact actions taken without a human in the loop (“excessive autonomy”) as a root cause of agent harm.
 
-![Matrix of impact if wrong against how hard an action is to undo: low-impact reversible actions are automated or notified, mid-range actions ask the customer to confirm, and high-impact hard-to-undo actions such as refunds require human approval](from-expert-systems-to-agentic-ai/22-human-approval-matrix.png "human approval · reversibility versus impact")
+![Impact if wrong plotted against how hard an action is to undo: easy-to-undo actions are automated, with notification and logging when impact is high; hard-to-undo, low-impact actions ask the customer to confirm; hard-to-undo, high-impact actions such as refunds need human approval.](from-expert-systems-to-agentic-ai/22-human-approval-matrix.png "human approval · reversibility versus impact")
 
 Only the top-right corner needs a person to approve each action. Elsewhere the system can act on its own, notify someone afterwards, or ask the customer to confirm.
 
@@ -398,7 +398,7 @@ OWASP published a separate Top 10 for Agentic Applications in December 2025. It 
 
 Expert systems were an early, partly successful attempt to make specialist knowledge usable by computers. Their explicit rules and knowledge bases did not vanish when machine learning rose. They moved into rule engines, knowledge graphs and decision support, and they now constrain systems built around learned models.
 
-![Summary table contrasting what changed (learning from data, natural-language interfaces, access to live data and APIs, generated text and agents) with what stayed relevant (knowledge representation, rules and constraints, explanation and traceability, human oversight)](from-expert-systems-to-agentic-ai/24-what-changed-what-stayed.png "what changed and what stayed · summary")
+![Summary of what changed and what stayed relevant. What changed: learning patterns from data, natural-language interfaces, access to live data and APIs, text, images and audio as input, agents that run multi-step tasks, and cloud services to combine parts. What stayed relevant: knowledge representation, rules and constraints, inference and reasoning, domain expertise, explanation and traceability, validation and verification, and human oversight. Today's strongest systems combine both: learned models for language and perception, and rules, knowledge and people for decisions that must be right.](from-expert-systems-to-agentic-ai/24-what-changed-what-stayed.png "what changed and what stayed · summary")
 
 The left column explains why modern systems can do far more than expert systems could. The right column explains why they still need what expert-system builders cared about.
 
@@ -431,33 +431,33 @@ Sources accessed 21 December 2026. Peer-review status is given for recent work; 
 
 ### Rule engines, textbooks and learning
 
-1. Forgy, C. L. (1982). [Rete: a fast algorithm for the many pattern/many object pattern match problem](https://www.osti.gov/etdeweb/biblio/5363922). *Artificial Intelligence* 19(1), 17–37.
-2. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson.
-3. Goodfellow, I., Bengio, Y. & Courville, A. (2016). [*Deep Learning*](https://www.deeplearningbook.org/). MIT Press.
+15. Forgy, C. L. (1982). [Rete: a fast algorithm for the many pattern/many object pattern match problem](https://www.osti.gov/etdeweb/biblio/5363922). *Artificial Intelligence* 19(1), 17–37.
+16. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson.
+17. Goodfellow, I., Bengio, Y. & Courville, A. (2016). [*Deep Learning*](https://www.deeplearningbook.org/). MIT Press.
 
 ### Neuro-symbolic AI
 
-1. Kautz, H. (2022). [The third AI summer: AAAI Robert S. Engelmore Memorial Lecture](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf). *AI Magazine* 43(1). Peer-reviewed.
-2. Garcez, A. d’Avila & Lamb, L. C. (2023). [Neurosymbolic AI: the 3rd wave](https://link.springer.com/article/10.1007/s10462-023-10448-w). *Artificial Intelligence Review* 56, 12387–12406. Peer-reviewed.
-3. Badreddine, S. et al. (2022). Logic Tensor Networks. *Artificial Intelligence* 303, 103649. Peer-reviewed.
-4. Manhaeve, R. et al. (2018). DeepProbLog: neural probabilistic logic programming. NeurIPS 2018. Peer-reviewed.
-5. Trinh, T. H. et al. (2024). [Solving olympiad geometry without human demonstrations](https://doi.org/10.1038/s41586-023-06747-5). *Nature* 625, 476–482. Peer-reviewed.
-6. Chervonyi, Y. et al. (2025). [Gold-medalist performance in solving olympiad geometry with AlphaGeometry2](https://arxiv.org/pdf/2502.03544). arXiv:2502.03544. Preprint.
-7. Hamilton, K. et al. (2022). Is neuro-symbolic AI meeting its promises in natural language processing? A structured review. *Semantic Web*. Peer-reviewed.
-8. Bengio, Y. (2017). The consciousness prior. Preprint; a proposal for higher-level representations, not a neuro-symbolic survey.
+18. Kautz, H. (2022). [The third AI summer: AAAI Robert S. Engelmore Memorial Lecture](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf). *AI Magazine* 43(1). Peer-reviewed.
+19. Garcez, A. d’Avila & Lamb, L. C. (2023). [Neurosymbolic AI: the 3rd wave](https://link.springer.com/article/10.1007/s10462-023-10448-w). *Artificial Intelligence Review* 56, 12387–12406. Peer-reviewed.
+20. Badreddine, S. et al. (2022). Logic Tensor Networks. *Artificial Intelligence* 303, 103649. Peer-reviewed.
+21. Manhaeve, R. et al. (2018). DeepProbLog: neural probabilistic logic programming. NeurIPS 2018. Peer-reviewed.
+22. Trinh, T. H. et al. (2024). [Solving olympiad geometry without human demonstrations](https://doi.org/10.1038/s41586-023-06747-5). *Nature* 625, 476–482. Peer-reviewed.
+23. Chervonyi, Y. et al. (2025). [Gold-medalist performance in solving olympiad geometry with AlphaGeometry2](https://arxiv.org/pdf/2502.03544). arXiv:2502.03544. Preprint.
+24. Hamilton, K. et al. (2022). Is neuro-symbolic AI meeting its promises in natural language processing? A structured review. *Semantic Web*. Peer-reviewed.
+25. Bengio, Y. (2017). The consciousness prior. Preprint; a proposal for higher-level representations, not a neuro-symbolic survey.
 
 ### LLMs, retrieval and agents
 
-1. Lewis, P. et al. (2020). [Retrieval-augmented generation for knowledge-intensive NLP tasks](https://arxiv.org/abs/2005.11401). NeurIPS 2020. Peer-reviewed.
-2. Barnett, S. et al. (2024). [Seven failure points when engineering a retrieval augmented generation system](https://dl.acm.org/doi/10.1145/3644815.3644945). CAIN 2024, pp. 194–199. Peer-reviewed.
-3. Edge, D. et al. (2024). [From local to global: a graph RAG approach to query-focused summarization](https://arxiv.org/abs/2404.16130). Preprint.
-4. Yao, S. et al. (2023). ReAct: synergizing reasoning and acting in language models. ICLR 2023. Peer-reviewed.
-5. Schick, T. et al. (2023). Toolformer: language models can teach themselves to use tools. NeurIPS 2023. Peer-reviewed.
-6. Shinn, N. et al. (2023). [Reflexion: language agents with verbal reinforcement learning](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf). NeurIPS 2023. Peer-reviewed.
-7. Wang, L. et al. (2024). [A survey on large language model based autonomous agents](https://link.springer.com/article/10.1007/s11704-024-40231-1). *Frontiers of Computer Science* 18(6), 186345. Peer-reviewed.
-8. Yao, S., Shinn, N., Razavi, P. & Narasimhan, K. (2024). [τ-bench: a benchmark for tool-agent-user interaction in real-world domains](https://arxiv.org/abs/2406.12045). arXiv:2406.12045; published at ICLR 2025. Peer-reviewed.
+26. Lewis, P. et al. (2020). [Retrieval-augmented generation for knowledge-intensive NLP tasks](https://arxiv.org/abs/2005.11401). NeurIPS 2020. Peer-reviewed.
+27. Barnett, S. et al. (2024). [Seven failure points when engineering a retrieval augmented generation system](https://dl.acm.org/doi/10.1145/3644815.3644945). CAIN 2024, pp. 194–199. Peer-reviewed.
+28. Edge, D. et al. (2024). [From local to global: a graph RAG approach to query-focused summarization](https://arxiv.org/abs/2404.16130). Preprint.
+29. Yao, S. et al. (2023). ReAct: synergizing reasoning and acting in language models. ICLR 2023. Peer-reviewed.
+30. Schick, T. et al. (2023). Toolformer: language models can teach themselves to use tools. NeurIPS 2023. Peer-reviewed.
+31. Shinn, N. et al. (2023). [Reflexion: language agents with verbal reinforcement learning](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf). NeurIPS 2023. Peer-reviewed.
+32. Wang, L. et al. (2024). [A survey on large language model based autonomous agents](https://link.springer.com/article/10.1007/s11704-024-40231-1). *Frontiers of Computer Science* 18(6), 186345. Peer-reviewed.
+33. Yao, S., Shinn, N., Razavi, P. & Narasimhan, K. (2024). [τ-bench: a benchmark for tool-agent-user interaction in real-world domains](https://arxiv.org/abs/2406.12045). arXiv:2406.12045; published at ICLR 2025. Peer-reviewed.
 
 ### Security
 
-1. OWASP GenAI Security Project (2024). OWASP Top 10 for LLM Applications 2025. Practitioner standard, not peer-reviewed.
-2. OWASP GenAI Security Project (2025). [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf). Practitioner standard, not peer-reviewed.
+34. OWASP GenAI Security Project (2024). OWASP Top 10 for LLM Applications 2025. Practitioner standard, not peer-reviewed.
+35. OWASP GenAI Security Project (2025). [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf). Practitioner standard, not peer-reviewed.
