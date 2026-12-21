@@ -62,17 +62,59 @@ test('each local essay is a self-canonical page with BlogPosting structured data
 
     const jsonLd = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
     assert.equal(jsonLd['@context'], 'https://schema.org');
-    assert.equal(jsonLd['@type'], 'BlogPosting');
-    assert.equal(jsonLd.headline, article.title);
-    assert.equal(jsonLd.description, article.description);
-    assert.ok(jsonLd.datePublished.startsWith(article.date));
-    assert.ok(jsonLd.dateModified.startsWith(article.updated));
-    assert.equal(jsonLd.url, canonical);
-    assert.equal(jsonLd.mainEntityOfPage['@id'], canonical);
-    assert.equal(jsonLd.author.name, 'Joshua Nwachinemere');
-    assert.equal(jsonLd.wordCount, article.words);
-    assert.equal(jsonLd.timeRequired, `PT${article.minutes}M`);
+    assert.ok(Array.isArray(jsonLd['@graph']), 'structured data lives in an @graph');
+    const post = jsonLd['@graph'].find((node) => node['@type'] === 'BlogPosting');
+    assert.ok(post, 'missing BlogPosting node');
+    assert.equal(post.headline, article.title);
+    assert.equal(post.description, article.description);
+    assert.ok(post.datePublished.startsWith(article.date));
+    assert.ok(post.dateModified.startsWith(article.updated));
+    assert.equal(post.url, canonical);
+    assert.equal(post.mainEntityOfPage['@id'], canonical);
+    assert.equal(post.author.name, 'Joshua Nwachinemere');
+    assert.equal(post.wordCount, article.words);
+    assert.equal(post.timeRequired, `PT${article.minutes}M`);
     for (const tag of article.tags) assert.ok(page.includes(`<meta property="article:tag" content="${tag}" />`), tag);
+
+    const faqNode = jsonLd['@graph'].find((node) => node['@type'] === 'FAQPage');
+    if (article.faq.length) {
+      assert.ok(faqNode, `${article.slug}: FAQPage node is missing`);
+      assert.equal(faqNode['@id'], `${canonical}#faq`);
+      assert.equal(faqNode.mainEntity.length, article.faq.length);
+      article.faq.forEach(({ question, answer }, index) => {
+        const entry = faqNode.mainEntity[index];
+        assert.equal(entry['@type'], 'Question');
+        assert.equal(entry.name, question);
+        assert.equal(entry.acceptedAnswer['@type'], 'Answer');
+        assert.equal(entry.acceptedAnswer.text, answer);
+        assert.ok(answer.length >= 40, `${article.slug}: FAQ answer for "${question}" is too thin`);
+        assert.ok(page.includes(`<h3 id="${question.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}">${question}</h3>`), `${article.slug}: FAQ question heading missing: ${question}`);
+      });
+    } else {
+      assert.equal(faqNode, undefined, `${article.slug}: FAQPage node without a FAQ section`);
+    }
+  }
+});
+
+test('the FAQ section in the Markdown is what produces the FAQPage data', async () => {
+  for (const article of articles) {
+    const source = await readFile(new URL(`articles/${article.slug}.md`, root), 'utf8');
+    const { body } = parseFrontMatter(source, `${article.slug}.md`);
+    const section = body.match(/^## Frequently asked questions\s*$([\s\S]*?)(?=^## |(?![\s\S]))/m);
+    if (!section) {
+      assert.equal(article.faq.length, 0, `${article.slug}: FAQ data without a FAQ section`);
+      continue;
+    }
+    const questions = [...section[1].matchAll(/^### (.+)$/gm)].map((match) => match[1].trim());
+    const answers = section[1]
+      .split(/^### .+$/gm).slice(1)
+      .map((chunk) => chunk.replace(/^## .*$/gm, '').replace(/\s+/g, ' ').trim());
+    assert.ok(questions.length >= 3, `${article.slug}: a useful FAQ has at least three questions`);
+    assert.deepEqual(article.faq.map(({ question }) => question), questions);
+    assert.deepEqual(article.faq.map(({ answer }) => answer), answers);
+    assert.ok(article.faq.every(({ answer }) => answer.split(/\s+/).length >= 8), `${article.slug}: every FAQ answer should stand on its own`);
+    const page = byPath.get(article.path);
+    assert.equal((page.match(/<h3 id="[^"]+">[^<]+\?<\/h3>/g) ?? []).length >= questions.length, true, `${article.slug}: FAQ questions render as headings`);
   }
 });
 

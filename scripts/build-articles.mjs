@@ -109,7 +109,9 @@ function stripHtml(html) {
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+    .replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'")
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, code) => String.fromCodePoint(Number.parseInt(code, 10)));
 }
 
 function inlineScripts(html) {
@@ -136,22 +138,36 @@ async function readArticle(file, root) {
   }
   if (data.draft === true) return null;
 
-  const ctx = { toc: [], ids: new Set(), images: [] };
+  const ctx = { toc: [], ids: new Set(), images: [], faq: [], inFaq: false, currentFaq: null };
   const marked = new Marked({ gfm: true, breaks: false });
   marked.use({
     renderer: {
       heading(token) {
         const inner = this.parser.parseInline(token.tokens);
-        const base = slugify(stripHtml(inner));
+        const text = stripHtml(inner).replace(/\s+/g, ' ').trim();
+        const base = slugify(text);
         let id = base;
         for (let n = 2; ctx.ids.has(id); n += 1) id = `${base}-${n}`;
         ctx.ids.add(id);
-        if (token.depth === 2) ctx.toc.push({ id, text: stripHtml(inner).replace(/\s+/g, ' ').trim() });
+        if (token.depth === 2) {
+          ctx.toc.push({ id, text });
+          // A "Frequently asked questions" section (h3 questions, one-paragraph answers)
+          // becomes FAQPage structured data; see renderArticlePage.
+          ctx.inFaq = /^frequently asked questions$/i.test(text);
+          ctx.currentFaq = null;
+        } else if (token.depth === 3 && ctx.inFaq) {
+          ctx.currentFaq = { question: text, answer: '' };
+          ctx.faq.push(ctx.currentFaq);
+        }
         return `<h${token.depth} id="${id}">${inner}</h${token.depth}>\n`;
       },
       paragraph(token) {
         if (token.tokens.length === 1 && token.tokens[0].type === 'image') {
           return this.image(token.tokens[0]) + '\n';
+        }
+        if (ctx.inFaq && ctx.currentFaq && !ctx.currentFaq.answer) {
+          ctx.currentFaq.answer = stripHtml(this.parser.parseInline(token.tokens))
+            .replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
         }
         return false;
       },
@@ -202,13 +218,14 @@ async function readArticle(file, root) {
   const bodyHtml = marked.parse(body).trim();
   const words = stripHtml(bodyHtml).split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+  const faq = ctx.faq.filter((item) => item.question && item.answer);
 
   return {
     kind: 'local',
     slug, title, description, date,
     updated: data.updated ?? date,
     tags: data.tags ?? [],
-    bodyHtml, toc: ctx.toc, images: ctx.images, words, minutes,
+    bodyHtml, toc: ctx.toc, images: ctx.images, faq, words, minutes,
     path: `public/writing/${slug}/index.html`,
     canonical: `${ORIGIN}/writing/${slug}/`,
   };
@@ -219,9 +236,9 @@ function renderArticlePage(article) {
   const image = article.images[0] ? `${ORIGIN}${article.images[0].dest.replace(/^public/, '')}` : `${ORIGIN}${OG_IMAGE}`;
   const published = `${article.date}T00:00:00+00:00`;
   const modified = `${article.updated}T00:00:00+00:00`;
-  const jsonLd = {
-    '@context': 'https://schema.org',
+  const graph = [{
     '@type': 'BlogPosting',
+    '@id': `${article.canonical}#article`,
     headline: article.title,
     description: article.description,
     datePublished: published,
@@ -236,7 +253,19 @@ function renderArticlePage(article) {
     timeRequired: `PT${article.minutes}M`,
     keywords: article.tags.join(', '),
     isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${ORIGIN}/` },
-  };
+  }];
+  if (article.faq.length) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${article.canonical}#faq`,
+      mainEntity: article.faq.map(({ question, answer }) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    });
+  }
+  const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
   const jsonLdBlock = jsonForScript(jsonLd).split('\n').map((line) => `    ${line}`).join('\n');
   const toc = article.toc
     .map(({ id, text }) => `            <li><a href="#${id}">${esc(text)}</a></li>`)
