@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
   <meta property="article:published_time" content="2026-12-20T00:00:00+00:00" />
-  <meta property="article:modified_time" content="2026-12-20T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-21T00:00:00+00:00" />
   <meta property="article:author" content="Joshua Nwachinemere" />
   <meta property="article:tag" content="neural networks" />
   <meta property="article:tag" content="deep learning" />
@@ -41,36 +41,95 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": "How neural networks learned to change the world",
-      "description": "Behind chatbots, weather forecasts and Nobel-winning science sits one surprisingly simple idea. Here is how it works, where it came from, and what it still gets wrong.",
-      "datePublished": "2026-12-20T00:00:00+00:00",
-      "dateModified": "2026-12-20T00:00:00+00:00",
-      "inLanguage": "en-GB",
-      "url": "https://joshua-nwachinemere.pages.dev/writing/how-neural-networks-learned-to-change-the-world/",
-      "mainEntityOfPage": {
-        "@type": "WebPage",
-        "@id": "https://joshua-nwachinemere.pages.dev/writing/how-neural-networks-learned-to-change-the-world/"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Joshua Nwachinemere",
-        "url": "https://joshua-nwachinemere.pages.dev/"
-      },
-      "publisher": {
-        "@type": "Person",
-        "name": "Joshua Nwachinemere",
-        "url": "https://joshua-nwachinemere.pages.dev/"
-      },
-      "image": "https://joshua-nwachinemere.pages.dev/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit.png",
-      "wordCount": 3564,
-      "timeRequired": "PT16M",
-      "keywords": "neural networks, deep learning, artificial intelligence",
-      "isPartOf": {
-        "@type": "WebSite",
-        "name": "Joshua Nwachinemere · AI Engineer",
-        "url": "https://joshua-nwachinemere.pages.dev/"
-      }
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://joshua-nwachinemere.pages.dev/writing/how-neural-networks-learned-to-change-the-world/#article",
+          "headline": "How neural networks learned to change the world",
+          "description": "Behind chatbots, weather forecasts and Nobel-winning science sits one surprisingly simple idea. Here is how it works, where it came from, and what it still gets wrong.",
+          "datePublished": "2026-12-20T00:00:00+00:00",
+          "dateModified": "2026-12-21T00:00:00+00:00",
+          "inLanguage": "en-GB",
+          "url": "https://joshua-nwachinemere.pages.dev/writing/how-neural-networks-learned-to-change-the-world/",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://joshua-nwachinemere.pages.dev/writing/how-neural-networks-learned-to-change-the-world/"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Joshua Nwachinemere",
+            "url": "https://joshua-nwachinemere.pages.dev/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Joshua Nwachinemere",
+            "url": "https://joshua-nwachinemere.pages.dev/"
+          },
+          "image": "https://joshua-nwachinemere.pages.dev/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit.png",
+          "wordCount": 3882,
+          "timeRequired": "PT18M",
+          "keywords": "neural networks, deep learning, artificial intelligence",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Joshua Nwachinemere · AI Engineer",
+            "url": "https://joshua-nwachinemere.pages.dev/"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://joshua-nwachinemere.pages.dev/writing/how-neural-networks-learned-to-change-the-world/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is a neural network?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "A neural network is a machine-learning model built from layers of simple units called artificial neurons. Each neuron multiplies its inputs by weights, adds a bias and passes the result through an activation function; stacked in layers, the network turns raw data such as pixels or words into predictions."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How does a neural network learn?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It repeats a four-step loop: a forward pass makes a prediction, a loss function scores how wrong it is, backpropagation works out how much each weight contributed to the error, and gradient descent nudges every weight slightly downhill. Run over millions of examples, that loop is what training means."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why did neural networks suddenly take off in 2012?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The ideas were decades old; what changed was data and computing power. AlexNet trained on ImageNet’s 1.2 million labelled photos using two gaming graphics cards, and its winning entry had a top-5 error rate of 15.3% against 26.2% for the runner-up, so the field changed direction almost overnight."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the main types of neural network?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Convolutional networks are built for images, transformers use self-attention and power tools such as ChatGPT, Gemini and Claude, recurrent networks handle sequences, diffusion models generate images, video and weather, graph neural networks work on connected data, and mixture-of-experts designs run huge models at lower cost."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Are neural networks really like the brain?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Only loosely. They borrow a principle, not a mechanism: the human brain has about 86 billion neurons and runs on roughly 20 watts, while artificial neurons pass plain numbers and learn offline from millions of examples."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What are the limits and costs of neural networks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "They can be fooled by noise invisible to humans, state falsehoods confidently, absorb bias from their training data and consume large amounts of energy. They are also uneven: systems that win maths Olympiad gold read an analog clock correctly only about half the time."
+              }
+            }
+          ]
+        }
+      ]
     }
   </script>
   <title>How neural networks learned to change the world · Joshua Nwachinemere</title>
@@ -85,7 +144,7 @@
         <p class="kicker">Essay · <time datetime="2026-12-20">20 December 2026</time></p>
         <h1>How neural networks learned to change the world</h1>
         <p class="lede">Behind chatbots, weather forecasts and Nobel-winning science sits one surprisingly simple idea. Here is how it works, where it came from, and what it still gets wrong.</p>
-        <p class="byline"><span>By Joshua Nwachinemere</span><span aria-hidden="true">·</span><span>16 min read</span></p>
+        <p class="byline"><span>By Joshua Nwachinemere</span><span aria-hidden="true">·</span><span>18 min read</span></p>
       </header>
       <div class="essay-grid wrap">
         <nav class="toc" aria-label="Contents">
@@ -101,6 +160,7 @@
             <li><a href="#the-costs">The costs</a></li>
             <li><a href="#what-comes-next">What comes next</a></li>
             <li><a href="#simple-maths-enormous-scale">Simple maths, enormous scale</a></li>
+            <li><a href="#frequently-asked-questions">Frequently asked questions</a></li>
             <li><a href="#further-reading">Further reading</a></li>
           </ol>
         </nav>
@@ -279,6 +339,19 @@
 <p>Strip away the hype and a neural network is something you could explain on a napkin. Multiply, add, squash, compare with the right answer, nudge the numbers, repeat. Rosenblatt would have recognised almost all of it in 1958.</p>
 <p>What changed was scale: more data, faster chips and better designs, stacked over eighty years of stubborn research. That simple loop, run billions of times, now folds proteins, forecasts storms, drives cars and holds conversations.</p>
 <p>It also hallucinates, absorbs our biases, eats electricity and still cannot reliably read a clock. Understanding how it works is the best way to judge both the promise and the limits, and to ask better questions about where it goes next.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-a-neural-network">What is a neural network?</h3>
+<p>A neural network is a machine-learning model built from layers of simple units called artificial neurons. Each neuron multiplies its inputs by weights, adds a bias and passes the result through an activation function; stacked in layers, the network turns raw data such as pixels or words into predictions.</p>
+<h3 id="how-does-a-neural-network-learn">How does a neural network learn?</h3>
+<p>It repeats a four-step loop: a forward pass makes a prediction, a loss function scores how wrong it is, backpropagation works out how much each weight contributed to the error, and gradient descent nudges every weight slightly downhill. Run over millions of examples, that loop is what training means.</p>
+<h3 id="why-did-neural-networks-suddenly-take-off-in-2012">Why did neural networks suddenly take off in 2012?</h3>
+<p>The ideas were decades old; what changed was data and computing power. AlexNet trained on ImageNet’s 1.2 million labelled photos using two gaming graphics cards, and its winning entry had a top-5 error rate of 15.3% against 26.2% for the runner-up, so the field changed direction almost overnight.</p>
+<h3 id="what-are-the-main-types-of-neural-network">What are the main types of neural network?</h3>
+<p>Convolutional networks are built for images, transformers use self-attention and power tools such as ChatGPT, Gemini and Claude, recurrent networks handle sequences, diffusion models generate images, video and weather, graph neural networks work on connected data, and mixture-of-experts designs run huge models at lower cost.</p>
+<h3 id="are-neural-networks-really-like-the-brain">Are neural networks really like the brain?</h3>
+<p>Only loosely. They borrow a principle, not a mechanism: the human brain has about 86 billion neurons and runs on roughly 20 watts, while artificial neurons pass plain numbers and learn offline from millions of examples.</p>
+<h3 id="what-are-the-limits-and-costs-of-neural-networks">What are the limits and costs of neural networks?</h3>
+<p>They can be fooled by noise invisible to humans, state falsehoods confidently, absorb bias from their training data and consume large amounts of energy. They are also uneven: systems that win maths Olympiad gold read an analog clock correctly only about half the time.</p>
 <h2 id="further-reading">Further reading</h2>
 <ol>
 <li><a href="https://www.nobelprize.org/prizes/physics/2024/press-release/" target="_blank" rel="noreferrer">Nobel Prize in Physics 2024, press release</a></li>

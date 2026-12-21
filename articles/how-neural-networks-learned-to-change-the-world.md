@@ -2,6 +2,7 @@
 title: "How neural networks learned to change the world"
 slug: "how-neural-networks-learned-to-change-the-world"
 date: "2026-12-20"
+updated: "2026-12-21"
 description: "Behind chatbots, weather forecasts and Nobel-winning science sits one surprisingly simple idea. Here is how it works, where it came from, and what it still gets wrong."
 tags: ["neural networks", "deep learning", "artificial intelligence"]
 ---
@@ -228,6 +229,32 @@ Strip away the hype and a neural network is something you could explain on a nap
 What changed was scale: more data, faster chips and better designs, stacked over eighty years of stubborn research. That simple loop, run billions of times, now folds proteins, forecasts storms, drives cars and holds conversations.
 
 It also hallucinates, absorbs our biases, eats electricity and still cannot reliably read a clock. Understanding how it works is the best way to judge both the promise and the limits, and to ask better questions about where it goes next.
+
+## Frequently asked questions
+
+### What is a neural network?
+
+A neural network is a machine-learning model built from layers of simple units called artificial neurons. Each neuron multiplies its inputs by weights, adds a bias and passes the result through an activation function; stacked in layers, the network turns raw data such as pixels or words into predictions.
+
+### How does a neural network learn?
+
+It repeats a four-step loop: a forward pass makes a prediction, a loss function scores how wrong it is, backpropagation works out how much each weight contributed to the error, and gradient descent nudges every weight slightly downhill. Run over millions of examples, that loop is what training means.
+
+### Why did neural networks suddenly take off in 2012?
+
+The ideas were decades old; what changed was data and computing power. AlexNet trained on ImageNet’s 1.2 million labelled photos using two gaming graphics cards, and its winning entry had a top-5 error rate of 15.3% against 26.2% for the runner-up, so the field changed direction almost overnight.
+
+### What are the main types of neural network?
+
+Convolutional networks are built for images, transformers use self-attention and power tools such as ChatGPT, Gemini and Claude, recurrent networks handle sequences, diffusion models generate images, video and weather, graph neural networks work on connected data, and mixture-of-experts designs run huge models at lower cost.
+
+### Are neural networks really like the brain?
+
+Only loosely. They borrow a principle, not a mechanism: the human brain has about 86 billion neurons and runs on roughly 20 watts, while artificial neurons pass plain numbers and learn offline from millions of examples.
+
+### What are the limits and costs of neural networks?
+
+They can be fooled by noise invisible to humans, state falsehoods confidently, absorb bias from their training data and consume large amounts of energy. They are also uneven: systems that win maths Olympiad gold read an analog clock correctly only about half the time.
 
 ## Further reading
 

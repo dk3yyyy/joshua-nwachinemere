@@ -28,13 +28,17 @@ test('the home page lists the self-hosted essay first and opens it', async ({ pa
   await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
   await expect(page.locator('.figure')).toHaveCount(9);
   await expect(page.locator('.prose table tbody tr')).toHaveCount(6);
-  await expect(page.locator('.toc a')).toHaveCount(11);
+  await expect(page.locator('.toc a')).toHaveCount(12);
+  await expect(page.locator('#frequently-asked-questions')).toBeVisible();
+  await expect(page.locator('#frequently-asked-questions ~ h3')).toHaveCount(6);
 
-  const article = await page.locator('script[type="application/ld+json"]').textContent();
-  expect(JSON.parse(article)).toMatchObject({
-    '@type': 'BlogPosting',
-    headline: 'How neural networks learned to change the world',
-  });
+  const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const post = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
+  const faq = article['@graph'].find((node) => node['@type'] === 'FAQPage');
+  expect(post).toMatchObject({ headline: 'How neural networks learned to change the world' });
+  expect(post.dateModified).toContain('2026-12-21');
+  expect(faq.mainEntity).toHaveLength(6);
+  expect(faq.mainEntity[0]).toMatchObject({ '@type': 'Question', name: 'What is a neural network?' });
   expect(errors).toEqual([]);
 });
 
