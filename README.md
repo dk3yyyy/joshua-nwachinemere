@@ -81,6 +81,23 @@ DOCX and PDF generation is byte-reproducible by default. Set `SOURCE_DATE_EPOCH`
 
 The project is a static Vite site. It is ready for a root-domain deployment on Cloudflare Pages, Netlify, Vercel, or another static host. A GitHub Pages project-site deployment needs an explicit Vite `base` path first. Publishing, production metadata, and host-level security headers remain separate release steps that require approval.
 
+### Markdown for agents
+
+`npm run build` writes a Markdown copy of every HTML page to `dist/md/`. `functions/_middleware.js` serves it when a request sends `Accept: text/markdown` (or weights it at least as high as `text/html`), with:
+
+- `Content-Type: text/markdown; charset=utf-8`
+- `Vary: Accept` on both the Markdown and HTML responses
+- `x-markdown-tokens` (bytes divided by four)
+- YAML frontmatter (`title`, `description`, `image`), the page's main content, and its JSON-LD in a trailing `json` fence
+
+Browsers and clients without `text/markdown` keep getting HTML. Direct requests to `/md/...` return 404, so the raw Markdown copies stay out of search results. Check a route with:
+
+```sh
+curl -s -D - -H 'Accept: text/markdown' https://joshuanwachinemere.dev/ | head -20
+```
+
+`node scripts/build-markdown.mjs` regenerates the files from an existing `dist/`, and `tests/markdown.test.js` covers the conversion and negotiation rules.
+
 ### Custom domain
 
 Every canonical URL, `og:url`, `og:image`, `twitter:image`, sitemap entry, robots directive and the assistant's citation base comes from one build-time switch:

@@ -11,7 +11,7 @@
     "prebuild": "node scripts/build-evaluation-page.mjs && node scripts/build-articles.mjs",
     "dev": "vite --host 0.0.0.0",
     "build": "vite build",
-    "postbuild": "node scripts/apply-pages-environment.mjs && npm run build:pages-functions && node scripts/set-site-origin.mjs",
+    "postbuild": "node scripts/apply-pages-environment.mjs && npm run build:pages-functions && node scripts/set-site-origin.mjs && node scripts/build-markdown.mjs",
     "build:pages-functions": "node scripts/build-pages-worker.mjs",
     "build:assets": "python scripts/build_assets.py && node scripts/build-social-card.js",
     "preview": "vite preview --host 0.0.0.0",
@@ -28,6 +28,8 @@
     "@axe-core/playwright": "^4.12.1",
     "@playwright/test": "^1.61.1",
     "marked": "^18.4.2",
+    "node-html-markdown": "^2.0.0",
+    "node-html-parser": "^6.1.13",
     "vite": "^7.0.0",
     "wrangler": "4.118.0"
   }
