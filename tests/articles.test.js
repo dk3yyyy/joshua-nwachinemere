@@ -241,7 +241,11 @@ test('the A* essay renders display maths as static MathML and keeps all its figu
   const withoutAnnotations = page.replace(/<annotation[\s\S]*?<\/annotation>/g, '');
   assert.doesNotMatch(withoutAnnotations, /\$\$|\\begin\{aligned\}|\\sum_|\\sqrt\{/, 'raw LaTeX must not be visible as page text');
   assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.ok(page.includes('<div class="code-block" data-runner="astar-trap">'), 'Python code card should expose its runnable example');
   assert.ok(page.includes('<pre tabindex="0"><code class="hljs language-python">'), 'Python code block should be keyboard-scrollable and build-time highlighted');
+  assert.ok(page.includes('<button type="button" class="code-copy" aria-label="Copy code"'), 'code card should have a copy button');
+  assert.ok(page.includes('<button type="button" class="code-run" aria-label="Run code example"'), 'code card should have a run button');
+  assert.ok(page.includes('<script src="/writing/code-blocks.js" defer></script>'), 'essay pages should load the code-block controls');
   assert.match(page, /<span class="hljs-keyword">def<\/span>/);
   assert.match(page, /<span class="hljs-comment"># best known cost from the start<\/span>/);
   const altOf = (file) => page.match(new RegExp(`<img src="/images/writing/${article.slug}/${file}" alt="([^"]*)"`))?.[1];

@@ -206,11 +206,25 @@ async function readArticle(file, root) {
       code(token) {
         const info = (token.lang || '').trim().split(/\s+/)[0].toLowerCase();
         const text = token.text ?? '';
-        if (info && hljs.getLanguage(info)) {
-          const highlighted = hljs.highlight(text, { language: info, ignoreIllegals: true }).value;
-          return `<pre tabindex="0"><code class="hljs language-${esc(info)}">${highlighted}</code></pre>\n`;
+        if (!info || !hljs.getLanguage(info)) {
+          return `<pre tabindex="0"><code>${esc(text)}</code></pre>\n`;
         }
-        return `<pre tabindex="0"><code>${esc(text)}</code></pre>\n`;
+        const highlighted = hljs.highlight(text, { language: info, ignoreIllegals: true }).value;
+        const label = info.charAt(0).toUpperCase() + info.slice(1);
+        const runner = info === 'python' && /astar\(grid_neighbours,\s*START,\s*GOAL,\s*manhattan\)/.test(text)
+          ? 'astar-trap'
+          : '';
+        const runButton = runner
+          ? `<button type="button" class="code-run" aria-label="Run code example"><svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg><span class="code-run-label">Run</span></button>`
+          : '';
+        return `<div class="code-block"${runner ? ` data-runner="${runner}"` : ''}>
+<div class="code-bar">
+<span class="code-lang"><span class="code-lang-icon" aria-hidden="true">&lt;/&gt;</span>${esc(label)}</span>
+<span class="code-actions"><button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button>${runButton}<span class="code-status sr-only" role="status" aria-live="polite"></span></span>
+</div>
+<pre tabindex="0"><code class="hljs language-${esc(info)}">${highlighted}</code></pre>${runner ? '\n<div class="code-output" aria-live="polite" hidden></div>' : ''}
+</div>
+`;
       },
       html(token) {
         return esc(token.text);
@@ -396,6 +410,7 @@ ${article.bodyHtml}
   </main>
 
   <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 ${AUTHOR}</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
+  <script src="/writing/code-blocks.js" defer></script>
 </body>
 </html>
 `;

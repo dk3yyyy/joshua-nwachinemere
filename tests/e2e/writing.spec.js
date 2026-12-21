@@ -116,6 +116,42 @@ test('the A* essay renders its diagrams, tables, code and typeset mathematics', 
   expect(errors).toEqual([]);
 });
 
+test('the A* code card copies the printed script and runs the trap-map example', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copiedCode = null;
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text) => { window.__copiedCode = text; } },
+    });
+  });
+  await page.goto(`./${ASTAR_ESSAY.slice(1)}`);
+  const card = page.locator('.code-block[data-runner="astar-trap"]');
+  await expect(card).toHaveCount(1);
+  await expect(card.locator('pre')).toHaveAttribute('tabindex', '0');
+  await expect(card.locator('.code-lang')).toHaveText('</>Python');
+  await expect(card.locator('.code-copy')).toHaveAttribute('aria-label', 'Copy code');
+  await expect(card.locator('.code-run')).toHaveText('Run');
+
+  const copy = card.locator('.code-copy');
+  await copy.click();
+  await expect(copy).toHaveClass(/is-copied/);
+  await expect(card.locator('.code-status')).toHaveText('Copied to clipboard');
+  const copied = await page.evaluate(() => window.__copiedCode);
+  expect(copied).toContain('def astar(neighbours, start, goal, h):');
+  expect(copied).toContain('return None, math.inf, expanded');
+  expect(copied).toBe(await card.locator('pre code').textContent());
+
+  const run = card.locator('.code-run');
+  const output = card.locator('.code-output');
+  await expect(output).toBeHidden();
+  await run.click();
+  await expect(output).toBeVisible();
+  await expect(output).toContainText('cost: 8.0 expanded: 13');
+  await expect(output).toContainText('path: [(2, 0), (1, 0), (0, 0), (0, 1), (0, 2), (0, 3), (0, 4), (1, 4), (2, 4)]');
+  await expect(run).toBeEnabled();
+  await expect(run.locator('.code-run-label')).toHaveText('Run');
+});
+
 test('the essay page is accessible in light and dark colour schemes', async ({ page }) => {
   for (const colorScheme of ['light', 'dark']) {
     await page.emulateMedia({ colorScheme });

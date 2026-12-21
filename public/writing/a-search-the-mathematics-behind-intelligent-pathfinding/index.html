@@ -69,7 +69,7 @@
             "url": "https://joshua-nwachinemere.pages.dev/"
           },
           "image": "https://joshua-nwachinemere.pages.dev/images/writing/a-search-the-mathematics-behind-intelligent-pathfinding/01-weighted-directed-graph.png",
-          "wordCount": 8690,
+          "wordCount": 8693,
           "timeRequired": "PT40M",
           "keywords": "A* search, pathfinding, heuristic search, algorithms, Dijkstra, Python",
           "isPartOf": {
@@ -425,6 +425,11 @@ h_{\text{octile}} &amp;= \max(dx, dy) + (\sqrt{2} - 1)\,\min(dx, dy)
 <p>Why didn’t A* do better? The map has only 17 open cells, and Dijkstra’s algorithm explores 15 of them before reaching the goal. A perfect heuristic would expand just the 9 cells of the final path. Manhattan distance manages 13 because, from the start, it sees only half the real cost: it estimates 4, while the true cost is 8.</p>
 <h3 id="the-code">The code</h3>
 <p>Here is a complete A* in Python, using the standard library’s <code>heapq</code> as the priority queue. It reproduces the table above exactly: cost 8 after 13 expansions.</p>
+<div class="code-block" data-runner="astar-trap">
+<div class="code-bar">
+<span class="code-lang"><span class="code-lang-icon" aria-hidden="true">&lt;/&gt;</span>Python</span>
+<span class="code-actions"><button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button><button type="button" class="code-run" aria-label="Run code example"><svg class="icon-play" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 5.5v13l11-6.5z"/></svg><span class="code-run-label">Run</span></button><span class="code-status sr-only" role="status" aria-live="polite"></span></span>
+</div>
 <pre tabindex="0"><code class="hljs language-python"><span class="hljs-keyword">import</span> heapq, math
 
 <span class="hljs-keyword">def</span> <span class="hljs-title function_">astar</span>(<span class="hljs-params">neighbours, start, goal, h</span>):
@@ -478,6 +483,8 @@ START, GOAL = find(<span class="hljs-string">&quot;S&quot;</span>), find(<span c
 path, cost, expanded = astar(grid_neighbours, START, GOAL, manhattan)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;cost:&quot;</span>, cost, <span class="hljs-string">&quot;expanded:&quot;</span>, expanded)
 <span class="hljs-built_in">print</span>(<span class="hljs-string">&quot;path:&quot;</span>, path)</code></pre>
+<div class="code-output" aria-live="polite" hidden></div>
+</div>
 <p>Two details in this code matter more than they look:</p>
 <ul>
 <li>Duplicate entries instead of updates. Python’s heapq cannot change a priority in place. So when a cheaper route to a node turns up, the code simply pushes the node again and later skips the out-of-date entry. Because that check compares costs rather than a “visited” flag, a node whose cost improves after it was expanded gets expanded again automatically. We will see why that matters shortly.</li>
@@ -940,5 +947,6 @@ path, cost, expanded = astar(grid_neighbours, START, GOAL, manhattan)
   </main>
 
   <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 Joshua Nwachinemere</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
+  <script src="/writing/code-blocks.js" defer></script>
 </body>
 </html>
