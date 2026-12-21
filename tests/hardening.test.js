@@ -88,6 +88,7 @@ test('publishes a privacy page with per-page metadata, robots and sitemap covera
   assert.doesNotMatch(privacy, /No first-party cookies, no analytics, no trackers|No third-party trackers, no advertising cookies/);
   assert.doesNotMatch(privacy, /<script[^>]+(?:googletagmanager|plausible|umami|analytics)/i);
   assert.match(robots, /Sitemap: https:\/\/joshua-nwachinemere\.pages\.dev\/sitemap\.xml/);
+  assert.match(robots, /User-agent: \*\nContent-Signal: ai-train=no, search=yes, ai-input=yes\nAllow: \//);
   assert.match(robots, /Disallow: \/api\//);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/privacy<\/loc>/);
   assert.doesNotMatch(sitemap, /2026-11-09/);
