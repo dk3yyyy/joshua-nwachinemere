@@ -213,6 +213,9 @@ h1 {
 .card-foot a:hover, .card-foot a:focus-visible { color: var(--ink); text-decoration-color: var(--ink); }
 .card-foot a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .card-foot > span:last-child { text-align: right; }
+.project-card > .card-preview { margin: 12px 12px 0; }
+.project-card > .card-preview + .project-card-link { padding: 0 12px; }
+.preview-window video { display: block; width: 100%; height: 100%; background: #111110; object-fit: cover; object-position: top center; }
 .card-foot span:last-child { color: var(--ink); text-align: right; }
 
 .more-work { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; margin-top: 28px; border-top: 1px solid var(--border); }
