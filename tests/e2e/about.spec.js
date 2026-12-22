@@ -149,7 +149,29 @@ test('the homepage About navigation and Background card open the About page', as
   await more.scrollIntoViewIfNeeded();
   await expect.poll(async () => page.locator('.background-portrait img').evaluate((image) => (
     image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
-  ))).toMatch(/joshua-nwachinemere-portrait-480\.webp$/);
+  ))).toMatch(/joshua-nwachinemere-portrait-(?:240|480)\.webp$/);
   await more.click();
   await expect(page).toHaveURL(/\/about\/$/);
+});
+
+test('a fresh 1x desktop visit picks the 240w Background thumbnail', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({
+    baseURL: testInfo.project.use.baseURL,
+    viewport: { width: 1440, height: 900 },
+    deviceScaleFactor: 1,
+  });
+  const page = await context.newPage();
+  const requests = [];
+  page.on('request', (request) => {
+    if (/\/about\/media\/joshua-nwachinemere-portrait-(?:240|480)\.webp$/.test(request.url())) requests.push(request.url());
+  });
+  await page.goto('./');
+  const thumbnail = page.locator('.background-portrait img');
+  await thumbnail.scrollIntoViewIfNeeded();
+  await expect.poll(() => thumbnail.evaluate((image) => (
+    image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
+  ))).toMatch(/joshua-nwachinemere-portrait-240\.webp$/);
+  expect(requests.length).toBeGreaterThan(0);
+  expect(requests.every((url) => url.endsWith('-240.webp'))).toBe(true);
+  await context.close();
 });
