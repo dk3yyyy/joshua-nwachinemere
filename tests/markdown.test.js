@@ -20,6 +20,7 @@ const SAMPLE_HTML = `<!doctype html>
   <main>
     <h1>Hello</h1>
     <p>See <a href="/work">the work</a>.</p>
+    <p class="table-hint">Scroll sideways to see all columns.</p>
     <div aria-hidden="true">Decorative text</div>
     <div hidden>Hidden text</div>
     <ul><li>One</li><li>Two</li></ul>
@@ -36,7 +37,7 @@ test('pageToMarkdown emits frontmatter, clean body and JSON-LD', () => {
   assert.match(markdown, /\n\nSee \[the work\]\(https:\/\/joshuanwachinemere\.dev\/work\)\./);
   assert.match(markdown, /- One\n- Two/);
   assert.match(markdown, /!\[Chart\]\(https:\/\/joshuanwachinemere\.dev\/chart\.png\)/);
-  assert.doesNotMatch(markdown, /Decorative text|Hidden text|Site header|Site footer|source set|srcset|Play/);
+  assert.doesNotMatch(markdown, /Decorative text|Hidden text|Scroll sideways|Site header|Site footer|source set|srcset|Play/);
   assert.match(markdown, /```json\n\{"@type":"WebPage"\}\n```\n$/);
 });
 

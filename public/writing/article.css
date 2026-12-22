@@ -155,7 +155,7 @@ code { font: 500 .86em var(--mono); }
 .table-wrap td:first-child { font-weight: 620; }
 .table-wrap tbody tr:last-child td { border-bottom: 0; }
 .table-hint { display: none; margin: -22px 0 28px; color: var(--muted); font: 500 11px/1.4 var(--mono); letter-spacing: .01em; }
-@media (max-width: 720px) {
+@media (max-width: 620px) {
   .table-hint { display: block; }
 }
 

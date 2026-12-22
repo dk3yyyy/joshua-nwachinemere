@@ -88,13 +88,37 @@ const assistantConversation = document.querySelector('#assistant-conversation');
 const assistantSubmit = assistantForm?.querySelector('button[type="submit"]');
 
 // Keep the floating launcher off the primary hero button when both would share
-// the bottom of a short mobile viewport.
+// the bottom of a short mobile viewport. Hidden launchers must not leave a dead
+// hit area over the button beneath them.
 const heroActions = document.querySelector('.hero-actions');
-if (assistant && heroActions && 'IntersectionObserver' in window) {
-  const heroObserver = new IntersectionObserver(([entry]) => {
-    assistant.classList.toggle('assistant-widget--over-actions', entry.isIntersecting);
-  }, { rootMargin: '0px 0px -8px 0px', threshold: 0.01 });
-  heroObserver.observe(heroActions);
+
+function launcherOverlapsHero() {
+  if (!assistantLauncher || !heroActions) return false;
+  const actions = heroActions.getBoundingClientRect();
+  const launcher = assistantLauncher.getBoundingClientRect();
+  return actions.left < launcher.right && actions.right > launcher.left
+    && actions.top < launcher.bottom && actions.bottom > launcher.top;
+}
+
+function syncAssistantLauncher() {
+  if (!assistant) return;
+  const open = assistantLauncher?.getAttribute('aria-expanded') === 'true';
+  assistant.classList.toggle('assistant-widget--over-actions', !open && launcherOverlapsHero());
+}
+
+let launcherSyncFrame = 0;
+function queueLauncherSync() {
+  if (launcherSyncFrame) return;
+  launcherSyncFrame = window.requestAnimationFrame(() => {
+    launcherSyncFrame = 0;
+    syncAssistantLauncher();
+  });
+}
+
+if (assistant && assistantLauncher && heroActions) {
+  syncAssistantLauncher();
+  window.addEventListener('scroll', queueLauncherSync, { passive: true });
+  window.addEventListener('resize', queueLauncherSync);
 }
 
 // On touch screens, focusing the question box opens the keyboard over the panel
@@ -111,7 +135,11 @@ function setAssistantOpen(open, { restoreFocus = false } = {}) {
       if (touchScreen.matches && assistantTitle) assistantTitle.focus({ preventScroll: true });
       else assistantInput?.focus();
     });
-  } else if (restoreFocus) assistantLauncher.focus();
+  } else if (restoreFocus) {
+    if (launcherOverlapsHero()) heroActions?.querySelector('.button-primary')?.focus();
+    else assistantLauncher.focus();
+  }
+  syncAssistantLauncher();
 }
 
 assistantLauncher?.addEventListener('click', () => {
@@ -301,8 +329,7 @@ emailCopy?.addEventListener('click', async (event) => {
     button.textContent = 'Copied';
   } catch {
     // No clipboard permission: put the address on screen, selected, so it can
-    // still be copied by hand. It is built here rather than in the markup to
-    // keep it out of the HTML that scrapers read.
+    // still be copied by hand.
     const span = document.createElement('span');
     span.className = 'email-address';
     span.textContent = address;

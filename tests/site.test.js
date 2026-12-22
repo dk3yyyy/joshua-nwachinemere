@@ -557,10 +557,11 @@ test('phone hero actions have no one-sided gutter', () => {
 
 test('the phone launcher stays compact and the last ledger row keeps the stacked layout', () => {
   const start = css.indexOf('.assistant-widget { right: 14px');
-  const phone = css.slice(css.lastIndexOf('@media', start), start + 700);
+  const phone = css.slice(css.lastIndexOf('@media', start), start + 900);
   assert.match(phone, /@media \(max-width: 620px\)/);
   assert.match(phone, /\.assistant-launcher \{ width: 46px/);
   assert.match(phone, /\.assistant-launcher > span:last-child \{ display: none; \}/);
+  assert.match(phone, /\.assistant-widget--over-actions \{ pointer-events: none; \}/);
   assert.match(phone, /\.assistant-widget--over-actions \.assistant-launcher \{ opacity: 0; visibility: hidden; pointer-events: none; \}/);
   assert.doesNotMatch(css, /max-height: 820px/);
   assert.doesNotMatch(css, /\.ledger-list li:last-child a \{/);

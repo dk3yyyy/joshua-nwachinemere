@@ -12,14 +12,27 @@
           if (document.visibilityState === 'visible') fallback.hidden = false;
         }, 1200);
       });
-      copy?.addEventListener('click', async () => {
+      copy?.addEventListener('click', async (event) => {
+        const button = event.currentTarget;
         const address = link.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
         try {
           await navigator.clipboard.writeText(address);
-          copy.textContent = 'Copied';
+          button.textContent = 'Copied';
         } catch {
-          copy.textContent = address;
+          // No clipboard permission: show the address, selected, so it can still
+          // be copied by hand.
+          const span = document.createElement('span');
+          span.className = 'email-address';
+          span.textContent = address;
+          button.replaceWith(span);
+          const range = document.createRange();
+          range.selectNodeContents(span);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          return;
         }
+        window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
       });
     }
   };

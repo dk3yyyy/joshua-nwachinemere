@@ -113,6 +113,7 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 .about-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(300px, .78fr); gap: 64px; align-items: center; padding: 56px 0 64px; }
 .lede { max-width: 620px; margin: 24px 0 0; color: var(--muted-strong); font-size: 18px; line-height: 1.6; text-wrap: pretty; }
 .about-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.about-hero .email-fallback { justify-content: flex-start; }
 .email-fallback { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
 .email-fallback[hidden] { display: none; }
 .email-address { color: var(--ink); font: 500 12px/1.4 var(--mono); }

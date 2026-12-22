@@ -78,15 +78,31 @@ test('the assistant launcher does not cover the hero actions on a tall phone', a
   await page.goto('./');
   await expect(page.locator('.hero-actions')).toBeInViewport();
   await expect(page.locator('.assistant-launcher')).toBeHidden();
-  const covered = await page.evaluate(() => {
+  const hitsWidget = await page.evaluate(() => {
     const el = document.querySelector('.assistant-launcher');
-    const style = getComputedStyle(el);
-    if (style.visibility === 'hidden' || style.display === 'none' || style.opacity === '0') return false;
-    const launcher = el.getBoundingClientRect();
-    const actions = document.querySelector('.hero-actions').getBoundingClientRect();
-    return launcher.left < actions.right && launcher.right > actions.left && launcher.top < actions.bottom && launcher.bottom > actions.top;
+    const rect = el.getBoundingClientRect();
+    const target = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    return Boolean(target?.closest('[data-assistant]'));
   });
-  expect(covered).toBe(false);
+  expect(hitsWidget).toBe(false);
+  await page.evaluate(() => window.scrollTo(0, 120));
+  await expect(page.locator('[data-assistant]')).not.toHaveClass(/assistant-widget--over-actions/);
+  await expect(page.locator('.assistant-launcher')).toBeVisible();
+});
+
+test('closing the assistant when the launcher is suppressed keeps focus visible', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  const launcher = page.locator('.assistant-launcher');
+  await launcher.click();
+  await expect(assistant.getByRole('dialog')).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, 80));
+  await page.waitForTimeout(80);
+  await page.keyboard.press('Escape');
+  await expect(assistant.getByRole('dialog')).toBeHidden();
+  await expect(page.locator('.hero-actions .button-primary')).toBeFocused();
+  await expect(launcher).toBeHidden();
 });
 
 test('assistant opens, answers from local evidence, and closes accessibly', async ({ page }) => {

@@ -306,7 +306,8 @@ async function readArticle(file, root) {
   }
 
   const bodyHtml = marked.parse(body).trim().replace(/<pre>/g, '<pre tabindex="0">');
-  const words = stripHtml(bodyHtml).split(/\s+/).filter(Boolean).length;
+  const proseHtml = bodyHtml.replace(/<p class="table-hint">[^<]*<\/p>/g, '');
+  const words = stripHtml(proseHtml).split(/\s+/).filter(Boolean).length;
   const minutes = Math.max(1, Math.round(words / WORDS_PER_MINUTE));
   const faq = ctx.faq.filter((item) => item.question && item.answer);
 
