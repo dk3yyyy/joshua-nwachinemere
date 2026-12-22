@@ -38,6 +38,7 @@ const HEADERS_PATH = 'public/_headers';
 const WRITING_START = '<!-- writing:start -->';
 const WRITING_END = '<!-- writing:end -->';
 const REQUIRED_FIELDS = ['title', 'slug', 'date', 'description'];
+const LINK_ARROW = '<svg class="link-arrow" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6h15M11.5 1.5 16 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>';
 
 const esc = (value) => String(value ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -462,14 +463,14 @@ function renderWritingIndex(entries, cssVersion) {
       ? `\n            <span class="writing-index-desc">${esc(entry.description)}</span>`
       : '';
     const attrs = local ? '' : ' target="_blank" rel="noreferrer"';
-    const externalMark = local ? '' : '<span class="writing-index-ext" aria-hidden="true">↗</span>';
+    const rowArrow = `<span class="writing-index-arrow" aria-hidden="true">${LINK_ARROW}</span>`;
     return `        <li>
           <a class="writing-index-row" href="${esc(href)}"${attrs}>
             <span class="writing-index-num">${number}</span>
             <span class="writing-index-main">
             <span class="writing-index-title">${esc(entry.title)}</span>${description}
             </span>
-            <span class="writing-index-meta">${esc(meta)}${externalMark}</span>
+            <span class="writing-index-meta">${esc(meta)}${rowArrow}</span>
           </a>
         </li>`;
   }).join('\n');
@@ -540,10 +541,11 @@ ${rows}
 
 function writingRow(entry, index) {
   const number = String(index + 1).padStart(2, '0');
+  const arrow = `<span class="row-arrow" aria-hidden="true">${LINK_ARROW}</span>`;
   if (entry.kind === 'local') {
-    return `<a class="writing-item writing-row" href="%BASE_URL%writing/${entry.slug}/"><span>${number}</span><span><strong>${esc(entry.title)}</strong><small>Essay · ${formatMonth(entry.date)}</small></span></a>`;
+    return `<a class="writing-item writing-row" href="%BASE_URL%writing/${entry.slug}/"><span>${number}</span><span><strong>${esc(entry.title)}</strong><small>Essay · ${formatMonth(entry.date)}</small></span>${arrow}</a>`;
   }
-  return `<a class="writing-item writing-row" href="${esc(entry.url)}" target="_blank" rel="noreferrer"><span>${number}</span><span><strong>${esc(entry.title)}</strong><small>${esc(entry.source)} · ${formatMonth(entry.date)}</small></span></a>`;
+  return `<a class="writing-item writing-row" href="${esc(entry.url)}" target="_blank" rel="noreferrer"><span>${number}</span><span><strong>${esc(entry.title)}</strong><small>${esc(entry.source)} · ${formatMonth(entry.date)}</small></span>${arrow}</a>`;
 }
 
 function updateWritingList(html, entries) {
