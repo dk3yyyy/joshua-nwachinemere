@@ -49,6 +49,8 @@ test('portfolio content, links, accessibility and runtime are clean', async ({ p
   await expect(page.getByRole('heading', { level: 1, name: 'Joshua Nwachinemere, AI Engineer. I build intelligent AI systems.' })).toBeVisible();
   await expect(page.locator('.hero-project')).toHaveCount(3);
   await expect(page.locator('.project-card--primary')).toHaveCount(3);
+  await expect(page.locator('.project-card .card-arrow .link-arrow')).toHaveCount(3);
+  await expect(page.locator('.project-card .card-arrow .link-arrow').first()).toBeVisible();
   await expect(page.locator('.more-work-item')).toHaveCount(2);
   for (const project of projects.slice(0, 3)) {
     await expect(page.getByRole('heading', { name: project, exact: true })).toBeVisible();
