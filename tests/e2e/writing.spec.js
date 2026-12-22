@@ -52,6 +52,21 @@ test('the home page lists the self-hosted essays first and opens one', async ({ 
   expect(errors).toEqual([]);
 });
 
+test('the header Writing link opens the writing index page', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('./');
+  const menu = page.locator('.menu-button');
+  if (await menu.isVisible()) await menu.click();
+  const link = page.locator('#primary-nav').getByRole('link', { name: 'Writing', exact: true });
+  await expect(link).toHaveAttribute('href', '/writing/');
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page).toHaveURL(/\/writing\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing');
+  expect(errors).toEqual([]);
+});
+
 test('the /writing/ index lists all writing and links to each piece', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });

@@ -80,6 +80,18 @@ test('preserves the current thirteen-contribution chatbot surface', () => {
 });
 
 
+test('every page uses the same floating glass pill header', async () => {
+  for (const path of ['public/writing/article.css', 'public/evaluation/evaluation.css', 'public/privacy.css']) {
+    const sheet = await read(path);
+    const block = sheet.match(/\.site-head \.head-inner\s*\{[^}]*\}/)?.[0] ?? '';
+    assert.match(block, /border-radius:\s*999px/, `${path} header should be a curved pill`);
+    assert.match(block, /backdrop-filter:\s*blur\(/, `${path} header should have a frosted glass backdrop`);
+    assert.match(block, /background:\s*var\(--glass-bg\)/, `${path} header should share the glass surface`);
+    assert.match(block, /box-shadow:\s*var\(--glass-frame\)/, `${path} header should share the glass frame`);
+  }
+  assert.match(privacy, /<a href="\/writing\/">Writing<\/a>/, 'privacy page nav Writing should open the writing index');
+});
+
 test('publishes a privacy page with per-page metadata, robots and sitemap coverage', () => {
   assert.match(privacy, /<title>Privacy · Joshua Nwachinemere<\/title>/);
   assert.match(privacy, /<meta name="description" content="How this portfolio handles data:/);
