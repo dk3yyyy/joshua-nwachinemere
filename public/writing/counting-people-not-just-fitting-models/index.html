@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="Joshua Nwachinemere" />
+  <meta name="description" content="How footfall data should shape the way we measure, model and forecast pedestrian activity." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/" />
+  <meta property="og:title" content="Counting People, Not Just Fitting Models" />
+  <meta property="og:description" content="How footfall data should shape the way we measure, model and forecast pedestrian activity." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Joshua Nwachinemere · AI Engineer" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/" />
+  <meta property="og:image" content="https://joshua-nwachinemere.pages.dev/og-card-v15.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta property="article:published_time" content="2026-12-22T00:00:00+00:00" />
+  <meta property="article:modified_time" content="2026-12-22T00:00:00+00:00" />
+  <meta property="article:author" content="Joshua Nwachinemere" />
+  <meta property="article:tag" content="footfall" />
+  <meta property="article:tag" content="pedestrian counts" />
+  <meta property="article:tag" content="count regression" />
+  <meta property="article:tag" content="time series" />
+  <meta property="article:tag" content="forecasting" />
+  <meta property="article:tag" content="evaluation" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Counting People, Not Just Fitting Models" />
+  <meta name="twitter:description" content="How footfall data should shape the way we measure, model and forecast pedestrian activity." />
+  <meta name="twitter:image" content="https://joshua-nwachinemere.pages.dev/og-card-v15.png" />
+  <meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/writing/article.css?v=44bf0745b6" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "@id": "https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/#article",
+          "headline": "Counting People, Not Just Fitting Models",
+          "description": "How footfall data should shape the way we measure, model and forecast pedestrian activity.",
+          "datePublished": "2026-12-22T00:00:00+00:00",
+          "dateModified": "2026-12-22T00:00:00+00:00",
+          "inLanguage": "en-GB",
+          "url": "https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": "https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/"
+          },
+          "author": {
+            "@type": "Person",
+            "name": "Joshua Nwachinemere",
+            "url": "https://joshua-nwachinemere.pages.dev/"
+          },
+          "publisher": {
+            "@type": "Person",
+            "name": "Joshua Nwachinemere",
+            "url": "https://joshua-nwachinemere.pages.dev/"
+          },
+          "image": "https://joshua-nwachinemere.pages.dev/images/writing/counting-people-not-just-fitting-models/cover.png",
+          "wordCount": 7020,
+          "timeRequired": "PT32M",
+          "keywords": "footfall, pedestrian counts, count regression, time series, forecasting, evaluation",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Joshua Nwachinemere · AI Engineer",
+            "url": "https://joshua-nwachinemere.pages.dev/"
+          }
+        }
+      ]
+    }
+  </script>
+  <title>Counting People, Not Just Fitting Models · Joshua Nwachinemere</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span>Joshua Nwachinemere</a><a class="back" href="/writing/">All writing</a></div></header>
+
+  <main id="main">
+    <article class="essay">
+      <header class="essay-head wrap">
+        <p class="kicker">Essay · <time datetime="2026-12-22">22 December 2026</time></p>
+        <h1>Counting People, Not Just Fitting Models</h1>
+        <p class="lede">How footfall data should shape the way we measure, model and forecast pedestrian activity.</p>
+        <p class="byline"><span>By Joshua Nwachinemere</span><span aria-hidden="true">·</span><span>32 min read</span></p>
+      </header>
+      <div class="essay-grid wrap">
+        <nav class="toc" aria-label="Contents">
+          <p class="toc-title">Contents</p>
+          <ol>
+            <li><a href="#introduction-the-number-on-the-dashboard">Introduction: the number on the dashboard</a></li>
+            <li><a href="#1-what-footfall-is-and-what-it-isn-t">1. What footfall is, and what it isn’t</a></li>
+            <li><a href="#2-how-footfall-is-counted">2. How footfall is counted</a></li>
+            <li><a href="#3-the-shape-of-footfall-data">3. The shape of footfall data</a></li>
+            <li><a href="#4-from-poisson-to-negative-binomial-and-beyond">4. From Poisson to Negative Binomial, and beyond</a></li>
+            <li><a href="#5-time-series-and-machine-learning">5. Time series and machine learning</a></li>
+            <li><a href="#6-preparing-and-evaluating-footfall-models">6. Preparing and evaluating footfall models</a></li>
+            <li><a href="#7-a-worked-design-synthetic">7. A worked design (synthetic)</a></li>
+            <li><a href="#8-limits-ethics-and-open-questions">8. Limits, ethics and open questions</a></li>
+            <li><a href="#conclusion-what-decides-the-right-approach">Conclusion: what decides the right approach</a></li>
+            <li><a href="#a-note-on-the-figures">A note on the figures</a></li>
+            <li><a href="#references">References</a></li>
+          </ol>
+        </nav>
+        <div class="prose">
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/cover-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/cover-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/cover-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/cover-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/cover.png" alt="Cover illustration: a dark street grid with pedestrians shown as teal dots, an amber counting line where one person crosses with a &quot;+1&quot;, and a forecast line with an uncertainty band along the bottom." width="2400" height="1260" decoding="async" />
+</picture>
+<figcaption>Cover illustration: crossings become counts, and counts become a forecast with uncertainty.</figcaption>
+</figure>
+<h2 id="introduction-the-number-on-the-dashboard">Introduction: the number on the dashboard</h2>
+<p>Every busy street, market and station seems to have a number attached to it. A sensor above a doorway ticks over, a dashboard reports “4,812 visitors today”, and someone decides whether to add staff, extend opening hours or approve another market pitch. That number is footfall, and it has become one of the most widely used signals of how a place is doing. Retail researchers describe it as a commonly used heuristic for town-centre vitality (Philp et al., 2022). Transport engineers use pedestrian volumes as the exposure term in safety models (Ryus et al., 2014). Event organisers use live counts to manage crowds.</p>
+<p>It is tempting to treat footfall forecasting as purely a modelling problem: choose an algorithm, feed it the counts, read off tomorrow. Anyone who has worked with pedestrian counts has probably met Negative Binomial regression. It is the standard remedy when Poisson regression underestimates how variable the counts are, and it is a good tool. But look closely at how footfall is collected, cleaned and tested, and the model is rarely the weakest link.</p>
+<p>This article argues that <strong>reliable footfall forecasting is a measurement-and-design problem before it is a modelling problem.</strong> Four things jointly decide which method is appropriate: what the sensor actually records, the statistical shape of the counts, the dependence between hours and places, and the decision the forecast must support. Honest validation against simple baselines then decides whether the result is any good.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-01-pipeline.png" alt="Seven connected cards labelled Define, Measure, Prepare, Explore, Model, Evaluate and Decide, with a dashed feedback arrow from Decide back to Measure." width="2200" height="860" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 1. Footfall forecasting as a pipeline. Each stage constrains the next, and monitoring feeds back into recalibration.</figcaption>
+</figure>
+<p>The article follows that pipeline (Figure 1). It starts with what footfall is and how it is counted, moves to the statistical character of count data, and works through Poisson, Negative Binomial, time-series and machine-learning models. It ends with evaluation, a worked design, and the limits of footfall as a measure.</p>
+<h2 id="1-what-footfall-is-and-what-it-isn-t">1. What footfall is, and what it isn’t</h2>
+<p>In UK place-management research, footfall is defined as “the number of people walking up and down a given town centre (or single street) regardless of their reasons for doing so” (Coca-Stefaniak, 2013, as quoted in Mumford et al., 2021). Transport engineering uses the term <em>pedestrian volume</em>: counts per period at a screenline, crossing or street segment (Ryus et al., 2014). Both describe a <strong>pass-by count at a fixed point, aggregated over time</strong>. Neither tells you how many different people came, how long they stayed or why they were there.</p>
+<p>That distinction matters because several related measures are routinely confused (Figure 2). Footfall or volume counts crossings of a line. Divide by time and path width and you get a <em>flow rate</em>. <em>Density</em> is the number of people inside an area at one instant: a snapshot, not a movement. <em>Occupancy</em> is the number of people in a bounded space at one time: entries minus exits since opening, so small counting errors accumulate through the day. Counting <em>unique visitors</em> requires re-identifying individuals. A shopper who walks past a sensor, changes their mind and walks back adds two to footfall but only one visitor.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted.png" alt="Plan view of a pedestrian street with a counting line, a shaded zone, a shop doorway with in and out arrows, and one walker whose path crosses the line twice." width="2200" height="1350" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 2. Four measures that are often confused. Definitions follow Ryus et al. (2014) and Mumford et al. (2021).</figcaption>
+</figure>
+<p>Footfall is analysed at several spatial scales: a doorway, a street segment, a zone, a whole centre or a district. It is also analysed at several temporal scales, from one- to five-minute counts for crowd operations, through the hourly counts most open datasets publish, to daily and weekly totals for planning. The City of Melbourne, for example, has published hourly counts from its pedestrian sensor network since 2009. The right scale depends on the decision. Hourly counts suit staffing, while weekly totals suit trend reporting.</p>
+<h3 id="what-drives-footfall">What drives footfall</h3>
+<p>Footfall responds to many interacting forces. The most obvious are time of day and day of week, which produce the rhythms in Figure 3. Layered on top are seasons, school terms and public holidays. Then come weather and temperature, public-transport supply and disruption, events and attractions, opening hours and market days, street layout and land use, construction and closures, and the economic character of the catchment.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature.png" alt="Heatmap of mean pedestrians per hour by weekday and hour, darkest from late morning to early evening, strongest on Wednesday and Saturday market days." width="2200" height="1000" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 3. Footfall has a signature: a daily rhythm nested inside a weekly one, lifted here on market days. Illustrative synthetic data; the idea of footfall “signatures” comes from Mumford et al. (2021), who classified 155 UK centres by their temporal patterns.</figcaption>
+</figure>
+<p>The size of these effects is often smaller, and more local, than intuition suggests. In one of the more widely cited weather studies, Aultman-Hall, Lane and Lambert (2009) analysed a year of hourly counts on a single downtown sidewalk in Montpelier, Vermont. They reported that precipitation reduced average hourly volume by about 13%, and that weather and season together explained no more than about 30% of the variation in hourly volumes. That is one site in one town, and other studies report different magnitudes. The general lesson holds, though: weather matters, but it is not the main story.</p>
+<p>It also helps to be precise about the role each variable plays:</p>
+<ul>
+<li>An <strong>explanatory variable</strong> is included to estimate its effect.</li>
+<li>A <strong>predictor</strong> is anything that improves prediction, whether causal or not.</li>
+<li>A <strong>confounder</strong> is associated with the factor of interest and also influences footfall. Leaving it out biases the estimated effect. A new store opening at the start of summer is the classic trap.</li>
+<li>Some variables, such as observed rainfall or actual event attendance, are perfectly legitimate for explaining the past but <strong>are not known when a forecast is made</strong>. That distinction reappears in Section 6 as the problem of data leakage.</li>
+</ul>
+<h2 id="2-how-footfall-is-counted">2. How footfall is counted</h2>
+<p>Every footfall number comes from a measurement process with its own biases. Figure 4 summarises the main options.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods.png" alt="Five cards comparing manual counting, infrared counters, overhead thermal or 3D sensors, CCTV with computer vision, and Wi-Fi or Bluetooth sensing, each with a small drawing and notes on what it counts, its errors, privacy and best use." width="2200" height="1380" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 4. Five ways to count pedestrians, each measuring something slightly different. Sources: Ryus et al. (2014); FHWA (2016); Ozan et al. (2021); Soundararaj, Cheshire and Longley (2020); ICO (2024, 2025).</figcaption>
+</figure>
+<p><strong>Manual counting</strong> is the reference standard. Observers with tally counters or apps record crossings of a line. Soundararaj, Cheshire and Longley (2020) used a purpose-built Android app to timestamp each pedestrian. Manual counting tires observers, costs money and covers only short periods, but it remains the benchmark against which automated counters are validated. When a North Carolina team coded video manually to validate sensors, agreement between coders was very high: Lin’s concordance of 0.988 to 0.994 (Ozan et al., 2021). Short manual counts can then be scaled up to longer periods using <em>expansion factors</em> derived from permanent counters (Ryus et al., 2014).</p>
+<p><strong>Infrared counters</strong> are the workhorses of long-term monitoring. Active systems count breaks in a beam; passive systems detect body heat crossing a field. Their characteristic failure is <strong>occlusion</strong>: two people walking side by side, or a tight group, can register as one (Figure 5). The undercount therefore grows with volume, which is exactly when accuracy matters most. In a North Carolina DOT field test on a greenway, two passive-infrared products undercounted pedestrians by 31% and 44% (Ozan et al., 2021). The usual remedy is a site-specific correction factor: the manual count divided by the device count over the same period (FHWA, 2016). Accuracy figures deserve care: secondary summaries of US pedestrian-counter validation studies report inconsistent numbers, which may reflect different error metrics. Cite the primary report rather than a summary.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-05-occlusion.png" alt="Three plan-view panels of a beam counter: a single walker counted correctly, two walkers side by side counted as one, and a group of three counted as one or two." width="2200" height="1070" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 5. Occlusion. Bodies crossing a beam at the same moment can register as a single break, and a close group may register as one or two people. Field evidence from Ozan et al. (2021); correction-factor method from FHWA (2016).</figcaption>
+</figure>
+<p><strong>Overhead thermal and 3D sensors</strong> count heads crossing a virtual line from above. They are less sensitive to lighting and usually store no identifiable image. Independent evaluations remain scarce, and performance is device-specific. In the same North Carolina test, one 3D unit at a very quiet site (about three pedestrians an hour) overcounted by a wide margin (Ozan et al., 2021). That reflects one demonstration unit in one place, not the whole technology.</p>
+<p><strong>CCTV with computer vision</strong> detects people, tracks them between frames and counts tracks that cross a line or enter a region. The key distinction is between <em>detections per frame</em>, which behave like density, and <em>crossings by tracked identities</em>, which behave like volume. Occlusion, darkness, rain, camera angle and tracking errors (one person’s identity switching to another) all distort counts. A commercial video counter at a downtown Raleigh intersection had a volume-weighted overcount of about 6% for pedestrians (unweighted MPE 11%; MAPE 17%), with a correlation of 0.99 against manual counts; its error metrics were higher at night (MAPE 29%) than by day (8%) (Ozan et al., 2021). Earlier studies reviewed by the FHWA (2016) found errors of roughly 5–13% for automated video counts. In the UK, any system that processes identifiable images of people is covered by the Information Commissioner’s Office (ICO) video-surveillance guidance (ICO, 2024). Processing on the device so that only counts leave the camera can reduce the compliance burden, but it does not remove it.</p>
+<p><strong>Wi-Fi and Bluetooth sensing</strong> listens for the “probe requests” phones broadcast while searching for networks. It is cheap and covers wide areas, but devices are not people. Some people carry no phone, some carry two, and phone shops, bus stops and seated customers add background noise. Modern phones also randomise their hardware addresses to protect privacy. Fenske et al. (2021) tested 264 devices spanning 160 models and found that randomisation behaviour varies by manufacturer and operating-system version.</p>
+<p>A detailed UK validation study shows just how much processing these counts need (Figure 6). In an Oxford Street pilot, raw probe counts had an error of around 425% against manual counts (Soundararaj, Cheshire and Longley, 2020). Filtering by signal strength reduced the error to 30%. Clustering by sequence number took it to −18%, now a slight undercount. After site-specific calibration, errors at five Central London sites ranged from 9% to 55%. The worst site had seating next to the sensor, so devices that lingered nearby kept being picked up. The authors report signed errors under the label MAPE, and their validation covered twelve half-hour sessions, so the figures are indicative rather than definitive.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error.png" alt="Two bar charts. Left: error falls from about 425% for raw probe requests to 30% after a signal-strength filter and minus 18% after sequence-number clustering. Right: final calibrated error of 9, 55, 10, 33 and 11 percent at five London sites." width="2200" height="980" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 6. Wi-Fi counts approximate people only after filtering and site calibration. Data from Soundararaj, Cheshire and Longley (2020); values as reported by the authors.</figcaption>
+</figure>
+<p>Privacy is not an afterthought here. The ICO’s UK GDPR guidance uses a Wi-Fi analytics example: if an individual can be identified from a MAC address, or other information the operator holds, the data are personal data (ICO, 2025). Hashing reduces the risk but is not the same as anonymisation.</p>
+<p>Other sources fill specific gaps. Mobile-network aggregates give wide coverage but coarse presence rather than pass-by counts, and they are biased by operator market share. Ticketing and smart-card data record entries precisely, but only for people who use the service. Surveys capture purpose and demographics but only from small samples. Open sensor networks such as Melbourne’s provide long hourly benchmarks, with their own outages and sensor replacements.</p>
+<p>The practical lesson is simple. <strong>Every counting method measures a proxy for people.</strong> Record which sensor produced each count, calibrate it against manual counts, and never treat counts from different technologies as interchangeable.</p>
+<h2 id="3-the-shape-of-footfall-data">3. The shape of footfall data</h2>
+<p>Footfall counts are non-negative integers. Their distribution is bounded at zero and typically right-skewed when the mean is low; its variance grows with the mean. That alone separates counts from continuous measurements such as temperature or height, and it is why ordinary least squares is an awkward default.</p>
+<p>It also helps to keep four things apart that are easy to blur:</p>
+<ol>
+<li>The <strong>marginal distribution</strong>: all the counts pooled together.</li>
+<li>The <strong>conditional distribution</strong>: counts given particular predictors, such as Saturdays at noon with light rain. This is what a model specifies.</li>
+<li>The <strong>expected count</strong>, μ(x): the mean of that conditional distribution.</li>
+<li>A <strong>forecast</strong>: a predictive distribution for a future period, which carries extra uncertainty about parameters and about the future itself.</li>
+</ol>
+<h3 id="overdispersion-is-relative-to-a-model-not-a-property-of-a-column">Overdispersion is relative to a model, not a property of a column</h3>
+<p>A Poisson model assumes that the conditional variance equals the conditional mean. When the variance is larger, the data are <em>overdispersed</em>, and a Poisson model’s standard errors and intervals become too narrow (Ver Hoef and Boveng, 2007). The common mistake is to diagnose overdispersion from the raw column of counts. Pool a 3 a.m. hour averaging five people with a Saturday lunchtime averaging two thousand, and the marginal variance will be enormous even if every individual hour were perfectly Poisson.</p>
+<p>Figure 7 makes the point with synthetic data. Pooled across every hour, the variance is about 222 times the mean. Once the counts are conditioned on weekday and hour, a Poisson model’s Pearson dispersion is about 9.9. That is still clearly overdispersed, but on a far smaller scale.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-07-dispersion.png" alt="Left: skewed histogram of pooled hourly counts with a variance-to-mean ratio of about 222. Right: log-log scatter of cell variance against cell mean, with a Poisson line and a curved Negative Binomial line fitting the points, and a Pearson dispersion of about 9.9." width="2200" height="1020" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 7. Pooled counts exaggerate overdispersion; judge it after conditioning on predictors. Illustrative synthetic data drawn from a Negative Binomial distribution (α = 0.04).</figcaption>
+</figure>
+<p>Overdispersion should therefore be assessed relative to a fitted model. Useful checks include:</p>
+<ul>
+<li>The Pearson dispersion statistic: the sum of squared Pearson residuals divided by the residual degrees of freedom. Values well above 1 signal a problem.</li>
+<li>A likelihood-ratio test of a Negative Binomial model against the Poisson.</li>
+<li>A plot of squared residuals against fitted means (Ver Hoef and Boveng, 2007).</li>
+<li>Calibration tools for count forecasts, such as the probability integral transform (Czado, Gneiting and Held, 2009).</li>
+</ul>
+<p>In footfall, overdispersion usually comes from unobserved heterogeneity (events, promotions, a busker), groups arriving together, missing covariates, aggregation over uneven sub-periods, serial correlation and multiplicative measurement error.</p>
+<h3 id="not-every-zero-means-nobody-came">Not every zero means nobody came</h3>
+<p>Zeros deserve their own attention because they arise for different reasons (Figure 8).</p>
+<ul>
+<li><strong>Sampling zeros</strong> happen when a place is open but quiet. They are genuine observations, and a count model expects them at low means.</li>
+<li><strong>Structural zeros</strong> happen when a market is closed or a gate is locked. They are zero by design.</li>
+<li><strong>False zeros</strong> happen when the sensor is offline and the logger writes 0 anyway. Sensor faults can show up as runs of repeated zeros in logged data.</li>
+</ul>
+<p>The three need different treatment: keep the first, model or exclude the second, and record the third as missing.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-08-zeros-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-08-zeros-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-08-zeros-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-08-zeros-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-08-zeros.png" alt="Bar chart of hourly counts over three days at a market hall, with shaded closed hours, amber dots marking a quiet opening hour on each of the three days, and a run of false zeros during a sensor outage shown with dashed bars for the unknown true values." width="2200" height="1200" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 8. Three causes of zero need three treatments. Illustrative synthetic data.</figcaption>
+</figure>
+<h3 id="dependence-everywhere">Dependence everywhere</h3>
+<p>Standard regression assumes observations are independent given the predictors. Footfall is not. It has daily and weekly cycles, short-run autocorrelation (a busy 2 p.m. hour makes the following hour more likely to be busy), trends and abrupt regime changes (COVID-19, hybrid working, a new station). Neighbouring streets share pedestrians, and sites differ enormously. Across the Melbourne sensors used in one recent benchmark, mean hourly counts ranged from 147 to 1,508 (Hari et al., 2026). Before choosing a model, it is worth looking at:</p>
+<ul>
+<li>hour-by-weekday profiles for each site;</li>
+<li>a mean–variance plot by cell;</li>
+<li>the dispersion of a Poisson model with calendar terms;</li>
+<li>observed versus expected zeros;</li>
+<li>residual autocorrelation at lags of 1, 24 and 168 hours;</li>
+<li>differences between sites;</li>
+<li>structural breaks;</li>
+<li>the history of sensor calibration.</li>
+</ul>
+<h2 id="4-from-poisson-to-negative-binomial-and-beyond">4. From Poisson to Negative Binomial, and beyond</h2>
+<h3 id="why-not-linear-regression">Why not linear regression?</h3>
+<p>Ordinary linear regression is not always wrong for footfall. For high-volume daily totals, or for log-transformed counts, it can be adequate and easy to interpret. But it can predict negative footfall, it assumes constant variance when count variance grows with the mean, and back-transforming log-scale predictions introduces bias. Linear models are used on pedestrian counts, but they sit awkwardly with non-negative, right-skewed data; Negative Binomial count models handle both features directly. One technical trap: AIC values for a model of <em>y</em> and a model of log <em>y</em> cannot be compared directly.</p>
+<h3 id="poisson-regression">Poisson regression</h3>
+<p>The Poisson model gives the probability of observing <em>y</em> people in an interval as</p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>μ</mi></mrow></msup><msup><mi>μ</mi><mi>y</mi></msup></mrow><mrow><mi>y</mi><mo stretchy="false">!</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>y</mi><mo>=</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mo>…</mo></mrow><annotation encoding="application/x-tex">P(Y = y) = \frac{e^{-\mu}\mu^{y}}{y!}, \qquad y = 0, 1, 2, \ldots</annotation></semantics></math></span></div>
+<p>and links the expected count to predictors through a logarithm:</p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><msub><mi>μ</mi><mi>i</mi></msub><mo>=</mo><mi>log</mi><mo>⁡</mo><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><msubsup><mi mathvariant="bold">x</mi><mi>i</mi><mi mathvariant="normal">⊤</mi></msubsup><mi mathvariant="bold-italic">β</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\log \mu_i = \log t_i + \mathbf{x}_i^{\top}\boldsymbol{\beta}.</annotation></semantics></math></span></div>
+<p>Exponentiating a coefficient gives an <strong>incidence-rate ratio (IRR)</strong>, the multiplicative change in expected footfall for a one-unit change in a predictor. The term log <em>t</em>ᵢ is an <strong>offset</strong>: a predictor whose coefficient is fixed at 1. Here <em>t</em>ᵢ is the exposure, such as the number of minutes the sensor was actually working, so the coefficients describe rates per minute rather than raw counts.</p>
+<p>Offsets matter more than they first appear (Figure 9). A sensor that was up for only 45 minutes and recorded 300 people saw a higher rate than one that recorded 360 over a full hour, but the raw counts rank them the other way round. Outages, late openings and daylight-saving changes all create intervals of different lengths. In statsmodels, passing <code>exposure=minutes</code> adds <code>log(exposure)</code> to the linear predictor with its coefficient fixed at 1; the discrete <code>NegativeBinomial</code> documentation states that an offset “is added to the linear prediction with coefficient equal to 1” and that <code>log(exposure)</code> is added in the same way (statsmodels developers, n.d.).</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset.png" alt="Two bar charts: raw counts of 300 and 360 suggest hour B is busier, but rates of 6.67 and 6.00 people per minute show hour A is busier. A side panel shows the model equation with a log-minutes offset." width="2200" height="990" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 9. Counts need exposure. Illustrative numbers.</figcaption>
+</figure>
+<p>The Poisson model’s strength is its simplicity. If the mean is specified correctly, its coefficient estimates stay consistent even under overdispersion. Its weakness is the assumption that variance equals mean. When that fails, its standard errors are too small and its intervals overconfident. The remedies are robust standard errors, quasi-Poisson or a Negative Binomial model.</p>
+<h3 id="negative-binomial-regression">Negative Binomial regression</h3>
+<p>The Negative Binomial model is easiest to understand as a Poisson model with hidden variation. Suppose each hour has its own unobserved “busyness multiplier” ν, drawn from a gamma distribution with mean 1 and variance α. Conditional on that multiplier, counts are Poisson with mean μν. Averaging over the multiplier gives a Negative Binomial distribution with mean μ and variance</p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Var</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo><mo>=</mo><mi>μ</mi><mo>+</mo><mi>α</mi><msup><mi>μ</mi><mn>2</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(Y) = \mu + \alpha\mu^{2}.</annotation></semantics></math></span></div>
+<p>This is the <strong>NB2</strong> parameterisation, the most common one, and its probability mass function is</p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>Y</mi><mo>=</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>α</mi><mo stretchy="false">)</mo></mrow><mrow><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> </mtext><mi mathvariant="normal">Γ</mi><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>α</mi><mo stretchy="false">)</mo></mrow></mfrac><msup><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mi>μ</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mi>α</mi></mrow></msup><msup><mrow><mo fence="true">(</mo><mfrac><mrow><mi>α</mi><mi>μ</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>α</mi><mi>μ</mi></mrow></mfrac><mo fence="true">)</mo></mrow><mi>y</mi></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">P(Y = y) = \frac{\Gamma(y + 1/\alpha)}{\Gamma(y+1)\,\Gamma(1/\alpha)} \left(\frac{1}{1+\alpha\mu}\right)^{1/\alpha} \left(\frac{\alpha\mu}{1+\alpha\mu}\right)^{y}.</annotation></semantics></math></span></div>
+<p>As α approaches zero, the extra variation disappears and the model collapses back to the Poisson. Figure 10 shows the effect at a fixed mean: a wider spread and a longer right tail.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb.png" alt="Three probability curves with mean 20: a tall narrow Poisson, and two progressively flatter and wider Negative Binomial curves with variances of 40 and 120." width="2200" height="1050" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 10. Same mean, wider spread. Exact distributions with illustrative parameters.</figcaption>
+</figure>
+<p>Parameterisations are a common source of confusion, so it is worth being explicit:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Variance</th>
+<th>Where you will meet it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>NB2</td>
+<td>μ + αμ²</td>
+<td>statsmodels <code>NegativeBinomial</code>, where <code>loglike_method=&quot;nb2&quot;</code> is the default; R’s <code>MASS::glm.nb</code>, with θ = 1/α and a larger θ meaning closer to Poisson</td>
+</tr>
+<tr>
+<td>NB1</td>
+<td>μ + αμ</td>
+<td>statsmodels <code>NegativeBinomial(loglike_method=&quot;nb1&quot;)</code></td>
+</tr>
+</tbody></table>
+</div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
+<p>There is also a software trap. In statsmodels, the <strong>generalised linear model (GLM)</strong> Negative Binomial family treats α as a fixed number (1 by default) unless you supply it. The discrete-model <code>NegativeBinomial</code> class estimates α from the data. Fitting the first while believing you have fitted the second is an easy mistake.</p>
+<p>Interpretation works exactly as in the Poisson case. As an illustration with invented values, suppose the rainfall coefficient is −0.15 per millimetre per hour. The IRR is e^(−0.15) ≈ 0.861, so each extra millimetre is associated with about 13.9% lower expected footfall, holding the other terms fixed. Now suppose the expected count is 400 and α = 0.05. The NB2 variance is 400 + 0.05 × 400² = 8,400, a standard deviation of about 92, against a Poisson standard deviation of 20. A Poisson model would therefore produce intervals roughly four and a half times too narrow.</p>
+<p><strong>Is the extra parameter worth it?</strong> A likelihood-ratio test of Negative Binomial against Poisson is the usual starting point, with a subtlety. Because α = 0 sits on the boundary of the allowed values, the test statistic’s null distribution is a 50:50 mixture of χ²₀ and χ²₁, so the naive p-value should be halved. Beyond the test, compare information criteria, check that the Negative Binomial model’s own Pearson dispersion is close to 1, look at rootograms, and, most importantly, compare out-of-sample forecasts.</p>
+<p><strong>Negative Binomial or quasi-Poisson?</strong> Both add a single parameter, but they make different bets about how noise grows with footfall (Figure 11). Quasi-Poisson assumes variance proportional to the mean (θμ). NB2 adds a quadratic term (μ + αμ²). Because fitted models weight each observation by the inverse of its variance, NB2 gives busy hours and busy sites relatively <em>less</em> influence than quasi-Poisson does. Ver Hoef and Boveng (2007) recommend choosing between them by plotting squared residuals against fitted means and seeing which shape fits.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance.png" alt="Line chart of variance against expected count: Poisson as a shallow line, quasi-Poisson as a steeper line, and the Negative Binomial as a curve that overtakes quasi-Poisson at an expected count of 150." width="2200" height="1040" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 11. Each count model bets differently on how noise grows with footfall. Illustrative parameters; the weighting argument follows Ver Hoef and Boveng (2007).</figcaption>
+</figure>
+<h3 id="what-negative-binomial-regression-does-not-fix">What Negative Binomial regression does not fix</h3>
+<p>This is the point most often lost. The Negative Binomial model absorbs extra variance. It does <strong>not</strong> fix:</p>
+<ul>
+<li>serial correlation between hours;</li>
+<li>spatial dependence between neighbouring streets;</li>
+<li>structural zeros;</li>
+<li>persistent differences between sites;</li>
+<li>variables missing from the model;</li>
+<li>biased sensors;</li>
+<li>behaviour that shifts after a new station opens.</li>
+</ul>
+<p>Each of these needs a different tool. A Negative Binomial model is a strong default for modelling differences in expected footfall across places and conditions, and much of the applied literature on pedestrian counts builds on it. On its own, it is not a forecasting strategy.</p>
+<h3 id="zero-inflated-and-hurdle-models">Zero-inflated and hurdle models</h3>
+<p>When zeros have a distinct cause, two families of models handle them explicitly (Figure 12). A <strong>zero-inflated</strong> model mixes a process that always produces zero (the gates are locked) with an ordinary count process that can also produce zero. A <strong>hurdle</strong> model first asks a yes-or-no question (did anyone come at all?) and then models positive counts with a zero-truncated distribution (Zeileis, Kleiber and Jackman, 2008).</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle.png" alt="Two flow diagrams. Zero-inflated: each hour leads either to a structural process that always gives zero or to a count process that can give zero, one, two and so on. Hurdle: a binary gate gives zero for no, or leads to a zero-truncated count of one, two, three and so on." width="2200" height="1270" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 12. Two different stories about where zeros come from. After Zeileis, Kleiber and Jackman (2008).</figcaption>
+</figure>
+<p>Both are useful for part-time sites or spaces that close at night. Neither should be chosen simply because a dataset contains zeros: a Negative Binomial model already predicts plenty of zeros at low means, so compare observed with expected zeros first. Often the cleanest solution is to exclude closed periods by design or to add opening status as a predictor. Neither model should be used to soak up the false zeros of a sensor outage.</p>
+<h3 id="smooth-effects-with-gams">Smooth effects with GAMs</h3>
+<p>Generalised additive models replace straight-line effects with smooth curves while keeping a Poisson or Negative Binomial response:</p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mi>μ</mi><mo>=</mo><msub><mi>β</mi><mn>0</mn></msub><mo>+</mo><msub><mi>f</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mtext>hour</mtext><mo stretchy="false">)</mo><mo>+</mo><msub><mi>f</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mtext>temperature</mtext><mo stretchy="false">)</mo><mo>+</mo><msub><mi>f</mi><mn>3</mn></msub><mo stretchy="false">(</mo><mtext>day of year</mtext><mo stretchy="false">)</mo><mo>+</mo><mo>⋯</mo></mrow><annotation encoding="application/x-tex">\log\mu = \beta_0 + f_1(\text{hour}) + f_2(\text{temperature}) + f_3(\text{day of year}) + \cdots</annotation></semantics></math></span></div>
+<p>They suit the non-linear relationships footfall is full of. Both very cold and very hot weather can suppress walking, and daily and annual cycles are naturally periodic. Partial-effect plots keep the model interpretable. The risks are overfitting and wiggly curves that do not transfer from one site to another.</p>
+<h2 id="5-time-series-and-machine-learning">5. Time series and machine learning</h2>
+<h3 id="representing-time-properly">Representing time properly</h3>
+<p>A regression with hour and weekday terms models <strong>deterministic seasonality</strong>: every Saturday at noon gets the same expected boost. But it still assumes that, once those terms are included, one hour’s surprise says nothing about the next. Time-series models drop that assumption and represent <strong>serial dependence</strong> directly, so an unusually busy morning raises the forecast for the afternoon.</p>
+<p>The benchmark every footfall forecast should face is the <strong>seasonal naive</strong> forecast: predict that this hour will look like the same hour last week.</p>
+<div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi><mo>−</mo><mi>s</mi></mrow></msub><mo separator="true">,</mo><mspace width="2em"/><mi>s</mi><mo>=</mo><mn>168</mn><mtext> for hourly data with a weekly cycle</mtext></mrow><annotation encoding="application/x-tex">\hat{y}_{t+h} = y_{t+h-s}, \qquad s = 168 \text{ for hourly data with a weekly cycle}</annotation></semantics></math></span></div>
+<p>It sounds trivial, but it is surprisingly hard to beat (Hyndman and Athanasopoulos, 2021). Beyond it sit exponential smoothing, seasonal ARIMA and dynamic regression (that is, regression with ARIMA errors). Trasberg, Soundararaj and Cheshire (2021), for instance, compared seasonal ARIMA and dynamic regression when linking footfall to retail turnover. Count-specific time-series models, such as INGARCH models with Poisson or Negative Binomial errors implemented in R’s <code>tscount</code> package (Liboschik, Fokianos and Fried, 2017), keep the count nature of the data while modelling dependence. When data cover several sites, mixed models with site-level random effects account for repeated measurements, while spatial or graph-based models capture dependence between neighbouring streets that share pedestrians.</p>
+<h3 id="where-machine-learning-fits">Where machine learning fits</h3>
+<p>Machine learning is best seen as a complementary family, not an automatic upgrade.</p>
+<ul>
+<li>Tree ensembles such as random forests capture non-linearities and interactions, but extrapolate poorly beyond the range of the training data.</li>
+<li>Gradient boosting (XGBoost, LightGBM, CatBoost) can work very well with calendar and lag features, and supports Poisson or Tweedie objectives that respect the count nature of the target.</li>
+<li>Recurrent networks learn sequence dynamics but typically need long histories.</li>
+<li>Time-series foundation models offer “zero-shot” forecasting for new series, without site-specific training.</li>
+</ul>
+<p>How the target is treated matters as much as the algorithm. Squared-error loss on raw counts treats footfall as a generic number: it is dominated by busy hours, and models that extrapolate can predict negative counts. Training on log(1 + <em>y</em>) and naively back-transforming tends to produce forecasts biased low. A Poisson objective models the log of the expected count directly. None of these objectives produces a predictive distribution by default, so intervals must be added through quantile loss, conformal prediction or distributional boosting.</p>
+<p>The evidence is encouraging but specific. Taecharungroj and Ntounis (2025) trained a random forest on OpenStreetMap amenity features for 960 UK footfall counters and explained about 67% of the variation in a held-out test set. Hotels, pedestrian ways and retail were among the most important features. But this predicts the level of footfall across places, not hour-by-hour forecasts, and feature importance is not causation.</p>
+<p>On the forecasting side, a 2026 benchmark by Hari et al. compared seasonal naive, LightGBM, CatBoost, two deep-learning models (N-HiTS and PatchTST) and two foundation models (TimesFM and Chronos-2). It used data from the SAIL2025 maritime festival in Amsterdam and from Melbourne’s sensor network. With limited history, seasonal naive “remains a strong baseline for long-horizon forecasting on high-volume sensors”. Boosted trees were competitive on lower-volume sensors but more sensitive to event-driven shifts at high-volume sites, and foundation models excelled in the data-rich, strongly seasonal regime when given a long context. The study is a preprint; it used no weather or calendar covariates and reported point forecasts only, so its conclusions are a guide rather than a verdict.</p>
+<p>Machine learning is most likely to add value when there are many sites and many interacting predictors, when histories are long and operational horizons short, and when accuracy matters more than interpretable effects. A simpler statistical model is preferable when data are short, when stakeholders need IRRs they can reason about, when calibrated uncertainty matters, or when the seasonal naive is already hard to beat. Hybrids can combine these strengths: for example, boosting on the residuals of a Negative Binomial model, or Poisson-objective boosting with conformal intervals. Figure 13 pulls the model choices together.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-13-model-choice.png" alt="Vertical flowchart starting from cleaned counts and a Poisson model, asking five yes-or-no questions about overdispersion, separate-cause zeros, residual autocorrelation, multiple sites and data-rich accuracy goals, each leading to an action, and ending with rolling-origin testing against a seasonal-naive baseline." width="2200" height="2080" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 13. Start simple, and let diagnostics add complexity. Every candidate faces the same honest evaluation.</figcaption>
+</figure>
+<h2 id="6-preparing-and-evaluating-footfall-models">6. Preparing and evaluating footfall models</h2>
+<h3 id="preparation-most-errors-happen-before-the-model">Preparation: most errors happen before the model</h3>
+<p>Most footfall modelling errors are made before any model is fitted. A sound workflow:</p>
+<ul>
+<li><strong>Define the unit:</strong> sensor × direction × interval, recording whether the device counts crossings or detections.</li>
+<li><strong>Fix the interval:</strong> aggregate only from complete finer intervals.</li>
+<li><strong>Timestamps:</strong> store Coordinated Universal Time (UTC) alongside local time, because daylight saving creates 23- and 25-hour days.</li>
+<li><strong>Exposure:</strong> record the minutes each sensor was actually observing.</li>
+<li><strong>Outages:</strong> separate them from true zeros using uptime logs, and never fill missing values with zero.</li>
+<li><strong>Anomalies:</strong> check spikes against event calendars before deciding whether they are errors or real events.</li>
+<li><strong>Calibration:</strong> apply calibration factors and record their uncertainty.</li>
+<li><strong>Lags:</strong> only use lags at least as long as the forecast horizon. A week-ahead hourly forecast cannot use yesterday’s count.</li>
+</ul>
+<p>That last point generalises into the most important rule in forecasting: <strong>use only what you would know at the forecast origin</strong> (Figure 14). Calendars, opening hours, planned events, weather <em>forecasts</em> and counts up to the origin are fair game. Observed weather, actual event attendance, unplanned disruptions and counts inside the target period are not. Using them makes backtests look better than real forecasts can achieve.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-14-leakage-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-14-leakage-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-14-leakage-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-14-leakage-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-14-leakage.png" alt="Timeline with a vertical line marking the forecast origin. Safe features known at the origin are listed above the past side; features only known later, which leak if used, are listed below the future side." width="2200" height="1140" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 14. Information available at the forecast origin versus information that leaks into ex-ante forecasts.</figcaption>
+</figure>
+<h3 id="validation-test-the-way-you-will-forecast">Validation: test the way you will forecast</h3>
+<p>Random train–test splits are the commonest way to flatter a footfall model. When observations depend on their neighbours in time and space, a random split lets the model learn from hours on either side of each test hour. Roberts et al. (2017) recommend block cross-validation “wherever dependence structures exist in a dataset, even if no correlation structure is visible in the fitted model residuals”.</p>
+<p>For forecasting, that means <strong>rolling-origin</strong> (walk-forward) evaluation. Train on everything up to a point, forecast the next window at the operational horizon, move the origin forward and repeat. If the model will be used at new locations, hold out entire sites. Tune hyperparameters only within training windows, and touch the test period once (Figure 15).</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-15-validation-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-15-validation-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-15-validation-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-15-validation-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-15-validation.png" alt="Four validation schemes shown as rows of coloured blocks along a time axis: a random split with scattered test weeks, a chronological holdout with a test block at the end, rolling-origin rows with growing training windows each followed by a test window, and leave-site-out with one site held out entirely." width="2200" height="1340" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 15. Validate the way you will forecast. Following Roberts et al. (2017) and Hyndman and Athanasopoulos (2021).</figcaption>
+</figure>
+<h3 id="metrics-choose-them-deliberately">Metrics: choose them deliberately</h3>
+<p>No single metric tells the whole story, and the common ones behave very differently on footfall data:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>What it tells you</th>
+<th>Watch out for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MAE</td>
+<td>Typical error in people per interval</td>
+<td>Busy sites dominate when pooled across sites</td>
+</tr>
+<tr>
+<td>RMSE</td>
+<td>Penalises large misses</td>
+<td>Very sensitive to event spikes</td>
+</tr>
+<tr>
+<td>MAPE</td>
+<td>An intuitive percentage</td>
+<td>Undefined at zero, explodes at low counts</td>
+</tr>
+<tr>
+<td>WAPE</td>
+<td>Pooled percentage error</td>
+<td>Weighted towards busy periods</td>
+</tr>
+<tr>
+<td>MASE</td>
+<td>MAE divided by the in-sample seasonal-naive MAE (Hyndman and Koehler, 2006)</td>
+<td>Below 1 means smaller MAE than that scaling factor, not automatically a test-set win; broadly comparable across sites with similar seasonal patterns</td>
+</tr>
+<tr>
+<td>Poisson or NB deviance</td>
+<td>Fit on the count scale (in-sample, or out-of-sample predictive deviance)</td>
+<td>Depends on the assumed distribution</td>
+</tr>
+<tr>
+<td>AIC and BIC</td>
+<td>In-sample comparison on the same data</td>
+<td>Say nothing directly about forecast accuracy</td>
+</tr>
+<tr>
+<td>Interval coverage, PIT</td>
+<td>Whether the uncertainty is honest (Czado, Gneiting and Held, 2009)</td>
+<td>Needs probabilistic forecasts</td>
+</tr>
+</tbody></table>
+</div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
+<p>Errors should be reported by site, weekday, hour, count range and event versus non-event periods, not just as a single average.</p>
+<h3 id="communicating-uncertainty">Communicating uncertainty</h3>
+<p>A forecast is a range, not a line (Figure 16). Report prediction intervals, and check on held-out data that a 90% interval really contains about nine in every ten outcomes. Show the seasonal-naive forecast alongside, so decision-makers can see what the model adds. Explain which factors widen the interval, such as events, low counts or short history. Flag sensor bias separately from statistical uncertainty: a well-calibrated interval around a biased count is still wrong.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-480.webp 480w, /images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-800.webp 800w, /images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-1200.webp 1200w, /images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals.png" alt="Line chart of hourly footfall: three days of grey history, then a weekend forecast with a teal mean line inside shaded 50% and 90% bands, a dashed amber seasonal-naive line, and black dots for actual held-out values." width="2200" height="1060" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Figure 16. A forecast with 50% and 90% prediction intervals against a seasonal-naive benchmark. Illustrative synthetic data; intervals are Negative Binomial quantiles.</figcaption>
+</figure>
+<h2 id="7-a-worked-design-synthetic">7. A worked design (synthetic)</h2>
+<p>To make this concrete, imagine a town-centre market street with four counting locations. Two of them sit beside stalls that trade on Wednesdays and Saturdays. The goal is to forecast hourly footfall a week ahead for staffing, and to estimate the market-day effect. This is a design sketch with simulated data, not an empirical study.</p>
+<p>The unit of observation is location × hour, with a schema along these lines:</p>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>timestamp</code></td>
+<td>Start of interval (local time; UTC stored)</td>
+<td>Datetime</td>
+</tr>
+<tr>
+<td><code>location_id</code></td>
+<td>Counting location</td>
+<td>Categorical</td>
+</tr>
+<tr>
+<td><code>pedestrian_count</code></td>
+<td>Calibrated count in the interval</td>
+<td>Non-negative integer</td>
+</tr>
+<tr>
+<td><code>observation_minutes</code></td>
+<td>Minutes the sensor was working</td>
+<td>Numeric</td>
+</tr>
+<tr>
+<td><code>market_day</code></td>
+<td>Market trading</td>
+<td>Binary</td>
+</tr>
+<tr>
+<td><code>rainfall_fcst</code>, <code>temperature_fcst</code></td>
+<td>Weather <em>forecasts</em> issued before the origin</td>
+<td>Numeric</td>
+</tr>
+<tr>
+<td><code>event_indicator</code></td>
+<td>Planned event</td>
+<td>Binary</td>
+</tr>
+</tbody></table>
+</div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
+<p>The models below use <code>hour</code> and <code>dow</code>, derived from <code>timestamp</code>; <code>temperature_fcst</code> and <code>event_indicator</code> are held back for the richer candidates.</p>
+<p>The candidates are:</p>
+<ol>
+<li>A seasonal-naive baseline using a lag of 168 hours.</li>
+<li>A Poisson GLM with an exposure offset.</li>
+<li>An NB2 model with the same terms.</li>
+<li>LightGBM with a Poisson objective on calendar, lag-168 and forecast-weather features.</li>
+</ol>
+<p>Each is evaluated with weekly rolling origins at a seven-day horizon using MAE, MASE, 90% prediction-interval coverage and out-of-sample predictive deviance, plus a leave-one-location-out check if new sites are planned. Intervals come from Poisson or NB2 predictive quantiles for the GLMs and from empirical residual quantiles for seasonal naive and LightGBM. The core of the statistical side looks like this in Python:</p>
+<div class="code-block">
+<div class="code-bar">
+<span class="code-lang"><span class="code-lang-icon" aria-hidden="true">&lt;/&gt;</span>Python</span>
+<span class="code-actions"><button type="button" class="code-copy" aria-label="Copy code" title="Copy code"><svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button><span class="code-status sr-only" role="status" aria-live="polite"></span></span>
+</div>
+<pre tabindex="0"><code class="hljs language-python"><span class="code-line"><span class="hljs-comment"># SYNTHETIC DATA ONLY: demonstrates the workflow; produces no empirical findings.</span></span>
+<span class="code-line"><span class="hljs-comment"># Assumes df is the simulated hourly grid described above.</span></span>
+<span class="code-line"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np</span>
+<span class="code-line"><span class="hljs-keyword">import</span> pandas <span class="hljs-keyword">as</span> pd</span>
+<span class="code-line"><span class="hljs-keyword">import</span> statsmodels.api <span class="hljs-keyword">as</span> sm</span>
+<span class="code-line"><span class="hljs-keyword">import</span> statsmodels.formula.api <span class="hljs-keyword">as</span> smf</span>
+<span class="code-line"></span>
+<span class="code-line">df = df.<span class="hljs-title function_ invoke__">sort_values</span>([<span class="hljs-string">&quot;location_id&quot;</span>, <span class="hljs-string">&quot;timestamp&quot;</span>]).<span class="hljs-title function_ invoke__">reset_index</span>(drop=<span class="hljs-literal">True</span>)</span>
+<span class="code-line">cutoff = df[<span class="hljs-string">&quot;timestamp&quot;</span>].<span class="hljs-title function_ invoke__">max</span>() - pd.<span class="hljs-title function_ invoke__">Timedelta</span>(weeks=<span class="hljs-number">8</span>)</span>
+<span class="code-line">train = df[df[<span class="hljs-string">&quot;timestamp&quot;</span>] &lt;= cutoff]</span>
+<span class="code-line"></span>
+<span class="code-line">f = <span class="hljs-string">&quot;pedestrian_count ~ C(location_id) + C(dow) + C(hour) + market_day + rainfall_fcst&quot;</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="hljs-comment"># Poisson GLM with an exposure offset (log(minutes), coefficient fixed at 1)</span></span>
+<span class="code-line">pois = smf.<span class="hljs-title function_ invoke__">glm</span>(f, train, family=sm.<span class="hljs-property">families</span>.<span class="hljs-title function_ invoke__">Poisson</span>(),</span>
+<span class="code-line indent-15">               exposure=train.<span class="hljs-property">observation_minutes</span>).<span class="hljs-title function_ invoke__">fit</span>()</span>
+<span class="code-line">pearson_dispersion = (pois.<span class="hljs-property">resid_pearson</span>**<span class="hljs-number">2</span>).<span class="hljs-title function_ invoke__">sum</span>() / pois.<span class="hljs-property">df_resid</span></span>
+<span class="code-line"></span>
+<span class="code-line"><span class="hljs-comment"># NB2 with alpha estimated by maximum likelihood (not the GLM default of alpha = 1)</span></span>
+<span class="code-line">nb = smf.<span class="hljs-title function_ invoke__">negativebinomial</span>(f, train, exposure=train.<span class="hljs-property">observation_minutes</span>,</span>
+<span class="code-line indent-26">                          loglike_method=<span class="hljs-string">&quot;nb2&quot;</span>).<span class="hljs-title function_ invoke__">fit</span>(maxiter=<span class="hljs-number">200</span>, disp=<span class="hljs-literal">False</span>)</span>
+<span class="code-line">irr_market = np.<span class="hljs-title function_ invoke__">exp</span>(nb.<span class="hljs-property">param</span>s[<span class="hljs-string">&quot;market_day&quot;</span>])</span>
+<span class="code-line"></span>
+<span class="code-line"><span class="hljs-comment"># Seasonal-naive baseline: same hour, same location, one week earlier</span></span>
+<span class="code-line"><span class="hljs-comment"># Assumes df has complete hourly rows, sorted by location and timestamp</span></span>
+<span class="code-line">df[<span class="hljs-string">&quot;snaive&quot;</span>] = df.<span class="hljs-title function_ invoke__">groupby</span>(<span class="hljs-string">&quot;location_id&quot;</span>).<span class="hljs-property">pedestrian_count</span>.<span class="hljs-title function_ invoke__">shift</span>(<span class="hljs-number">168</span>)</span></code></pre>
+</div>
+<p>The result would be reported as something like: “On market days, expected footfall is <em>X</em> times the level on other days (95% CI …), holding hour, weekday, location and forecast weather fixed.” Alongside it would go per-site MASE against the seasonal naive and the observed coverage of the 90% intervals. The obvious limitations of the toy setup should be stated too: simulated hours that are independent of each other, a single dispersion parameter for every site, no sensor bias, and a known true model.</p>
+<h2 id="8-limits-ethics-and-open-questions">8. Limits, ethics and open questions</h2>
+<p>Even a perfectly evaluated model inherits the limits of its data.</p>
+<ul>
+<li><strong>Systematic bias:</strong> sensors undercount groups, video struggles at night, and Wi-Fi counts devices rather than people.</li>
+<li><strong>Representativeness:</strong> Soundararaj, Cheshire and Longley (2020) note that mobile ownership varies widely by geography and demographic group. Children, wheelchair users and groups may be counted differently, which few studies have quantified.</li>
+<li><strong>Placement:</strong> sensors sit where businesses or councils chose to put them, usually on busy commercial streets, so scaling their counts up to a whole city means extrapolating to places that may be very different.</li>
+<li><strong>Correlated outages:</strong> if sensors fail in storms, weather effects are biased.</li>
+<li><strong>Drift:</strong> new stations, redevelopment and changing work patterns cause the past to stop resembling the future, so residuals need monitoring and models need refitting.</li>
+</ul>
+<p>Most importantly, <strong>footfall is not the same as value.</strong> It measures activity, not spending, wellbeing, accessibility or inclusion. Trasberg, Soundararaj and Cheshire (2021) found footfall strongly related to retail turnover in their sample, but conversion varies by retailer and site. A crowded corridor can be a hostile through-route rather than a successful place. Footfall is best read alongside dwell time, the diversity of users, vacancy rates and qualitative evidence.</p>
+<p>Several research directions are active:</p>
+<ul>
+<li>privacy-preserving analytics and on-device processing;</li>
+<li>sensor fusion, combining manual, infrared, video and device counts;</li>
+<li>counting reliably in crowded scenes;</li>
+<li>transferring models to sites with no history;</li>
+<li>forecasts that report calibrated uncertainty as standard;</li>
+<li>spatiotemporal models of whole sensor networks.</li>
+</ul>
+<p>One of the clearest gaps is fairness and representativeness: who is, and who is not, being counted.</p>
+<h2 id="conclusion-what-decides-the-right-approach">Conclusion: what decides the right approach</h2>
+<p>Return to the number on the dashboard. Whether it can be trusted, and whether a forecast of it is useful, depends less on the algorithm than on a chain of earlier decisions:</p>
+<ul>
+<li><strong>The sensor</strong> decides what is counted, and with what bias.</li>
+<li><strong>The data’s shape</strong> decides which models are plausible: counts that are conditionally overdispersed, zeros with different causes, and strong dependence across time and space.</li>
+<li><strong>The decision</strong> fixes the horizon, the acceptable error and the kind of uncertainty that matters.</li>
+<li><strong>Validation</strong> done the way the forecast will actually be used, against a seasonal-naive baseline, decides whether any of it works.</li>
+</ul>
+<p>Negative Binomial regression sits at the hinge of this chain. It is a natural next step once a Poisson model’s dispersion shows that counts vary more than it allows, and it remains one of the most interpretable tools for quantifying how much busier some places and hours are than others. But it deals only with overdispersion. Dependence between hours, structural zeros, site differences, biased sensors and a changing city all need their own answers.</p>
+<p>What remains hard is measuring crowds accurately, forecasting through events nobody scheduled, and knowing who the counts leave out. The most useful habit is also the simplest: before trusting any footfall forecast, ask what the sensor really counted, and whether the model beat last week.</p>
+<hr>
+<h2 id="a-note-on-the-figures">A note on the figures</h2>
+<p>Figures 3, 7, 8 and 16 use synthetic data generated to illustrate concepts and are labelled as such. Figure 6 reports published results from Soundararaj, Cheshire and Longley (2020); the evidence strip in Figure 5 reports published figures from Ozan et al. (2021) and the correction-factor method from FHWA (2016). All other figures are conceptual diagrams, sourced comparisons, or use illustrative numbers or parameter values.</p>
+<h2 id="references">References</h2>
+<p>Aultman-Hall, L., Lane, D. and Lambert, R.R. (2009) ‘Assessing impact of weather and season on pedestrian traffic volumes’, <em>Transportation Research Record: Journal of the Transportation Research Board</em>, 2140(1), pp. 35–43. doi:<a href="https://doi.org/10.3141/2140-04" target="_blank" rel="noreferrer">10.3141/2140-04</a>.</p>
+<p>Coca-Stefaniak, J.A. (2013) <em>Successful town centres: Developing effective strategies</em>. Technical report. London: Association of Town and City Management (ATCM)/GFirst. Available at: <a href="https://gala.gre.ac.uk/id/eprint/14927/" target="_blank" rel="noreferrer">University of Greenwich repository</a>.</p>
+<p>Czado, C., Gneiting, T. and Held, L. (2009) ‘Predictive model assessment for count data’, <em>Biometrics</em>, 65(4), pp. 1254–1261. doi:<a href="https://doi.org/10.1111/j.1541-0420.2009.01191.x" target="_blank" rel="noreferrer">10.1111/j.1541-0420.2009.01191.x</a>.</p>
+<p>Federal Highway Administration (FHWA) (2016) <em>Exploring Pedestrian Counting Procedures: A Review and Compilation of Existing Procedures, Good Practices, and Recommendations</em>. Report FHWA-HPL-16-026. Washington, DC: US Department of Transportation.</p>
+<p>Fenske, E., Brown, D., Martin, J., Mayberry, T., Ryan, P. and Rye, E. (2021) ‘Three years later: A study of MAC address randomization in mobile devices and when it succeeds’, <em>Proceedings on Privacy Enhancing Technologies</em>, 2021(3), pp. 164–181. doi:<a href="https://doi.org/10.2478/popets-2021-0042" target="_blank" rel="noreferrer">10.2478/popets-2021-0042</a>.</p>
+<p>Hari, T., Li, Z., Xin, Y., Daamen, W. and Hoogendoorn, S. (2026) ‘How good are time-series foundation models for pedestrian crowd count forecasting? A cross-dataset comparative study’, arXiv:2609.16415 [cs.LG]. Preprint, submitted to IEEE ITSC 2026; not peer-reviewed. doi:<a href="https://doi.org/10.48550/arXiv.2609.16415" target="_blank" rel="noreferrer">10.48550/arXiv.2609.16415</a>. Available at: <a href="https://arxiv.org/abs/2609.16415" target="_blank" rel="noreferrer">arxiv.org/abs/2609.16415</a>.</p>
+<p>Hyndman, R.J. and Athanasopoulos, G. (2021) <em>Forecasting: Principles and Practice</em>. 3rd edn. Melbourne: OTexts. Available at: <a href="https://otexts.com/fpp3" target="_blank" rel="noreferrer">OTexts</a>.</p>
+<p>Hyndman, R.J. and Koehler, A.B. (2006) ‘Another look at measures of forecast accuracy’, <em>International Journal of Forecasting</em>, 22(4), pp. 679–688. doi:<a href="https://doi.org/10.1016/j.ijforecast.2006.03.001" target="_blank" rel="noreferrer">10.1016/j.ijforecast.2006.03.001</a>.</p>
+<p>Information Commissioner’s Office (ICO) (2024) <em>Video surveillance (including guidance for organisations using CCTV)</em>. Available at: <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/cctv-and-video-surveillance/guidance-on-video-surveillance-including-cctv/" target="_blank" rel="noreferrer">ICO video surveillance guidance</a>.</p>
+<p>Information Commissioner’s Office (ICO) (2025) <em>Can we identify an individual indirectly from the information we have (together with other available information)?</em> ICO guidance: What is personal data? Available at: <a href="https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/personal-information-what-is-it/what-is-personal-data/can-we-identify-an-individual-indirectly" target="_blank" rel="noreferrer">ICO guidance on identifying individuals indirectly</a>.</p>
+<p>Liboschik, T., Fokianos, K. and Fried, R. (2017) ‘tscount: An R package for analysis of count time series following generalized linear models’, <em>Journal of Statistical Software</em>, 82(5), pp. 1–51. doi:<a href="https://doi.org/10.18637/jss.v082.i05" target="_blank" rel="noreferrer">10.18637/jss.v082.i05</a>.</p>
+<p>Mumford, C., Parker, C., Ntounis, N. and Dargan, E. (2021) ‘Footfall signatures and volumes: Towards a classification of UK centres’, <em>Environment and Planning B: Urban Analytics and City Science</em>, 48(6), pp. 1495–1510. doi:<a href="https://doi.org/10.1177/2399808320911412" target="_blank" rel="noreferrer">10.1177/2399808320911412</a>.</p>
+<p>Ozan, E., Searcy, S., Geiger, B.C., Vaughan, C., Carnes, C., Baird, C. and Hipp, A. (2021) <em>State-of-the-Art Approaches to Bicycle and Pedestrian Counters</em>. Report FHWA/NC/2020-39. Raleigh, NC: North Carolina Department of Transportation. Available at: <a href="https://connect.ncdot.gov/projects/research/RNAProjDocs/RP2020-39%20Final%20Report.pdf" target="_blank" rel="noreferrer">NCDOT final report</a>.</p>
+<p>Philp, S., Dolega, L., Singleton, A. and Green, M. (2022) ‘Archetypes of footfall context: Quantifying temporal variations in retail footfall in relation to micro-location characteristics’, <em>Applied Spatial Analysis and Policy</em>, 15(1), pp. 161–187. doi:<a href="https://doi.org/10.1007/s12061-021-09396-1" target="_blank" rel="noreferrer">10.1007/s12061-021-09396-1</a>.</p>
+<p>Roberts, D.R. et al. (2017) ‘Cross-validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure’, <em>Ecography</em>, 40(8), pp. 913–929. doi:<a href="https://doi.org/10.1111/ecog.02881" target="_blank" rel="noreferrer">10.1111/ecog.02881</a>.</p>
+<p>Ryus, P. et al. (2014) <em>Guidebook on Pedestrian and Bicycle Volume Data Collection</em>. NCHRP Report 797. Washington, DC: Transportation Research Board.</p>
+<p>Soundararaj, B., Cheshire, J. and Longley, P. (2020) ‘Estimating real-time high-street footfall from Wi-Fi probe requests’, <em>International Journal of Geographical Information Science</em>, 34(2), pp. 325–343. doi:<a href="https://doi.org/10.1080/13658816.2019.1587616" target="_blank" rel="noreferrer">10.1080/13658816.2019.1587616</a>.</p>
+<p>statsmodels developers (n.d.) <em>statsmodels 0.15.0 documentation: NegativeBinomial (discrete model); NegativeBinomial (GLM family); GLM</em>. Available at: <a href="https://www.statsmodels.org/stable/generated/statsmodels.discrete.discrete_model.NegativeBinomial.html" target="_blank" rel="noreferrer">discrete NegativeBinomial</a>, <a href="https://www.statsmodels.org/stable/generated/statsmodels.genmod.families.family.NegativeBinomial.html" target="_blank" rel="noreferrer">GLM NegativeBinomial family</a> and <a href="https://www.statsmodels.org/stable/generated/statsmodels.genmod.generalized_linear_model.GLM.html" target="_blank" rel="noreferrer">GLM</a>.</p>
+<p>Taecharungroj, V. and Ntounis, N. (2025) ‘What amenities drive footfall in UK town centres? A machine learning approach using OpenStreetMap data’, <em>Environment and Planning B: Urban Analytics and City Science</em>, 52(6), pp. 1291–1309. doi:<a href="https://doi.org/10.1177/23998083241290343" target="_blank" rel="noreferrer">10.1177/23998083241290343</a>.</p>
+<p>Trasberg, T., Soundararaj, B. and Cheshire, J. (2021) ‘Using Wi-Fi probe requests from mobile phones to quantify the impact of pedestrian flows on retail turnover’, <em>Computers, Environment and Urban Systems</em>, 87, 101601. doi:<a href="https://doi.org/10.1016/j.compenvurbsys.2021.101601" target="_blank" rel="noreferrer">10.1016/j.compenvurbsys.2021.101601</a>.</p>
+<p>Ver Hoef, J.M. and Boveng, P.L. (2007) ‘Quasi-Poisson vs. negative binomial regression: How should we model overdispersed count data?’, <em>Ecology</em>, 88(11), pp. 2766–2772. doi:<a href="https://doi.org/10.1890/07-0043.1" target="_blank" rel="noreferrer">10.1890/07-0043.1</a>.</p>
+<p>Zeileis, A., Kleiber, C. and Jackman, S. (2008) ‘Regression models for count data in R’, <em>Journal of Statistical Software</em>, 27(8), pp. 1–25. doi:<a href="https://doi.org/10.18637/jss.v027.i08" target="_blank" rel="noreferrer">10.18637/jss.v027.i08</a>.</p>
+<p><em>The Coca-Stefaniak (2013, p. 24) definition is quoted from Mumford et al. (2021).</em></p>
+        </div>
+      </div>
+    </article>
+
+    <aside class="essay-foot wrap" aria-label="About the author">
+      <div class="foot-card">
+        <div>
+          <p class="kicker">Written by</p>
+          <h2>Joshua Nwachinemere</h2>
+          <p>AI Engineer in the UK, building Python systems for retrieval, context and evaluation.</p>
+        </div>
+        <p class="foot-actions"><a class="button button--primary" href="/#contact">Get in touch</a><a class="button" href="/writing/">More writing</a></p>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 Joshua Nwachinemere</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
+  <script src="/writing/code-blocks.js?v=512fdb1103" defer></script>
+</body>
+</html>

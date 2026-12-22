@@ -485,7 +485,7 @@ function renderWritingIndex(entries, cssVersion) {
         </li>`;
   }).join('\n');
   const canonical = `${ORIGIN}/writing/`;
-  const description = 'All writing by Joshua Nwachinemere: essays and notes on AI engineering, expert systems, neural networks, pathfinding, retrieval, agent memory and tool contracts.';
+  const description = 'All writing by Joshua Nwachinemere: essays and notes on AI engineering, expert systems, neural networks, pathfinding, footfall forecasting, retrieval, agent memory and tool contracts.';
   const count = entries.length;
   return `<!doctype html>
 <html lang="en-GB">
@@ -532,7 +532,7 @@ function renderWritingIndex(entries, cssVersion) {
       <header class="essay-head wrap">
         <p class="kicker">Articles &amp; essays</p>
         <h1>Writing</h1>
-        <p class="lede">Essays on pathfinding and search, expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
+        <p class="lede">Essays on footfall forecasting, pathfinding and search, expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
       </header>
       <div class="wrap">
         <p class="writing-index-count">${count} pieces · newest first</p>

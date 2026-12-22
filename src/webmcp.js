@@ -17,6 +17,7 @@ const PAGES = [
   { path: '/#background', label: 'Background section on the homepage' },
   { path: '/#contact', label: 'Contact' },
   { path: '/evaluation/', label: 'Local Review Intelligence evaluation report' },
+  { path: '/writing/counting-people-not-just-fitting-models/', label: 'Essay: Counting People, Not Just Fitting Models' },
   { path: '/writing/a-search-the-mathematics-behind-intelligent-pathfinding/', label: 'Essay: A* Search, the mathematics behind intelligent pathfinding' },
   { path: '/writing/from-expert-systems-to-agentic-ai/', label: 'Essay: From Expert Systems to Agentic AI' },
   { path: '/writing/how-neural-networks-learned-to-change-the-world/', label: 'Essay: How neural networks learned to change the world' },

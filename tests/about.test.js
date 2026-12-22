@@ -199,7 +199,7 @@ test('the Person and AboutPage graph points Google at the real portrait', () => 
     assert.ok(home.includes(`class="footer-page-link" href="${href}">${label} <svg class="link-arrow"`), `footer page link ${label}`);
   }
   assert.match(home, /class="section-heading-top">\s*<h2 id="writing-title">Writing<\/h2>\s*<a class="page-link" href="%BASE_URL%writing\/">All writing <svg class="link-arrow"/);
-  assert.equal((home.match(/class="row-arrow" aria-hidden="true"/g) ?? []).length, 8, 'each writing row needs a persistent arrow');
+  assert.equal((home.match(/class="row-arrow" aria-hidden="true"/g) ?? []).length, 9, 'each writing row needs a persistent arrow');
   assert.doesNotMatch(home, /↗|background-more/);
 });
 

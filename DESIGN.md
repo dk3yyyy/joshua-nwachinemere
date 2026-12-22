@@ -162,7 +162,7 @@ lazily with intrinsic dimensions reserved.
 
 All figures are verified claims, and each links to where it came from: five
 projects, thirteen merged upstream PRs (shown by name, not led by the count),
-five essays, the 30-case Local Review evaluation (Recall@5 hybrid 0.923,
+nine essays, the 30-case Local Review evaluation (Recall@5 hybrid 0.923,
 semantic 0.913, BM25 0.770; structured answers raised answer success from 0.84
 to 0.96, all in the repository's evaluation runs; the hero animates the
 published 25b65ff run) and the 1,520-match forecasting evaluation (53.03%,

@@ -92,6 +92,8 @@ test('open_portfolio_page navigates to an allowed page and rejects others', asyn
   assert.equal(navigated, `${ORIGIN}/about/`);
   await open.execute({ path: '/writing/a-search-the-mathematics-behind-intelligent-pathfinding/' });
   assert.equal(navigated, `${ORIGIN}/writing/a-search-the-mathematics-behind-intelligent-pathfinding/`);
+  await open.execute({ path: '/writing/counting-people-not-just-fitting-models/' });
+  assert.equal(navigated, `${ORIGIN}/writing/counting-people-not-just-fitting-models/`);
   await assert.rejects(() => open.execute({ path: 'https://evil.example/' }), RangeError);
   await assert.rejects(() => open.execute({}), RangeError);
 });
