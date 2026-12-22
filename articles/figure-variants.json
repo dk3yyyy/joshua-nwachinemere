@@ -378,23 +378,23 @@
     }
   },
   "from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png": {
-    "source_sha256": "05b2ddea8806138ac3f5ed5492bc7a80445657525048fecfa9b419d2d35f3bc1",
+    "source_sha256": "3d5d1407a3527a70fb0ad8caff7aca9855ed3608b9e1def6e34a7ad65a83c860",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1200.webp",
-        "sha256": "6abceb171b675473f8f37640997a87ef0ed6b31efaf58b58390d813a1b572224"
+        "sha256": "79cb5dbc580d11d0cd9645c7ac1f62ac9cd07ba25eb24f203eef6ad2a30f45a8"
       },
       "1344": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1344.webp",
-        "sha256": "21157abeca62d257b577dbc447a66e727bc4390a06b40166f5cc3eac544c7816"
+        "sha256": "c00f7375c8bfbc46f94aca2a566c7f145ea2434c5b1f305b288cb8b706d7bab7"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-480.webp",
-        "sha256": "dfe0b42fc77440f6bb31e54b2c30f821f2043dd9d37ab78f9e653b1d47ee8a1e"
+        "sha256": "fa9682edf0b2c44cbb459153a8818fe2acefd38398f6e12b2629b831c242ae6e"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-800.webp",
-        "sha256": "4d04bd91cbd96f305978cdbfca344674b198534066f75c70f2d487c208f69f1f"
+        "sha256": "d6701c9d0dbc2f52343877142c6a362f83e57318d4db7252b6c3f0d4fd7129db"
       }
     }
   },
