@@ -15,6 +15,7 @@ PROJECT_IMAGES = [
 ABOUT_IMAGES = {
     "joshua-nwachinemere-portrait.jpg": (480, 800, 1200, 1600),
     "joshua-nwachinemere-at-work.jpg": (480, 800, 1200, 1600),
+    "joshua-nwachinemere-presenting.jpg": (480, 800, 1200, 1600),
     "joshua-nwachinemere-grainger-market.jpg": (480, 800, 1200, 1600),
 }
 

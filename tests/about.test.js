@@ -28,7 +28,7 @@ function jpegSize(buffer) {
   throw new Error('JPEG size marker not found');
 }
 
-test('the About page is self-canonical and presents the portrait + three photos', () => {
+test('the About page is self-canonical and presents the portrait + four photos', () => {
   assert.match(page, /<title>About Joshua Nwachinemere · AI Engineer<\/title>/);
   assert.match(page, new RegExp(`<link rel="canonical" href="${ORIGIN}/about/" />`));
   assert.match(page, /<meta name="description" content="About Joshua Nwachinemere,[^"]+"/);
@@ -37,9 +37,10 @@ test('the About page is self-canonical and presents the portrait + three photos'
   assert.match(page, /<meta property="og:type" content="profile" \/>/);
   assert.match(page, /<meta property="og:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/og-card-v14\.png" \/>/);
   assert.match(page, /<h1 id="about-title">Joshua <mark>Nwachinemere\.<\/mark><\/h1>/);
-  assert.equal((page.match(/<picture>/g) ?? []).length, 3);
+  assert.equal((page.match(/<picture>/g) ?? []).length, 4);
   assert.match(page, /alt="Joshua Nwachinemere, AI Engineer, seated at a table by a window"/);
   assert.match(page, /alt="Joshua Nwachinemere working on a laptop at a desk with two monitors in a Northumbria University workspace"/);
+  assert.match(page, /alt="Joshua Nwachinemere standing at a desk beside a projector screen in a classroom"/);
   assert.match(page, /alt="Joshua Nwachinemere standing outside Grainger Market in Newcastle"/);
   assert.match(page, /<link rel="stylesheet" href="\/about\/about\.css\?v=[0-9a-f]{10}" \/>/);
   assert.doesNotMatch(page, /\sstyle="/);
@@ -48,11 +49,12 @@ test('the About page is self-canonical and presents the portrait + three photos'
 
 test('the About page and homepage use high-quality portrait files and responsive WebPs', async () => {
   const expected = [
-    ['joshua-nwachinemere-portrait.jpg', 1600, 2000, 4],
-    ['joshua-nwachinemere-at-work.jpg', 1600, 1067, 4],
-    ['joshua-nwachinemere-grainger-market.jpg', 1600, 2000, 4],
+    ['joshua-nwachinemere-portrait.jpg', 1600, 2000],
+    ['joshua-nwachinemere-at-work.jpg', 1600, 1067],
+    ['joshua-nwachinemere-presenting.jpg', 1600, 2000],
+    ['joshua-nwachinemere-grainger-market.jpg', 1600, 2000],
   ];
-  for (const [file, width, height, variants] of expected) {
+  for (const [file, width, height] of expected) {
     const bytes = await read(`public/images/about/${file}`, null);
     assert.deepEqual(jpegSize(bytes), { width, height }, `${file} dimensions`);
     const info = await stat(new URL(`public/images/about/${file}`, root));
@@ -110,7 +112,7 @@ test('the About page is in the sitemap, WebMCP pages, CSP hashes and cache rules
   assert.match(headers, /^\/about\/\n {2}Cache-Control: no-cache$/m);
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1">/);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/about\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
-  for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
+  for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-presenting.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
     assert.ok(sitemap.includes(`<image:loc>${ORIGIN}/images/about/${file}</image:loc>`), `sitemap image ${file}`);
   }
   assert.doesNotMatch(privacy, /href="\/#background"/);

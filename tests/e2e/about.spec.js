@@ -19,8 +19,8 @@ test('the About page loads the portrait, work photo and personal photo from the 
   await expect(page.locator('a.back')).toHaveAttribute('href', '/');
 
   const images = page.locator('.about img');
-  await expect(images).toHaveCount(3);
-  for (let index = 0; index < 3; index += 1) {
+  await expect(images).toHaveCount(4);
+  for (let index = 0; index < 4; index += 1) {
     await images.nth(index).scrollIntoViewIfNeeded();
     await expect.poll(async () => images.nth(index).evaluate((image) => (
       image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
