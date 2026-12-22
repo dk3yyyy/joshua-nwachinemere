@@ -27,7 +27,7 @@ const ROOT = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev'; // rewritten to the live domain at build
 const AUTHOR = 'Joshua Nwachinemere';
 const SITE_NAME = 'Joshua Nwachinemere · AI Engineer';
-const OG_IMAGE = '/og-card-v14.png';
+const OG_IMAGE = '/og-card-v15.png';
 const WORDS_PER_MINUTE = 220;
 
 const EXTERNAL_PATH = 'articles/external.json';

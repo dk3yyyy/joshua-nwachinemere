@@ -142,7 +142,7 @@ export async function buildEvaluationPage() {
   <meta property="og:site_name" content="Joshua Nwachinemere · AI Engineer" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="${ORIGIN}/evaluation/" />
-  <meta property="og:image" content="${ORIGIN}/og-card-v14.png" />
+  <meta property="og:image" content="${ORIGIN}/og-card-v15.png" />
   <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />

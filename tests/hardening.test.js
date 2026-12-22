@@ -15,7 +15,7 @@ const css = await read('src/styles.css');
 
 test('ships the purpose-built social card and complete icon metadata', async () => {
   for (const path of [
-    'public/og-card-v14.png',
+    'public/og-card-v15.png',
     'public/favicon.ico',
     'public/apple-touch-icon.png',
     'public/site.webmanifest',
@@ -27,12 +27,15 @@ test('ships the purpose-built social card and complete icon metadata', async () 
     assert.equal(await exists(`public${icon.src}`), true, `Missing public${icon.src}`);
   }
 
-  const card = await read('public/og-card-v14.png', null);
+  const card = await read('public/og-card-v15.png', null);
   assert.equal(card.subarray(1, 4).toString(), 'PNG');
   assert.equal(card.readUInt32BE(16), 1200);
   assert.equal(card.readUInt32BE(20), 630);
-  assert.match(html, /og-card-v14\.png/);
-  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[0-3])\.png/);
+  assert.match(html, /og-card-v15\.png/);
+  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[0-4])\.png/);
+  const socialCardSource = await read('design/social-card-v15.html');
+  assert.match(socialCardSource, /font-family:\s*'Google Sans'/);
+  assert.doesNotMatch(socialCardSource, /Cal Sans|Archivo/);
   assert.doesNotMatch(html, /\sstyle="/);
   assert.match(html, /rel="apple-touch-icon"[^>]+apple-touch-icon\.png/);
   assert.match(html, /rel="manifest"[^>]+site\.webmanifest/);
@@ -50,9 +53,7 @@ test('uses responsive project imagery and self-hosted licensed fonts', async () 
     'public/fonts/google-sans-var.woff2',
     'public/fonts/google-sans-ext-var.woff2',
     'public/fonts/licenses/OFL-Google-Sans.txt',
-    'public/fonts/archivo-var.woff2',
     'public/fonts/azeret-mono-400.woff2',
-    'public/fonts/licenses/OFL-Archivo.txt',
     'public/fonts/licenses/OFL-Azeret-Mono.txt',
   ]) assert.equal(await exists(file), true, `Missing ${file}`);
 });
