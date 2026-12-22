@@ -39,7 +39,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/writing/article.css?v=1abe3ad888" />
+  <link rel="stylesheet" href="/writing/article.css?v=a6d421ef70" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -117,7 +117,10 @@
 <p>It is tempting to tell the rest as a relay race: expert systems handed over to machine learning, then to deep learning, then to AI agents. The record does not support that story. Rule engines still run pricing and eligibility decisions, knowledge graphs still organise clinical terminology, and well-built agents hand exact decisions to deterministic code.</p>
 <p>A more useful question is which parts of the expert-system approach survived, which were absorbed into other technologies, and how they are combined with machine learning, foundation models and AI agents today.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai.png" alt="Flow diagram: expert systems branch into explicit IF-THEN rules, structured domain knowledge, advice for human decisions, reasoning under uncertainty and explaining conclusions, which feed a hybrid and agentic systems column, with a separate learning-from-data line at the bottom" width="1344" height="982" decoding="async" />
+</picture>
 <figcaption>lineage · five expert-system ideas and a separate learning line</figcaption>
 </figure>
 <p>Five ideas from expert systems flow into today’s technologies, while learning from data arrives as a separate line. Modern hybrid and agentic systems draw on all of them at once.</p>
@@ -129,7 +132,10 @@
 <p>A <strong>user interface</strong> gathered facts and showed recommendations. In some systems an <strong>explanation facility</strong> answered WHY a question was being asked and HOW a conclusion was reached, by replaying the rules that had fired.</p>
 <p>The sixth part, <strong>knowledge acquisition</strong>, was not a software component at all. It was the slow human process of extracting, encoding, checking and updating an expert’s knowledge, and it became the field’s biggest bottleneck.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture.png" alt="Architecture diagram: a domain expert and knowledge engineer feed a knowledge base through knowledge acquisition, while an inference engine combines rules with working memory, talks to the user interface and explains reasoning through the explanation facility" width="1344" height="720" loading="lazy" decoding="async" />
+</picture>
 <figcaption>expert-system architecture · five runtime parts and one human process</figcaption>
 </figure>
 <p>The knowledge engineer turns an expert’s know-how into rules in the knowledge base. The inference engine combines those rules with the facts of the case, talks to the user through the interface, and hands its rule trace to the explanation facility.</p>
@@ -142,7 +148,10 @@ THEN flag_account_for_review</code></pre>
 <p>Inference engines reasoned in one of two directions. <strong>Forward chaining</strong> is data-driven: the engine starts from known facts and keeps firing any rule whose conditions match, until nothing new can be concluded. XCON assembled computer configurations this way.</p>
 <p><strong>Backward chaining</strong> is goal-driven: the engine starts from a hypothesis, such as “organism X is causing this infection”, and works back through the rules that could prove it. When a needed fact is missing, it asks the user. MYCIN’s consultations worked this way, which is why it could explain each question it asked.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining.png" alt="Two side-by-side flowcharts comparing forward chaining, which starts from known facts and fires rules until nothing new is concluded, with backward chaining, which starts from a goal hypothesis and asks the user for missing facts" width="1344" height="776" loading="lazy" decoding="async" />
+</picture>
 <figcaption>forward vs backward chaining · two directions of inference</figcaption>
 </figure>
 <p>Forward chaining runs from the facts towards whatever conclusions they support. Backward chaining starts from one hypothesis and gathers only the facts needed to prove or reject it.</p>
@@ -189,9 +198,13 @@ THEN flag_account_for_review</code></pre>
 </tr>
 </tbody></table>
 </div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
 <p><strong>MYCIN</strong> was the research landmark. By the late 1970s it held roughly 450 to 500 rules plus about 1,000 facts in tables, not the “about 600” often repeated (<a href="https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-36.pdf" target="_blank" rel="noreferrer">Buchanan &amp; Shortliffe, ch. 36</a>). In a blinded study, eight outside infectious-disease specialists rated therapy choices for 10 meningitis cases (<a href="https://jamanetwork.com/journals/jama/article-abstract/366606" target="_blank" rel="noreferrer">Yu et al., JAMA 1979</a>).</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation.png" alt="Evaluation design: 10 meningitis cases, 10 prescribers per case and 8 outside specialists rating therapies; MYCIN was rated acceptable in 65% of its 80 ratings against 55.5% for five Stanford faculty specialists" width="1344" height="706" loading="lazy" decoding="async" />
+</picture>
 <figcaption>MYCIN blinded evaluation · design and headline result</figcaption>
 </figure>
 <p>Every prescriber, human or program, was rated on the same 10 cases by evaluators who did not know whose therapy they were judging. MYCIN was rated acceptable in 65% of ratings, ahead of every one of the five Stanford faculty specialists, whose scores ranged from 42.5% to 62.5%.</p>
@@ -204,7 +217,10 @@ THEN flag_account_for_review</code></pre>
 <p>A system can only reason with knowledge someone has written down for it. Edward Feigenbaum called knowledge acquisition the critical bottleneck problem of AI (Feigenbaum, “Knowledge Engineering: The Applied Side of Artificial Intelligence”, 1980). Experts often cannot state the rules they actually follow, so knowledge engineers spent months interviewing them, encoding rules and testing the results.</p>
 <p>The work never finished. Whenever the domain changed, through a new drug, a new product line or a new policy, the rules had to change too.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck.png" alt="Bottleneck diagram: domain experts explain their know-how to a small number of knowledge engineers, who encode rules in the rule base and system; when the domain changes the rules must change too, looping back through the same bottleneck" width="1344" height="522" loading="lazy" decoding="async" />
+</picture>
 <figcaption>knowledge-acquisition bottleneck · one narrow point, an endless loop</figcaption>
 </figure>
 <p>All knowledge had to pass through a small number of knowledge engineers, and every change in the domain sent work back through that same narrow point.</p>
@@ -212,7 +228,10 @@ THEN flag_account_for_review</code></pre>
 <p>XCON shows both sides of the story. When DEC took the system over from Carnegie Mellon, it found it could not simply keep it running as designed in the university. The knowledge had to be corrected and extended by people trained in knowledge acquisition, so DEC formed a dedicated group and needed about a year to take over maintenance (<a href="https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/460/396" target="_blank" rel="noreferrer">Polit, <em>AI Magazine</em></a>).</p>
 <p>Bachant and McDermott’s “R1 Revisited: Four Years in the Trenches” (<em>AI Magazine</em>, 1984) records constant rule revision as DEC’s products changed. Reported rule counts differ because they describe different years, so they are best read as a growth series.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png" alt="Chart of XCON's reported rule counts rising from about 750 rules in 1980 to about 1,000, then 2,500 in the mid-1980s and about 6,200 reported for 1986" width="1344" height="508" loading="lazy" decoding="async" />
+</picture>
 <figcaption>XCON rule-base growth · reported counts, not to scale</figcaption>
 </figure>
 <p>The rule base grew roughly eightfold in six years, and every new product meant new rules and new rule interactions to test.</p>
@@ -225,7 +244,10 @@ THEN flag_account_for_review</code></pre>
 <h3 id="why-mycin-was-never-used-in-practice">Why MYCIN was never used in practice</h3>
 <p>MYCIN never reached routine use, and its developers explained why in their own book. They state plainly that MYCIN “was never used routinely in patient-care settings” (<a href="https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf" target="_blank" rel="noreferrer">Buchanan &amp; Shortliffe, ch. 32</a>). They had expected rejection for mundane reasons, quite separate from the quality of its decisions.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png" alt="MYCIN's advice was rated at expert level, but practical barriers kept it out of routine care: no felt need, a separate terminal, lab data typed in again, consultations of 30 minutes to an hour, and stalled maintenance. Liability is dashed because the developers did not put it first." width="1344" height="820" loading="lazy" decoding="async" />
+</picture>
 <figcaption>MYCIN adoption barriers · decision quality versus everyday use</figcaption>
 </figure>
 <p>Good advice was not enough. The practical barriers the developers named kept MYCIN out of routine use; liability, the reason most often repeated elsewhere, is dashed because the developers did not put it first.</p>
@@ -234,7 +256,10 @@ THEN flag_account_for_review</code></pre>
 <p>The expert-system industry boomed in the early 1980s and collapsed late in the decade. Specialised Lisp machines lost their market around 1987, when cheaper general-purpose workstations could run Lisp adequately, and strategic AI funding was cut.</p>
 <p>Henry Kautz’s account of AI’s “summers” and “winters” stresses that research did not stop during the downturn; work on Bayesian networks, for example, continued (<a href="https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf" target="_blank" rel="noreferrer">Kautz, <em>AI Magazine</em>, 2022</a>).</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust.png" alt="Timeline of the expert-system story in four phases: research systems, commercial boom, the late-1980s bust as Lisp-machine markets collapsed and funding was cut, and techniques surviving in rule engines, Bayesian networks, ontologies and decision support" width="1344" height="530" loading="lazy" decoding="async" />
+</picture>
 <figcaption>expert-system industry · boom, bust and survival</figcaption>
 </figure>
 <p>The bust ended a hardware market and a business label. The ideas moved into products that rarely called themselves expert systems.</p>
@@ -249,7 +274,10 @@ THEN flag_account_for_review</code></pre>
 <p>Machine learning (ML) learns a mapping from examples instead of following rules a person wrote. Classical statistical ML usually works on features that engineers design. Deep learning uses multi-layer neural networks to learn its own representations from raw data such as pixels, audio or text (<a href="https://www.deeplearningbook.org/" target="_blank" rel="noreferrer">Goodfellow, Bengio &amp; Courville, <em>Deep Learning</em>, 2016</a>).</p>
 <p>This attacked the knowledge-acquisition bottleneck directly: instead of interviewing experts, you collect data. The price was inspectability. A learned model can be highly accurate while its knowledge is spread across millions of weights that no one can read or edit one fact at a time.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning.png" alt="Three-row comparison of symbolic AI, statistical machine learning and deep learning showing that moving down, less knowledge is hand-written by people and more is learned from data, at the cost of being harder to inspect" width="1344" height="826" loading="lazy" decoding="async" />
+</picture>
 <figcaption>symbolic AI, statistical ML and deep learning · where people write the knowledge</figcaption>
 </figure>
 <p>Moving down the rows, less knowledge is written by people and more is learned from data. The price is that the result becomes harder to read, check and edit.</p>
@@ -260,7 +288,10 @@ THEN flag_account_for_review</code></pre>
 <p>The three terms are often mixed up, but they name different things. A <strong>knowledge-based system (KBS)</strong> is any system whose behaviour comes from an explicit representation of knowledge: rules, frames, ontologies or stored cases. An <strong>expert system</strong> is a KBS built to match a human specialist’s judgement in a narrow domain, usually with a consultation dialogue and an explanation facility.</p>
 <p>A <strong>rule engine</strong> is only the machinery, a pattern matcher plus an agenda, that runs rules over data. It makes no claim to expertise. So every expert system is a KBS, while a rule engine is a component that may or may not be used to build one.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine.png" alt="Containment diagram: knowledge-based systems include expert systems, ontology and knowledge-graph systems and case-based reasoners; a rule engine sits outside the family as a component that powers expert systems or business-rule apps" width="1344" height="678" loading="lazy" decoding="async" />
+</picture>
 <figcaption>KBS, expert system and rule engine · how the terms relate</figcaption>
 </figure>
 <p>Expert systems are one kind of knowledge-based system. A rule engine sits outside that family: it can power an expert system, but today it mostly runs business rules.</p>
@@ -268,7 +299,10 @@ THEN flag_account_for_review</code></pre>
 <p>An ontology defines classes, properties and axioms in a formal language. The W3C stack of RDF, RDFS and OWL is the common standard. SWRL, often used for rules, is a W3C member submission rather than a formal recommendation. A reasoner can then derive facts that were never stored: class membership through subclass links, inverse and transitive relations, or contradictions.</p>
 <p>That is the difference between storing information and representing relationships that software can reason over. The illustration below uses the appointment-booking example that returns later in this article.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png" alt="Stored facts say beard trim is a kind of barbering service, barbering service requires a licensed barber, and Sam is a licensed barber; a rule infers that Sam can perform a beard trim." width="1344" height="678" loading="lazy" decoding="async" />
+</picture>
 <figcaption>knowledge graph · three stored facts, one rule, one inferred fact</figcaption>
 </figure>
 <p>Nobody typed “Sam can perform a beard trim”. The reasoner derived it from three stored facts and one rule, and it changes automatically if any of them change.</p>
@@ -277,7 +311,10 @@ THEN flag_account_for_review</code></pre>
 <p>Modern business-rule engines descend directly from the expert-system era. Charles Forgy’s Rete algorithm (1982) compiles rule conditions into a network of shared tests and remembers partial matches, so each new fact is checked only against the tests it can affect (<a href="https://www.osti.gov/etdeweb/biblio/5363922" target="_blank" rel="noreferrer">Forgy, <em>Artificial Intelligence</em> 19(1)</a>).</p>
 <p>Rete powered OPS5, the language XCON ran on. Its ideas live on in CLIPS, Drools, IBM Operational Decision Manager and FICO Blaze Advisor.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/12-rete-network-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/12-rete-network-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/12-rete-network-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/12-rete-network-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/12-rete-network.png" alt="Rete network diagram: a new or changed fact feeds two shared condition tests for an overdue account and a missing payment, whose partial matches join into rule firings that flag the account or send a payment reminder" width="1344" height="904" loading="lazy" decoding="async" />
+</picture>
 <figcaption>Rete network · two rules sharing one condition test</figcaption>
 </figure>
 <p>Both rules need the “account is overdue” test, so Rete runs it once and shares the result. When a payment arrives later, only the payment test and the join are checked again.</p>
@@ -285,7 +322,10 @@ THEN flag_account_for_review</code></pre>
 <h3 id="hybrid-ai-and-neuro-symbolic-ai">Hybrid AI and neuro-symbolic AI</h3>
 <p>Hybrid AI combines learned and symbolic methods in one application, usually as a pipeline: a neural model produces a label, and a rule engine applies policy to it. Neuro-symbolic AI aims for deeper integration, where symbolic knowledge shapes learning, neural components guide symbolic search, or logic becomes part of the training objective.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic.png" alt="Two panels comparing a hybrid pipeline, where input data flows through a neural model, label and score to a rule engine and decision, with neuro-symbolic integration, where a neural network and symbolic knowledge exchange proposals and feedback in both directions" width="1344" height="862" loading="lazy" decoding="async" />
+</picture>
 <figcaption>hybrid pipeline vs neuro-symbolic integration</figcaption>
 </figure>
 <p>In a hybrid pipeline, each part works alone and errors flow one way. Neuro-symbolic systems connect the parts in both directions, so explicit knowledge can guide or correct what the network produces.</p>
@@ -330,12 +370,16 @@ THEN flag_account_for_review</code></pre>
 </tr>
 </tbody></table>
 </div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
 <p>Other key works include Garcez and Lamb’s “Neurosymbolic AI: the 3rd wave” (<a href="https://link.springer.com/article/10.1007/s10462-023-10448-w" target="_blank" rel="noreferrer"><em>Artificial Intelligence Review</em>, 2023</a>), Logic Tensor Networks (<em>Artificial Intelligence</em>, 2022) and DeepProbLog (NeurIPS 2018).</p>
 <h3 id="alphageometry-a-demonstrated-result">AlphaGeometry: a demonstrated result</h3>
 <p>The clearest recent success is DeepMind’s AlphaGeometry (<a href="https://doi.org/10.1038/s41586-023-06747-5" target="_blank" rel="noreferrer">Trinh et al., <em>Nature</em> 625, 2024</a>). A symbolic deduction engine tries to prove a geometry problem. When it gets stuck, a language model proposes an auxiliary construction, such as a new point, and the engine tries again.</p>
 <p>It solved 25 of the 30 problems in IMO-AG-30, a benchmark of International Mathematical Olympiad (IMO) geometry problems from 2000 onwards that its formal language can express. The previous best method, Wu’s method, solved 10. A follow-up preprint, AlphaGeometry2, reports solving 84% of IMO geometry problems from 2000 to 2024 (<a href="https://arxiv.org/pdf/2502.03544" target="_blank" rel="noreferrer">arXiv:2502.03544</a>).</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove.png" alt="AlphaGeometry loop: a symbolic deduction engine works on a geometry problem and either produces a checkable proof or asks a language model to propose a new point or line, reporting 25 of 30 IMO-AG-30 problems solved" width="1344" height="706" loading="lazy" decoding="async" />
+</picture>
 <figcaption>AlphaGeometry · propose-and-prove loop</figcaption>
 </figure>
 <p>The language model never writes the proof. It only suggests constructions; every proof step comes from the symbolic engine, which is why each result can be checked.</p>
@@ -347,7 +391,10 @@ THEN flag_account_for_review</code></pre>
 <p>The original RAG paper states the problem plainly. Pre-trained language models store a great deal of factual knowledge in their parameters, but their ability to access and precisely use it is limited, and providing provenance for their outputs and updating their knowledge remain open problems (<a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noreferrer">Lewis et al., 2020</a>).</p>
 <p>In a knowledge base, each fact is a separate entry you can source, correct, delete and reason over soundly. In an LLM, knowledge is spread across billions of weights and every output is sampled. The result can be fluent and still false, and it is not guaranteed to be logically valid. A generated “explanation” is more generated text, not a trace of how the answer was computed.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm.png" alt="Side-by-side comparison: an explicit knowledge base stores facts as separate entries you can cite, correct or delete, while a large language model spreads a fact across many weights, with no single place to audit or update" width="1344" height="706" loading="lazy" decoding="async" />
+</picture>
 <figcaption>knowledge base vs LLM · where a fact lives</figcaption>
 </figure>
 <p>In a knowledge base you can find, cite, correct or delete a fact in one place. An LLM has no such place, which is why grounding and verification have to come from outside the model.</p>
@@ -356,7 +403,10 @@ THEN flag_account_for_review</code></pre>
 <p>RAG addresses three real problems. Knowledge can be updated by changing the index rather than retraining the model. Answers can cite the passages they used. Organisation-specific information can be brought in without fine-tuning.</p>
 <p>RAG does not guarantee that the right documents are retrieved, that they are complete or current, or that the model interprets them correctly. Barnett et al. studied three RAG deployments and catalogued seven points where they failed (<a href="https://dl.acm.org/doi/10.1145/3644815.3644945" target="_blank" rel="noreferrer">CAIN 2024</a>). Their conclusion is that a RAG system can only be properly validated while it runs, and that its robustness grows through operation rather than being designed in at the start.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points.png" alt="RAG pipeline diagram marking seven failure points between source documents, chunking and indexing, retrieval, context building, generation and the final answer" width="1344" height="756" loading="lazy" decoding="async" />
+</picture>
 <figcaption>RAG pipeline · seven failure points</figcaption>
 </figure>
 <p>Four of the seven failure points arise at generation, after the right text may already have been found. Testing retrieval alone is therefore not enough.</p>
@@ -368,7 +418,10 @@ THEN flag_account_for_review</code></pre>
 <p>Russell and Norvig define an agent as anything that perceives its environment through sensors and acts on it through actuators (<em>Artificial Intelligence: A Modern Approach</em>, 4th ed.). By that definition a thermostat is an agent, so the word alone says nothing about sophistication.</p>
 <p>In practice the useful distinction is who decides the next step. A chatbot only produces text. A conventional workflow runs steps a developer fixed in advance, even if an LLM fills some of them in. An LLM agent chooses which tool to call, in what order, and when it is done.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum.png" alt="Autonomy spectrum from a chatbot to a fixed workflow, a tool-using agent and a multi-agent system, showing more decisions moving from the developer to the model" width="1344" height="480" loading="lazy" decoding="async" />
+</picture>
 <figcaption>autonomy spectrum · chatbot to multi-agent system</figcaption>
 </figure>
 <p>Moving right, the model takes over decisions the developer used to fix in code. Each step adds capability and also adds new ways to fail.</p>
@@ -381,7 +434,10 @@ THEN flag_account_for_review</code></pre>
 <li><strong>Reflexion</strong> stores verbal self-critique in memory and retries the task (<a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf" target="_blank" rel="noreferrer">Shinn et al., NeurIPS 2023</a>).</li>
 </ol>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop.png" alt="Agent loop flow: plan the next step with an LLM, pass a policy check and if high-risk a human approval, act with a tool or API, observe the result and repeat until done before answering the user" width="1344" height="1158" loading="lazy" decoding="async" />
+</picture>
 <figcaption>agent loop · plan, check, act, observe</figcaption>
 </figure>
 <p>The model only proposes. A policy check, and for high-risk actions a person, sits between every proposal and the tool that would carry it out.</p>
@@ -391,7 +447,10 @@ THEN flag_account_for_review</code></pre>
 <h3 id="using-deterministic-rules-to-constrain-an-llm">Using deterministic rules to constrain an LLM</h3>
 <p>The safest agents give the model as little final authority as possible. Deterministic code and rules can check the model’s work at four points: the shape of what it proposes, whether the action is allowed, what the tool can reach, and what goes back to the user.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints.png" alt="Four deterministic checks around an LLM: a schema check on the proposed request, policy rules, scoped execution with least-privilege credentials, and an output check against the system of record, with any failure stopping the action" width="1344" height="1088" loading="lazy" decoding="async" />
+</picture>
 <figcaption>deterministic constraints · four checks around an LLM</figcaption>
 </figure>
 <p>Each check can stop a bad proposal before it does harm, and none of them depends on the model judging its own work.</p>
@@ -400,7 +459,10 @@ THEN flag_account_for_review</code></pre>
 <p>Agents need explicit rules for when things go wrong. Treat tool outputs as data, never as instructions. Retry only calls that are safe to repeat, and report failures instead of letting the model fill in a result.</p>
 <p>When sources disagree, trust them in order of authority, and escalate to a person when a consequential fact is in dispute.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/20-source-authority-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/20-source-authority-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/20-source-authority-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/20-source-authority-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/20-source-authority.png" alt="Source authority ranking: a live system of record outranks curated documents, which outrank the model's memory; when sources disagree on a consequential fact such as a slot or a price, the case escalates to a person" width="1344" height="636" loading="lazy" decoding="async" />
+</picture>
 <figcaption>source authority · ranking and escalation</figcaption>
 </figure>
 <p>A live system of record outranks a retrieved document, which outranks whatever the model remembers. When sources disagree on something that matters, a person decides.</p>
@@ -408,7 +470,10 @@ THEN flag_account_for_review</code></pre>
 <h2 id="a-practical-architecture-an-appointment-booking-assistant">A practical architecture: an appointment-booking assistant</h2>
 <p>The working rule is to give each subtask to the method whose failures are acceptable for it. A business voice assistant that books appointments shows how expert-system ideas and LLM capabilities fit together in one system.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png" alt="Ten stages coloured by method: learned models handle speech and intent, retrieval looks up policy, rules check constraints and approve actions, the calendar and booking APIs decide availability and confirm bookings, and people monitor and review exceptions." width="1344" height="728" loading="lazy" decoding="async" />
+</picture>
 <figcaption>booking assistant · ten stages coloured by method</figcaption>
 </figure>
 <p>Learned models handle the caller’s words. Rules, the calendar and the booking API decide what is true and what happens, and people review the exceptions. The table below gives the reason for each choice.</p>
@@ -467,6 +532,7 @@ THEN flag_account_for_review</code></pre>
 </tr>
 </tbody></table>
 </div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
 <p>The expert-system ideas sit in the middle of the table: constraints, policy checks and authoritative lookups. The LLM’s strengths sit at the edges, where it turns speech and loose wording into structured requests.</p>
 <p>A language model should never be the authority on whether a slot is free or a payment succeeded. Those answers come from the systems that own them.</p>
 <h2 id="safety-and-evaluation">Safety and evaluation</h2>
@@ -480,7 +546,10 @@ THEN flag_account_for_review</code></pre>
 <h3 id="which-actions-need-human-approval">Which actions need human approval</h3>
 <p>Require human approval for actions that are irreversible, financial, safety- or health-related, legally binding, or that disclose personal data. OWASP lists high-impact actions taken without a human in the loop (“excessive autonomy”) as a root cause of agent harm.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix.png" alt="Impact if wrong plotted against how hard an action is to undo: easy-to-undo actions are automated, with notification and logging when impact is high; hard-to-undo, low-impact actions ask the customer to confirm; hard-to-undo, high-impact actions such as refunds need human approval." width="1344" height="820" loading="lazy" decoding="async" />
+</picture>
 <figcaption>human approval · reversibility versus impact</figcaption>
 </figure>
 <p>Only the top-right corner needs a person to approve each action. Elsewhere the system can act on its own, notify someone afterwards, or ask the customer to confirm.</p>
@@ -521,11 +590,15 @@ THEN flag_account_for_review</code></pre>
 </tr>
 </tbody></table>
 </div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
 <h3 id="security-risks-of-giving-agents-tools">Security risks of giving agents tools</h3>
 <p>The OWASP Top 10 for LLM Applications 2025 lists prompt injection first. The rest are sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation and unbounded consumption.</p>
 <p>For agents, indirect prompt injection is the sharpest risk. Any agent that reads web pages, documents or emails can be handed instructions hidden in that content.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection.png" alt="Attack chain for indirect prompt injection: poisoned content in a page, email or file enters an agent's context, the model treats it as an instruction, and a tool call runs with the agent's own permissions; controls mark data untrusted, check every action and limit damage" width="1344" height="622" loading="lazy" decoding="async" />
+</picture>
 <figcaption>indirect prompt injection · attack path and controls</figcaption>
 </figure>
 <p>No single control is enough, because a model cannot reliably tell instructions from data. Layered controls ensure that even an injection the model obeys cannot reach a damaging action.</p>
@@ -533,7 +606,10 @@ THEN flag_account_for_review</code></pre>
 <h2 id="conclusion-evolution-through-integration">Conclusion: evolution through integration</h2>
 <p>Expert systems were an early, partly successful attempt to make specialist knowledge usable by computers. Their explicit rules and knowledge bases did not vanish when machine learning rose. They moved into rule engines, knowledge graphs and decision support, and they now constrain systems built around learned models.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-480.webp 480w, /images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-800.webp 800w, /images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-1200.webp 1200w, /images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed.png" alt="Summary of what changed and what stayed relevant. What changed: learning patterns from data, natural-language interfaces, access to live data and APIs, text, images and audio as input, agents that run multi-step tasks, and cloud services to combine parts. What stayed relevant: knowledge representation, rules and constraints, inference and reasoning, domain expertise, explanation and traceability, validation and verification, and human oversight. Today's strongest systems combine both: learned models for language and perception, and rules, knowledge and people for decisions that must be right." width="1344" height="776" loading="lazy" decoding="async" />
+</picture>
 <figcaption>what changed and what stayed · summary</figcaption>
 </figure>
 <p>The left column explains why modern systems can do far more than expert systems could. The right column explains why they still need what expert-system builders cared about.</p>

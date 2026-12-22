@@ -67,7 +67,30 @@ def build_about_images() -> None:
                 resized.save(destination, "WEBP", quality=82, method=6)
 
 
+def build_writing_images() -> None:
+    """Responsive WebP variants for the figures embedded in the essays."""
+    articles = ROOT / "articles"
+    for source in sorted(articles.rglob("*")):
+        if not source.is_file() or source.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
+            continue
+        relative = source.relative_to(articles).parent
+        destination_dir = IMAGES / "writing" / relative
+        destination_dir.mkdir(parents=True, exist_ok=True)
+        with Image.open(source) as image:
+            if image.mode not in {"RGB", "RGBA"}:
+                image = image.convert("RGBA" if "transparency" in image.info else "RGB")
+            widths = sorted({480, 800, 1200, min(1440, image.width)})
+            for width in widths:
+                if width > image.width:
+                    continue
+                height = round(image.height * width / image.width)
+                resized = image.resize((width, height), Image.Resampling.LANCZOS)
+                destination = destination_dir / f"{source.stem}-{width}.webp"
+                resized.save(destination, "WEBP", quality=82, method=6)
+
+
 if __name__ == "__main__":
     build_icons()
     build_responsive_images()
     build_about_images()
+    build_writing_images()

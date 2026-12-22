@@ -617,6 +617,9 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
   .assistant-launcher { width: 46px; padding: 4px; justify-content: center; }
   .assistant-launcher > span:last-child { display: none; }
   .assistant-launcher-mark { width: 36px; height: 36px; }
+  .assistant-widget--over-actions { pointer-events: none; }
+  .assistant-widget--over-actions .assistant-panel { pointer-events: auto; }
+  .assistant-widget--over-actions .assistant-launcher { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 @media (max-width: 380px) {

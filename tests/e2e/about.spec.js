@@ -64,6 +64,8 @@ test('the About page plays its hero entrance once and settles at rest', async ({
   await expect(page.locator('html')).toHaveClass(/has-intro/);
   await expect(page.locator('.intro-veil')).toHaveCount(0);
   await expect(page.locator('.hero-line-inner').first()).toHaveCSS('animation-name', 'about-hero-rise');
+  await expect(page.locator('.about-portrait picture')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.about-portrait img')).toHaveCSS('animation-name', 'none');
 
   await expect(page.locator('html')).not.toHaveClass(/has-intro/, { timeout: 3000 });
   await expect(page.locator('.hero-line').first()).toBeVisible();
