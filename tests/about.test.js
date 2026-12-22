@@ -248,4 +248,6 @@ test('About controls and links meet non-text contrast and layout regressions sta
   assert.match(homeCss, /\.background-head \{ display: flex; align-items: center;/);
   assert.match(css, /@media \(max-width: 880px\) \{[\s\S]*?\.about-portrait \{ justify-self: center;/);
   assert.match(css, /\.about-presenting-photo, \.about-personal-photo \{ justify-self: center;/);
+  assert.match(page, /<h2 id="contact-title">Let’s build <mark>intelligent AI systems\.<\/mark><\/h2>/);
+  assert.match(home, /<h2 id="contact-title">Let’s build <mark>intelligent AI systems\.<\/mark><\/h2>/);
 });

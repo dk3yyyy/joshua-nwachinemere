@@ -286,7 +286,7 @@ test('keeps project actions focused on demos, source, and explanatory evidence',
 });
 
 test('includes the approved background, contact, and footer copy', () => {
-  for (const heading of ['Background', 'Let’s build something that can be checked.']) {
+  for (const heading of ['Background', 'Let’s build intelligent AI systems.']) {
     assert.ok(textOnly.includes(heading));
   }
   assert.ok(textOnly.includes('Founder, VolyxAI'));
