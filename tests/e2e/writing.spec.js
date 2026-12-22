@@ -58,7 +58,7 @@ test('the /writing/ index lists all writing and links to each piece', async ({ p
   page.on('pageerror', (error) => errors.push(error.message));
   const response = await page.goto('./writing/');
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing that does the work.');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/writing\/$/);
   const rows = page.locator('.writing-index-row');
   await expect(rows).toHaveCount(8);
