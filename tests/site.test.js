@@ -193,9 +193,8 @@ test('renders exactly three featured and two additional projects in source order
   assert.doesNotMatch(html, /role="tab(?:list|panel)?"|aria-selected=|data-tab/i);
 });
 
-test('project cards expose a persistent straight-arrow link affordance on the title', () => {
-  assert.equal((html.match(/class="card-arrow" aria-hidden="true"/g) || []).length, 3);
-  assert.equal((html.match(/<span class="card-arrow"[^>]*><svg class="link-arrow"/g) || []).length, 3);
+test('project cards keep their underlined title without a separate arrow', () => {
+  assert.doesNotMatch(html, /class="card-arrow"/);
   assert.doesNotMatch(html, /↗/);
 });
 
