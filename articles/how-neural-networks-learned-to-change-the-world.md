@@ -2,7 +2,7 @@
 title: "How neural networks learned to change the world"
 slug: "how-neural-networks-learned-to-change-the-world"
 date: "2026-12-20"
-updated: "2026-12-21"
+updated: "2026-12-22"
 description: "Behind chatbots, weather forecasts and Nobel-winning science sits one surprisingly simple idea. Here is how it works, where it came from, and what it still gets wrong."
 tags: ["neural networks", "deep learning", "artificial intelligence"]
 ---
@@ -63,13 +63,15 @@ Third comes backpropagation, the clever part. Using the chain rule from calculus
 
 Finally, every weight is nudged slightly in the direction that would have reduced the error. Then the loop runs again on the next batch of examples, millions or billions of times. Backpropagation was popularised by David Rumelhart, Geoffrey Hinton and Ronald Williams in a 1986 *Nature* paper, and it still trains almost every network today.
 
+Language models use the same loop with a different kind of label. Text is split into tokens, each token is mapped to a list of numbers called an embedding, and the model is trained on raw text by predicting the next token: the next token in the text is the answer. That self-supervised objective turns books and web pages into training examples without hand-labelling. After pretraining, instruction tuning trains the model on demonstrations of following instructions, and reinforcement learning from human feedback then adjusts the weights using a learned preference reward ([Ouyang et al., 2022](https://arxiv.org/abs/2203.02155)). The model still generates one token at a time, but its training objective is no longer just next-token prediction.
+
 ### Walking down a foggy mountain
 
 The nudging step is called gradient descent. Picture yourself on a mountainside in thick fog, trying to reach the valley floor. You cannot see the bottom, but you can feel which way the ground slopes, so you take a step downhill, feel again, and repeat.
 
-![A curve of loss against weight value with steps moving downhill, shrinking as they approach the lowest point](how-neural-networks-learned-to-change-the-world/05-gradient-descent.png "Gradient descent · steps shrink as the slope flattens")
+![A curve of loss against weight value with arrows stepping downhill along the curve toward the lowest point](how-neural-networks-learned-to-change-the-world/05-gradient-descent.png "Gradient descent · each step follows the downhill slope")
 
-The mountain is the network’s error, and the valley floor is the set of weights that makes the fewest mistakes. The size of each step is called the learning rate. Too large and you overshoot the valley; too small and training takes forever.
+The mountain is the network’s error, and the valley floor is the set of weights that makes the fewest mistakes. The learning rate scales each step: the step is roughly the learning rate multiplied by the slope, so it shrinks as the slope flattens. Too large and you overshoot the valley; too small and training takes forever.
 
 ### Learning, not memorising
 
@@ -101,11 +103,11 @@ Nobody programs these stages: they emerge from training. When researchers looked
 
 In 2017, a team of Google researchers published a paper with a cheeky title: [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762). It introduced the transformer, the design behind ChatGPT, Gemini and Claude.
 
-The key idea is self-attention. When the network processes a word, it looks at every other word in the passage and decides which ones matter most for understanding it.
+The key idea is self-attention. When the network processes a word, it compares that word with other words in the passage and decides which ones matter most for understanding it. In an encoder such as BERT, every word can look both backwards and forwards. In the decoder-only transformers behind ChatGPT, Gemini and Claude, causal masking blocks future words: at each position, the model can attend only to itself and earlier tokens.
 
-![The words The, cat, sat, because, it, was, tired, with lines from it to every other word; the line to cat is thickest](how-neural-networks-learned-to-change-the-world/07-self-attention.png "Self-attention · one word weighing every other word")
+![Bidirectional self-attention over the words The, cat, sat, because, it, was, tired, with lines from it to every word; the line to cat is thickest](how-neural-networks-learned-to-change-the-world/07-self-attention.png "Bidirectional self-attention · one word weighing every other word; decoder-only models mask future words")
 
-On its own, “it” is ambiguous. Attention lets the network link it strongly to “cat”, much as you tune in to your own name across a noisy room. Because every word looks at every other word at once, transformers also train efficiently on graphics chips, which made today’s giant language models possible.
+On its own, “it” is ambiguous. Attention lets the network link it strongly to “cat”, much as you tune in to your own name across a noisy room. Because attention for every position can be computed in parallel across a sequence, transformers train efficiently on graphics chips, which made today’s giant language models possible.
 
 ### The rest of the family
 
@@ -122,7 +124,7 @@ On its own, “it” is ambiguous. Attention lets the network link it strongly t
 
 The story of neural networks is a cycle of big promises, cold winters and unexpected comebacks.
 
-![Timeline of ten milestones from 1943 to 2026: McCulloch and Pitts, the perceptron, the Perceptrons critique, backpropagation, AlexNet, AlphaGo, the transformer, ChatGPT, two Nobel Prizes, and reasoning models and agents](how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026.png "Ten milestones, 1943 to 2026 · one setback")
+![Timeline of ten selected milestones from 1943 to 2026: McCulloch and Pitts, the perceptron, the Perceptrons critique, backpropagation, AlexNet, AlphaGo, the transformer, ChatGPT, two Nobel Prizes, and reasoning models and agents; the chart marks the 1969 setback only, while the second AI winter is discussed in the text](how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026.png "Ten selected milestones, 1943 to 2026 · the 1969 setback is shown; the 1990s winter is in the text")
 
 It began in 1943, when Warren McCulloch and Walter Pitts described the neuron as a simple logic switch. Rosenblatt’s perceptron followed in 1958, along with that famously over-the-top newspaper story.
 
@@ -140,11 +142,11 @@ You have probably used several neural networks today without noticing any of the
 
 ![Six everyday uses of neural networks: morning weather forecast, commute driverless taxi, work chatbots and coding, phone face unlock and photos, evening recommendations, clinic reading scans](how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks.png "A day with neural networks · six everyday uses")
 
-**The forecast.** GenCast, a Google DeepMind model, can produce each of its 15-day forecasts in about eight minutes on a single chip, running the 50 or more forecasts in an ensemble side by side. In results published in *Nature* in December 2024, it beat Europe’s leading physics-based ensemble forecast on 97.2% of 1,320 measures. The European Centre for Medium-Range Weather Forecasts now runs its own AI model, which uses about 1,000 times less energy per forecast.
+**The forecast.** GenCast, a Google DeepMind model, can produce each of its 15-day forecasts in about eight minutes on a single chip, running the 50 or more forecasts in an ensemble side by side. In results published in *Nature* in December 2024, it beat Europe’s leading physics-based ensemble forecast on 97.2% of 1,320 targets. The European Centre for Medium-Range Weather Forecasts now runs its own AI model, which uses about 1,000 times less energy per forecast.
 
-**The commute.** Waymo’s driverless taxis give about 500,000 paid rides a week and have passed 20 million rides. It is not all smooth: in November 2026, Waymo paused driverless freeway rides after California regulators intervened following a series of incidents.
+**The commute.** [Waymo’s driverless taxis](https://waymo.com/blog/2026/12/2026-year-in-review/) gave about 925,000 paid rides a week by December 2026, and the company [passed 20 million lifetime rides](https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round) in December 2025. It is not all smooth: in November 2026, Waymo paused driverless freeway rides after [California regulators intervened](https://apnews.com/article/waymo-driverless-vehicle-california-freeway-ban-37bcd5371a4699a1850b7666b271946b) following a series of incidents.
 
-**The working day.** ChatGPT had 1.2 billion weekly users by September 2026, and more than 80% of US high school and college students use AI for schoolwork. Coding assistants improved just as fast. On SWE-bench Verified, a benchmark of real GitHub issues, top models went from solving about 60% to nearly all of them in a single year ([Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)); the test is now so close to maxed out that OpenAI stopped reporting it in February 2026.
+**The working day.** ChatGPT had [1.2 billion weekly users by September 2026](https://www.theverge.com/ai-artificial-intelligence/1002265/chatgpt-now-has-1-2-billion-weekly-users-openai-says), and [more than 80% of US high school and college students](https://hai.stanford.edu/ai-index/2026-ai-index-report) use AI for schoolwork. Coding assistants improved just as fast. On SWE-bench Verified, a benchmark of real GitHub issues, top models went from solving about 60% to nearly all of them in a single year ([Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)); OpenAI [stopped reporting it in February 2026](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), saying the benchmark was increasingly contaminated and many of its tests rejected correct fixes.
 
 **The phone.** Face unlock, photo search, voice assistants and instant translation all run on neural networks. Google switched its translator to a neural network in 2016.
 
@@ -152,7 +154,7 @@ You have probably used several neural networks today without noticing any of the
 
 **The clinic.** By June 2026, the US Food and Drug Administration had listed 1,614 AI-enabled medical devices, about three-quarters of them in radiology ([Sequenex analysis](https://sequenex.com/fda-ai-medical-device-authorizations-analysis/)). It authorised 335 in 2025 alone, against six in 2015, though authorisation is not proof of patient benefit.
 
-Businesses are following, if unevenly. [McKinsey’s 2026 survey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai) found nearly nine in ten organisations regularly use AI, and 44% now scale it across the enterprise: up from 38% a year earlier, but still a minority.
+Businesses are following, if unevenly. [McKinsey’s 2026 survey](https://www.mckinsey.com/our-insights/the-state-of-ai) found nearly nine in ten respondents say their organisation uses AI in at least one business function, and 44% now scale it across the enterprise: up from 38% a year earlier, but still a minority.
 
 ## A new microscope for science
 
@@ -160,7 +162,7 @@ The most striking results may be in science, where neural networks are now crack
 
 Proteins are the molecular machines of life, and their function depends on the 3D shape they fold into. Working out a single shape by experiment could take years. By the 2020s, scientists had determined about 200,000 structures this way.
 
-AlphaFold2 changed that. Google DeepMind’s network predicted the structures of virtually all of the roughly 200 million known proteins, and more than three million researchers in over 190 countries have used it ([Google DeepMind, 2025](https://deepmind.google/blog/alphafold-five-years-of-impact/)). Biologist Andrei Lupas said it gave his team their structure “in half an hour, after we had spent a decade trying everything” ([*Nature*](https://www.nature.com/articles/d41586-020-03348-4)[, 2020](https://www.nature.com/articles/d41586-020-03348-4)). AlphaFold 3, released in 2024, goes further, modelling how proteins bind to DNA, RNA and drug-like molecules.
+AlphaFold2 changed that. Google DeepMind’s network has predicted more than 200 million protein structures, and more than three million researchers in over 190 countries have used it ([Google DeepMind, 2025](https://deepmind.google/blog/alphafold-five-years-of-impact/)). Biologist Andrei Lupas said it gave his team their structure “in half an hour, after we had spent a decade trying everything” ([*Nature*](https://www.nature.com/articles/d41586-020-03348-4)[, 2020](https://www.nature.com/articles/d41586-020-03348-4)). AlphaFold 3, released in 2024, goes further, modelling how proteins bind to DNA, RNA and drug-like molecules.
 
 Weather is another example. Traditional forecasts run physics equations on supercomputers. Neural networks such as GraphCast and GenCast learn the patterns from decades of past weather instead, and now match or beat the physics models on most measures. In 2025, Google’s WeatherNext model predicted five days in advance that Hurricane Melissa would hit Jamaica at Category 5 strength, with about 80% confidence, according to [Google DeepMind](https://deepmind.google/blog/how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-jamaica/). The US National Hurricane Center used its guidance.
 
@@ -206,7 +208,7 @@ The same features that make neural networks powerful also create real problems, 
 
 **Jobs.** The [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report) reports employment falling first for young, entry-level workers in AI-exposed roles such as software development and customer service. Jobs for US software developers aged 22 to 25 are down close to 20% from their 2022 peak. The pattern fits AI displacement, but researchers caution that it does not prove AI is the cause.
 
-**Incidents.** Documented AI incidents rose from 233 in 2024 to 362 in 2025. Hinton has estimated a 10 to 20% chance that AI causes human extinction within 30 years, an estimate other experts dispute.
+**Incidents.** [Documented AI incidents](https://hai.stanford.edu/ai-index/2026-ai-index-report) rose from 233 in 2024 to 362 in 2025. Because the count tracks reported incidents, part of the rise may reflect better reporting. Hinton has estimated a [10 to 20% chance](https://www.theguardian.com/technology/2024/dec/27/godfather-of-ai-raises-odds-of-the-technology-wiping-out-humanity-over-next-30-years) that AI causes human extinction within 30 years, an estimate other experts dispute.
 
 Regulators are responding, slowly. The EU’s AI Act bans some uses outright and sets rules for general-purpose models, with extra duties for the most powerful. In 2026, though, the EU delayed its rules for high-risk uses such as hiring and credit scoring until December 2027 ([Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)). The UK relies on existing regulators plus its AI Security Institute, which tests frontier models.
 
@@ -214,7 +216,7 @@ Regulators are responding, slowly. The EU’s AI Act bans some uses outright and
 
 The experts agree that neural networks are still improving fast. They disagree sharply about where that leads.
 
-The big AI labs are betting on more of the same, done smarter. “Reasoning” models now think step by step before answering, the approach behind the 2025 Olympiad gold. AI agents go further, planning and carrying out multi-step tasks across software. Both are still early: in [McKinsey’s 2026 survey](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai), about two in ten organisations were scaling AI agents across the business. Among large companies, 40% were scaling them in at least one function, up from 27% a year earlier.
+The big AI labs are betting on more of the same, done smarter. “Reasoning” models now think step by step before answering, the approach behind the 2025 Olympiad gold. AI agents go further, planning and carrying out multi-step tasks across software. Both are still early: in [McKinsey’s 2026 survey](https://www.mckinsey.com/our-insights/the-state-of-ai), about two in ten organisations were scaling AI agents across the business. Among large companies, 40% were scaling them in at least one function, up from 27% a year earlier.
 
 Efficiency is the other race. Mixture-of-experts designs switch on only part of a model for each word: DeepSeek-V3 has 671 billion parameters but uses just 37 billion at a time. Meanwhile, the cost of running a model as capable as the original ChatGPT fell more than 280-fold between November 2022 and October 2024 (Stanford AI Index 2025).
 
@@ -232,36 +234,36 @@ It also hallucinates, absorbs our biases, eats electricity and still cannot reli
 
 ## Frequently asked questions
 
-### What is a neural network?
+### What is a token?
 
-A neural network is a machine-learning model built from layers of simple units called artificial neurons. Each neuron multiplies its inputs by weights, adds a bias and passes the result through an activation function; stacked in layers, the network turns raw data such as pixels or words into predictions.
+Large language models do not read whole words. Text is split into tokens, which may be whole words, parts of words or punctuation, and each token is converted into a number. Models then work on those tokens.
 
-### How does a neural network learn?
+### What is an embedding?
 
-It repeats a four-step loop: a forward pass makes a prediction, a loss function scores how wrong it is, backpropagation works out how much each weight contributed to the error, and gradient descent nudges every weight slightly downhill. Run over millions of examples, that loop is what training means.
+An embedding is a list of numbers representing a token, word or image. Training arranges similar meanings near each other in that high-dimensional space, so the vector for “cat” ends up closer to “kitten” than to “bicycle”.
 
-### Why did neural networks suddenly take off in 2012?
+### How does next-token prediction become an assistant?
 
-The ideas were decades old; what changed was data and computing power. AlexNet trained on ImageNet’s 1.2 million labelled photos using two gaming graphics cards, and its winning entry had a top-5 error rate of 15.3% against 26.2% for the runner-up, so the field changed direction almost overnight.
+A language model is pretrained by predicting the next token in raw text. Instruction tuning then trains it on demonstrations of following requests, and reinforcement learning from human feedback adjusts the weights using a learned preference reward. The model still generates one token at a time, but its training objective is no longer just next-token prediction.
 
-### What are the main types of neural network?
+### What is a parameter?
 
-Convolutional networks are built for images, transformers use self-attention and power tools such as ChatGPT, Gemini and Claude, recurrent networks handle sequences, diffusion models generate images, video and weather, graph neural networks work on connected data, and mixture-of-experts designs run huge models at lower cost.
+Parameters are the weights and biases inside the network. A larger model has more of them: GPT-3 had 175 billion. Training adjusts those parameters; inference uses them without changing them.
 
-### Are neural networks really like the brain?
+### What is the difference between training and inference?
 
-Only loosely. They borrow a principle, not a mechanism: the human brain has about 86 billion neurons and runs on roughly 20 watts, while artificial neurons pass plain numbers and learn offline from millions of examples.
+Training runs the learning loop, comparing predictions with targets and updating weights. Inference uses the finished weights to answer a prompt without further learning. ChatGPT answering a question is inference, even though the surrounding system is constantly being updated.
 
-### What are the limits and costs of neural networks?
+### Why do graphics chips matter?
 
-They can be fooled by noise invisible to humans, state falsehoods confidently, absorb bias from their training data and consume large amounts of energy. They are also uneven: systems that win maths Olympiad gold read an analog clock correctly only about half the time.
+A neural network’s core operation is multiplying matrices of numbers. Graphics chips are built to perform many of those multiplications in parallel, which made it practical to train much larger networks in 2012 and after.
 
 ## Further reading
 
 1. [Nobel Prize in Physics 2024, press release](https://www.nobelprize.org/prizes/physics/2024/press-release/)
 1. [Nobel Prize in Chemistry 2024, press release](https://www.nobelprize.org/prizes/chemistry/2024/press-release/)
 1. [Stanford HAI, The 2026 AI Index Report](https://hai.stanford.edu/ai-index/2026-ai-index-report)
-1. [McKinsey, The state of AI in 2026](https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai)
+1. [McKinsey, The state of AI in 2026](https://www.mckinsey.com/our-insights/the-state-of-ai)
 1. [International Energy Agency, Key Questions on Energy and AI (2026)](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary)
 1. [Google DeepMind, GenCast predicts weather with state-of-the-art accuracy](https://deepmind.google/blog/gencast-predicts-weather-and-the-risks-of-extreme-conditions-with-sota-accuracy/)
 1. [Google DeepMind, AlphaFold: five years of impact](https://deepmind.google/blog/alphafold-five-years-of-impact/)
