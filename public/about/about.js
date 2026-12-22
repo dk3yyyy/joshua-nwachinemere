@@ -2,6 +2,34 @@
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const initEmailFallbacks = () => {
+    for (const link of document.querySelectorAll('.about-actions a[href^="mailto:"]')) {
+      const fallback = link.closest('.about-actions')?.nextElementSibling;
+      if (!fallback?.matches('[data-email-fallback]')) continue;
+      const copy = fallback.querySelector('.email-copy');
+      link.addEventListener('click', () => {
+        window.setTimeout(() => {
+          if (document.visibilityState === 'visible') fallback.hidden = false;
+        }, 1200);
+      });
+      copy?.addEventListener('click', async () => {
+        const address = link.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+        try {
+          await navigator.clipboard.writeText(address);
+          copy.textContent = 'Copied';
+        } catch {
+          copy.textContent = address;
+        }
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEmailFallbacks, { once: true });
+  } else {
+    initEmailFallbacks();
+  }
+
   // Content is fully visible without this script and under reduced motion.
   if (reduce.matches) return;
   root.classList.add('has-motion');

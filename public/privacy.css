@@ -125,6 +125,7 @@ section a { color: var(--ink); text-underline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
 @media (forced-colors: active) {

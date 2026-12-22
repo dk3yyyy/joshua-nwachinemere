@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 
 import { buildArticles, parseFrontMatter } from '../scripts/build-articles.mjs';
 
@@ -136,12 +136,21 @@ test('essay bodies keep their figures, tables, contents links and external refer
       const sourceImage = await readFile(new URL(`articles/${href}`, root));
       assert.equal(Buffer.compare(sourceImage, asset.contents), 0, `${article.slug}: figure ${name} drifted from its source`);
     }
+    assert.equal((page.match(/<picture>/g) ?? []).length, markdownImages.length, `${article.slug}: every figure needs a picture element`);
+    for (const [, srcset] of page.matchAll(/<source type="image\/webp" srcset="([^"]+)"/g)) {
+      for (const candidate of srcset.split(',')) {
+        const webpPath = candidate.trim().split(/\s+/)[0];
+        const info = await stat(new URL(`../public${webpPath}`, import.meta.url));
+        assert.ok(info.size > 0, `${article.slug}: missing WebP variant ${webpPath}`);
+      }
+    }
     assert.match(page, /<img [^>]*width="\d+" height="\d+"/, `${article.slug}: figures carry intrinsic dimensions`);
     assert.ok(page.includes('loading="lazy"') || markdownImages.length <= 1, `${article.slug}: later figures should load lazily`);
 
     if (/^\|.*\|$/m.test(body)) {
       assert.match(page, /<div class="table-wrap" tabindex="0"><table>/, `${article.slug}: markdown table`);
       assert.match(page, /<\/table>\s*<\/div>/, `${article.slug}: table wrapper must close`);
+      assert.match(page, /<\/div>\s*<p class="table-hint">Scroll sideways to see all columns\.<\/p>/, `${article.slug}: table needs a scroll hint`);
     }
 
     const h2Count = (body.match(/^## /gm) ?? []).length;
@@ -194,6 +203,9 @@ test('the home page writing list, hero count and sitemap follow the articles fol
   for (const article of articles) {
     assert.ok(sitemap.includes(`<loc>${article.canonical}</loc>`), `sitemap is missing ${article.canonical}`);
     assert.match(sitemap, new RegExp(`<loc>${article.canonical.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}</loc>\\s*<lastmod>${article.updated}</lastmod>`));
+    if (article.images[0]) {
+      assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${article.images[0].dest.replace(/^public/, '')}</image:loc>`), `sitemap is missing the lead image for ${article.slug}`);
+    }
   }
 });
 

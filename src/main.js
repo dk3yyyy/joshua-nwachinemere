@@ -87,6 +87,16 @@ const assistantInput = document.querySelector('#assistant-question');
 const assistantConversation = document.querySelector('#assistant-conversation');
 const assistantSubmit = assistantForm?.querySelector('button[type="submit"]');
 
+// Keep the floating launcher off the primary hero button when both would share
+// the bottom of a short mobile viewport.
+const heroActions = document.querySelector('.hero-actions');
+if (assistant && heroActions && 'IntersectionObserver' in window) {
+  const heroObserver = new IntersectionObserver(([entry]) => {
+    assistant.classList.toggle('assistant-widget--over-actions', entry.isIntersecting);
+  }, { rootMargin: '0px 0px -8px 0px', threshold: 0.01 });
+  heroObserver.observe(heroActions);
+}
+
 // On touch screens, focusing the question box opens the keyboard over the panel
 // before anyone has chosen to type, so focus goes to the panel's heading instead.
 const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)');

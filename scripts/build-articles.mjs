@@ -221,7 +221,10 @@ async function readArticle(file, root) {
         const { width, height } = ctx.imageSizes.get(href);
         const caption = token.title ? `\n<figcaption>${esc(token.title)}</figcaption>` : '';
         const loading = lazy ? ' loading="lazy"' : '';
-        return `<figure class="figure">\n<img src="${destRoot}" alt="${esc(token.text)}" width="${width}" height="${height}"${loading} decoding="async" />${caption}\n</figure>`;
+        const stem = basename(href, extname(href));
+        const widths = [...new Set([480, 800, 1200, Math.min(1440, width)])].filter((value) => value <= width).sort((a, b) => a - b);
+        const srcset = widths.map((value) => `${destRoot.replace(basename(href), `${stem}-${value}.webp`)} ${value}w`).join(', ');
+        return `<figure class="figure">\n<picture>\n<source type="image/webp" srcset="${srcset}" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />\n<img src="${destRoot}" alt="${esc(token.text)}" width="${width}" height="${height}"${loading} decoding="async" />\n</picture>${caption}\n</figure>`;
       },
       link(token) {
         if (/^(?:javascript|data|vbscript|file):/i.test(token.href)) {
@@ -232,7 +235,7 @@ async function readArticle(file, root) {
         return `<a href="${esc(token.href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}>${inner}</a>`;
       },
       table(token) {
-        return `<div class="table-wrap" tabindex="0">${Renderer.prototype.table.call(this, token)}</div>\n`;
+        return `<div class="table-wrap" tabindex="0">${Renderer.prototype.table.call(this, token)}</div>\n<p class="table-hint">Scroll sideways to see all columns.</p>\n`;
       },
       code(token) {
         const info = (token.lang || '').trim().split(/\s+/)[0].toLowerCase();
@@ -521,7 +524,7 @@ function renderWritingIndex(entries, cssVersion) {
       <header class="essay-head wrap">
         <p class="kicker">Articles &amp; essays</p>
         <h1>Writing</h1>
-        <p class="lede">Essays on expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
+        <p class="lede">Essays on pathfinding and search, expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
       </header>
       <div class="wrap">
         <p class="writing-index-count">${count} pieces · newest first</p>
@@ -564,14 +567,20 @@ function updateSitemap(xml, articles) {
   if (!xml.includes(WRITING_START) || !xml.includes(WRITING_END)) {
     throw new Error('public/sitemap.xml: missing the writing:start / writing:end markers');
   }
-  const urls = articles.map((article) => [
-    '  <url>',
-    `    <loc>${article.canonical}</loc>`,
-    `    <lastmod>${article.updated}</lastmod>`,
-    '    <changefreq>monthly</changefreq>',
-    '    <priority>0.7</priority>',
-    '  </url>',
-  ].join('\n')).join('\n');
+  const urls = articles.map((article) => {
+    const image = article.images[0]
+      ? `    <image:image>\n      <image:loc>${ORIGIN}${article.images[0].dest.replace(/^public/, '')}</image:loc>\n    </image:image>\n`
+      : '';
+    return [
+      '  <url>',
+      `    <loc>${article.canonical}</loc>`,
+      `    <lastmod>${article.updated}</lastmod>`,
+      '    <changefreq>monthly</changefreq>',
+      '    <priority>0.7</priority>',
+      image.trimEnd(),
+      '  </url>',
+    ].filter((line) => line !== '').join('\n');
+  }).join('\n');
   const block = ['  ' + WRITING_START, urls, '  ' + WRITING_END].filter((part) => part !== '').join('\n');
   const pattern = new RegExp(`  ${escapeRegExp(WRITING_START)}[\\s\\S]*?  ${escapeRegExp(WRITING_END)}`);
   return xml.replace(pattern, () => block);

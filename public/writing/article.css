@@ -143,6 +143,7 @@ code { font: 500 .86em var(--mono); }
 
 /* Figures: the diagrams are light artwork, so the card stays light in both colour schemes */
 .figure { margin: 32px 0 34px; overflow: hidden; border: 1px solid var(--border); border-radius: 16px; background: #ffffff; box-shadow: 0 1px 2px rgba(17, 17, 16, .04), 0 14px 34px -22px rgba(17, 17, 16, .28); }
+.figure picture { display: block; }
 .figure img { display: block; width: 100%; height: auto; }
 .figure figcaption { padding: 11px 16px 12px; border-top: 1px solid #eceae4; background: #faf9f6; color: #5d5d56; font: 500 13.5px/1.45 var(--sans); }
 
@@ -153,6 +154,10 @@ code { font: 500 .86em var(--mono); }
 .table-wrap td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .table-wrap td:first-child { font-weight: 620; }
 .table-wrap tbody tr:last-child td { border-bottom: 0; }
+.table-hint { display: none; margin: -22px 0 28px; color: var(--muted); font: 500 11px/1.4 var(--mono); letter-spacing: .01em; }
+@media (max-width: 720px) {
+  .table-hint { display: block; }
+}
 
 /* Writing index page */
 .writing-index-count { margin: 0 0 14px; color: var(--muted); font: 600 11.5px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; }

@@ -37,7 +37,7 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/writing/article.css?v=ce70a1df74" />
+  <link rel="stylesheet" href="/writing/article.css?v=1c95169f11" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -66,7 +66,7 @@
             "url": "https://joshua-nwachinemere.pages.dev/"
           },
           "image": "https://joshua-nwachinemere.pages.dev/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit.png",
-          "wordCount": 3882,
+          "wordCount": 3888,
           "timeRequired": "PT18M",
           "keywords": "neural networks, deep learning, artificial intelligence",
           "isPartOf": {
@@ -173,13 +173,19 @@
 <p>The terms get muddled, so start with where things sit. Artificial intelligence is the broad goal of machines doing things that need intelligence. Machine learning is the part of AI where systems learn from examples instead of following hand-written rules.</p>
 <p>Neural networks are one family of machine-learning models. Deep learning simply means neural networks with many layers, and it is the kind behind almost every AI headline since 2012.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit.png" alt="Four nested boxes showing deep learning inside neural networks, inside machine learning, inside artificial intelligence" width="1344" height="650" decoding="async" />
+</picture>
 <figcaption>Where neural networks fit · four nested fields</figcaption>
 </figure>
 <h3 id="the-artificial-neuron">The artificial neuron</h3>
 <p>A neural network is built from tiny units called artificial neurons. Each one does something almost embarrassingly simple. It takes in a few numbers, multiplies each by a “weight”, adds them up with a small offset called a bias, and passes the result through an activation function.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/02-one-artificial-neuron-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/02-one-artificial-neuron-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/02-one-artificial-neuron-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/02-one-artificial-neuron-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/02-one-artificial-neuron.png" alt="Diagram of one artificial neuron: three inputs multiplied by weights, summed with a bias, passed through an activation function to an output" width="1344" height="692" loading="lazy" decoding="async" />
+</picture>
 <figcaption>One artificial neuron · inputs, weights, sum, activation</figcaption>
 </figure>
 <p>Think of the weights as volume knobs on a mixing desk. A large weight turns an input up; a weight near zero mutes it. The activation function then decides how strongly the neuron “fires”. A popular choice, ReLU, simply turns any negative number into zero.</p>
@@ -187,7 +193,10 @@
 <h3 id="from-neurons-to-networks">From neurons to networks</h3>
 <p>One neuron is not much use. The power comes from wiring thousands, or billions, of them together in layers.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/03-a-small-neural-network-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/03-a-small-neural-network-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/03-a-small-neural-network-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/03-a-small-neural-network-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/03-a-small-neural-network.png" alt="A small network with an input layer, two hidden layers and an output layer, each layer building on the one before" width="1344" height="678" loading="lazy" decoding="async" />
+</picture>
 <figcaption>A small network · input, two hidden layers, output</figcaption>
 </figure>
 <p>Data enters at the input layer: pixel brightness values, words turned into numbers, sensor readings. Each hidden layer builds on the one before, finding simple patterns first and combining them into more abstract ideas. The output layer gives the answer, such as “cat” or the next word in a sentence.</p>
@@ -199,7 +208,10 @@
 <p>A brand-new network knows nothing. Its weights start as random numbers, so its first guesses are nonsense. Learning means adjusting those weights, a tiny amount at a time, until the guesses get good.</p>
 <p>The process is a loop with four steps.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/04-the-training-loop-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/04-the-training-loop-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/04-the-training-loop-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/04-the-training-loop-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/04-the-training-loop.png" alt="The training loop: forward pass, loss, backpropagation, update weights, then repeat" width="1344" height="614" loading="lazy" decoding="async" />
+</picture>
 <figcaption>The training loop · four repeating steps</figcaption>
 </figure>
 <p>First comes the forward pass: an example, say a photo of a cat, flows through the network and produces a guess. Second, a loss function scores how wrong that guess was.</p>
@@ -208,7 +220,10 @@
 <h3 id="walking-down-a-foggy-mountain">Walking down a foggy mountain</h3>
 <p>The nudging step is called gradient descent. Picture yourself on a mountainside in thick fog, trying to reach the valley floor. You cannot see the bottom, but you can feel which way the ground slopes, so you take a step downhill, feel again, and repeat.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent.png" alt="A curve of loss against weight value with steps moving downhill, shrinking as they approach the lowest point" width="1344" height="650" loading="lazy" decoding="async" />
+</picture>
 <figcaption>Gradient descent · steps shrink as the slope flattens</figcaption>
 </figure>
 <p>The mountain is the network’s error, and the valley floor is the set of weights that makes the fewest mistakes. The size of each step is called the learning rate. Too large and you overshoot the valley; too small and training takes forever.</p>
@@ -223,7 +238,10 @@
 <h3 id="networks-that-see">Networks that see</h3>
 <p>Convolutional neural networks (CNNs) are built for images. Instead of connecting every pixel to every neuron, they slide small filters across the picture, looking for the same pattern everywhere. Yann LeCun used them from the late 1980s to read handwritten digits on bank cheques.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/06-how-a-vision-network-builds-a-picture-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/06-how-a-vision-network-builds-a-picture-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/06-how-a-vision-network-builds-a-picture-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/06-how-a-vision-network-builds-a-picture-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/06-how-a-vision-network-builds-a-picture.png" alt="Stages of a vision network: pixels, then edges, then shapes, then parts, then a prediction of cat" width="1344" height="494" loading="lazy" decoding="async" />
+</picture>
 <figcaption>How a vision network builds up a picture · four stages</figcaption>
 </figure>
 <p>Early layers react to edges and blobs of colour. Middle layers combine those into curves and textures, deeper layers respond to parts such as eyes and ears, and the final layers name the whole object.</p>
@@ -232,7 +250,10 @@
 <p>In 2017, a team of Google researchers published a paper with a cheeky title: <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noreferrer">“Attention Is All You Need”</a>. It introduced the transformer, the design behind ChatGPT, Gemini and Claude.</p>
 <p>The key idea is self-attention. When the network processes a word, it looks at every other word in the passage and decides which ones matter most for understanding it.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/07-self-attention-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/07-self-attention-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/07-self-attention-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/07-self-attention-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/07-self-attention.png" alt="The words The, cat, sat, because, it, was, tired, with lines from it to every other word; the line to cat is thickest" width="1344" height="622" loading="lazy" decoding="async" />
+</picture>
 <figcaption>Self-attention · one word weighing every other word</figcaption>
 </figure>
 <p>On its own, “it” is ambiguous. Attention lets the network link it strongly to “cat”, much as you tune in to your own name across a noisy room. Because every word looks at every other word at once, transformers also train efficiently on graphics chips, which made today’s giant language models possible.</p>
@@ -277,10 +298,14 @@
 </tr>
 </tbody></table>
 </div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
 <h2 id="eighty-years-of-hype-winters-and-comebacks">Eighty years of hype, winters and comebacks</h2>
 <p>The story of neural networks is a cycle of big promises, cold winters and unexpected comebacks.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/08-ten-milestones-1943-to-2026.png" alt="Timeline of ten milestones from 1943 to 2026: McCulloch and Pitts, the perceptron, the Perceptrons critique, backpropagation, AlexNet, AlphaGo, the transformer, ChatGPT, two Nobel Prizes, and reasoning models and agents" width="1344" height="1138" loading="lazy" decoding="async" />
+</picture>
 <figcaption>Ten milestones, 1943 to 2026 · one setback</figcaption>
 </figure>
 <p>It began in 1943, when Warren McCulloch and Walter Pitts described the neuron as a simple logic switch. Rosenblatt’s perceptron followed in 1958, along with that famously over-the-top newspaper story.</p>
@@ -291,7 +316,10 @@
 <h2 id="neural-networks-in-an-ordinary-day">Neural networks in an ordinary day</h2>
 <p>You have probably used several neural networks today without noticing any of them.</p>
 <figure class="figure">
+<picture>
+<source type="image/webp" srcset="/images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-480.webp 480w, /images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-800.webp 800w, /images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-1200.webp 1200w, /images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-1344.webp 1344w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
 <img src="/images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks.png" alt="Six everyday uses of neural networks: morning weather forecast, commute driverless taxi, work chatbots and coding, phone face unlock and photos, evening recommendations, clinic reading scans" width="1344" height="530" loading="lazy" decoding="async" />
+</picture>
 <figcaption>A day with neural networks · six everyday uses</figcaption>
 </figure>
 <p><strong>The forecast.</strong> GenCast, a Google DeepMind model, can produce each of its 15-day forecasts in about eight minutes on a single chip, running the 50 or more forecasts in an ensemble side by side. In results published in <em>Nature</em> in December 2024, it beat Europe’s leading physics-based ensemble forecast on 97.2% of 1,320 measures. The European Centre for Medium-Range Weather Forecasts now runs its own AI model, which uses about 1,000 times less energy per forecast.</p>

@@ -73,6 +73,22 @@ test('portfolio content, links, accessibility and runtime are clean', async ({ p
   expect(errors).toEqual([]);
 });
 
+test('the assistant launcher does not cover the hero actions on a tall phone', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('./');
+  await expect(page.locator('.hero-actions')).toBeInViewport();
+  await expect(page.locator('.assistant-launcher')).toBeHidden();
+  const covered = await page.evaluate(() => {
+    const el = document.querySelector('.assistant-launcher');
+    const style = getComputedStyle(el);
+    if (style.visibility === 'hidden' || style.display === 'none' || style.opacity === '0') return false;
+    const launcher = el.getBoundingClientRect();
+    const actions = document.querySelector('.hero-actions').getBoundingClientRect();
+    return launcher.left < actions.right && launcher.right > actions.left && launcher.top < actions.bottom && launcher.bottom > actions.top;
+  });
+  expect(covered).toBe(false);
+});
+
 test('assistant opens, answers from local evidence, and closes accessibly', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
