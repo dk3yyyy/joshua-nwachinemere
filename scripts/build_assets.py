@@ -13,7 +13,7 @@ PROJECT_IMAGES = [
 ]
 
 ABOUT_IMAGES = {
-    "joshua-nwachinemere-portrait.jpg": (480, 800, 1200, 1600),
+    "joshua-nwachinemere-portrait.jpg": (240, 480, 800, 1200, 1600),
     "joshua-nwachinemere-at-work.jpg": (480, 800, 1200, 1600),
     "joshua-nwachinemere-presenting.jpg": (480, 800, 1200, 1600),
     "joshua-nwachinemere-grainger-market.jpg": (480, 800, 1200, 1600),
@@ -53,7 +53,7 @@ def build_responsive_images() -> None:
 
 def build_about_images() -> None:
     """Responsive WebP variants for the About-page and homepage portraits."""
-    about = IMAGES / "about"
+    about = PUBLIC / "about" / "media"
     for filename, widths in ABOUT_IMAGES.items():
         source = about / filename
         with Image.open(source) as image:

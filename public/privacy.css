@@ -87,8 +87,8 @@ section a { color: var(--ink); text-underline-offset: 3px; }
   .site-head nav { display: none; }
 }
 
-@media (max-width: 380px) {
-  .site-head .brand span:last-child { display: none; }
+@media (max-width: 335px) {
+  .site-head .brand span:last-child { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
 
 @media (max-width: 620px) {

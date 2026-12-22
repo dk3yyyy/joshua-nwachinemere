@@ -137,5 +137,5 @@ To attach a different domain later:
 1. Add the hostname under **Workers & Pages → `joshua-nwachinemere` → Custom domains** and let Cloudflare create the `CNAME` record.
 2. Set `SITE_ORIGIN=<new origin>` in the Pages production environment variables.
 3. Push any commit to `main` (the deploy retry endpoint is not available), then confirm `/`, `/privacy`, `/sitemap.xml` and the current `og-card` all return 200 on the new host.
-4. The social card has the host printed on it. Regenerate it with `SITE_ORIGIN=<new origin> npm run build:assets`, save the result under a new filename, and update the `og:image`/`twitter:image` references plus the site tests — the filename bump is what busts cached previews.
+4. The social card has the host printed on it. Regenerate it with `SITE_ORIGIN=<new origin> npm run build:assets`, save the result under a new filename, and update the `og:image`/`twitter:image` references plus the site tests: the filename bump is what busts cached previews.
 

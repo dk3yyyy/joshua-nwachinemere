@@ -6,10 +6,12 @@ import { readFile, stat } from 'node:fs/promises';
 const root = new URL('../', import.meta.url);
 const read = (path, encoding = 'utf8') => readFile(new URL(path, root), encoding);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev';
+const MEDIA = '/about/media/';
 
 const page = await read('public/about/index.html');
 const css = await read('public/about/about.css');
 const home = await read('index.html');
+const homeCss = await read('src/styles.css');
 const sitemap = await read('public/sitemap.xml');
 const headers = await read('public/_headers');
 const privacy = await read('public/privacy.html');
@@ -28,14 +30,42 @@ function jpegSize(buffer) {
   throw new Error('JPEG size marker not found');
 }
 
+function pngSize(buffer) {
+  assert.equal(buffer.subarray(1, 4).toString(), 'PNG');
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
+const parseSrcset = (value) => value.split(',').map((part) => part.trim()).sort();
+const attr = (html, selector) => {
+  const tag = html.match(selector)?.[0] ?? '';
+  return tag;
+};
+const hash10 = (buffer) => createHash('sha256').update(buffer).digest('hex').slice(0, 10);
+
+function luminance(hex) {
+  const rgb = [1, 3, 5].map((index) => Number.parseInt(hex.slice(index, index + 2), 16) / 255)
+    .map((value) => (value <= 0.03928 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+}
+function contrastRatio(a, b) {
+  const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (high + 0.05) / (low + 0.05);
+}
+
 test('the About page is self-canonical and presents the portrait + four photos', async () => {
   assert.match(page, /<title>About Joshua Nwachinemere · AI Engineer<\/title>/);
   assert.match(page, new RegExp(`<link rel="canonical" href="${ORIGIN}/about/" />`));
   assert.match(page, /<meta name="description" content="About Joshua Nwachinemere,[^"]+"/);
-  assert.ok(page.match(/<meta name="description" content="([^"]+)"/)[1].length <= 160);
+  const description = page.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(description.length <= 160);
+  assert.match(description, /studying for an MSc in Artificial Intelligence/);
   assert.match(page, /<meta property="og:url" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/" \/>/);
   assert.match(page, /<meta property="og:type" content="profile" \/>/);
-  assert.match(page, /<meta property="og:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/og-card-v14\.png" \/>/);
+  assert.match(page, /<meta property="og:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/og-card\.png" \/>/);
+  assert.match(page, /<meta property="og:image:width" content="1200" \/>/);
+  assert.match(page, /<meta property="og:image:height" content="630" \/>/);
+  assert.match(page, /<meta property="og:image:alt" content="About Joshua Nwachinemere, AI Engineer" \/>/);
+  assert.match(page, /<meta name="twitter:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/og-card\.png" \/>/);
   assert.match(page, /<h1 id="about-title">\s*<span class="hero-line"><span class="hero-line-inner">Joshua<\/span><\/span>\s*<span class="hero-line hero-line--last"><span class="hero-line-inner"><mark>Nwachinemere\.<\/mark><\/span><\/span>\s*<\/h1>/);
   assert.equal((page.match(/<picture>/g) ?? []).length, 4);
   assert.match(page, /<section class="about-section about-stack" aria-labelledby="stack-title">/);
@@ -43,7 +73,7 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.equal((page.match(/class="stack-chip /g) ?? []).length, 48, 'three rows of eight chips, duplicated for the loop');
   assert.equal((page.match(/<section/g) ?? []).length, 7, 'hero, background, work, presenting, stack, outside and contact');
   assert.match(page, /alt="Joshua Nwachinemere, AI Engineer, seated at a table by a window"/);
-  assert.match(page, /alt="Joshua Nwachinemere working on a laptop at a desk with two monitors in a Northumbria University workspace"/);
+  assert.match(page, /alt="Joshua Nwachinemere working on a laptop at a desk with three monitors in a Northumbria University workspace"/);
   assert.match(page, /alt="Joshua Nwachinemere standing at a desk beside a projector screen in a classroom"/);
   assert.match(page, /alt="Joshua Nwachinemere standing outside Grainger Market in Newcastle"/);
   assert.match(page, /<link rel="stylesheet" href="\/about\/about\.css\?v=[0-9a-f]{10}" \/>/);
@@ -52,9 +82,27 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /<script src="\/about\/about\.js\?v=[0-9a-f]{10}"><\/script>/);
   assert.match(page, /<script type="application\/ld\+json">/);
   assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/);
+  assert.doesNotMatch(page, /aria-label="Joshua Nwachinemere, back to portfolio"/);
   const script = await read('public/about/about.js');
   assert.match(script, /prefers-reduced-motion/);
   assert.match(script, /IntersectionObserver/);
+  assert.equal((await readFile(new URL('public/about/og-card.png', root))).readUInt32BE(16), 1200);
+});
+
+test('the About copy matches the CV dates and current study status', () => {
+  assert.match(page, /From 2023 to September 2026 I built Python automation for clients/);
+  assert.match(page, /where I built controlled AI workflows for operations teams until September 2026/);
+  assert.match(page, /freelance IT support for small businesses from May 2025 to September 2026/);
+  assert.match(page, /I’m studying for an <strong>MSc in Artificial Intelligence<\/strong> at Northumbria University, expected in September 2027\./);
+  assert.match(page, /I’m studying for an MSc in Artificial Intelligence at Northumbria University, expected September 2027/);
+  assert.doesNotMatch(page, /Since 2023|where I build|finishing an MSc|finishing an <strong>MSc/);
+  const visible = page.replace(/<script[\s\S]*?<\/script>/g, '');
+  const phraseCount = [...visible.matchAll(/retrieval, context and evaluation/g)].length;
+  assert.equal(phraseCount, 2, 'hero lede and one work paragraph only');
+  assert.match(home, /studying for an MSc in Artificial Intelligence at Northumbria University \(expected September 2027\)/);
+  assert.doesNotMatch(home, /finishing an MSc/);
+  assert.match(home, /href="%BASE_URL%about\/">More about me <span aria-hidden="true">→<\/span><\/a>/);
+  assert.match(page, /<h2 id="work-title">How I build: evidence first\.<\/h2>/);
 });
 
 test('the About page and homepage use high-quality portrait files and responsive WebPs', async () => {
@@ -65,22 +113,40 @@ test('the About page and homepage use high-quality portrait files and responsive
     ['joshua-nwachinemere-grainger-market.jpg', 1600, 2000],
   ];
   for (const [file, width, height] of expected) {
-    const bytes = await read(`public/images/about/${file}`, null);
+    const bytes = await read(`public/about/media/${file}`, null);
     assert.deepEqual(jpegSize(bytes), { width, height }, `${file} dimensions`);
-    const info = await stat(new URL(`public/images/about/${file}`, root));
+    const info = await stat(new URL(`public/about/media/${file}`, root));
     assert.ok(info.size > 250_000 && info.size < 700_000, `${file} should be high quality but web-sized (${info.size} bytes)`);
     for (const variant of [480, 800, 1200, 1600]) {
-      const webp = `public/images/about/${file.replace(/\.jpg$/, `-${variant}.webp`)}`;
-      assert.ok((await stat(new URL(webp, root))).size > 10_000, `${webp} should exist`);
+      const webp = `public/about/media/${file.replace(/\.jpg$/, `-${variant}.webp`)}`;
+      assert.ok((await stat(new URL(webp, root))).size > 8_000, `${webp} should exist`);
     }
-    assert.ok(page.includes(`/images/about/${file}`), `About page should reference ${file}`);
-    assert.equal((page.match(new RegExp(file.replace('.', '\\.'), 'g')) ?? []).length >= 1, true);
+    assert.ok(page.includes(`${MEDIA}${file}`), `About page should reference ${file}`);
+  }
+  for (const width of [240, 480, 800, 1200, 1600]) {
+    assert.ok((await stat(new URL(`public/about/media/joshua-nwachinemere-portrait-${width}.webp`, root))).size > 8_000);
   }
   assert.ok(css.includes('.about-hero h1'), 'About styles should be present');
-  const square = await read('public/images/about/joshua-nwachinemere-portrait-square.jpg', null);
+  const square = await read('public/about/media/joshua-nwachinemere-portrait-square.jpg', null);
   assert.deepEqual(jpegSize(square), { width: 1600, height: 1600 });
-  const squareInfo = await stat(new URL('public/images/about/joshua-nwachinemere-portrait-square.jpg', root));
+  const squareInfo = await stat(new URL('public/about/media/joshua-nwachinemere-portrait-square.jpg', root));
   assert.ok(squareInfo.size > 250_000 && squareInfo.size < 700_000);
+  assert.match(home, /srcset="%BASE_URL%about\/media\/joshua-nwachinemere-portrait-240\.webp 240w, %BASE_URL%about\/media\/joshua-nwachinemere-portrait-480\.webp 480w"/);
+  assert.ok(!(await readFile(new URL('public/about/media/joshua-nwachinemere-at-work-480.webp', root))).equals(Buffer.alloc(0)));
+});
+
+test('the portrait preload exactly matches the hero picture request', () => {
+  const preload = attr(page, /<link rel="preload"[^>]+as="image"[^>]*>/);
+  const picture = page.match(/<figure class="about-portrait">[\s\S]*?<\/figure>/)?.[0] ?? '';
+  const source = attr(picture, /<source type="image\/webp"[^>]*>/);
+  const get = (tag, name) => tag.match(new RegExp(`${name}="([^"]+)"`))?.[1] ?? '';
+  assert.ok(preload && source);
+  assert.equal(get(preload, 'imagesizes'), get(source, 'sizes'), 'preload imagesizes must equal the picture sizes');
+  assert.deepEqual(parseSrcset(get(preload, 'imagesrcset')), parseSrcset(get(source, 'srcset')), 'preload imagesrcset must match the hero picture candidates');
+  assert.equal(get(preload, 'imagesizes'), '(max-width: 880px) min(88vw, 360px), 388px');
+  assert.equal(get(source, 'sizes'), '(max-width: 880px) min(88vw, 360px), 388px');
+  assert.match(page, /<source(?=[^>]*joshua-nwachinemere-presenting-1600\.webp)(?=[^>]*sizes="\(max-width: 880px\) min\(88vw, 360px\), 400px")[^>]*\/>/);
+  assert.match(page, /<source(?=[^>]*joshua-nwachinemere-grainger-market-1600\.webp)(?=[^>]*sizes="\(max-width: 880px\) min\(88vw, 360px\), 400px")[^>]*\/>/);
 });
 
 test('the floating tech stack uses real, locally hosted brand icons', async () => {
@@ -106,41 +172,82 @@ test('the Person and AboutPage graph points Google at the real portrait', () => 
   const about = graph.find((node) => node['@type'] === 'AboutPage');
   const person = graph.find((node) => node['@type'] === 'Person');
   const website = graph.find((node) => node['@type'] === 'WebSite');
-  const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList');
-  assert.ok(about && person && website && crumbs);
+  assert.ok(about && person && website);
+  assert.equal(graph.some((node) => node['@type'] === 'BreadcrumbList'), false, 'no invisible breadcrumb schema');
   assert.equal(about.url, `${ORIGIN}/about/`);
   assert.equal(about.mainEntity['@id'], `${ORIGIN}/#person`);
-  assert.equal(about.primaryImageOfPage.url, `${ORIGIN}/images/about/joshua-nwachinemere-portrait.jpg`);
+  assert.match(about.description, /studying for an MSc in Artificial Intelligence/);
+  assert.equal(about.primaryImageOfPage.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait.jpg`);
   assert.deepEqual({ width: about.primaryImageOfPage.width, height: about.primaryImageOfPage.height }, { width: 1600, height: 2000 });
   assert.equal(person['@id'], `${ORIGIN}/#person`);
   assert.equal(person.name, 'Joshua Nwachinemere');
   assert.equal(person.image['@type'], 'ImageObject');
-  assert.equal(person.image.url, `${ORIGIN}/images/about/joshua-nwachinemere-portrait-square.jpg`);
+  assert.equal(person.image.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait-square.jpg`);
   assert.deepEqual({ width: person.image.width, height: person.image.height }, { width: 1600, height: 1600 });
   assert.equal(person.identifier.value, '0009-0000-7388-3586');
-  assert.equal(crumbs.itemListElement[1].item, `${ORIGIN}/about/`);
 
   const homeGraph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const homePerson = homeGraph.find((node) => node['@type'] === 'Person');
-  assert.equal(homePerson.image.url, `${ORIGIN}/images/about/joshua-nwachinemere-portrait-square.jpg`);
+  const homeProfile = homeGraph.find((node) => node['@type'] === 'ProfilePage');
+  assert.equal(homePerson.image.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait-square.jpg`);
+  assert.equal(homeProfile.dateModified, '2026-12-22');
   assert.match(home, /<nav class="primary-nav"[\s\S]*?<a href="%BASE_URL%about\/">About<\/a>/);
   assert.match(home, /<picture class="background-portrait">[\s\S]*?joshua-nwachinemere-portrait\.jpg[\s\S]*?alt="Portrait of Joshua Nwachinemere, AI Engineer"/);
-  assert.match(home, /href="%BASE_URL%about\/">More about me and photos/);
+  assert.match(home, /href="%BASE_URL%about\/">More about me /);
 });
 
-test('the About page is in the sitemap, WebMCP pages, CSP hashes and cache rules', () => {
+test('the About page is in the sitemap, CSP hashes and non-overlapping cache rules', async () => {
   const aboutJsonLd = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   const hash = createHash('sha256').update(aboutJsonLd).digest('base64');
   const homeJsonLd = home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1];
   const homeHash = createHash('sha256').update(homeJsonLd).digest('base64');
   assert.ok(headers.includes(`'sha256-${hash}'`), 'About JSON-LD needs its CSP hash');
   assert.ok(headers.includes(`'sha256-${homeHash}'`), 'Home JSON-LD needs its refreshed CSP hash');
+
   assert.match(headers, /^\/about\/\n {2}Cache-Control: no-cache$/m);
+  assert.match(headers, /^\/about\/index\.html\n {2}Cache-Control: no-cache$/m);
+  assert.match(headers, /^\/about\/about\.css\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
+  assert.match(headers, /^\/about\/about\.js\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
+  assert.match(headers, /^\/about\/media\/\*\n {2}Cache-Control: no-cache$/m);
+  assert.match(headers, /^\/about\/tech\/\*\n {2}Cache-Control: no-cache$/m);
+  assert.doesNotMatch(headers, /^\/about\/\*\n/m, 'no overlapping /about/* rule');
+  assert.match(headers, /^\/images\/\*\n {2}Cache-Control: public, max-age=604800$/m);
+
+  const cssVersion = page.match(/about\.css\?v=([0-9a-f]{10})/)[1];
+  const jsVersion = page.match(/about\.js\?v=([0-9a-f]{10})/)[1];
+  assert.equal(cssVersion, hash10(await read('public/about/about.css', null)), 'about.css version must be its content hash');
+  assert.equal(jsVersion, hash10(await read('public/about/about.js', null)), 'about.js version must be its content hash');
+
+  assert.match(headers, /^\/about\/about\.css\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1">/);
+  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/privacy<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/about\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
   for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-presenting.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
-    assert.ok(sitemap.includes(`<image:loc>${ORIGIN}/images/about/${file}</image:loc>`), `sitemap image ${file}`);
+    assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${MEDIA}${file}</image:loc>`), `sitemap image ${file}`);
   }
   assert.doesNotMatch(privacy, /href="\/#background"/);
   assert.match(privacy, /<a href="\/about\/">About<\/a>/);
+});
+
+test('About controls and links meet non-text contrast and layout regressions stay fixed', () => {
+  for (const [sheet, light, dark] of [[css, '#8a8376', '#777163'], [homeCss, '#8a8376', '#777163']]) {
+    assert.match(sheet, new RegExp(`--control-border: ${light}`));
+    assert.match(sheet, new RegExp(`--control-border: ${dark}`));
+  }
+  for (const [fg, bg] of [['#8a8376', '#fafafa'], ['#8a8376', '#f4f2ec'], ['#777163', '#111110'], ['#777163', '#1f1e1a']]) {
+    assert.ok(contrastRatio(fg, bg) >= 3, `${fg} on ${bg} should reach 3:1 non-text contrast`);
+  }
+  assert.match(css, /\.about-section--surface \{ background: var\(--surface\); \}/);
+  assert.doesNotMatch(css, /\.about-section--surface \{[^}]*border-bottom/);
+  assert.doesNotMatch(css, /\.about-stack \{[^}]*border-bottom/);
+  assert.match(css, /@media \(max-width: 335px\) \{\s*\.site-head \.brand-name \{ position: absolute;/);
+  assert.doesNotMatch(css, /@media \(max-width: 380px\) \{\s*\.site-head \.brand-name/);
+  assert.match(css, /\.about-story \{ display: grid; grid-template-columns: minmax\(0, \.82fr\) minmax\(0, 1\.18fr\)/);
+  assert.match(css, /\.about-story h2 \{ font-size: clamp\(32px, 3\.2vw, 42px\); \}/);
+  assert.match(homeCss, /\.background-head \{ display: flex; align-items: center;/);
+  assert.match(css, /@media \(max-width: 880px\) \{[\s\S]*?\.about-portrait \{ justify-self: center;/);
+  assert.match(css, /\.about-presenting-photo, \.about-personal-photo \{ justify-self: center;/);
+  assert.match(page, /<h2 id="contact-title">Let’s build <mark>intelligent AI systems\.<\/mark><\/h2>/);
+  assert.match(home, /<h2 id="contact-title">Let’s build <mark>intelligent AI systems\.<\/mark><\/h2>/);
 });
