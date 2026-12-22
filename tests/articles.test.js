@@ -58,7 +58,7 @@ test('each local essay is a self-canonical page with BlogPosting structured data
     assert.ok(page.includes(`<h1>${article.title}</h1>`), article.slug);
     assert.ok(page.includes(`<time datetime="${article.date}">`), article.slug);
     assert.ok(page.includes(`<span>${article.minutes} min read</span>`), article.slug);
-    assert.ok(page.includes('href="/#writing"'), `${article.slug} should link back to the writing list`);
+    assert.ok(page.includes('href="/writing/"'), `${article.slug} should link to the /writing/ index`);
 
     const jsonLd = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? 'null');
     assert.equal(jsonLd['@context'], 'https://schema.org');
@@ -157,6 +157,23 @@ test('essay bodies keep their figures, tables, contents links and external refer
     assert.doesNotMatch(page, /\sstyle="/, `${article.slug}: inline styles are blocked by the CSP`);
     assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/, `${article.slug}: only the JSON-LD block may be inline`);
   }
+});
+
+test('the /writing/ index lists every local essay and external piece in order', () => {
+  const page = byPath.get('public/writing/index.html');
+  assert.ok(page, 'public/writing/index.html is missing from build outputs');
+  assert.ok(page.includes(`<link rel="canonical" href="${ORIGIN}/writing/" />`), 'writing index needs a canonical URL');
+  assert.ok(page.includes('<title>Writing · Joshua Nwachinemere</title>'));
+  assert.equal((page.match(/class="writing-index-row"/g) ?? []).length, entries.length, 'writing index should list every entry once');
+  entries.forEach((entry, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    const href = entry.kind === 'local' ? `/writing/${entry.slug}/` : entry.url;
+    assert.ok(page.includes(`<span class="writing-index-num">${number}</span>`), `writing index missing position ${number}`);
+    assert.ok(page.includes(`href="${href}"`), `writing index missing link for ${entry.title}`);
+    assert.ok(page.includes(entry.title), `writing index missing title ${entry.title}`);
+    const local = entry.kind === 'local';
+    assert.equal(page.includes(`href="${href}" target="_blank" rel="noreferrer"`), !local, `${entry.title}: external links only should open in a new tab`);
+  });
 });
 
 test('the home page writing list, hero count and sitemap follow the articles folder', () => {

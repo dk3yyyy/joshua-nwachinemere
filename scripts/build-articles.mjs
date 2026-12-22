@@ -410,7 +410,7 @@ ${jsonLdBlock}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
-  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span>${AUTHOR}</a><a class="back" href="/#writing">All writing</a></div></header>
+  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span>${AUTHOR}</a><a class="back" href="/writing/">All writing</a></div></header>
 
   <main id="main">
     <article class="essay">
@@ -440,13 +440,99 @@ ${article.bodyHtml}
           <h2>${AUTHOR}</h2>
           <p>AI Engineer in the UK, building Python systems for retrieval, context and evaluation.</p>
         </div>
-        <p class="foot-actions"><a class="button button--primary" href="/#contact">Get in touch</a><a class="button" href="/#writing">More writing</a></p>
+        <p class="foot-actions"><a class="button button--primary" href="/#contact">Get in touch</a><a class="button" href="/writing/">More writing</a></p>
       </div>
     </aside>
   </main>
 
   <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 ${AUTHOR}</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
   <script src="/writing/code-blocks.js?v=${article.assets.codeBlocks}" defer></script>
+</body>
+</html>
+`;
+}
+
+function renderWritingIndex(entries, cssVersion) {
+  const rows = entries.map((entry, index) => {
+    const number = String(index + 1).padStart(2, '0');
+    const local = entry.kind === 'local';
+    const href = local ? `/writing/${entry.slug}/` : entry.url;
+    const meta = local ? `Essay · ${formatMonth(entry.date)}` : `${entry.source} · ${formatMonth(entry.date)}`;
+    const description = local && entry.description
+      ? `\n            <span class="writing-index-desc">${esc(entry.description)}</span>`
+      : '';
+    const attrs = local ? '' : ' target="_blank" rel="noreferrer"';
+    const externalMark = local ? '' : '<span class="writing-index-ext" aria-hidden="true">↗</span>';
+    return `        <li>
+          <a class="writing-index-row" href="${esc(href)}"${attrs}>
+            <span class="writing-index-num">${number}</span>
+            <span class="writing-index-main">
+            <span class="writing-index-title">${esc(entry.title)}</span>${description}
+            </span>
+            <span class="writing-index-meta">${esc(meta)}${externalMark}</span>
+          </a>
+        </li>`;
+  }).join('\n');
+  const canonical = `${ORIGIN}/writing/`;
+  const description = 'All writing by Joshua Nwachinemere: essays and notes on AI engineering, expert systems, neural networks, pathfinding, retrieval, agent memory and tool contracts.';
+  const count = entries.length;
+  return `<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="${AUTHOR}" />
+  <meta name="description" content="${esc(description)}" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="${canonical}" />
+  <meta property="og:title" content="Writing · ${AUTHOR}" />
+  <meta property="og:description" content="${esc(description)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="${SITE_NAME}" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="${canonical}" />
+  <meta property="og:image" content="${ORIGIN}${OG_IMAGE}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Writing · ${AUTHOR}" />
+  <meta name="twitter:description" content="${esc(description)}" />
+  <meta name="twitter:image" content="${ORIGIN}${OG_IMAGE}" />
+  <meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/writing/article.css?v=${cssVersion}" />
+  <title>Writing · ${AUTHOR}</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span>${AUTHOR}</a><a class="back" href="/">Home</a></div></header>
+
+  <main id="main">
+    <article class="writing-index">
+      <header class="essay-head wrap">
+        <p class="kicker">Writing</p>
+        <h1>Writing that does the work.</h1>
+        <p class="lede">Essays on expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
+      </header>
+      <div class="wrap">
+        <p class="writing-index-count">${count} pieces · newest first</p>
+        <ol class="writing-index-list" aria-label="All writing">
+${rows}
+        </ol>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 ${AUTHOR}</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
 </body>
 </html>
 `;
@@ -524,7 +610,7 @@ export async function buildArticles(root = ROOT) {
     if (!/^https?:\/\//i.test(entry.url)) throw new Error(`${EXTERNAL_PATH}: url must be http(s): ${entry.url}`);
   }
   const entries = [
-    ...articles.map((article) => ({ kind: 'local', slug: article.slug, title: article.title, date: article.date })),
+    ...articles.map((article) => ({ kind: 'local', slug: article.slug, title: article.title, date: article.date, description: article.description })),
     ...external.map((entry) => ({ kind: 'external', ...entry })),
   ].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -539,6 +625,10 @@ export async function buildArticles(root = ROOT) {
       });
     }
   }
+  outputs.push({
+    path: 'public/writing/index.html',
+    contents: renderWritingIndex(entries, await assetVersion(root, 'public/writing/article.css')),
+  });
 
   const indexHtml = await readFile(new URL(INDEX_PATH, root), 'utf8');
   const updatedIndex = updateWritingList(indexHtml, entries);

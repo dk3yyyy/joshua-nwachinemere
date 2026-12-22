@@ -18,6 +18,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+  <url>
+    <loc>https://joshua-nwachinemere.pages.dev/writing/</loc>
+    <lastmod>2026-12-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
   <!-- writing:start -->
   <url>
     <loc>https://joshua-nwachinemere.pages.dev/writing/a-search-the-mathematics-behind-intelligent-pathfinding/</loc>
