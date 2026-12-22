@@ -12,6 +12,13 @@ PROJECT_IMAGES = [
     "football-forecasting-dashboard-12cff076.jpg",
 ]
 
+ABOUT_IMAGES = {
+    "joshua-nwachinemere-portrait.jpg": (480, 800, 1200, 1600),
+    "joshua-nwachinemere-at-work.jpg": (480, 800, 1200, 1600),
+    "joshua-nwachinemere-presenting.jpg": (480, 800, 1200, 1600),
+    "joshua-nwachinemere-grainger-market.jpg": (480, 800, 1200, 1600),
+}
+
 
 def build_icons() -> None:
     """Write favicon.ico from the 512px render.
@@ -44,6 +51,23 @@ def build_responsive_images() -> None:
                 resized.save(destination, "WEBP", quality=82, method=6)
 
 
+def build_about_images() -> None:
+    """Responsive WebP variants for the About-page and homepage portraits."""
+    about = IMAGES / "about"
+    for filename, widths in ABOUT_IMAGES.items():
+        source = about / filename
+        with Image.open(source) as image:
+            image = image.convert("RGB")
+            for width in widths:
+                if width > image.width:
+                    continue
+                height = round(image.height * width / image.width)
+                resized = image.resize((width, height), Image.Resampling.LANCZOS)
+                destination = about / f"{source.stem}-{width}.webp"
+                resized.save(destination, "WEBP", quality=82, method=6)
+
+
 if __name__ == "__main__":
     build_icons()
     build_responsive_images()
+    build_about_images()

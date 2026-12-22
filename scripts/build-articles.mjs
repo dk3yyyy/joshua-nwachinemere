@@ -631,11 +631,12 @@ export async function buildArticles(root = ROOT) {
   });
 
   const indexHtml = await readFile(new URL(INDEX_PATH, root), 'utf8');
+  const aboutHtml = await readFile(new URL('public/about/index.html', root), 'utf8');
   const updatedIndex = updateWritingList(indexHtml, entries);
   const updatedSitemap = updateSitemap(await readFile(new URL(SITEMAP_PATH, root), 'utf8'), articles);
   const updatedHeaders = updateCsp(
     await readFile(new URL(HEADERS_PATH, root), 'utf8'),
-    [updatedIndex, ...outputs.filter((output) => output.path.endsWith('.html')).map((output) => output.contents)],
+    [updatedIndex, aboutHtml, ...outputs.filter((output) => output.path.endsWith('.html')).map((output) => output.contents)],
   );
 
   outputs.push(

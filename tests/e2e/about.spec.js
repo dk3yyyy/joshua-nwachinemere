@@ -1,0 +1,144 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+test('the About page loads the portrait, work photo and personal photo from the WebP set', async ({ page }) => {
+  const errors = [];
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', (error) => errors.push(error.message));
+  page.on('requestfailed', (request) => {
+    const failure = request.failure()?.errorText ?? '';
+    if (!failure.includes('ERR_ABORTED')) errors.push(`request: ${request.url()} ${failure}`);
+  });
+
+  const response = await page.goto('./about/');
+  expect(response?.status()).toBe(200);
+  await expect(page).toHaveTitle('About Joshua Nwachinemere · AI Engineer');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Joshua Nwachinemere.');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/about\/$/);
+  await expect(page.locator('.site-head .head-inner')).toHaveCSS('border-radius', '999px');
+  await expect(page.locator('a.back')).toHaveAttribute('href', '/');
+
+  const images = page.locator('.about-portrait img, .about-photo img');
+  await expect(images).toHaveCount(4);
+  for (let index = 0; index < 4; index += 1) {
+    await images.nth(index).scrollIntoViewIfNeeded();
+    await expect.poll(async () => images.nth(index).evaluate((image) => (
+      image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
+    ))).toMatch(/-480\.webp$|-800\.webp$|-1200\.webp$|-1600\.webp$/);
+  }
+  await expect(page.locator('.about-portrait img')).toHaveAttribute('width', '1600');
+  await expect(page.locator('.about-portrait img')).toHaveAttribute('height', '2000');
+
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  expect(graph.find((node) => node['@type'] === 'AboutPage')?.primaryImageOfPage?.width).toBe(1600);
+  expect(graph.find((node) => node['@type'] === 'Person')?.image?.url).toContain('joshua-nwachinemere-portrait-square.jpg');
+
+  // Let the last scroll reveal settle before auditing contrast.
+  await expect.poll(async () => page.locator('.about-personal .about-copy').evaluate((element) => (
+    getComputedStyle(element).opacity
+  ))).toBe('1');
+
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('the About page plays its hero entrance once and settles at rest', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('./about/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveClass(/has-motion/);
+  await expect(page.locator('html')).toHaveClass(/has-intro/);
+  await expect(page.locator('.intro-veil')).toHaveCount(0);
+  await expect(page.locator('.hero-line-inner').first()).toHaveCSS('animation-name', 'about-hero-rise');
+
+  await expect(page.locator('html')).not.toHaveClass(/has-intro/, { timeout: 3000 });
+  await expect(page.locator('.hero-line').first()).toBeVisible();
+  await expect(page.locator('.hero-line-inner').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.about-portrait img')).toHaveCSS('transform', 'none');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
+
+test('About photos reveal when scrolled into view and settle visible', async ({ page }) => {
+  await page.goto('./about/');
+  await expect(page.locator('html')).toHaveClass(/has-reveal/);
+  const photos = page.locator('.about-photo');
+  await expect(photos).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await photos.nth(index).scrollIntoViewIfNeeded();
+    await expect(photos.nth(index)).toHaveClass(/is-inview/);
+    await expect.poll(async () => photos.nth(index).locator('picture').evaluate((element) => (
+      getComputedStyle(element).clipPath
+    ))).toBe('inset(0px)');
+  }
+});
+
+test('the tech stack floats in three opposing rows and pauses on hover', async ({ page }, testInfo) => {
+  await page.goto('./about/');
+  const stack = page.locator('.about-stack');
+  await stack.scrollIntoViewIfNeeded();
+  await expect(stack.locator('.stack-row')).toHaveCount(3);
+  await expect(stack.locator('.stack-chip')).toHaveCount(48);
+  await expect.poll(async () => stack.locator('.stack-icon img').evaluateAll((images) => (
+    images.every((image) => image.complete && image.naturalWidth > 0)
+  ))).toBe(true);
+
+  const row = stack.locator('.stack-row--a .stack-track');
+  const before = await row.evaluate((element) => getComputedStyle(element).transform);
+  await page.waitForTimeout(350);
+  const after = await row.evaluate((element) => getComputedStyle(element).transform);
+  expect(after).not.toBe(before);
+
+  if (testInfo.project.name === 'desktop') {
+    await stack.locator('.stack-stage').hover();
+    const paused = await row.evaluate((element) => getComputedStyle(element).animationPlayState);
+    expect(paused).toBe('paused');
+  }
+});
+
+test('reduced motion skips the entrance, reveals and transform animations', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/about/');
+  await expect(page.locator('html')).not.toHaveClass(/has-motion|has-intro|has-reveal/);
+  await expect(page.locator('.intro-veil')).toHaveCount(0);
+  await expect(page.locator('h1')).toBeVisible();
+  const state = await page.evaluate(() => ({
+    line: getComputedStyle(document.querySelector('.hero-line-inner')).animationName,
+    photoClip: getComputedStyle(document.querySelector('.about-photo picture')).clipPath,
+    photoTransform: getComputedStyle(document.querySelector('.about-photo img')).transform,
+    portraitClip: getComputedStyle(document.querySelector('.about-portrait picture')).clipPath,
+    progress: getComputedStyle(document.querySelector('.scroll-progress')).display,
+    stackTrack: getComputedStyle(document.querySelector('.stack-track')).animationName,
+    duplicateGroup: getComputedStyle(document.querySelector('.stack-group + .stack-group')).display,
+  }));
+  expect(state).toEqual({ line: 'none', photoClip: 'none', photoTransform: 'none', portraitClip: 'none', progress: 'none', stackTrack: 'none', duplicateGroup: 'none' });
+  await context.close();
+});
+
+test('the homepage About navigation and Background card open the About page', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('./');
+  const menu = page.locator('.menu-button');
+  if (await menu.isVisible()) await menu.click();
+  await page.locator('#primary-nav').getByRole('link', { name: 'About', exact: true }).click();
+  await expect(page).toHaveURL(/\/about\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Joshua Nwachinemere.');
+  expect(errors).toEqual([]);
+
+  await page.goto('./');
+  await expect(page.locator('.background-portrait img')).toHaveAttribute('alt', 'Portrait of Joshua Nwachinemere, AI Engineer');
+  const more = page.locator('.background-more a');
+  await expect(more).toHaveAttribute('href', '/about/');
+  await more.scrollIntoViewIfNeeded();
+  await expect.poll(async () => page.locator('.background-portrait img').evaluate((image) => (
+    image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
+  ))).toMatch(/joshua-nwachinemere-portrait-480\.webp$/);
+  await more.click();
+  await expect(page).toHaveURL(/\/about\/$/);
+});

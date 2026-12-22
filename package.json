@@ -19,7 +19,7 @@
     "qa:assistant:detailed": "node scripts/qa-detailed-rag.mjs",
     "test": "node --test tests/*.test.js && node scripts/run-cv-tests.mjs",
     "pretest:e2e": "npm run build",
-    "test:e2e": "node scripts/run-playwright.js tests/e2e/alternative.spec.js tests/e2e/pipeline.spec.js tests/e2e/evaluation.spec.js tests/e2e/writing.spec.js",
+    "test:e2e": "node scripts/run-playwright.js tests/e2e/about.spec.js tests/e2e/alternative.spec.js tests/e2e/pipeline.spec.js tests/e2e/evaluation.spec.js tests/e2e/writing.spec.js",
     "check": "npm run test && npm run test:e2e",
     "build:evaluation": "node scripts/build-evaluation-page.mjs",
     "build:articles": "node scripts/build-articles.mjs"

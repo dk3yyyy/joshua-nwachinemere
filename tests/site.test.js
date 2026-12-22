@@ -85,15 +85,16 @@ test('uses the approved semantic landmarks, navigation, and deep links', () => {
     assert.equal(occurrences(html, `id="${id}"`), 1, `Expected one #${id}`);
   }
   const nav = html.match(/<nav class="primary-nav"[\s\S]*?<\/nav>/)?.[0] ?? '';
-  for (const label of ['Work', 'Open source', 'Background', 'Writing', 'CV', 'Contact']) {
+  for (const label of ['Work', 'Open source', 'Writing', 'About', 'CV', 'Contact']) {
     assert.ok(nav.includes(`>${label}</a>`), `Missing navigation label: ${label}`);
   }
-  const positions = ['#work', '#contributions', '%BASE_URL%writing/', '#background', 'Joshua_Nwachinemere_CV.pdf', '#contact']
+  const positions = ['#work', '#contributions', '%BASE_URL%writing/', '%BASE_URL%about/', 'Joshua_Nwachinemere_CV.pdf', '#contact']
     .map((target) => nav.indexOf(target));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
   assert.ok(nav.includes('<a href="%BASE_URL%writing/">Writing</a>'), 'Writing should open the writing index page, not the homepage section');
-  assert.doesNotMatch(nav, /href="#writing"/);
+  assert.ok(nav.includes('<a href="%BASE_URL%about/">About</a>'), 'About should open the About page, not the homepage section');
+  assert.doesNotMatch(nav, /href="#writing"|href="#background"/);
 });
 
 test('the primary navigation is a floating curved glass pill', () => {

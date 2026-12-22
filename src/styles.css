@@ -320,13 +320,20 @@ h1 {
 .writing-item strong { display: block; font-size: 15px; font-weight: 620; line-height: 1.3; letter-spacing: -.02em; }
 .writing-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 10px; }
 .background-card { padding: 25px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--field); }
-.background-card h2 { margin: 0 0 20px; font-family: var(--display); font-size: 28px; font-weight: 400; letter-spacing: -.025em; line-height: 1.1; }
+.background-head { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 20px; }
+.background-portrait { flex: 0 0 auto; width: 112px; aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .34); }
+.background-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.background-head > div { min-width: 0; }
+.background-head .ledger-kicker { margin-bottom: 8px; }
+.background-card h2 { margin: 0; font-family: var(--display); font-size: 28px; font-weight: 400; letter-spacing: -.025em; line-height: 1.1; }
 .background-item { padding: 12px 0; border-top: 1px solid var(--border-strong); }
 .background-item p { margin: 0; font-size: 13px; font-weight: 620; }
 .background-item small { display: block; margin-top: 4px; color: var(--muted); font-size: 11px; line-height: 1.45; }
 .credential-links { display: grid; gap: 6px; margin-top: 15px; }
 .credential-links a { color: var(--muted-strong); font-size: 11px; text-underline-offset: 3px; }
 .credential-links a:hover { color: var(--ink); }
+.background-more { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--border-strong); }
+.background-more .text-link { margin-top: 0; }
 
 .closing { padding: calc(var(--section-gap) + 16px) 32px calc(var(--section-gap) + 20px); border-top: 1px solid var(--border); background: var(--surface); }
 .closing-inner { width: min(100%, 900px); margin: 0 auto; text-align: center; }
@@ -503,6 +510,9 @@ h1 {
   .ledger-intro { padding: 22px 18px; }
   .notes-grid { gap: 28px; }
   .background-card { padding: 20px; }
+  .background-head { gap: 14px; margin-bottom: 16px; }
+  .background-portrait { width: 96px; border-radius: 10px; }
+  .background-card h2 { font-size: 24px; }
   .closing { padding: 70px 18px 75px; }
   .closing h2 { font-size: clamp(35px, 10vw, 48px); }
   .closing-actions { display: grid; grid-template-columns: 1fr; }
