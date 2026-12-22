@@ -243,7 +243,7 @@ test('adds honest, accessible visual product evidence without the rejected contr
   const localProject = localStart >= 0 ? html.slice(localStart, html.indexOf('</article>', localStart)) : '';
   assert.ok(localProject.includes('<video '), 'Missing the Local Review Intelligence demo video');
   assert.match(localProject, /<source src="%BASE_URL%videos\/local-review-intelligence-demo\.mp4" type="video\/mp4" \/>/);
-  assert.ok(localProject.includes('poster="%BASE_URL%images/local-review-intelligence-dashboard-ef7c0e0e.jpg"'));
+  assert.ok(localProject.includes('poster="%BASE_URL%images/local-review-intelligence-dashboard-ef7c0e0e-480.webp"'));
   assert.ok(localProject.includes('aria-label="Silent demo of the Local Review Intelligence dashboard answering a question from cited reviews"'));
   assert.match(localProject, /<figcaption[\s\S]+<\/figcaption>/);
   const lensImage = await stat(new URL('../public/images/volyx-lens-current-e3d14fb2.jpg', import.meta.url));
@@ -266,6 +266,11 @@ test('keeps the repository URLs and all thirteen contribution rows visible', () 
   assert.equal((html.match(/class="contribution-row"/g) || []).length, 13);
   assert.equal(pullRequestUrls.filter((url) => html.includes(url)).length, 13);
   assert.ok(textOnly.includes('Pull requests accepted by other maintainers, including OpenAI and Microsoft.'));
+  const breakdown = html.match(/<div class="ledger-breakdown">[\s\S]*?<\/div>/)?.[0] ?? '';
+  assert.ok(breakdown.includes('<strong>9</strong> repositories'));
+  assert.ok(breakdown.includes('<b>4</b><span>agent platforms</span>'));
+  assert.ok(breakdown.includes('<b>2</b><span>streaming</span>'));
+  assert.ok(breakdown.includes('<b>3</b><span>data tooling</span>'));
   const contributionSection = html.match(/<section[^>]+id="contributions"[\s\S]*?<\/section>/)?.[0] ?? '';
   assert.doesNotMatch(contributionSection, /<details|\shidden(?:=|\s)/i);
 });
@@ -552,10 +557,12 @@ test('phone hero actions have no one-sided gutter', () => {
 
 test('the phone launcher stays compact and the last ledger row keeps the stacked layout', () => {
   const start = css.indexOf('.assistant-widget { right: 14px');
-  const phone = css.slice(css.lastIndexOf('@media', start), start + 700);
+  const phone = css.slice(css.lastIndexOf('@media', start), start + 900);
   assert.match(phone, /@media \(max-width: 620px\)/);
   assert.match(phone, /\.assistant-launcher \{ width: 46px/);
   assert.match(phone, /\.assistant-launcher > span:last-child \{ display: none; \}/);
+  assert.match(phone, /\.assistant-widget--over-actions \{ pointer-events: none; \}/);
+  assert.match(phone, /\.assistant-widget--over-actions \.assistant-launcher \{ opacity: 0; visibility: hidden; pointer-events: none; \}/);
   assert.doesNotMatch(css, /max-height: 820px/);
   assert.doesNotMatch(css, /\.ledger-list li:last-child a \{/);
 });
@@ -620,8 +627,8 @@ test('review pass: real evidence vignettes, current numbers and fair wording', (
   assert.ok(html.includes('<span>[1] review_9671a6</span><span>[2] review_e58826</span><span>[3] review_182d10</span>'));
   assert.doesNotMatch(html, /The retry limit moved into config\.js/);
   assert.match(html, /data-count-to="0\.923"/);
-  assert.match(html, /53\.03% against a 44\.47% majority baseline and 55\.03% bookmaker closing odds/);
-  assert.ok(html.includes("worse than the bookmaker's in all four test seasons"));
+  assert.match(html, /53\.03% against a 44\.47% majority baseline/);
+  assert.doesNotMatch(html, /bookmaker|log loss|worse than the bookmaker's/i);
   assert.ok(html.includes('Hybrid Recall@5 0.923'));
   // the homepage metric panel dates the hybrid row and names the clean report behind the other two
   assert.ok(textOnly.includes('Hybrid row: 13 December 2026 run with uncommitted changes. Semantic and BM25 rows: the clean 1 August 2026 report.'));

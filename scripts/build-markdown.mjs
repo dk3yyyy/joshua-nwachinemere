@@ -23,6 +23,7 @@ const REMOVED_SELECTORS = [
   'button',
   'form',
   'nav',
+  '.table-hint',
   'template',
   'iframe',
   'canvas',

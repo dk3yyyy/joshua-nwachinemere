@@ -159,7 +159,7 @@ test('the floating tech stack uses real, locally hosted brand icons', async () =
     assert.ok(page.includes(`/about/tech/${slug}.svg`), `stack should show ${slug}`);
     assert.match(css, new RegExp(`\\.tech--${slug} \\{ --tech: #[0-9A-Fa-f]{6}; \\}`), `${slug} needs its brand colour`);
   }
-  assert.match(page, /<p class="sr-only">Tech stack: Python, FastAPI, PostgreSQL, SQLite, Redis, Docker, n8n, SQLAlchemy, React, Electron, Swift, JavaScript, Vite, Streamlit, scikit-learn, Pytest, OpenAI, Anthropic, Google Gemini, Microsoft Azure, Ollama, Cloudflare, GitHub Actions and LangChain\.<\/p>/);
+  assert.match(page, /<p class="sr-only">Tech stack: Python, FastAPI, PostgreSQL, SQLite, Redis, Docker, n8n, SQLAlchemy, React, Electron, Swift, JavaScript, Vite, Streamlit, scikit-learn, pytest, OpenAI, Anthropic, Google Gemini, Microsoft Azure, Ollama, Cloudflare, GitHub Actions and LangChain\.<\/p>/);
   assert.match(css, /\.has-motion \.stack-track \{[^}]*animation: about-stack-scroll/);
   assert.match(css, /@keyframes about-stack-bob/);
   assert.match(css, /\.has-motion \.stack-stage:hover \.stack-track/);
@@ -251,4 +251,18 @@ test('About controls and links meet non-text contrast and layout regressions sta
   assert.match(css, /\.about-presenting-photo, \.about-personal-photo \{ justify-self: center;/);
   assert.match(page, /<h2 id="contact-title">Let’s build <mark>intelligent AI systems\.<\/mark><\/h2>/);
   assert.match(home, /<h2 id="contact-title">Let’s build <mark>intelligent AI systems\.<\/mark><\/h2>/);
+});
+
+test('the About portrait paints immediately and email links stay usable without JavaScript', async () => {
+  const script = await read('public/about/about.js');
+  const privacyCss = await read('public/privacy.css');
+  assert.doesNotMatch(css, /about-portrait-reveal|about-portrait-settle/);
+  assert.match(css, /scroll-padding-top: 84px/);
+  assert.equal((page.match(/<!--email_off--><a /g) ?? []).length, 2);
+  assert.equal((page.match(/data-email-fallback/g) ?? []).length, 2);
+  assert.match(page, /<p class="email-fallback" data-email-fallback role="status" hidden>/);
+  assert.match(script, /initEmailFallbacks/);
+  assert.match(script, /navigator\.clipboard\.writeText/);
+  assert.equal((privacy.match(/<!--email_off-->/g) ?? []).length, 2);
+  assert.match(privacyCss, /@media \(prefers-reduced-motion: reduce\) \{\s*html \{ scroll-behavior: auto; \}/);
 });

@@ -2,6 +2,47 @@
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  const initEmailFallbacks = () => {
+    for (const link of document.querySelectorAll('.about-actions a[href^="mailto:"]')) {
+      const fallback = link.closest('.about-actions')?.nextElementSibling;
+      if (!fallback?.matches('[data-email-fallback]')) continue;
+      const copy = fallback.querySelector('.email-copy');
+      link.addEventListener('click', () => {
+        window.setTimeout(() => {
+          if (document.visibilityState === 'visible') fallback.hidden = false;
+        }, 1200);
+      });
+      copy?.addEventListener('click', async (event) => {
+        const button = event.currentTarget;
+        const address = link.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+        try {
+          await navigator.clipboard.writeText(address);
+          button.textContent = 'Copied';
+        } catch {
+          // No clipboard permission: show the address, selected, so it can still
+          // be copied by hand.
+          const span = document.createElement('span');
+          span.className = 'email-address';
+          span.textContent = address;
+          button.replaceWith(span);
+          const range = document.createRange();
+          range.selectNodeContents(span);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          return;
+        }
+        window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
+      });
+    }
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initEmailFallbacks, { once: true });
+  } else {
+    initEmailFallbacks();
+  }
+
   // Content is fully visible without this script and under reduced motion.
   if (reduce.matches) return;
   root.classList.add('has-motion');
