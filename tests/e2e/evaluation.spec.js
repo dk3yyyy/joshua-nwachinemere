@@ -8,6 +8,9 @@ test('the report page is accessible and the homepage links to it', async ({ page
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('30 questions. Every answer checked.');
   await expect(page.locator('.tile')).toHaveCount(30);
   await expect(page.locator('article.case')).toHaveCount(30);
+  await page.locator('.tiles').scrollIntoViewIfNeeded();
+  await expect(page.locator('.tiles')).toHaveClass(/\bis-in\b/);
+  await expect(page.locator('.tile').last()).toHaveCSS('opacity', '1');
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
 });

@@ -30,9 +30,8 @@ paper or a hairline rule.
 
 ## Type
 
-- Display: **Cal Sans**, 400, self-hosted.
-- Body and labels: **Archivo** variable, 100–900, self-hosted.
-- Data and file paths: `ui-monospace` with Archivo fallback.
+- Display and body: **Google Sans** variable, 400–700, self-hosted.
+- Data and file paths: `ui-monospace` with Google Sans fallback.
 - Display ceiling `70px`; body measure roughly `60ch`; labels do not go below
   `10px`.
 

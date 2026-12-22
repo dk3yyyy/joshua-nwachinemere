@@ -44,7 +44,12 @@ test('uses responsive project imagery and self-hosted licensed fonts', async () 
   assert.ok((html.match(/srcset=/g) ?? []).length >= 2);
   assert.ok(html.includes('videos/local-review-intelligence-demo.mp4'));
   assert.doesNotMatch(css, /fonts\.googleapis\.com|fonts\.gstatic\.com/);
+  assert.match(css, /font-family: 'Google Sans'/);
+  assert.doesNotMatch(css, /Cal Sans|Archivo/);
   for (const file of [
+    'public/fonts/google-sans-var.woff2',
+    'public/fonts/google-sans-ext-var.woff2',
+    'public/fonts/licenses/OFL-Google-Sans.txt',
     'public/fonts/archivo-var.woff2',
     'public/fonts/azeret-mono-400.woff2',
     'public/fonts/licenses/OFL-Archivo.txt',
