@@ -104,14 +104,14 @@ test('the expert-systems essay renders its figures, tables, code block and schem
   await expect(page.locator('.prose pre code')).toContainText('THEN flag_account_for_review');
   await expect(page.locator('.prose ol')).toHaveCount(6);
   await expect(page.locator('.prose ol').nth(0).locator('li')).toHaveCount(3);
-  await expect(page.locator('.prose ol').nth(1).locator('li')).toHaveCount(10);
+  await expect(page.locator('.prose ol').nth(1).locator('li')).toHaveCount(11);
   await expect(page.locator('.toc a')).toHaveCount(11);
 
   const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
   const post = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
   expect(post).toMatchObject({
     headline: 'From Expert Systems to Agentic AI: How Intelligent Systems Evolved',
-    timeRequired: 'PT28M',
+    timeRequired: 'PT29M',
   });
   expect(article['@graph'].some((node) => node['@type'] === 'FAQPage')).toBe(false);
 
