@@ -193,9 +193,12 @@ test('renders exactly three featured and two additional projects in source order
   assert.doesNotMatch(html, /role="tab(?:list|panel)?"|aria-selected=|data-tab/i);
 });
 
-test('project cards keep their underlined title without a separate arrow', () => {
+test('project cards keep their underlined title without a separate arrow and center their contents', () => {
   assert.doesNotMatch(html, /class="card-arrow"/);
   assert.doesNotMatch(html, /↗/);
+  assert.match(css, /\.card-body \{[^}]*text-align: center;/);
+  assert.match(css, /\.card-title \{[^}]*justify-content: center;/);
+  assert.match(css, /\.card-foot \{[^}]*justify-content: center;/);
 });
 
 test('project maturity and evaluation evidence remain exact', () => {
