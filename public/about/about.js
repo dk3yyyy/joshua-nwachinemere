@@ -23,7 +23,7 @@
   if (canObserve) root.classList.add('has-reveal');
 
   const initReveals = () => {
-    const textTargets = [...document.querySelectorAll('.about-story > div, .about-prose, .about-copy, .about-contact-inner')];
+    const textTargets = [...document.querySelectorAll('.about-story > div, .about-prose, .about-copy, .about-stack-head, .about-contact-inner')];
     const photos = [...document.querySelectorAll('.about-photo')];
     if (!canObserve || (!textTargets.length && !photos.length)) return;
 

@@ -18,7 +18,7 @@ test('the About page loads the portrait, work photo and personal photo from the 
   await expect(page.locator('.site-head .head-inner')).toHaveCSS('border-radius', '999px');
   await expect(page.locator('a.back')).toHaveAttribute('href', '/');
 
-  const images = page.locator('.about img');
+  const images = page.locator('.about-portrait img, .about-photo img');
   await expect(images).toHaveCount(4);
   for (let index = 0; index < 4; index += 1) {
     await images.nth(index).scrollIntoViewIfNeeded();
@@ -77,6 +77,29 @@ test('About photos reveal when scrolled into view and settle visible', async ({ 
   }
 });
 
+test('the tech stack floats in three opposing rows and pauses on hover', async ({ page }, testInfo) => {
+  await page.goto('./about/');
+  const stack = page.locator('.about-stack');
+  await stack.scrollIntoViewIfNeeded();
+  await expect(stack.locator('.stack-row')).toHaveCount(3);
+  await expect(stack.locator('.stack-chip')).toHaveCount(48);
+  await expect.poll(async () => stack.locator('.stack-icon img').evaluateAll((images) => (
+    images.every((image) => image.complete && image.naturalWidth > 0)
+  ))).toBe(true);
+
+  const row = stack.locator('.stack-row--a .stack-track');
+  const before = await row.evaluate((element) => getComputedStyle(element).transform);
+  await page.waitForTimeout(350);
+  const after = await row.evaluate((element) => getComputedStyle(element).transform);
+  expect(after).not.toBe(before);
+
+  if (testInfo.project.name === 'desktop') {
+    await stack.locator('.stack-stage').hover();
+    const paused = await row.evaluate((element) => getComputedStyle(element).animationPlayState);
+    expect(paused).toBe('paused');
+  }
+});
+
 test('reduced motion skips the entrance, reveals and transform animations', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -90,8 +113,10 @@ test('reduced motion skips the entrance, reveals and transform animations', asyn
     photoTransform: getComputedStyle(document.querySelector('.about-photo img')).transform,
     portraitClip: getComputedStyle(document.querySelector('.about-portrait picture')).clipPath,
     progress: getComputedStyle(document.querySelector('.scroll-progress')).display,
+    stackTrack: getComputedStyle(document.querySelector('.stack-track')).animationName,
+    duplicateGroup: getComputedStyle(document.querySelector('.stack-group + .stack-group')).display,
   }));
-  expect(state).toEqual({ line: 'none', photoClip: 'none', photoTransform: 'none', portraitClip: 'none', progress: 'none' });
+  expect(state).toEqual({ line: 'none', photoClip: 'none', photoTransform: 'none', portraitClip: 'none', progress: 'none', stackTrack: 'none', duplicateGroup: 'none' });
   await context.close();
 });
 

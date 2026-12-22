@@ -38,6 +38,10 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /<meta property="og:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/og-card-v14\.png" \/>/);
   assert.match(page, /<h1 id="about-title">\s*<span class="hero-line"><span class="hero-line-inner">Joshua<\/span><\/span>\s*<span class="hero-line hero-line--last"><span class="hero-line-inner"><mark>Nwachinemere\.<\/mark><\/span><\/span>\s*<\/h1>/);
   assert.equal((page.match(/<picture>/g) ?? []).length, 4);
+  assert.match(page, /<section class="about-section about-stack" aria-labelledby="stack-title">/);
+  assert.match(page, /<h2 id="stack-title">The stack behind the work\.<\/h2>/);
+  assert.equal((page.match(/class="stack-chip /g) ?? []).length, 48, 'three rows of eight chips, duplicated for the loop');
+  assert.equal((page.match(/<section/g) ?? []).length, 7, 'hero, background, work, presenting, stack, outside and contact');
   assert.match(page, /alt="Joshua Nwachinemere, AI Engineer, seated at a table by a window"/);
   assert.match(page, /alt="Joshua Nwachinemere working on a laptop at a desk with two monitors in a Northumbria University workspace"/);
   assert.match(page, /alt="Joshua Nwachinemere standing at a desk beside a projector screen in a classroom"/);
@@ -77,6 +81,22 @@ test('the About page and homepage use high-quality portrait files and responsive
   assert.deepEqual(jpegSize(square), { width: 1600, height: 1600 });
   const squareInfo = await stat(new URL('public/images/about/joshua-nwachinemere-portrait-square.jpg', root));
   assert.ok(squareInfo.size > 250_000 && squareInfo.size < 700_000);
+});
+
+test('the floating tech stack uses real, locally hosted brand icons', async () => {
+  const slugs = ['python', 'fastapi', 'postgresql', 'sqlite', 'redis', 'docker', 'n8n', 'sqlalchemy', 'react', 'electron', 'swift', 'javascript', 'vite', 'streamlit', 'scikitlearn', 'pytest', 'openai', 'anthropic', 'googlegemini', 'azure', 'ollama', 'cloudflare', 'githubactions', 'langchain'];
+  for (const slug of slugs) {
+    const icon = await read(`public/about/tech/${slug}.svg`);
+    assert.match(icon, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 24 24"/, `${slug} needs a 24px SVG mark`);
+    assert.match(icon, /<path /, `${slug} needs a vector path`);
+    assert.doesNotMatch(icon, /<script|onload=/i);
+    assert.ok(page.includes(`/about/tech/${slug}.svg`), `stack should show ${slug}`);
+    assert.match(css, new RegExp(`\\.tech--${slug} \\{ --tech: #[0-9A-Fa-f]{6}; \\}`), `${slug} needs its brand colour`);
+  }
+  assert.match(page, /<p class="sr-only">Tech stack: Python, FastAPI, PostgreSQL, SQLite, Redis, Docker, n8n, SQLAlchemy, React, Electron, Swift, JavaScript, Vite, Streamlit, scikit-learn, Pytest, OpenAI, Anthropic, Google Gemini, Microsoft Azure, Ollama, Cloudflare, GitHub Actions and LangChain\.<\/p>/);
+  assert.match(css, /\.has-motion \.stack-track \{[^}]*animation: about-stack-scroll/);
+  assert.match(css, /@keyframes about-stack-bob/);
+  assert.match(css, /\.has-motion \.stack-stage:hover \.stack-track/);
 });
 
 test('the Person and AboutPage graph points Google at the real portrait', () => {
