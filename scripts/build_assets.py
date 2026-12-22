@@ -1,3 +1,5 @@
+import json
+from hashlib import sha256
 from pathlib import Path
 
 from PIL import Image
@@ -68,14 +70,20 @@ def build_about_images() -> None:
 
 
 def build_writing_images() -> None:
-    """Responsive WebP variants for the figures embedded in the essays."""
+    """Responsive WebP variants for the figures embedded in the essays.
+
+    Also records every source and variant hash in articles/figure-variants.json
+    so the article build can refuse stale or missing variants before publishing.
+    """
     articles = ROOT / "articles"
+    manifest = {}
     for source in sorted(articles.rglob("*")):
         if not source.is_file() or source.suffix.lower() not in {".png", ".jpg", ".jpeg"}:
             continue
-        relative = source.relative_to(articles).parent
-        destination_dir = IMAGES / "writing" / relative
+        relative = source.relative_to(articles)
+        destination_dir = IMAGES / "writing" / relative.parent
         destination_dir.mkdir(parents=True, exist_ok=True)
+        variants = {}
         with Image.open(source) as image:
             if image.mode not in {"RGB", "RGBA"}:
                 image = image.convert("RGBA" if "transparency" in image.info else "RGB")
@@ -87,6 +95,16 @@ def build_writing_images() -> None:
                 resized = image.resize((width, height), Image.Resampling.LANCZOS)
                 destination = destination_dir / f"{source.stem}-{width}.webp"
                 resized.save(destination, "WEBP", quality=82, method=6)
+                variants[str(width)] = {
+                    "path": f"/{destination.relative_to(PUBLIC).as_posix()}",
+                    "sha256": sha256(destination.read_bytes()).hexdigest(),
+                }
+        manifest[relative.as_posix()] = {
+            "source_sha256": sha256(source.read_bytes()).hexdigest(),
+            "variants": variants,
+        }
+    manifest_path = articles / "figure-variants.json"
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n")
 
 
 if __name__ == "__main__":

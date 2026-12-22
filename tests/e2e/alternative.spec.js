@@ -92,6 +92,26 @@ test('the assistant launcher does not cover the hero actions on a tall phone', a
   await expect(page.locator('.assistant-launcher')).toBeVisible();
 });
 
+test('the assistant launcher reacts when late layout shifts hero actions under it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 1200 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  const launcher = page.locator('.assistant-launcher');
+  await expect(launcher).toBeVisible();
+  await expect(assistant).not.toHaveClass(/assistant-widget--over-actions/);
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.id = 'late-layout';
+    style.textContent = '.hero-inner { padding-top: 300px; }';
+    document.head.append(style);
+  });
+  await expect(assistant).toHaveClass(/assistant-widget--over-actions/);
+  await expect(launcher).toBeHidden();
+  await page.evaluate(() => document.getElementById('late-layout')?.remove());
+  await expect(launcher).toBeVisible();
+  await expect(assistant).not.toHaveClass(/assistant-widget--over-actions/);
+});
+
 test('closing the assistant when the launcher is suppressed keeps focus visible', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('./');

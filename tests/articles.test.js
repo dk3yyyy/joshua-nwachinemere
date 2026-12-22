@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, stat } from 'node:fs/promises';
+import { copyFile, mkdir, mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
-import { buildArticles, parseFrontMatter } from '../scripts/build-articles.mjs';
+import { buildArticles, parseFrontMatter, verifyFigureVariants } from '../scripts/build-articles.mjs';
 
 const root = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev';
@@ -286,6 +289,43 @@ test('the A* essay renders display maths as static MathML and keeps all its figu
   assert.match(altOf('03-four-grid-heuristics.png') ?? '', /dx = 4 and dy = 2/);
   const tocBlock = page.match(/<nav class="toc"[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.ok(tocBlock.includes('href="#references">References</a>'));
+});
+
+test('responsive figure verification rejects missing or stale variants', async () => {
+  const article = articles.find(({ slug }) => slug === 'a-search-the-mathematics-behind-intelligent-pathfinding');
+  const image = article.images.find(({ source }) => source.endsWith('01-weighted-directed-graph.png'));
+  const manifest = JSON.parse(await readFile(new URL('articles/figure-variants.json', root), 'utf8'));
+  const key = image.source.replace(/^articles\//, '');
+  const record = manifest[key];
+  const temp = await mkdtemp(join(tmpdir(), 'figure-variants-'));
+  const tempUrl = pathToFileURL(`${temp}/`);
+  try {
+    const destinationSource = join(temp, image.source);
+    await mkdir(dirname(destinationSource), { recursive: true });
+    await copyFile(new URL(image.source, root), destinationSource);
+    for (const variant of Object.values(record.variants)) {
+      const destination = join(temp, 'public', variant.path.replace(/^\//, ''));
+      await mkdir(dirname(destination), { recursive: true });
+      await copyFile(new URL(`../public${variant.path}`, import.meta.url), destination);
+    }
+
+    const sourceBytes = await verifyFigureVariants(article, image, manifest, tempUrl);
+    assert.equal(Buffer.compare(sourceBytes, await readFile(new URL(image.source, root))), 0);
+
+    const staleManifest = structuredClone(manifest);
+    staleManifest[key].source_sha256 = '0'.repeat(64);
+    await assert.rejects(verifyFigureVariants(article, image, staleManifest, tempUrl), /are stale; run npm run build:assets/);
+    await assert.rejects(verifyFigureVariants(article, image, {}, tempUrl), /missing from articles\/figure-variants\.json/);
+
+    const [firstVariant] = Object.values(record.variants);
+    const variantFile = join(temp, 'public', firstVariant.path.replace(/^\//, ''));
+    await writeFile(variantFile, 'stale');
+    await assert.rejects(verifyFigureVariants(article, image, manifest, tempUrl), /does not match its recorded source/);
+    await rm(variantFile);
+    await assert.rejects(verifyFigureVariants(article, image, manifest, tempUrl), /missing responsive WebP variant/);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
 });
 
 test('static resources stay embeddable so cross-posted copies can hotlink the essay figures', () => {
