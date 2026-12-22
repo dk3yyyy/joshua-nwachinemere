@@ -33,11 +33,65 @@ test('the About page loads the portrait, work photo and personal photo from the 
   expect(graph.find((node) => node['@type'] === 'AboutPage')?.primaryImageOfPage?.width).toBe(1600);
   expect(graph.find((node) => node['@type'] === 'Person')?.image?.url).toContain('joshua-nwachinemere-portrait-square.jpg');
 
+  // Let the last scroll reveal settle before auditing contrast.
+  await expect.poll(async () => page.locator('.about-personal .about-copy').evaluate((element) => (
+    getComputedStyle(element).opacity
+  ))).toBe('1');
+
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test('the About page plays its opening sequence once and settles at rest', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('./about/', { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('html')).toHaveClass(/has-motion/);
+  await expect(page.locator('html')).toHaveClass(/has-intro/);
+  await expect(page.locator('.intro-veil')).toBeVisible();
+
+  await expect(page.locator('html')).not.toHaveClass(/has-intro/, { timeout: 4000 });
+  await expect(page.locator('.intro-veil')).toBeHidden();
+  await expect(page.locator('.hero-line').first()).toBeVisible();
+  await expect(page.locator('.about-portrait img')).toHaveCSS('transform', 'none');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  expect(errors).toEqual([]);
+});
+
+test('About photos reveal when scrolled into view and settle visible', async ({ page }) => {
+  await page.goto('./about/');
+  await expect(page.locator('html')).toHaveClass(/has-reveal/);
+  const photos = page.locator('.about-photo');
+  await expect(photos).toHaveCount(3);
+  for (let index = 0; index < 3; index += 1) {
+    await photos.nth(index).scrollIntoViewIfNeeded();
+    await expect(photos.nth(index)).toHaveClass(/is-inview/);
+    await expect.poll(async () => photos.nth(index).locator('picture').evaluate((element) => (
+      getComputedStyle(element).clipPath
+    ))).toBe('inset(0px)');
+  }
+});
+
+test('reduced motion skips the intro, reveals and transform animations', async ({ browser }) => {
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto('/about/');
+  await expect(page.locator('html')).not.toHaveClass(/has-motion|has-intro|has-reveal/);
+  await expect(page.locator('.intro-veil')).toBeHidden();
+  await expect(page.locator('h1')).toBeVisible();
+  const state = await page.evaluate(() => ({
+    intro: getComputedStyle(document.querySelector('.intro-veil')).display,
+    line: getComputedStyle(document.querySelector('.hero-line-inner')).animationName,
+    photoClip: getComputedStyle(document.querySelector('.about-photo picture')).clipPath,
+    photoTransform: getComputedStyle(document.querySelector('.about-photo img')).transform,
+    portraitClip: getComputedStyle(document.querySelector('.about-portrait picture')).clipPath,
+  }));
+  expect(state).toEqual({ intro: 'none', line: 'none', photoClip: 'none', photoTransform: 'none', portraitClip: 'none' });
+  await context.close();
 });
 
 test('the homepage About navigation and Background card open the About page', async ({ page }) => {

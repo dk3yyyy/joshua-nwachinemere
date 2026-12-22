@@ -28,7 +28,7 @@ function jpegSize(buffer) {
   throw new Error('JPEG size marker not found');
 }
 
-test('the About page is self-canonical and presents the portrait + four photos', () => {
+test('the About page is self-canonical and presents the portrait + four photos', async () => {
   assert.match(page, /<title>About Joshua Nwachinemere · AI Engineer<\/title>/);
   assert.match(page, new RegExp(`<link rel="canonical" href="${ORIGIN}/about/" />`));
   assert.match(page, /<meta name="description" content="About Joshua Nwachinemere,[^"]+"/);
@@ -36,7 +36,7 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /<meta property="og:url" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/" \/>/);
   assert.match(page, /<meta property="og:type" content="profile" \/>/);
   assert.match(page, /<meta property="og:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/og-card-v14\.png" \/>/);
-  assert.match(page, /<h1 id="about-title">Joshua <mark>Nwachinemere\.<\/mark><\/h1>/);
+  assert.match(page, /<h1 id="about-title">\s*<span class="hero-line"><span class="hero-line-inner">Joshua<\/span><\/span>\s*<span class="hero-line hero-line--last"><span class="hero-line-inner"><mark>Nwachinemere\.<\/mark><\/span><\/span>\s*<\/h1>/);
   assert.equal((page.match(/<picture>/g) ?? []).length, 4);
   assert.match(page, /alt="Joshua Nwachinemere, AI Engineer, seated at a table by a window"/);
   assert.match(page, /alt="Joshua Nwachinemere working on a laptop at a desk with two monitors in a Northumbria University workspace"/);
@@ -44,7 +44,13 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /alt="Joshua Nwachinemere standing outside Grainger Market in Newcastle"/);
   assert.match(page, /<link rel="stylesheet" href="\/about\/about\.css\?v=[0-9a-f]{10}" \/>/);
   assert.doesNotMatch(page, /\sstyle="/);
-  assert.doesNotMatch(page, /<script(?![^>]*type="application\/ld\+json")[^>]*>/);
+  assert.equal((page.match(/<script/g) ?? []).length, 2, 'only the About animation script and JSON-LD');
+  assert.match(page, /<script src="\/about\/about\.js\?v=[0-9a-f]{10}"><\/script>/);
+  assert.match(page, /<script type="application\/ld\+json">/);
+  assert.doesNotMatch(page, /<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/);
+  const script = await read('public/about/about.js');
+  assert.match(script, /prefers-reduced-motion/);
+  assert.match(script, /IntersectionObserver/);
 });
 
 test('the About page and homepage use high-quality portrait files and responsive WebPs', async () => {
