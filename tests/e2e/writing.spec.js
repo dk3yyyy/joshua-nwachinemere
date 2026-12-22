@@ -52,6 +52,30 @@ test('the home page lists the self-hosted essays first and opens one', async ({ 
   expect(errors).toEqual([]);
 });
 
+test('the /writing/ index lists all writing and links to each piece', async ({ page }) => {
+  const errors = [];
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', (error) => errors.push(error.message));
+  const response = await page.goto('./writing/');
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing that does the work.');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/writing\/$/);
+  const rows = page.locator('.writing-index-row');
+  await expect(rows).toHaveCount(8);
+  await expect(rows.first()).toContainText('A* Search: The Mathematics Behind Intelligent Pathfinding');
+  await expect(rows.first()).toHaveAttribute('href', '/writing/a-search-the-mathematics-behind-intelligent-pathfinding/');
+  await expect(rows.nth(1)).toContainText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
+  await expect(rows.nth(2)).toContainText('How neural networks learned to change the world');
+  await expect(rows.nth(3)).toContainText('A Million-Token Context Is Not Memory');
+  await expect(rows.nth(3)).toHaveAttribute('target', '_blank');
+  await expect(page.locator('a.back')).toHaveAttribute('href', '/');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
 test('the expert-systems essay renders its figures, tables, code block and schema', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
@@ -96,6 +120,7 @@ test('the A* essay renders its diagrams, tables, code and typeset mathematics', 
   await expect(page.locator('.toc a')).toHaveCount(12);
   await expect(page.locator('.figure img[src*="05-astar-loop-flowchart.png"]')).toHaveAttribute('alt', /More neighbours|neighbour/);
   await expect(page.locator('.figure img[src*="05-astar-loop-flowchart.png"]')).toHaveCount(1);
+  await expect(page.locator('a.back')).toHaveAttribute('href', '/writing/');
 
   const proseText = await page.locator('.prose').innerText();
   for (const raw of ['\\sum_', '\\begin{aligned}', '\\sqrt{', '\\le ', '\\,']) {
