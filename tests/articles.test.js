@@ -251,7 +251,7 @@ test('the A* essay renders display maths as static MathML and keeps all its figu
   assert.ok(article, 'A* essay is missing from articles/');
   const page = byPath.get(article.path);
   assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 13);
-  assert.equal((page.match(/<figcaption>Figure \d+ —/g) ?? []).length, 13);
+  assert.equal((page.match(/<figcaption>Figure \d+:/g) ?? []).length, 13);
   assert.equal((page.match(/<div class="table-wrap" tabindex="0"><table>/g) ?? []).length, 7);
   assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
   assert.equal((page.match(/<math [^>]*display="block"/g) ?? []).length, 6);

@@ -290,11 +290,11 @@ test('includes the approved background, contact, and footer copy', () => {
     assert.ok(textOnly.includes(heading));
   }
   assert.ok(textOnly.includes('Founder, VolyxAI'));
-  assert.ok(textOnly.includes('November 2025–September 2026'));
+  assert.ok(textOnly.includes('November 2025 to September 2026'));
   assert.ok(textOnly.includes('Freelance IT support'));
   assert.ok(textOnly.includes('Python automation, freelance'));
   assert.ok(!/\b(?:November 2025|2023)–present\b/.test(textOnly));
-  assert.ok(textOnly.includes('I’m Joshua Nwachinemere, an AI Engineer based in the UK, finishing an MSc in Artificial Intelligence at Northumbria University in September 2027.'));
+  assert.ok(textOnly.includes('I’m Joshua Nwachinemere, an AI Engineer based in the UK, studying for an MSc in Artificial Intelligence at Northumbria University (expected September 2027).'));
   assert.ok(textOnly.includes('I’m looking for AI Engineer or Applied AI Engineer work on Python services, retrieval and context systems, multimodal or voice workflows, and evaluation.'));
   assert.ok(!textOnly.includes('Open to part-time work during study'));
   assert.ok(!textOnly.includes('future full-time graduate roles'));

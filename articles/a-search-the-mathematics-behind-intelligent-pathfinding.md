@@ -32,7 +32,7 @@ $$
 
 Its **length** is the number of edges it uses, k. Cost and length only agree when every edge costs 1, and confusing them is a classic mistake. In Figure 1, the route A → B → E uses just 2 edges but costs 8, while A → B → C → D → E uses 4 edges and costs only 6.
 
-![Directed graph with nodes A, B, C, D and E. A→B costs 2, A→C costs 5, B→C costs 1, C→D costs 2, D→B costs 3, D→E costs 1 and B→E costs 6. The green cheapest route A→B→C→D→E costs 6; the dashed red two-edge route A→B→E costs 8.](a-search-the-mathematics-behind-intelligent-pathfinding/01-weighted-directed-graph.png "Figure 1 — A small weighted, directed graph. The cheapest route from A to E is not the one with the fewest edges.")
+![Directed graph with nodes A, B, C, D and E. A→B costs 2, A→C costs 5, B→C costs 1, C→D costs 2, D→B costs 3, D→E costs 1 and B→E costs 6. The green cheapest route A→B→C→D→E costs 6; the dashed red two-edge route A→B→E costs 8.](a-search-the-mathematics-behind-intelligent-pathfinding/01-weighted-directed-graph.png "Figure 1: A small weighted, directed graph. The cheapest route from A to E is not the one with the fewest edges.")
 
 ### Why not just try every route?
 
@@ -94,7 +94,7 @@ A* is easiest to understand next to the two algorithms it sits between. Each ran
 | Greedy Best-First Search | h(n), estimated cost to go | Yes | No |
 | A* | g(n) + h(n) | Yes | Yes, under the conditions in the next section |
 
-![Three side-by-side search diagrams from start S through node n to goal G. Dijkstra highlights g(n), the cost paid from S to n; Greedy Best-First highlights h(n), the estimated cost from n to G; A* highlights both g(n) and h(n).](a-search-the-mathematics-behind-intelligent-pathfinding/02-three-search-strategies.png "Figure 2 — What each algorithm looks at when choosing which node to explore next. Dijkstra looks only backwards, Greedy only forwards, A* both ways.")
+![Three side-by-side search diagrams from start S through node n to goal G. Dijkstra highlights g(n), the cost paid from S to n; Greedy Best-First highlights h(n), the estimated cost from n to G; A* highlights both g(n) and h(n).](a-search-the-mathematics-behind-intelligent-pathfinding/02-three-search-strategies.png "Figure 2: What each algorithm looks at when choosing which node to explore next. Dijkstra looks only backwards, Greedy only forwards, A* both ways.")
 
 **Dijkstra** expands outwards in rings of equal cost. It is guaranteed to find the cheapest path, but it spends just as much effort on directions that lead away from the goal as on those that lead towards it.
 
@@ -123,7 +123,7 @@ $$
 
 Each one is the true distance on an empty grid for a particular way of moving (Figure 3). Manhattan distance counts moves when you can only go up, down, left or right. Octile distance assumes diagonal moves are allowed and cost √2, so a route makes min(dx, dy) diagonal moves and the rest straight ones. Chebyshev distance is the count of “king moves” when a diagonal costs the same as a straight step.
 
-![Four 5 by 3 grids from the same bottom-left start cell n to the top-right goal cell G, with dx = 4 and dy = 2. Manhattan takes four right steps and two up steps for 6; Euclidean is a straight diagonal of about 4.47; Chebyshev takes two diagonals and two straight steps for 4; Octile takes two diagonal moves at √2 plus two straight steps for about 4.83.](a-search-the-mathematics-behind-intelligent-pathfinding/03-four-grid-heuristics.png "Figure 3 — The four grid heuristics measured from the same cell to the same goal (dx = 4, dy = 2), each with a route that achieves it under its own movement rule.")
+![Four 5 by 3 grids from the same bottom-left start cell n to the top-right goal cell G, with dx = 4 and dy = 2. Manhattan takes four right steps and two up steps for 6; Euclidean is a straight diagonal of about 4.47; Chebyshev takes two diagonals and two straight steps for 4; Octile takes two diagonal moves at √2 plus two straight steps for about 4.83.](a-search-the-mathematics-behind-intelligent-pathfinding/03-four-grid-heuristics.png "Figure 3: The four grid heuristics measured from the same cell to the same goal (dx = 4, dy = 2), each with a route that achieves it under its own movement rule.")
 
 The catch is that a heuristic is only safe for the movement rule it matches:
 
@@ -151,7 +151,7 @@ $$h(n) \le c(n, n') + h(n'), \qquad h(\text{goal}) = 0$$
 
 This is a triangle inequality (Figure 4): the estimate from n should never be more than one step plus the estimate from the next node.
 
-![Left: a triangle-inequality diagram showing h(n) ≤ c(n, n′) + h(n′). Right: a path S → A → G with h(S) = 4, h(A) = 1 and h(G) = 0, edge costs 1 and 3, and f falling from 4 at S to 2 at A: the heuristic is admissible but not consistent.](a-search-the-mathematics-behind-intelligent-pathfinding/04-consistency-triangle.png "Figure 4 — Left: consistency is a triangle inequality between a real edge and two estimates. Right: a heuristic that is admissible but not consistent, so f falls from 4 to 2 along the path.")
+![Left: a triangle-inequality diagram showing h(n) ≤ c(n, n′) + h(n′). Right: a path S → A → G with h(S) = 4, h(A) = 1 and h(G) = 0, edge costs 1 and 3, and f falling from 4 at S to 2 at A: the heuristic is admissible but not consistent.](a-search-the-mathematics-behind-intelligent-pathfinding/04-consistency-triangle.png "Figure 4: Left: consistency is a triangle inequality between a real edge and two estimates. Right: a heuristic that is admissible but not consistent, so f falls from 4 to 2 along the path.")
 
 Consistency implies admissibility. The proof works backwards from the goal along a cheapest path: at the goal, h = 0 = h*, and at each step back, h(n) ≤ c(n, n′) + h(n′) ≤ c(n, n′) + h*(n′) = h*(n). If no route to the goal exists, h*(n) is infinite and there is nothing to prove.
 
@@ -183,7 +183,7 @@ A* needs four pieces of bookkeeping:
 5. If that is cheaper than any route found before, record the new cost and parent, and put the neighbour on the frontier with f = g + h.
 6. Go back to step 2. If the frontier runs empty, there is no path.
 
-![Flowchart of the A* loop. Put the start on the frontier with g = 0; while the frontier is not empty, take the node with the smallest f. If it is the goal, follow parent links back to the start and stop. Otherwise, for each neighbour, compute its new g; if that is cheaper than any route found before, record the new g and parent and put the neighbour on the frontier with f = g + h, otherwise skip it. A “More neighbours?” test loops back to step 4 for the next neighbour; when none remain, the search repeats from the frontier check. If the frontier empties, no path exists.](a-search-the-mathematics-behind-intelligent-pathfinding/05-astar-loop-flowchart.png "Figure 5 — The A* loop. The goal test happens when a node is taken off the frontier, not when it is first discovered.")
+![Flowchart of the A* loop. Put the start on the frontier with g = 0; while the frontier is not empty, take the node with the smallest f. If it is the goal, follow parent links back to the start and stop. Otherwise, for each neighbour, compute its new g; if that is cheaper than any route found before, record the new g and parent and put the neighbour on the frontier with f = g + h, otherwise skip it. A “More neighbours?” test loops back to step 4 for the next neighbour; when none remain, the search repeats from the frontier check. If the frontier empties, no path exists.](a-search-the-mathematics-behind-intelligent-pathfinding/05-astar-loop-flowchart.png "Figure 5: The A* loop. The goal test happens when a node is taken off the frontier, not when it is first discovered.")
 
 ### A worked example you can check by hand
 
@@ -207,7 +207,7 @@ The straight line to the goal runs into a dead-end pocket below the wall. Manhat
 | 12 | (1,4) | 7 | 1 | 8 | Adds the goal (2,4) |
 | 13 | (2,4) goal | 8 | 0 | 8 | Goal taken off the frontier: stop |
 
-![Five panels of the same 5 by 5 trap map showing A* after steps 1, 4, 6 and 10, and the final path. Walls form a dead-end pocket below the start. A* first follows the corridor into the pocket, then switches to the northern detour along the top row, finishing with the nine-cell path shown in red; expanded cells are light blue, frontier cells yellow, obstacles black, and start and goal green.](a-search-the-mathematics-behind-intelligent-pathfinding/06-trap-map-steps.png "Figure 6 — The same search drawn after steps 1, 4, 6 and 10, and at the end. Light blue cells have been expanded, yellow cells are waiting on the frontier, and the red cells are the final path.")
+![Five panels of the same 5 by 5 trap map showing A* after steps 1, 4, 6 and 10, and the final path. Walls form a dead-end pocket below the start. A* first follows the corridor into the pocket, then switches to the northern detour along the top row, finishing with the nine-cell path shown in red; expanded cells are light blue, frontier cells yellow, obstacles black, and start and goal green.](a-search-the-mathematics-behind-intelligent-pathfinding/06-trap-map-steps.png "Figure 6: The same search drawn after steps 1, 4, 6 and 10, and at the end. Light blue cells have been expanded, yellow cells are waiting on the frontier, and the red cells are the final path.")
 
 A* returns the path along the top row, with cost 8, after 13 expansions. Three things are worth checking in the table:
 
@@ -316,7 +316,7 @@ In Figure 7 the heuristic is consistent, and A* explores A, B, E, C, D, G in tha
 
 The same figure shows Greedy Best-First Search failing. Greedy follows the smallest h: from A to B (h = 2), then E (h = 1), then G, for a total cost of 9. It never notices that the route through C, which looked worse at first, is cheaper.
 
-![Directed graph with start A, nodes B, C, D and E, and goal G. Edge costs are A→B 1, B→C 2, C→D 1, D→G 3, A→C 4, B→E 1 and E→G 7. Node heuristic values are A 3, B 2, C 4, D 3, E 1 and G 0. The green A* route A→B→C→D→G costs 7; the dashed red Greedy route A→B→E→G costs 9.](a-search-the-mathematics-behind-intelligent-pathfinding/07-goal-test-tradeoff.png "Figure 7 — A* finds the cost-7 route (green); Greedy Best-First Search takes the cost-9 route (red) because it ignores the cost already paid. Numbers on edges are costs; h values are inside the nodes.")
+![Directed graph with start A, nodes B, C, D and E, and goal G. Edge costs are A→B 1, B→C 2, C→D 1, D→G 3, A→C 4, B→E 1 and E→G 7. Node heuristic values are A 3, B 2, C 4, D 3, E 1 and G 0. The green A* route A→B→C→D→G costs 7; the dashed red Greedy route A→B→E→G costs 9.](a-search-the-mathematics-behind-intelligent-pathfinding/07-goal-test-tradeoff.png "Figure 7: A* finds the cost-7 route (green); Greedy Best-First Search takes the cost-9 route (red) because it ignores the cost already paid. Numbers on edges are costs; h values are inside the nodes.")
 
 ### Why a node may need a second look
 
@@ -328,7 +328,7 @@ In Figure 8 the heuristic is admissible but **not** consistent: h(A) = 4 is more
 
 An implementation that refuses to revisit an expanded node returns 6. I ran both versions to confirm it.
 
-![Graph with start S (h = 0), A (h = 4), B (h = 1), C (h = 0) and goal G (h = 0). Edges cost S→A 1, A→C 1, S→B 2, B→C 1 and C→G 3. The orange dashed path S→B→C→G costs 6; the green optimal path S→A→C→G costs 5. C is reached first via B at g = 3, then via A at g = 2, so C must be re-expanded.](a-search-the-mathematics-behind-intelligent-pathfinding/08-inconsistent-heuristic-reopening.png "Figure 8 — An admissible but inconsistent heuristic. A* reaches C first by the cost-3 route; only re-expanding C finds the optimal cost-5 path.")
+![Graph with start S (h = 0), A (h = 4), B (h = 1), C (h = 0) and goal G (h = 0). Edges cost S→A 1, A→C 1, S→B 2, B→C 1 and C→G 3. The orange dashed path S→B→C→G costs 6; the green optimal path S→A→C→G costs 5. C is reached first via B at g = 3, then via A at g = 2, so C must be re-expanded.](a-search-the-mathematics-behind-intelligent-pathfinding/08-inconsistent-heuristic-reopening.png "Figure 8: An admissible but inconsistent heuristic. A* reaches C first by the cost-3 route; only re-expanding C finds the optimal cost-5 path.")
 
 How bad can this get? In 1977, Alberto Martelli built graphs on which A* with an admissible but inconsistent heuristic needs a number of expansions exponential in N, the number of nodes. With a consistent heuristic, each node is expanded at most once, so at most N times. Later work by Felner and colleagues (2011) showed that this exponential worst case needs contrived graphs whose edge weights are themselves exponential in the size of the graph. In everyday problems the danger is much smaller, but the extra condition is real.
 
@@ -354,13 +354,13 @@ The setup was:
 
 On the 5 × 5 trap map, all four classic algorithms found the cost-8 path (Figure 9). Breadth-first search and Dijkstra expanded 15 nodes each, Greedy 14 and A* 13. All four took about 18 microseconds, so at this size the differences are noise.
 
-![Four 5 by 5 trap-map panels for BFS, Dijkstra/UCS, Greedy and A*. All find the cost-8 path along the top row; BFS and Dijkstra expand 15 cells, Greedy 14 and A* 13. The final path is red, expanded cells light blue, frontier cells yellow, obstacles black and start and goal green.](a-search-the-mathematics-behind-intelligent-pathfinding/09-four-algorithms-trap-map.png "Figure 9 — Four algorithms on the trap map, with the same moves, costs and tie rule. All four find a cost-8 path. Greedy’s success here is luck, as the next experiment shows.")
+![Four 5 by 5 trap-map panels for BFS, Dijkstra/UCS, Greedy and A*. All find the cost-8 path along the top row; BFS and Dijkstra expand 15 cells, Greedy 14 and A* 13. The final path is red, expanded cells light blue, frontier cells yellow, obstacles black and start and goal green.](a-search-the-mathematics-behind-intelligent-pathfinding/09-four-algorithms-trap-map.png "Figure 9: Four algorithms on the trap map, with the same moves, costs and tie rule. All four find a cost-8 path. Greedy’s success here is luck, as the next experiment shows.")
 
 ### 46 random maps
 
 Next came 60 × 60 grids with 30% of cells walled off at random. The start was in the top-left corner and the goal in the bottom-right. I generated 40 maps for each movement rule and kept the 23 of each on which the start and goal were connected. On 4-direction maps the heuristic was Manhattan distance; on 8-direction maps, with diagonals costing √2, it was octile distance. I also gave A* the perfect heuristic, the true remaining cost, computed in advance by running Dijkstra backwards from the goal.
 
-![Two grouped bar charts for 46 random 60 by 60 maps: median nodes expanded on the left and median search time on the right, comparing breadth-first search, Dijkstra, Greedy, A* and A* with a perfect heuristic under 4-direction Manhattan and 8-direction octile movement. A* expands medians of 475 and 1,209 nodes against Dijkstra’s 2,448 and 2,447. The hatched time extension for A* with the perfect heuristic shows the 3.73 and 6.51 millisecond cost of computing that heuristic.](a-search-the-mathematics-behind-intelligent-pathfinding/10-random-maps-benchmark.png "Figure 10 — Median nodes expanded (left) and median time (right) across the 23 maps of each kind. The hatched extension on “A* (perfect h)” is the time spent computing that perfect heuristic.")
+![Two grouped bar charts for 46 random 60 by 60 maps: median nodes expanded on the left and median search time on the right, comparing breadth-first search, Dijkstra, Greedy, A* and A* with a perfect heuristic under 4-direction Manhattan and 8-direction octile movement. A* expands medians of 475 and 1,209 nodes against Dijkstra’s 2,448 and 2,447. The hatched time extension for A* with the perfect heuristic shows the 3.73 and 6.51 millisecond cost of computing that heuristic.](a-search-the-mathematics-behind-intelligent-pathfinding/10-random-maps-benchmark.png "Figure 10: Median nodes expanded (left) and median time (right) across the 23 maps of each kind. The hatched extension on “A* (perfect h)” is the time spent computing that perfect heuristic.")
 
 | Algorithm | Cheapest path found (4-dir / 8-dir) | Worst result vs optimum (4-dir / 8-dir) | Peak memory, 4-dir |
 | --- | --- | --- | --- |
@@ -422,7 +422,7 @@ Here n is a node on a cheapest route that is still on the frontier, with its cos
 
 The real losses were far smaller than the guarantee allows. Most of the saving came from the first step: at w = 1.5, A* expanded about 85% fewer nodes for paths around 2% longer. Beyond w = 2, paths kept getting longer while the work barely fell (Figure 11).
 
-![Three panels of weighted A* on one 60 by 60 random map with weights 1.0, 2.0 and 5.0. At weight 1.0 the expanded region covers much of the map, with 1,718 nodes expanded and cost 103.012. At weight 2.0 it narrows to a corridor along the path, with 123 nodes and cost 105.941. At weight 5.0 it is narrower still, with 121 nodes and cost 108.527.](a-search-the-mathematics-behind-intelligent-pathfinding/11-weighted-astar.png "Figure 11 — Weighted A* on one 60 × 60 map with weights 1, 2 and 5. A larger weight squeezes the explored region into a narrow corridor along the path, at a small cost in path length.")
+![Three panels of weighted A* on one 60 by 60 random map with weights 1.0, 2.0 and 5.0. At weight 1.0 the expanded region covers much of the map, with 1,718 nodes expanded and cost 103.012. At weight 2.0 it narrows to a corridor along the path, with 123 nodes and cost 105.941. At weight 5.0 it is narrower still, with 121 nodes and cost 108.527.](a-search-the-mathematics-behind-intelligent-pathfinding/11-weighted-astar.png "Figure 11: Weighted A* on one 60 × 60 map with weights 1, 2 and 5. A larger weight squeezes the explored region into a narrow corridor along the path, at a small cost in path length.")
 
 ## A* on real roads
 
@@ -452,7 +452,7 @@ The route ran across the City, and four different solvers agreed exactly on its 
 | Shortest distance | 2,574.8 m | 1,325 | 324 | 24.5% | 74% | 6.27 → 2.85 ms |
 | Fastest time | 288.0 s | 1,325 | 615 | 46.4% | 49% | 5.87 → 5.49 ms |
 
-![Three maps of the City of London drive network with the same route in red and start and destination green. Blue dots mark expanded nodes: Dijkstra for shortest distance expands 1,325 nodes, A* for shortest distance 324, and A* for fastest time 615. Streets are grey and the Thames is the gap across the middle.](a-search-the-mathematics-behind-intelligent-pathfinding/12-london-shortest-routes.png "Figure 12 — The same London trip solved three ways. Blue dots are the nodes expanded by Dijkstra (left), and by A* when minimising distance (middle) or time (right); grey lines are streets and the route is in red. The gap across the middle is the Thames. Map data © OpenStreetMap contributors.")
+![Three maps of the City of London drive network with the same route in red and start and destination green. Blue dots mark expanded nodes: Dijkstra for shortest distance expands 1,325 nodes, A* for shortest distance 324, and A* for fastest time 615. Streets are grey and the Thames is the gap across the middle.](a-search-the-mathematics-behind-intelligent-pathfinding/12-london-shortest-routes.png "Figure 12: The same London trip solved three ways. Blue dots are the nodes expanded by Dijkstra (left), and by A* when minimising distance (middle) or time (right); grey lines are streets and the route is in red. The gap across the middle is the Thames. Map data © OpenStreetMap contributors.")
 
 For distance, A* explored about a quarter of what Dijkstra did and ran more than twice as fast. For time, the saving almost vanished. The reason sits in the speed data:
 
@@ -521,7 +521,7 @@ A* has four well-known weak points:
 
 Each weakness has produced its own family of algorithms (Figure 13).
 
-![Timeline chart of A* and its relatives by publication year, grouped into foundations, saving memory, faster near-optimal search, replanning, grids and hierarchy, road networks, and robots and many agents. Entries run from Dijkstra 1959 and A* 1968 through weighted A* 1970, correction 1972, Dechter–Pearl 1985, IDA* 1985, SMA* 1992, RBFS 1993, D* 1994, D* Lite 2002, ARA* 2003, LPA* 2004, HPA* 2004, ALT 2005, Cooperative A* 2005, contraction hierarchies 2008, Hybrid A* 2010, Jump Point Search 2011, CRP 2011 and CBS 2015.](a-search-the-mathematics-behind-intelligent-pathfinding/13-astar-family-tree.png "Figure 13 — A family tree of A* and its descendants, by year of publication.")
+![Timeline chart of A* and its relatives by publication year, grouped into foundations, saving memory, faster near-optimal search, replanning, grids and hierarchy, road networks, and robots and many agents. Entries run from Dijkstra 1959 and A* 1968 through weighted A* 1970, correction 1972, Dechter–Pearl 1985, IDA* 1985, SMA* 1992, RBFS 1993, D* 1994, D* Lite 2002, ARA* 2003, LPA* 2004, HPA* 2004, ALT 2005, Cooperative A* 2005, contraction hierarchies 2008, Hybrid A* 2010, Jump Point Search 2011, CRP 2011 and CBS 2015.](a-search-the-mathematics-behind-intelligent-pathfinding/13-astar-family-tree.png "Figure 13: A family tree of A* and its descendants, by year of publication.")
 
 - **Saving memory.** **IDA\*** (Richard Korf, 1985) runs a series of depth-first searches, each cut off at an f threshold. Each new threshold is the smallest f that broke the last one. It needs memory proportional only to the solution depth, but it repeats work. **RBFS** (Korf, 1993) does best-first search in the same small space. SMA* (Stuart Russell, 1992) uses all the memory it is given and forgets the least promising nodes when it runs out. It still finds the cheapest path if the optimal solution fits within its memory.
 - **Accepting slightly worse paths.** **Weighted A\*** trades a bounded loss for much less search, as the experiment above showed. ARA* (Likhachev, Gordon and Thrun, 2003) starts with a high weight to find a path quickly, then lowers the weight and improves the path while reusing earlier work.

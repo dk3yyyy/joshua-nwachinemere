@@ -45,6 +45,17 @@ test('the About page loads the portrait, work photo and personal photo from the 
   expect(errors).toEqual([]);
 });
 
+test('the hero portrait is fetched once from the preloaded candidate', async ({ page }) => {
+  const requests = [];
+  page.on('request', (request) => {
+    if (/\/about\/media\/joshua-nwachinemere-portrait-\d+\.webp$/.test(request.url())) requests.push(request.url());
+  });
+  await page.goto('./about/', { waitUntil: 'networkidle' });
+  await page.waitForTimeout(450);
+  expect([...new Set(requests)]).toHaveLength(1);
+  expect(requests).toHaveLength(1);
+});
+
 test('the About page plays its hero entrance once and settles at rest', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));

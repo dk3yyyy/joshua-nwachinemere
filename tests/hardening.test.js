@@ -104,6 +104,6 @@ test('publishes a privacy page with per-page metadata, robots and sitemap covera
   assert.match(robots, /Disallow: \/api\//);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/privacy<\/loc>/);
   assert.doesNotMatch(sitemap, /2026-11-09/);
-  assert.match(sitemap, /<lastmod>2026-12-20<\/lastmod>/);
+  assert.match(sitemap, /<lastmod>2026-12-22<\/lastmod>/);
   assert.match(html, /<a href="\/privacy">Privacy<\/a>/);
 });
