@@ -221,6 +221,8 @@ The benchmark every footfall forecast should face is the **seasonal naive** fore
 
 $$\hat{y}_{t+h} = y_{t+h-s}, \qquad s = 168 \text{ for hourly data with a weekly cycle}$$
 
+Within the first week after the forecast origin (h = 1, …, 168), this repeats the last observed week; for longer horizons, keep repeating that same observed week rather than reading counts from the target period.
+
 It sounds trivial, but it is surprisingly hard to beat (Hyndman and Athanasopoulos, 2021). Beyond it sit exponential smoothing, seasonal ARIMA and dynamic regression (that is, regression with ARIMA errors). Trasberg, Soundararaj and Cheshire (2021), for instance, compared seasonal ARIMA and dynamic regression when linking footfall to retail turnover. Count-specific time-series models, such as INGARCH models with Poisson or Negative Binomial errors implemented in R’s `tscount` package (Liboschik, Fokianos and Fried, 2017), keep the count nature of the data while modelling dependence. When data cover several sites, mixed models with site-level random effects account for repeated measurements, while spatial or graph-based models capture dependence between neighbouring streets that share pedestrians.
 
 ### Where machine learning fits
@@ -343,8 +345,8 @@ nb = smf.negativebinomial(f, train, exposure=train.observation_minutes,
                           loglike_method="nb2").fit(maxiter=200, disp=False)
 irr_market = np.exp(nb.params["market_day"])
 
-# Seasonal-naive baseline: same hour, same location, one week earlier
-# Assumes df has complete hourly rows, sorted by location and timestamp
+# Seasonal-naive baseline for a one-week horizon: same hour, same location, one week earlier
+# Assumes df has complete hourly rows, sorted by location and timestamp; for longer horizons repeat the last observed week
 df["snaive"] = df.groupby("location_id").pedestrian_count.shift(168)
 ```
 

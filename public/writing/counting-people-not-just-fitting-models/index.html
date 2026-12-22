@@ -69,7 +69,7 @@
             "url": "https://joshua-nwachinemere.pages.dev/"
           },
           "image": "https://joshua-nwachinemere.pages.dev/images/writing/counting-people-not-just-fitting-models/cover.png",
-          "wordCount": 7020,
+          "wordCount": 7068,
           "timeRequired": "PT32M",
           "keywords": "footfall, pedestrian counts, count regression, time series, forecasting, evaluation",
           "isPartOf": {
@@ -342,6 +342,7 @@
 <p>A regression with hour and weekday terms models <strong>deterministic seasonality</strong>: every Saturday at noon gets the same expected boost. But it still assumes that, once those terms are included, one hour’s surprise says nothing about the next. Time-series models drop that assumption and represent <strong>serial dependence</strong> directly, so an unusually busy morning raises the forecast for the afternoon.</p>
 <p>The benchmark every footfall forecast should face is the <strong>seasonal naive</strong> forecast: predict that this hour will look like the same hour last week.</p>
 <div class="math-block"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>y</mi><mo>^</mo></mover><mrow><mi>t</mi><mo>+</mo><mi>h</mi></mrow></msub><mo>=</mo><msub><mi>y</mi><mrow><mi>t</mi><mo>+</mo><mi>h</mi><mo>−</mo><mi>s</mi></mrow></msub><mo separator="true">,</mo><mspace width="2em"/><mi>s</mi><mo>=</mo><mn>168</mn><mtext> for hourly data with a weekly cycle</mtext></mrow><annotation encoding="application/x-tex">\hat{y}_{t+h} = y_{t+h-s}, \qquad s = 168 \text{ for hourly data with a weekly cycle}</annotation></semantics></math></span></div>
+<p>Within the first week after the forecast origin (h = 1, …, 168), this repeats the last observed week; for longer horizons, keep repeating that same observed week rather than reading counts from the target period.</p>
 <p>It sounds trivial, but it is surprisingly hard to beat (Hyndman and Athanasopoulos, 2021). Beyond it sit exponential smoothing, seasonal ARIMA and dynamic regression (that is, regression with ARIMA errors). Trasberg, Soundararaj and Cheshire (2021), for instance, compared seasonal ARIMA and dynamic regression when linking footfall to retail turnover. Count-specific time-series models, such as INGARCH models with Poisson or Negative Binomial errors implemented in R’s <code>tscount</code> package (Liboschik, Fokianos and Fried, 2017), keep the count nature of the data while modelling dependence. When data cover several sites, mixed models with site-level random effects account for repeated measurements, while spatial or graph-based models capture dependence between neighbouring streets that share pedestrians.</p>
 <h3 id="where-machine-learning-fits">Where machine learning fits</h3>
 <p>Machine learning is best seen as a complementary family, not an automatic upgrade.</p>
@@ -542,8 +543,8 @@
 <span class="code-line indent-26">                          loglike_method=<span class="hljs-string">&quot;nb2&quot;</span>).<span class="hljs-title function_ invoke__">fit</span>(maxiter=<span class="hljs-number">200</span>, disp=<span class="hljs-literal">False</span>)</span>
 <span class="code-line">irr_market = np.<span class="hljs-title function_ invoke__">exp</span>(nb.<span class="hljs-property">param</span>s[<span class="hljs-string">&quot;market_day&quot;</span>])</span>
 <span class="code-line"></span>
-<span class="code-line"><span class="hljs-comment"># Seasonal-naive baseline: same hour, same location, one week earlier</span></span>
-<span class="code-line"><span class="hljs-comment"># Assumes df has complete hourly rows, sorted by location and timestamp</span></span>
+<span class="code-line"><span class="hljs-comment"># Seasonal-naive baseline for a one-week horizon: same hour, same location, one week earlier</span></span>
+<span class="code-line"><span class="hljs-comment"># Assumes df has complete hourly rows, sorted by location and timestamp; for longer horizons repeat the last observed week</span></span>
 <span class="code-line">df[<span class="hljs-string">&quot;snaive&quot;</span>] = df.<span class="hljs-title function_ invoke__">groupby</span>(<span class="hljs-string">&quot;location_id&quot;</span>).<span class="hljs-property">pedestrian_count</span>.<span class="hljs-title function_ invoke__">shift</span>(<span class="hljs-number">168</span>)</span></code></pre>
 </div>
 <p>The result would be reported as something like: “On market days, expected footfall is <em>X</em> times the level on other days (95% CI …), holding hour, weekday, location and forecast weather fixed.” Alongside it would go per-site MASE against the seasonal naive and the observed coverage of the 90% intervals. The obvious limitations of the toy setup should be stated too: simulated hours that are independent of each other, a single dispersion parameter for every site, no sensor bias, and a known true model.</p>
