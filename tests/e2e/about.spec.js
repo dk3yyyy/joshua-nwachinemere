@@ -146,7 +146,7 @@ test('the homepage About navigation and Background card open the About page', as
 
   await page.goto('./');
   await expect(page.locator('.background-portrait img')).toHaveAttribute('alt', 'Portrait of Joshua Nwachinemere, AI Engineer');
-  const more = page.locator('.background-more a');
+  const more = page.locator('.background-head .page-link');
   await expect(more).toHaveAttribute('href', '/about/');
   await more.scrollIntoViewIfNeeded();
   await expect.poll(async () => page.locator('.background-portrait img').evaluate((image) => (

@@ -183,6 +183,8 @@ test('the /writing/ index lists every local essay and external piece in order', 
     const local = entry.kind === 'local';
     assert.equal(page.includes(`href="${href}" target="_blank" rel="noreferrer"`), !local, `${entry.title}: external links only should open in a new tab`);
   });
+  assert.equal((page.match(/class="writing-index-arrow"/g) ?? []).length, entries.length, 'every writing-index row needs a straight arrow');
+  assert.doesNotMatch(page, /↗/, 'no slanted external arrows');
 });
 
 test('the home page writing list, hero count and sitemap follow the articles folder', () => {

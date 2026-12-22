@@ -169,7 +169,10 @@ code { font: 500 .86em var(--mono); }
 .writing-index-title { color: var(--ink); font: 600 21px/1.25 var(--display); letter-spacing: -.015em; text-wrap: pretty; }
 .writing-index-desc { max-width: 64ch; color: var(--muted-strong); font-size: 15px; line-height: 1.5; }
 .writing-index-meta { display: inline-flex; align-items: center; gap: 6px; padding-top: 4px; color: var(--muted); font: 550 12px/1.4 var(--mono); white-space: nowrap; }
-.writing-index-ext { font-size: 13px; }
+.writing-index-arrow { display: inline-flex; color: var(--muted-strong); }
+.writing-index-arrow .link-arrow { width: 16px; height: 11px; }
+.writing-index-row:hover .writing-index-arrow, .writing-index-row:focus-visible .writing-index-arrow { color: var(--ink); }
+.writing-index-row:hover .writing-index-arrow .link-arrow, .writing-index-row:focus-visible .writing-index-arrow .link-arrow { transform: translateX(3px); }
 .writing-index-row:hover .writing-index-title { text-decoration: underline; text-decoration-color: var(--accent-deep); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .writing-index-row:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; border-radius: 6px; }
 
