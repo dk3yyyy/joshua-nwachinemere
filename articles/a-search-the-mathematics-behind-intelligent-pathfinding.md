@@ -2,6 +2,7 @@
 title: "A* Search: The Mathematics Behind Intelligent Pathfinding"
 slug: "a-search-the-mathematics-behind-intelligent-pathfinding"
 date: "2026-12-21"
+updated: "2026-12-22"
 description: "A first-principles guide to A*: when it guarantees the shortest path, a worked example, clean Python and experiments on random maps and London roads."
 tags: ["A* search", "pathfinding", "heuristic search", "algorithms", "Dijkstra", "Python"]
 ---
@@ -16,7 +17,7 @@ The short version: A* is guaranteed to find a cheapest path only under specific 
 
 We will build A* up from first principles: the graph it searches, where it came from, the maths behind its guarantee, a worked example you can check by hand, and the Python code. Then we will test it on 46 random maps and a real London street network, and look at where it is used and where it falls short.
 
-Every number in this article comes either from a cited primary source or from experiments run in Python 3.12, with the code included.
+Every number in this article comes either from a cited primary source or from experiments run in Python 3.12. The worked-example code is included below; the larger benchmark scripts and raw results are not published with this version.
 
 ## Search as a graph problem
 
@@ -68,7 +69,7 @@ The authors remember the name slightly differently. Raphael calls it a quick and
 
 ### A correction, and a correction to the correction
 
-In December 1972 the authors published a two-page correction in the *SIGART Newsletter*. A professor, Ron Colman, had noticed that their proof of A*’s efficiency never actually used one of its assumptions (consistency, which we meet below). The authors concluded their result was true more generally than they had claimed.
+In December 1972 the authors published a two-page correction in the *SIGART Newsletter*. A professor, Ron Colman of California State University, Fullerton, had noticed that their proof of optimality (that A* expands no more nodes than any other admissible algorithm using the same information) never actually used the consistency assumption, which we meet below. The authors concluded their optimality result was true more generally than they had claimed. Consistency was still needed for two lemmas and for the shortcut of never reopening a closed node.
 
 In 1985, Rina Dechter and Judea Pearl showed that this wider claim does not hold. Without that assumption, other algorithms with the same information can beat A*. The episode is a good warning for the rest of this article: A*’s guarantees are real, but they are conditional, and even its inventors briefly stretched them too far.
 
@@ -330,7 +331,7 @@ An implementation that refuses to revisit an expanded node returns 6. I ran both
 
 ![Graph with start S (h = 0), A (h = 4), B (h = 1), C (h = 0) and goal G (h = 0). Edges cost S→A 1, A→C 1, S→B 2, B→C 1 and C→G 3. The orange dashed path S→B→C→G costs 6; the green optimal path S→A→C→G costs 5. C is reached first via B at g = 3, then via A at g = 2, so C must be re-expanded.](a-search-the-mathematics-behind-intelligent-pathfinding/08-inconsistent-heuristic-reopening.png "Figure 8: An admissible but inconsistent heuristic. A* reaches C first by the cost-3 route; only re-expanding C finds the optimal cost-5 path.")
 
-How bad can this get? In 1977, Alberto Martelli built graphs on which A* with an admissible but inconsistent heuristic needs a number of expansions exponential in N, the number of nodes. With a consistent heuristic, each node is expanded at most once, so at most N times. Later work by Felner and colleagues (2011) showed that this exponential worst case needs contrived graphs whose edge weights are themselves exponential in the size of the graph. In everyday problems the danger is much smaller, but the extra condition is real.
+How bad can this get? In 1977, Alberto Martelli built graphs on which A* with an admissible but inconsistent heuristic needs a number of expansions exponential in N, the number of nodes. With a consistent heuristic, each node is expanded at most once, so at most N times. Later work by Felner and colleagues (2011) showed that this exponential worst case needs contrived graphs whose edge weights and heuristic values are themselves exponential in the size of the graph. In everyday problems the danger is much smaller, but the extra condition is real.
 
 There is also a classic patch called **pathmax**, from László Mérő in 1984. It passes a node’s estimate on to its children so that f never falls along a path. It is useful, but Holte (2010) points out that it does not make a heuristic consistent: closed nodes can still need a second look.
 
@@ -358,11 +359,11 @@ On the 5 × 5 trap map, all four classic algorithms found the cost-8 path (Figur
 
 ### 46 random maps
 
-Next came 60 × 60 grids with 30% of cells walled off at random. The start was in the top-left corner and the goal in the bottom-right. I generated 40 maps for each movement rule and kept the 23 of each on which the start and goal were connected. On 4-direction maps the heuristic was Manhattan distance; on 8-direction maps, with diagonals costing √2, it was octile distance. I also gave A* the perfect heuristic, the true remaining cost, computed in advance by running Dijkstra backwards from the goal.
+Next came 60 × 60 grids with 30% of cells walled off at random. The start was in the top-left corner and the goal in the bottom-right. I generated 40 maps for each movement rule and kept the 23 of each on which the start and goal were connected. On 4-direction maps the heuristic was Manhattan distance; on 8-direction maps, with diagonals costing √2, it was octile distance. I also gave A* the perfect heuristic, the true remaining cost, computed in advance by running Dijkstra backwards from the goal. Neither the random seed nor the generated map files were preserved, so these results record one run rather than a bit-for-bit reproducible benchmark.
 
 ![Two grouped bar charts for 46 random 60 by 60 maps: median nodes expanded on the left and median search time on the right, comparing breadth-first search, Dijkstra, Greedy, A* and A* with a perfect heuristic under 4-direction Manhattan and 8-direction octile movement. A* expands medians of 475 and 1,209 nodes against Dijkstra’s 2,448 and 2,447. The hatched time extension for A* with the perfect heuristic shows the 3.73 and 6.51 millisecond cost of computing that heuristic.](a-search-the-mathematics-behind-intelligent-pathfinding/10-random-maps-benchmark.png "Figure 10: Median nodes expanded (left) and median time (right) across the 23 maps of each kind. The hatched extension on “A* (perfect h)” is the time spent computing that perfect heuristic.")
 
-| Algorithm | Cheapest path found (4-dir / 8-dir) | Worst result vs optimum (4-dir / 8-dir) | Peak memory, 4-dir |
+| Algorithm | Cheapest path found (4-dir / 8-dir) | Worst result vs optimum (4-dir / 8-dir) | Peak frontier storage, 4-dir |
 | --- | --- | --- | --- |
 | Breadth-first search | 23/23 / 11/23 | 1.000 / 1.057 | 121 KiB |
 | Dijkstra | 23/23 / 23/23 | 1.000 / 1.000 | 413 KiB |
@@ -379,17 +380,15 @@ Four results stand out:
 
 ### Fewer expansions do not always mean less time
 
-The experiments caught this happening three ways:
+The experiments caught this happening two ways:
 
 1. **Same work, different speed.** Breadth-first search expanded exactly as many nodes as Dijkstra, yet ran about 1.7 times faster on 4-direction maps (2.44 ms against 4.21 ms), because a simple first-in-first-out queue is cheaper than a priority heap.
 2. A perfect heuristic is not free. A* with the true remaining cost expanded only about 105 to 121 nodes, almost exactly the path itself. Once the time to compute that heuristic is counted, it was slower than ordinary A* on 42 of the 46 maps.
-3. Overhead can cancel a modest saving. On four map and movement combinations, A* expanded 15–21% fewer nodes than Dijkstra but ran 1–4% slower, because it pays for computing h at every node. Differences that small are close to timing noise, but the direction is the point.
-
 ### Choosing the wrong heuristic
 
 A third experiment paired each grid heuristic with each movement rule, on 16 connected maps with 25% walls. The table shows how often A* returned a path that was too long, and how many nodes it expanded compared with Dijkstra.
 
-| Movement | Heuristic | Safe? | Maps with a too-long path | Worst path vs optimum | Nodes expanded vs Dijkstra (median) |
+| Movement | Heuristic | Safe? | Maps with a too-long path | Worst path vs optimum | A* nodes expanded as % of Dijkstra (median) |
 | --- | --- | --- | --- | --- | --- |
 | 4 directions | Manhattan (exact) | yes | 0 of 16 | 1.000 | 15.5% |
 | 4 directions | Euclidean | yes | 0 of 16 | 1.000 | 85.4% |
@@ -413,6 +412,8 @@ $$C \;\le\; g^*(n) + w\,h(n) \;\le\; w\,\bigl(g^*(n) + h^*(n)\bigr) \;=\; w\,C^*
 
 Here n is a node on a cheapest route that is still on the frontier, with its cost already exact, when the goal comes off. Such a node always exists if the implementation re-expands nodes. Without re-expansion, it still exists if h is consistent (the basis of the ARA* algorithm by Likhachev, Gordon and Thrun). With an inconsistent heuristic and no re-expansion, the bound can fail; Figure 8 already showed that even at w = 1.
 
+The table below measures weighted A* on 16 60 × 60 maps with 8-direction movement, diagonal cost √2 and octile distance.
+
 | Weight w | Nodes expanded (median of 16 maps) | Median path vs optimum | Worst path vs optimum | Guaranteed limit |
 | --- | --- | --- | --- | --- |
 | 1.0 | 1,115 | 1.000 | 1.000 | 1.0 |
@@ -426,7 +427,7 @@ The real losses were far smaller than the guarantee allows. Most of the saving c
 
 ## A* on real roads
 
-Grids are good for teaching; roads are where routing matters. To test A* on a real network, I used the OSMnx library (version 2.2.0) to download the drivable streets within 1.5 km of a point in the City of London from OpenStreetMap.
+Grids are good for teaching; roads are where routing matters. To test A* on a real network, I used the OSMnx library (version 2.2.0) to download the drivable streets within 1.5 km of a point in the City of London from OpenStreetMap. The download point and date were not preserved; because OSMnx fetches live OpenStreetMap data, the graph is a snapshot that cannot be rebuilt exactly.
 
 ### Turning streets into a graph
 
@@ -469,7 +470,7 @@ Plain A* on a raw street graph is not how large-scale navigation works. Publishe
 - **OSRM**, an open-source router, offers contraction hierarchies and multi-level Dijkstra, and recommends the latter by default.
 - **Valhalla** documents a bidirectional A* as its main route algorithm, run over a hierarchy of roads.
 - **GraphHopper** supports contraction hierarchies, landmark-based A* (called ALT) and bidirectional A*.
-- **Bing Maps**: the authors of Customizable Route Planning, a multi-level technique published in 2011, describe it as the core of Bing Maps routing.
+- **Bing Maps**: the authors of Customizable Route Planning, a multi-level technique first published in 2011, describe it in their 2013 report as the core of Bing Maps routing.
 - **Google Maps** has not said publicly which search algorithm it runs, and the popular claim that it “uses A*” has no primary source. The closest evidence is a 2024 Google paper on learning route preferences. Its road graph treats road segments as nodes and turns as edges, and it describes precomputing contraction hierarchies so online requests can use a fast graph search.
 
 Two ideas recur in these systems. **Turn restrictions** (“no left turn here”) need a graph whose nodes are road segments and whose edges are allowed turns, as in Google’s paper. **Contraction hierarchies** (Geisberger and colleagues, 2008) add precomputed shortcut edges so that a query only climbs up a ranking of ever more important roads, from both ends at once. These techniques buy faster queries with preprocessing, and that preprocessing has to be redone or updated when traffic changes edge costs.
@@ -514,8 +515,8 @@ The internet’s interior routing protocols are shortest-path algorithms too, bu
 
 A* has four well-known weak points:
 
-- **Memory.** It keeps every node it has discovered, and in the worst case that grows exponentially with the depth of the solution. In the random-map experiment, Dijkstra’s queue peaked at about 413 KiB against 131 KiB for A*, but on large problems memory, not time, is usually what runs out first.
-- **Weak heuristics.** If h is close to zero, A* behaves like Dijkstra. Classic analyses by Pohl (1977) and Gaschnig (1979) found that an error bounded by a constant keeps the search linear in idealised trees, while an error proportional to the distance makes it exponential. Helmert and Röger (2008) showed that in several standard planning problems, A* must still expand exponentially many nodes even when the heuristic is off by only a small constant.
+- **Memory.** It keeps every node it has discovered, and in the worst case that grows exponentially with the depth of the solution. In the random-map experiment, Dijkstra’s frontier held about 413 KiB of entries against 131 KiB for A* (frontier storage only, not process memory), but on large problems memory, not time, is usually what runs out first.
+- **Weak heuristics.** If h is close to zero, A* behaves like Dijkstra. Classic analyses by Pohl (1977) and Gaschnig (1979) found that an absolute error bounded by a constant keeps expansions linear in the solution depth on trees with a fixed branching factor and a single goal, while error proportional to distance makes the search exponential. Helmert and Röger (2008) showed that in several standard planning problems, A* must still expand exponentially many nodes even when the heuristic is off by only a small constant.
 - **Changing worlds.** If a road closes or a robot sees a new obstacle, the old plan may be wrong. Re-running A* from scratch every time is wasteful.
 - **Model errors.** A* is optimal in the graph it is given. If the graph is wrong, so is the “optimal” path.
 
@@ -528,7 +529,7 @@ Each weakness has produced its own family of algorithms (Figure 13).
 - **Exploiting grid structure.** **Jump Point Search** (Daniel Harabor and Alban Grastien, 2011) works on uniform-cost grids where each cell has at most 8 neighbours. Many paths there are symmetric, so JPS skips over long runs of cells and only stops at “jump points” where something changes. Its authors describe it as “fast, optimal and requires no memory overhead”, and it needs no preprocessing. It is not a general replacement for A*: those symmetries do not exist on weighted terrain or arbitrary graphs.
 - **Thinking in levels.** **HPA\*** (Adi Botea, Martin Müller and Jonathan Schaeffer, 2004) splits a large map into clusters, precomputes the costs between their entrances, searches that small abstract graph, and then refines the path locally. The paths it returns are near-optimal rather than guaranteed optimal.
 - **Replanning.** **D\*** (Anthony Stentz, 1994) was built for robots exploring partly known terrain. Lifelong Planning A* (Sven Koenig, Maxim Likhachev and David Furcy, 2004) and D* Lite (Koenig and Likhachev, 2002) keep the previous search and repair only the parts a change affects. The D* Lite paper describes it as implementing “the same behavior as Stentz’ Focussed Dynamic A* but is algorithmically different”.
-- **Searching from both ends.** Bidirectional search grows one frontier from the start and one from the goal. The classic bug is to stop when the two frontiers first meet, which can return a longer path. Holte lists it among common misconceptions. A correct rule keeps the cost μ of the best complete path found so far. Bidirectional Dijkstra can stop once the smallest costs in the two queues add up to at least μ. Bidirectional A* with consistent heuristics can stop once μ is no larger than the smallest f on at least one of the two frontiers.
+- **Searching from both ends.** Bidirectional search grows one frontier from the start and one from the goal. The classic bug is to stop when the two frontiers first meet, which can return a longer path. Holte lists it among common misconceptions. A correct rule keeps the cost μ of the best complete path found so far. Bidirectional Dijkstra can stop once the smallest costs in the two queues add up to at least μ. Bidirectional A* can stop once μ is no larger than the smallest f on at least one of the two frontiers ([Holte et al., 2017](https://doi.org/10.1016/j.artint.2017.05.004)).
 - **Precomputing for road networks.** **ALT** (Andrew Goldberg and Chris Harrelson, 2005) precomputes distances to a few “landmark” nodes and uses the triangle inequality to turn them into a lower bound based on real network distances rather than straight lines. **Contraction hierarchies** (2008) and **Customizable Route Planning** (2011) are the preprocessing methods behind the routers mentioned earlier.
 
 The experiments added one more lesson to this list. Making A* expand fewer nodes is only a net gain if the heuristic, the data structures and any preprocessing are cheap enough to pay for it.
@@ -547,7 +548,7 @@ A* is neither obsolete nor a universal answer to navigation. It remains the clea
 
 ## References
 
-**Code and data.** The experiments used Python 3.12.3, NetworkX 3.7 and OSMnx 2.2.0. The full scripts (`astar_lab.py`, `osm_case.py`) and raw results accompany this article. Map data © OpenStreetMap contributors, available under the Open Database Licence.
+**Code and data.** The experiments used Python 3.12.3, NetworkX 3.7 and OSMnx 2.2.0. The worked-example code is included above; the benchmark scripts (`astar_lab.py`, `osm_case.py`) and raw results are not included in this version. Map data © OpenStreetMap contributors, available under the Open Database Licence.
 
 ### History and theory
 
@@ -555,12 +556,13 @@ A* is neither obsolete nor a universal answer to navigation. It remains the clea
 - Hart, P. E., Nilsson, N. J., Raphael, B. (1972). Correction to “A Formal Basis for the Heuristic Determination of Minimum Cost Paths”. *SIGART Newsletter* 37, 28–29.
 - Davis, J. W., Hachtel, J. (2020). A* Search: What’s in a Name? *Communications of the* *ACM* 63(1), 36–37.
 - Kuipers, B., Feigenbaum, E. A., Hart, P. E., Nilsson, N. J. (2017). Shakey: From Conception to History. *AI Magazine* 38(1), 88–103.
-- Nilsson, N. J. (2010). The Quest for Artificial Intelligence. Cambridge University Press.
+- Nilsson, N. J. (2009). The Quest for Artificial Intelligence. Cambridge University Press.
 - Dijkstra, E. W. (1959). A Note on Two Problems in Connexion with Graphs. *Numerische* *Mathematik* 1, 269–271.
 - Dechter, R., Pearl, J. (1985). Generalized Best-First Search Strategies and the Optimality of A*. Journal of the ACM 32(3), 505–536.
 - Martelli, A. (1977). On the Complexity of Admissible Search Algorithms. *Artificial* *Intelligence* 8(1), 1–13.
 - Mérő, L. (1984). A Heuristic Search Algorithm with Modifiable Estimate. *Artificial* *Intelligence* 23(1), 13–27.
 - Holte, R. C. (2010). Common Misconceptions Concerning Heuristic Search. Symposium on Combinatorial Search, 46–51.
+- Holte, R. C., Felner, A., Sharon, G., Sturtevant, N. R., Chen, J. (2017). [MM: A bidirectional search algorithm that is guaranteed to meet in the middle](https://doi.org/10.1016/j.artint.2017.05.004). *Artificial Intelligence* 252, 232–266.
 - Felner, A., Zahavi, U., Holte, R., Schaeffer, J., Sturtevant, N., Zhang, Z. (2011). Inconsistent Heuristics in Theory and Practice. *Artificial Intelligence* 175(9–10), 1570–1603.
 - Pohl, I. (1970). Heuristic Search Viewed as Path Finding in a Graph. *Artificial Intelligence* 1(3–4), 193–204.
 - Pohl, I. (1977). Practical and Theoretical Considerations in Heuristic Search Algorithms. *Machine Intelligence 8*, 55–72.
@@ -585,6 +587,7 @@ A* is neither obsolete nor a universal answer to navigation. It remains the clea
 
 - Geisberger, R., Sanders, P., Schultes, D., Delling, D. (2008). Contraction Hierarchies: Faster and Simpler Hierarchical Routing in Road Networks. WEA 2008, LNCS 5038, 319–333.
 - Delling, D., Goldberg, A. V., Pajor, T., Werneck, R. F. (2011). Customizable Route Planning. SEA 2011, LNCS 6630, 376–387.
+- Delling, D., Goldberg, A. V., Pajor, T., Werneck, R. F. (2013). [Customizable Route Planning in Road Networks](https://microsoft.com/en-us/research/wp-content/uploads/2013/01/crp_web_130724.pdf). Microsoft Research technical report.
 - Barnes, M., Abueg, M., Lange, O. F., Deeds, M., Trader, J., Molitor, D., Wulfmeier, M., O’Banion, S. (2024). Massively Scalable Inverse Reinforcement Learning in Google Maps. ICLR 2024.
 - Boeing, G. (2025). Modeling and Analyzing Urban Networks and Amenities with OSMnx. *Geographical Analysis* 57(4), 567–577.
 - OSRM, Valhalla path algorithm and GraphHopper documentation, accessed December 2026.
