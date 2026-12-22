@@ -83,7 +83,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .has-reveal .about-contact-inner.is-inview { opacity: 1; transform: none; }
 
 /* Hero entrance: plays once on load. Without .has-intro the page is at rest. */
-.about-hero h1 { margin: 0; font: 400 clamp(46px, 6.6vw, 82px)/1.1 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+.about-hero h1 { margin: 0; font: 700 clamp(46px, 6.6vw, 82px)/1.1 var(--display); letter-spacing: -.04em; text-wrap: balance; }
 .hero-line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
 .hero-line-inner { display: block; }
 .hero-line--last { margin-top: .015em; }
@@ -142,7 +142,7 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 .about-section { padding: 58px 0; border-top: 1px solid var(--border); }
 .about-section--surface { background: var(--surface); }
 .about-story { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 56px; align-items: start; }
-.about-story h2, .about-copy h2 { margin: 0; font: 400 clamp(32px, 3.6vw, 46px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.about-story h2, .about-copy h2 { margin: 0; font: 700 clamp(32px, 3.6vw, 46px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
 .about-story h2 { font-size: clamp(32px, 3.2vw, 42px); }
 .about-prose p { margin: 0 0 1.1em; color: var(--muted-strong); font-size: 17px; line-height: 1.68; text-wrap: pretty; }
 .about-prose p:last-child { margin-bottom: 0; }
@@ -182,7 +182,7 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 }
 .about-stack > * { position: relative; z-index: 1; }
 .about-stack-head { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 56px; align-items: end; }
-.about-stack-head h2 { margin: 0; font: 400 clamp(32px, 3.6vw, 46px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.about-stack-head h2 { margin: 0; font: 700 clamp(32px, 3.6vw, 46px)/1.1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
 .about-stack-head > p { margin: 0 0 .25em; color: var(--muted-strong); font-size: 16px; line-height: 1.65; text-wrap: pretty; }
 .stack-stage { margin-top: 34px; padding: 6px 0 10px; }
 .stack-row + .stack-row { margin-top: 12px; }
@@ -253,7 +253,7 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 .about-contact-inner { width: min(100%, 780px); margin: 0 auto; }
 .availability { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--muted-strong); font-size: 12px; font-weight: 520; }
 .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-deep); box-shadow: 0 0 0 4px rgba(102, 120, 78, .22); }
-.about-contact h2 { margin: 0 auto; font: 400 clamp(38px, 4.6vw, 60px)/1.12 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.about-contact h2 { margin: 0 auto; font: 700 clamp(38px, 4.6vw, 60px)/1.12 var(--display); letter-spacing: -.03em; text-wrap: balance; }
 .about-contact h2 mark { padding: .02em .13em .05em; color: #141414; background: var(--accent); border-radius: .13em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .about-contact p:not(.availability) { max-width: 610px; margin: 20px auto 0; color: var(--muted); font-size: 15px; line-height: 1.6; text-wrap: pretty; }
 .about-contact .about-actions { justify-content: center; }
