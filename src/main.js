@@ -14,6 +14,14 @@ const menuButton = header?.querySelector('.menu-button');
 const nav = header?.querySelector('#primary-nav');
 const desktop = window.matchMedia('(min-width: 901px)');
 
+function syncHeader() {
+  header?.classList.toggle('is-scrolled', window.scrollY > 8);
+}
+if (header) {
+  syncHeader();
+  window.addEventListener('scroll', syncHeader, { passive: true });
+}
+
 function setMenu(open, { restoreFocus = false } = {}) {
   if (!header || !menuButton || !nav) return;
   header.classList.toggle('is-open', open);

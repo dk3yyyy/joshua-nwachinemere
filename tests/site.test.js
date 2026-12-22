@@ -88,10 +88,20 @@ test('uses the approved semantic landmarks, navigation, and deep links', () => {
   for (const label of ['Work', 'Open source', 'Background', 'Writing', 'CV', 'Contact']) {
     assert.ok(nav.includes(`>${label}</a>`), `Missing navigation label: ${label}`);
   }
-  const positions = ['#work', '#contributions', '#writing', '#background', 'Joshua_Nwachinemere_CV.pdf', '#contact']
+  const positions = ['#work', '#contributions', '%BASE_URL%writing/', '#background', 'Joshua_Nwachinemere_CV.pdf', '#contact']
     .map((target) => nav.indexOf(target));
   assert.ok(positions.every((position) => position >= 0));
   assert.deepEqual(positions, [...positions].sort((a, b) => a - b));
+  assert.ok(nav.includes('<a href="%BASE_URL%writing/">Writing</a>'), 'Writing should open the writing index page, not the homepage section');
+  assert.doesNotMatch(nav, /href="#writing"/);
+});
+
+test('the primary navigation is a floating curved glass pill', () => {
+  assert.match(css, /\.header-inner\s*\{[^}]*border-radius:\s*999px/);
+  assert.match(css, /\.header-inner\s*\{[^}]*backdrop-filter:\s*blur\(/);
+  assert.match(css, /\.header-inner\s*\{[^}]*background:\s*var\(--glass-bg\)/);
+  assert.match(css, /\.site-header\s*\{[^}]*position:\s*fixed/);
+  assert.match(mainJs, /classList\.toggle\('is-scrolled', window\.scrollY > 8\)/);
 });
 
 test('follows the system light and dark themes without a manual control', () => {

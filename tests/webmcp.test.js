@@ -83,9 +83,11 @@ test('open_portfolio_page navigates to an allowed page and rejects others', asyn
     origin: () => ORIGIN,
   });
   const open = tools.find(({ name }) => name === OPEN_TOOL_NAME);
-  const result = await open.execute({ path: '/#writing' });
+  const result = await open.execute({ path: '/writing/' });
+  assert.equal(navigated, `${ORIGIN}/writing/`);
+  assert.deepEqual(result, { url: `${ORIGIN}/writing/` });
+  await open.execute({ path: '/#writing' });
   assert.equal(navigated, `${ORIGIN}/#writing`);
-  assert.deepEqual(result, { url: `${ORIGIN}/#writing` });
   await assert.rejects(() => open.execute({ path: 'https://evil.example/' }), RangeError);
   await assert.rejects(() => open.execute({}), RangeError);
 });
