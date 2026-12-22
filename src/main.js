@@ -119,6 +119,13 @@ if (assistant && assistantLauncher && heroActions) {
   syncAssistantLauncher();
   window.addEventListener('scroll', queueLauncherSync, { passive: true });
   window.addEventListener('resize', queueLauncherSync);
+  window.addEventListener('load', queueLauncherSync, { once: true });
+  document.fonts?.ready?.then(queueLauncherSync);
+  if (typeof ResizeObserver === 'function') {
+    const heroObserver = new ResizeObserver(queueLauncherSync);
+    heroObserver.observe(heroActions.closest('.hero') ?? heroActions);
+    heroObserver.observe(heroActions);
+  }
 }
 
 // On touch screens, focusing the question box opens the keyboard over the panel

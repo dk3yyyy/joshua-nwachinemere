@@ -132,6 +132,10 @@ function imageSize(buffer, label) {
   throw new Error(`${label}: only PNG and JPEG images are supported`);
 }
 
+const figureVariantWidths = (width) => [...new Set([480, 800, 1200, Math.min(1440, width)])]
+  .filter((value) => value <= width)
+  .sort((a, b) => a - b);
+
 function stripHtml(html) {
   return html
     .replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
@@ -147,6 +151,8 @@ function inlineScripts(html) {
 }
 
 const scriptHash = (source) => createHash('sha256').update(source).digest('base64');
+const bytesHash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const FIGURE_MANIFEST = 'articles/figure-variants.json';
 const assetVersions = new Map();
 async function assetVersion(root, path) {
   const key = `${root}|${path}`;
@@ -218,12 +224,12 @@ async function readArticle(file, root) {
         }
         const destRoot = `/images/writing/${slug}/${basename(href)}`;
         const lazy = ctx.images.length > 0;
-        ctx.images.push({ source: `articles/${href}`, dest: `public${destRoot}` });
         const { width, height } = ctx.imageSizes.get(href);
+        ctx.images.push({ source: `articles/${href}`, dest: `public${destRoot}`, width });
         const caption = token.title ? `\n<figcaption>${esc(token.title)}</figcaption>` : '';
         const loading = lazy ? ' loading="lazy"' : '';
         const stem = basename(href, extname(href));
-        const widths = [...new Set([480, 800, 1200, Math.min(1440, width)])].filter((value) => value <= width).sort((a, b) => a - b);
+        const widths = figureVariantWidths(width);
         const srcset = widths.map((value) => `${destRoot.replace(basename(href), `${stem}-${value}.webp`)} ${value}w`).join(', ');
         return `<figure class="figure">\n<picture>\n<source type="image/webp" srcset="${srcset}" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />\n<img src="${destRoot}" alt="${esc(token.text)}" width="${width}" height="${height}"${loading} decoding="async" />\n</picture>${caption}\n</figure>`;
       },
@@ -599,6 +605,40 @@ function updateCsp(headers, htmlDocuments) {
   return headers.replace(/script-src [^;]*/, () => directive);
 }
 
+export async function verifyFigureVariants(article, image, manifest, root) {
+  const key = image.source.replace(/^articles\//, '');
+  const record = manifest[key];
+  if (!record) {
+    throw new Error(`${article.slug}: ${key} is missing from ${FIGURE_MANIFEST}; run npm run build:assets`);
+  }
+  const sourceBytes = await readFile(new URL(image.source, root));
+  if (bytesHash(sourceBytes) !== record.source_sha256) {
+    throw new Error(`${article.slug}: responsive WebP variants for ${key} are stale; run npm run build:assets`);
+  }
+  const expectedWidths = figureVariantWidths(image.width);
+  const recordedWidths = Object.keys(record.variants ?? {}).map(Number).sort((a, b) => a - b);
+  if (expectedWidths.join(',') !== recordedWidths.join(',')) {
+    throw new Error(`${article.slug}: ${key} has unexpected variant widths in ${FIGURE_MANIFEST}; run npm run build:assets`);
+  }
+  const destDir = dirname(image.dest).replace(/^public/, '');
+  const stem = basename(image.source, extname(image.source));
+  for (const width of expectedWidths) {
+    const expectedPath = `${destDir}/${stem}-${width}.webp`;
+    const variant = record.variants?.[String(width)];
+    if (!variant || variant.path !== expectedPath) {
+      throw new Error(`${article.slug}: ${expectedPath} is not recorded in ${FIGURE_MANIFEST}; run npm run build:assets`);
+    }
+    const variantBytes = await readFile(new URL(`public${variant.path}`, root)).catch(() => null);
+    if (!variantBytes) {
+      throw new Error(`${article.slug}: missing responsive WebP variant ${variant.path}; run npm run build:assets`);
+    }
+    if (bytesHash(variantBytes) !== variant.sha256) {
+      throw new Error(`${article.slug}: responsive WebP variant ${variant.path} does not match its recorded source; run npm run build:assets`);
+    }
+  }
+  return sourceBytes;
+}
+
 export async function buildArticles(root = ROOT) {
   const files = await readdir(new URL('articles/', root));
   const articles = [];
@@ -626,13 +666,16 @@ export async function buildArticles(root = ROOT) {
     ...external.map((entry) => ({ kind: 'external', ...entry })),
   ].sort((a, b) => b.date.localeCompare(a.date));
 
+  const figureManifest = JSON.parse(await readFile(new URL(FIGURE_MANIFEST, root), 'utf8').catch(() => {
+    throw new Error(`${FIGURE_MANIFEST}: cannot read the figure variant manifest; run npm run build:assets`);
+  }));
   const outputs = [];
   for (const article of articles) {
     outputs.push({ path: article.path, contents: renderArticlePage(article) });
     for (const image of article.images) {
       outputs.push({
         path: image.dest,
-        contents: await readFile(new URL(image.source, root)),
+        contents: await verifyFigureVariants(article, image, figureManifest, root),
         copyFrom: image.source,
       });
     }

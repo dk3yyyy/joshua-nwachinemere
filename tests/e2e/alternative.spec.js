@@ -49,6 +49,8 @@ test('portfolio content, links, accessibility and runtime are clean', async ({ p
   await expect(page.getByRole('heading', { level: 1, name: 'Joshua Nwachinemere, AI Engineer. I build intelligent AI systems.' })).toBeVisible();
   await expect(page.locator('.hero-project')).toHaveCount(3);
   await expect(page.locator('.project-card--primary')).toHaveCount(3);
+  await expect(page.locator('.project-card .card-arrow .link-arrow')).toHaveCount(3);
+  await expect(page.locator('.project-card .card-arrow .link-arrow').first()).toBeVisible();
   await expect(page.locator('.more-work-item')).toHaveCount(2);
   for (const project of projects.slice(0, 3)) {
     await expect(page.getByRole('heading', { name: project, exact: true })).toBeVisible();
@@ -88,6 +90,26 @@ test('the assistant launcher does not cover the hero actions on a tall phone', a
   await page.evaluate(() => window.scrollTo(0, 120));
   await expect(page.locator('[data-assistant]')).not.toHaveClass(/assistant-widget--over-actions/);
   await expect(page.locator('.assistant-launcher')).toBeVisible();
+});
+
+test('the assistant launcher reacts when late layout shifts hero actions under it', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 1200 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  const launcher = page.locator('.assistant-launcher');
+  await expect(launcher).toBeVisible();
+  await expect(assistant).not.toHaveClass(/assistant-widget--over-actions/);
+  await page.evaluate(() => {
+    const style = document.createElement('style');
+    style.id = 'late-layout';
+    style.textContent = '.hero-inner { padding-top: 300px; }';
+    document.head.append(style);
+  });
+  await expect(assistant).toHaveClass(/assistant-widget--over-actions/);
+  await expect(launcher).toBeHidden();
+  await page.evaluate(() => document.getElementById('late-layout')?.remove());
+  await expect(launcher).toBeVisible();
+  await expect(assistant).not.toHaveClass(/assistant-widget--over-actions/);
 });
 
 test('closing the assistant when the launcher is suppressed keeps focus visible', async ({ page }) => {

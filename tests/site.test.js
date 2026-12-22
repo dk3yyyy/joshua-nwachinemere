@@ -193,6 +193,12 @@ test('renders exactly three featured and two additional projects in source order
   assert.doesNotMatch(html, /role="tab(?:list|panel)?"|aria-selected=|data-tab/i);
 });
 
+test('project cards expose a persistent straight-arrow link affordance on the title', () => {
+  assert.equal((html.match(/class="card-arrow" aria-hidden="true"/g) || []).length, 3);
+  assert.equal((html.match(/<span class="card-arrow"[^>]*><svg class="link-arrow"/g) || []).length, 3);
+  assert.doesNotMatch(html, /↗/);
+});
+
 test('project maturity and evaluation evidence remain exact', () => {
   for (const label of ['Live product', 'Evaluation', 'Research']) {
     assert.ok(textOnly.includes(label), `Expected maturity label: ${label}`);
