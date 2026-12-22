@@ -256,8 +256,8 @@ test('the expert-systems essay keeps corrected alt text and continuous reference
   assert.doesNotMatch(alt24, /generated text/);
 
   const references = page.slice(page.indexOf('id="references"'));
-  assert.deepEqual([...references.matchAll(/<ol(?: start="(\d+)")?>/g)].map((m) => Number(m[1] ?? 1)), [1, 15, 18, 26, 34]);
-  assert.equal((references.match(/<li>/g) ?? []).length, 35);
+  assert.deepEqual([...references.matchAll(/<ol(?: start="(\d+)")?>/g)].map((m) => Number(m[1] ?? 1)), [1, 12, 15, 22, 30]);
+  assert.equal((references.match(/<li>/g) ?? []).length, 31);
 });
 
 test('the A* essay renders display maths as static MathML and keeps all its figures and tables', () => {

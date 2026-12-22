@@ -2,11 +2,14 @@
 title: "From Expert Systems to Agentic AI: How Intelligent Systems Evolved"
 slug: "from-expert-systems-to-agentic-ai"
 date: "2026-12-21"
+updated: "2026-12-22"
 description: "Expert systems were never replaced by a single successor. Their ideas split into several lines of work, and modern AI systems recombine those lines with learned models."
 tags: ["expert systems", "agentic AI", "knowledge representation", "RAG", "AI agents"]
 ---
 
 ## Introduction: integration, not replacement
+
+Ask a booking assistant for a beard trim with Sam tomorrow afternoon and the request passes through several kinds of software. A speech model turns the caller’s words into text. A language model pulls out the service, date and barber. A rule engine checks that the shop is open and that Sam is licensed for that service. The calendar API, not the model, decides whether the slot is free. None of those parts is an expert system in the 1980s sense, but the rule engine, the structured service catalogue and the refusal to let a language model overrule the booking system all echo its ideas.
 
 In the 1970s and 1980s, expert systems tried to capture a specialist’s judgement as explicit IF-THEN rules. MYCIN recommended antibiotics and XCON configured computer orders, and both showed this could work in narrow domains. Then the commercial market collapsed in the late 1980s, and the label fell out of fashion.
 
@@ -18,7 +21,9 @@ A more useful question is which parts of the expert-system approach survived, wh
 
 Five ideas from expert systems flow into today’s technologies, while learning from data arrives as a separate line. Modern hybrid and agentic systems draw on all of them at once.
 
-This article follows that question in order. It starts with how expert systems worked and why they struggled, then traces the parallel rise of decision support and machine learning. It covers the return of explicit knowledge in knowledge graphs, rule engines and neuro-symbolic research, then large language models (LLMs), retrieval-augmented generation (RAG) and agents. It closes with a worked architecture for an appointment-booking assistant and the safety questions such systems raise.
+Those five ideas are explicit IF-THEN rules, structured domain knowledge, advice for human decisions, reasoning under uncertainty and explanations of conclusions. Each has a modern form: rules became policy engines, structured knowledge became ontologies and knowledge graphs, the advisory role persisted in clinical decision support descending from MYCIN, uncertainty reasoning became probabilistic modelling, and explanations became traceable logs and audit trails. The sections below follow how each idea survived and where it now sits in a system that also learns from data.
+
+This article starts with how expert systems worked and why they struggled, then traces the parallel rise of decision support and machine learning. It covers the return of explicit knowledge in knowledge graphs, rule engines and neuro-symbolic research, then large language models (LLMs), retrieval-augmented generation (RAG) and agents. It closes with a worked architecture for an appointment-booking assistant and the safety questions such systems raise.
 
 ## The expert-system era
 
@@ -101,9 +106,9 @@ XCON shows both sides of the story. When DEC took the system over from Carnegie 
 
 Bachant and McDermott’s “R1 Revisited: Four Years in the Trenches” (*AI Magazine*, 1984) records constant rule revision as DEC’s products changed. Reported rule counts differ because they describe different years, so they are best read as a growth series.
 
-![Chart of XCON's reported rule counts rising from about 750 rules in 1980 to about 1,000, then 2,500 in the mid-1980s and about 6,200 reported for 1986](from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png "XCON rule-base growth · reported counts, not to scale")
+![Chart of XCON's reported rule counts rising from about 750 rules in 1980 to about 1,000, then 2,500 in the mid-1980s and about 6,200 by 1987](from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png "XCON rule-base growth · reported counts, not to scale")
 
-The rule base grew roughly eightfold in six years, and every new product meant new rules and new rule interactions to test.
+The rule base grew roughly eightfold over seven years, to about 6,200 by 1987 ([Soloway, Bachant & Jensen, AAAI-87](https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf)), and every new product meant new rules and new rule interactions to test.
 
 ### Brittleness and rule conflicts
 
@@ -141,11 +146,11 @@ What declined was the industry and the label, not the techniques. Rules, constra
 
 ## Parallel developments: decision support and learning from data
 
-While expert systems struggled, two other lines matured. Decision-support systems helped people decide rather than deciding for them, and machine learning removed the need to write knowledge by hand.
+Alongside expert systems, two other lines matured. Decision-support systems combined data, models and reports to help people decide, and machine learning removed the need to write knowledge by hand.
 
 ### Decision support and “decision intelligence”
 
-A decision-support system (DSS) combines data, models, reports, optimisation and sometimes rules to help a person make a decision. The key difference from a classic expert system is who decides: a DSS informs the human, who keeps the final call.
+A decision-support system (DSS) combines data, models, reports, optimisation and sometimes rules to help a person make a decision. The boundary with expert systems is less clean than the labels imply. MYCIN advised a physician, who kept the final call, while XCON acted on its own. What distinguished DSS as a field was its broader mix of data, models and reports, not a monopoly on human decision-making.
 
 Modern clinical decision support sits directly in MYCIN’s lineage. MYCIN’s own successor, ONCOCIN, was redesigned specifically to overcome the barriers that had kept MYCIN out of clinical use ([Buchanan & Shortliffe, ch. 32](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf)).
 
@@ -280,7 +285,7 @@ In practice the useful distinction is who decides the next step. A chatbot only 
 
 Moving right, the model takes over decisions the developer used to fix in code. Each step adds capability and also adds new ways to fail.
 
-Autonomy is a spectrum, and most production “agents” sit close to the workflow end of it.
+Autonomy is a spectrum, and many systems marketed as “agents” sit close to the workflow end of it.
 
 ### Inside an agent loop
 
@@ -298,7 +303,7 @@ These patterns help, but agents remain unreliable on long, realistic tasks. Refl
 
 On τ-bench, a benchmark of customer-service tasks with tools and policies, GPT-4o succeeded on 61.2% of retail tasks and 35.2% of airline tasks in a single try. Asked to succeed on the same retail task in all of eight tries, it managed fewer than 25% ([Yao et al., 2024](https://arxiv.org/abs/2406.12045), ICLR 2025).
 
-The same benchmark shows why written rules matter. Removing the domain policy from GPT-4o’s prompt lowered its success from 61.2% to 56.8% on retail tasks, whose rules are close to common sense, and from 33.2% to 10.8% on airline tasks, whose rules are complex and specific to the airline.
+The same benchmark shows why written rules matter. In the paper’s policy-removal ablation, removing the domain policy from GPT-4o’s prompt lowered its success from 61.2% to 56.8% on retail tasks, whose rules are close to common sense, and from a 33.2% ablation baseline to 10.8% on airline tasks, whose rules are complex and specific to the airline.
 
 ### Using deterministic rules to constrain an LLM
 
@@ -346,9 +351,19 @@ The expert-system ideas sit in the middle of the table: constraints, policy chec
 
 A language model should never be the authority on whether a slot is free or a payment succeeded. Those answers come from the systems that own them.
 
+### One request, end to end
+
+Consider a caller who says, “I need a beard trim with Sam tomorrow at three.” The speech model returns text. The language model extracts a structured request: service `beard trim`, barber `Sam`, and the requested date and time. A schema check rejects the result if a required field is missing or the date is malformed.
+
+The rule layer then checks that the shop offers beard trims, that Sam is licensed for that service and that the appointment fits the opening hours and service duration. Only then is the calendar API queried for Sam’s actual availability. If the slot is taken, the model may suggest another time, but it cannot invent one.
+
+Once the request passes those checks, the booking API is called with a least-privilege token and an idempotency key. The confirmation is read back from the API response rather than written by the model. If a policy document and the booking system disagree about cancellation terms, the conflict is logged and escalated instead of being resolved by the model.
+
+The trace shows the division of labour. Learned components handle language and ambiguity; the symbolic layer checks constraints; the system of record decides facts. That arrangement is not a compromise between two eras. It is what lets a probabilistic model take part in a decision that still has to be exact.
+
 ## Safety and evaluation
 
-The questions expert-system builders faced return in agentic systems: how to explain a conclusion, how to test it, and when a human must decide. Security now joins them, because agents act through tools.
+The questions expert-system builders faced return in agentic systems: how to explain a conclusion and how to test it. A third question, when a human must decide, is new because these systems can act through tools.
 
 ### Explaining a recommendation
 
@@ -390,7 +405,7 @@ For agents, indirect prompt injection is the sharpest risk. Any agent that reads
 
 ![Attack chain for indirect prompt injection: poisoned content in a page, email or file enters an agent's context, the model treats it as an instruction, and a tool call runs with the agent's own permissions; controls mark data untrusted, check every action and limit damage](from-expert-systems-to-agentic-ai/23-indirect-prompt-injection.png "indirect prompt injection · attack path and controls")
 
-No single control is enough, because a model cannot reliably tell instructions from data. Layered controls ensure that even an injection the model obeys cannot reach a damaging action.
+No single control is enough, because a model cannot reliably tell instructions from data. Layered controls limit the damage an obeyed injection can do and keep it from reaching actions outside the permissions and policies the system has authorised.
 
 OWASP published a separate Top 10 for Agentic Applications in December 2025. It runs from agent goal hijack and tool misuse, through memory and context poisoning and cascading failures, to rogue agents ([OWASP GenAI Security Project](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf)).
 
@@ -410,54 +425,50 @@ Some questions remain open. Neuro-symbolic methods have shown striking results i
 
 ## References
 
-Sources accessed 21 December 2026. Peer-review status is given for recent work; arXiv items are preprints unless a venue is named.
+Sources accessed 21–22 December 2026. Peer-review status is given for recent work; arXiv items are preprints unless a venue is named.
 
 ### Expert systems and their history
 
-1. Feigenbaum, E. A. (1977). [The Art of Artificial Intelligence: Themes and Case Studies of Knowledge Engineering](https://ijcai.org/proceedings/1977/231). *Proceedings of the 5th IJCAI*, vol. 2, pp. 1014–1029.
-2. Feigenbaum, E. A. (1980). Knowledge Engineering: The Applied Side of Artificial Intelligence. Stanford Heuristic Programming Project report HPP-80-21.
-3. Shortliffe, E. H. & Buchanan, B. G. (1975). A model of inexact reasoning in medicine. *Mathematical Biosciences* 23, 351–379.
-4. Yu, V. L. et al. (1979). [Antimicrobial selection by a computer: a blinded evaluation by infectious diseases experts](https://jamanetwork.com/journals/jama/article-abstract/366606). *JAMA* 242(12), 1279–1282.
-5. Buchanan, B. G. & Shortliffe, E. H. (eds.) (1984). *Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project*. Addison-Wesley. Chapters cited: [15](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-15.pdf), [32](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf), [36](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-36.pdf).
-6. McDermott, J. (1982). R1: A rule-based configurer of computer systems. *Artificial Intelligence* 19(1), 39–88.
-7. Campbell, A. N., Hollister, V. F., Duda, R. O. & Hart, P. E. (1982). [Recognition of a hidden mineral deposit by an artificial intelligence program](https://www.science.org/doi/10.1126/science.217.4563.927). *Science* 217(4563), 927–929.
-8. Hayes-Roth, F., Waterman, D. A. & Lenat, D. B. (eds.) (1983). *Building Expert Systems*. Addison-Wesley.
-9. Hayes-Roth, F. (1984). The knowledge-based expert system: a tutorial. *IEEE Computer* 17(9), 11–28.
-10. Bachant, J. & McDermott, J. (1984). R1 revisited: four years in the trenches. *AI Magazine* 5(3), 21–32.
-11. Polit, S. (1984). [R1 and beyond: AI technology transfer at Digital Equipment Corporation](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/460/396). *AI Magazine* 5(4), 76–79.
-12. Heckerman, D. (1985). [Probabilistic interpretations for MYCIN’s certainty factors](https://arxiv.org/pdf/1304.3419). *Proceedings of UAI 1985*, pp. 167–196.
-13. Nilsson, N. [Oral history](https://ethw.org/Oral-History:Nils_Nilsson). Engineering and Technology History Wiki.
-14. Jackson, P. (1998). *Introduction to Expert Systems*, 3rd ed. Addison-Wesley (1st ed. 1986; 2nd ed. 1990).
+1. Feigenbaum, E. A. (1980). Knowledge Engineering: The Applied Side of Artificial Intelligence. Stanford Heuristic Programming Project report HPP-80-21.
+2. Shortliffe, E. H. & Buchanan, B. G. (1975). A model of inexact reasoning in medicine. *Mathematical Biosciences* 23, 351–379.
+3. Yu, V. L. et al. (1979). [Antimicrobial selection by a computer: a blinded evaluation by infectious diseases experts](https://jamanetwork.com/journals/jama/article-abstract/366606). *JAMA* 242(12), 1279–1282.
+4. Buchanan, B. G. & Shortliffe, E. H. (eds.) (1984). *Rule-Based Expert Systems: The MYCIN Experiments of the Stanford Heuristic Programming Project*. Addison-Wesley. Chapters cited: [15](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-15.pdf), [32](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf), [36](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-36.pdf).
+5. McDermott, J. (1982). R1: A rule-based configurer of computer systems. *Artificial Intelligence* 19(1), 39–88.
+6. Campbell, A. N., Hollister, V. F., Duda, R. O. & Hart, P. E. (1982). [Recognition of a hidden mineral deposit by an artificial intelligence program](https://www.science.org/doi/10.1126/science.217.4563.927). *Science* 217(4563), 927–929.
+7. Bachant, J. & McDermott, J. (1984). R1 revisited: four years in the trenches. *AI Magazine* 5(3), 21–32.
+8. Polit, S. (1984). [R1 and beyond: AI technology transfer at Digital Equipment Corporation](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/460/396). *AI Magazine* 5(4), 76–79.
+9. Heckerman, D. (1985). [Probabilistic interpretations for MYCIN’s certainty factors](https://arxiv.org/pdf/1304.3419). *Proceedings of UAI 1985*, pp. 167–196.
+10. Soloway, E., Bachant, J. & Jensen, K. (1987). [Assessing the maintainability of XCON-in-RIME: coping with the problems of a very large rule-base](https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf). Proceedings of AAAI-87, pp. 824–829. Peer-reviewed.
+11. Nilsson, N. [Oral history](https://ethw.org/Oral-History:Nils_Nilsson). Engineering and Technology History Wiki.
 
 ### Rule engines, textbooks and learning
 
-15. Forgy, C. L. (1982). [Rete: a fast algorithm for the many pattern/many object pattern match problem](https://www.osti.gov/etdeweb/biblio/5363922). *Artificial Intelligence* 19(1), 17–37.
-16. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson.
-17. Goodfellow, I., Bengio, Y. & Courville, A. (2016). [*Deep Learning*](https://www.deeplearningbook.org/). MIT Press.
+12. Forgy, C. L. (1982). [Rete: a fast algorithm for the many pattern/many object pattern match problem](https://www.osti.gov/etdeweb/biblio/5363922). *Artificial Intelligence* 19(1), 17–37.
+13. Russell, S. & Norvig, P. (2020). *Artificial Intelligence: A Modern Approach*, 4th ed. Pearson.
+14. Goodfellow, I., Bengio, Y. & Courville, A. (2016). [*Deep Learning*](https://www.deeplearningbook.org/). MIT Press.
 
 ### Neuro-symbolic AI
 
-18. Kautz, H. (2022). [The third AI summer: AAAI Robert S. Engelmore Memorial Lecture](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf). *AI Magazine* 43(1). Peer-reviewed.
-19. Garcez, A. d’Avila & Lamb, L. C. (2023). [Neurosymbolic AI: the 3rd wave](https://link.springer.com/article/10.1007/s10462-023-10448-w). *Artificial Intelligence Review* 56, 12387–12406. Peer-reviewed.
-20. Badreddine, S. et al. (2022). Logic Tensor Networks. *Artificial Intelligence* 303, 103649. Peer-reviewed.
-21. Manhaeve, R. et al. (2018). DeepProbLog: neural probabilistic logic programming. NeurIPS 2018. Peer-reviewed.
-22. Trinh, T. H. et al. (2024). [Solving olympiad geometry without human demonstrations](https://doi.org/10.1038/s41586-023-06747-5). *Nature* 625, 476–482. Peer-reviewed.
-23. Chervonyi, Y. et al. (2025). [Gold-medalist performance in solving olympiad geometry with AlphaGeometry2](https://arxiv.org/pdf/2502.03544). arXiv:2502.03544. Preprint.
-24. Hamilton, K. et al. (2022). Is neuro-symbolic AI meeting its promises in natural language processing? A structured review. *Semantic Web*. Peer-reviewed.
-25. Bengio, Y. (2017). The consciousness prior. Preprint; a proposal for higher-level representations, not a neuro-symbolic survey.
+15. Kautz, H. (2022). [The third AI summer: AAAI Robert S. Engelmore Memorial Lecture](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf). *AI Magazine* 43(1). Peer-reviewed.
+16. Garcez, A. d’Avila & Lamb, L. C. (2023). [Neurosymbolic AI: the 3rd wave](https://link.springer.com/article/10.1007/s10462-023-10448-w). *Artificial Intelligence Review* 56, 12387–12406. Peer-reviewed.
+17. Badreddine, S. et al. (2022). Logic Tensor Networks. *Artificial Intelligence* 303, 103649. Peer-reviewed.
+18. Manhaeve, R. et al. (2018). DeepProbLog: neural probabilistic logic programming. NeurIPS 2018. Peer-reviewed.
+19. Trinh, T. H. et al. (2024). [Solving olympiad geometry without human demonstrations](https://doi.org/10.1038/s41586-023-06747-5). *Nature* 625, 476–482. Peer-reviewed.
+20. Chervonyi, Y. et al. (2025). [Gold-medalist performance in solving olympiad geometry with AlphaGeometry2](https://arxiv.org/pdf/2502.03544). arXiv:2502.03544. Preprint.
+21. Hamilton, K. et al. (2022). Is neuro-symbolic AI meeting its promises in natural language processing? A structured review. *Semantic Web*. Peer-reviewed.
 
 ### LLMs, retrieval and agents
 
-26. Lewis, P. et al. (2020). [Retrieval-augmented generation for knowledge-intensive NLP tasks](https://arxiv.org/abs/2005.11401). NeurIPS 2020. Peer-reviewed.
-27. Barnett, S. et al. (2024). [Seven failure points when engineering a retrieval augmented generation system](https://dl.acm.org/doi/10.1145/3644815.3644945). CAIN 2024, pp. 194–199. Peer-reviewed.
-28. Edge, D. et al. (2024). [From local to global: a graph RAG approach to query-focused summarization](https://arxiv.org/abs/2404.16130). Preprint.
-29. Yao, S. et al. (2023). ReAct: synergizing reasoning and acting in language models. ICLR 2023. Peer-reviewed.
-30. Schick, T. et al. (2023). Toolformer: language models can teach themselves to use tools. NeurIPS 2023. Peer-reviewed.
-31. Shinn, N. et al. (2023). [Reflexion: language agents with verbal reinforcement learning](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf). NeurIPS 2023. Peer-reviewed.
-32. Wang, L. et al. (2024). [A survey on large language model based autonomous agents](https://link.springer.com/article/10.1007/s11704-024-40231-1). *Frontiers of Computer Science* 18(6), 186345. Peer-reviewed.
-33. Yao, S., Shinn, N., Razavi, P. & Narasimhan, K. (2024). [τ-bench: a benchmark for tool-agent-user interaction in real-world domains](https://arxiv.org/abs/2406.12045). arXiv:2406.12045; published at ICLR 2025. Peer-reviewed.
+22. Lewis, P. et al. (2020). [Retrieval-augmented generation for knowledge-intensive NLP tasks](https://arxiv.org/abs/2005.11401). NeurIPS 2020. Peer-reviewed.
+23. Barnett, S. et al. (2024). [Seven failure points when engineering a retrieval augmented generation system](https://dl.acm.org/doi/10.1145/3644815.3644945). CAIN 2024, pp. 194–199. Peer-reviewed.
+24. Edge, D. et al. (2024). [From local to global: a graph RAG approach to query-focused summarization](https://arxiv.org/abs/2404.16130). Preprint.
+25. Yao, S. et al. (2023). ReAct: synergizing reasoning and acting in language models. ICLR 2023. Peer-reviewed.
+26. Schick, T. et al. (2023). Toolformer: language models can teach themselves to use tools. NeurIPS 2023. Peer-reviewed.
+27. Shinn, N. et al. (2023). [Reflexion: language agents with verbal reinforcement learning](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf). NeurIPS 2023. Peer-reviewed.
+28. Wang, L. et al. (2024). [A survey on large language model based autonomous agents](https://link.springer.com/article/10.1007/s11704-024-40231-1). *Frontiers of Computer Science* 18(6), 186345. Peer-reviewed.
+29. Yao, S., Shinn, N., Razavi, P. & Narasimhan, K. (2024). [τ-bench: a benchmark for tool-agent-user interaction in real-world domains](https://arxiv.org/abs/2406.12045). arXiv:2406.12045; published at ICLR 2025. Peer-reviewed.
 
 ### Security
 
-34. OWASP GenAI Security Project (2024). OWASP Top 10 for LLM Applications 2025. Practitioner standard, not peer-reviewed.
-35. OWASP GenAI Security Project (2025). [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf). Practitioner standard, not peer-reviewed.
+30. OWASP GenAI Security Project (2024). OWASP Top 10 for LLM Applications 2025. Practitioner standard, not peer-reviewed.
+31. OWASP GenAI Security Project (2025). [OWASP Top 10 for Agentic Applications 2026](https://genai.owasp.org/wp-content/uploads/2026/11/OWASP-Top-10-for-Agentic-Applications-2026-12.6-1-1.pdf). Practitioner standard, not peer-reviewed.
