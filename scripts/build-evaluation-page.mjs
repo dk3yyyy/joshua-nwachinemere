@@ -142,14 +142,14 @@ export async function buildEvaluationPage() {
   <meta property="og:site_name" content="Joshua Nwachinemere · AI Engineer" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="${ORIGIN}/evaluation/" />
-  <meta property="og:image" content="${ORIGIN}/og-card-v14.png" />
+  <meta property="og:image" content="${ORIGIN}/og-card-v15.png" />
   <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/favicon.svg?v=7" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-  <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/evaluation/evaluation.css" />
   <link rel="stylesheet" href="/evaluation/widths.css" />
   <script type="module" src="/evaluation/evaluation.js"></script>

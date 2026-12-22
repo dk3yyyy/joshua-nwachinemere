@@ -27,7 +27,7 @@ const ROOT = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev'; // rewritten to the live domain at build
 const AUTHOR = 'Joshua Nwachinemere';
 const SITE_NAME = 'Joshua Nwachinemere · AI Engineer';
-const OG_IMAGE = '/og-card-v14.png';
+const OG_IMAGE = '/og-card-v15.png';
 const WORDS_PER_MINUTE = 220;
 
 const EXTERNAL_PATH = 'articles/external.json';
@@ -411,8 +411,8 @@ ${tagMeta}
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/writing/article.css?v=${article.assets.css}" />
   <script type="application/ld+json">
 ${jsonLdBlock}
@@ -518,8 +518,8 @@ function renderWritingIndex(entries, cssVersion) {
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
-  <link rel="preload" href="/fonts/cal-sans-400.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/writing/article.css?v=${cssVersion}" />
   <title>Writing · ${AUTHOR}</title>
 </head>

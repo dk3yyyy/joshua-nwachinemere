@@ -14,7 +14,7 @@ engineer's portfolio rather than a concept demo.
 
 A pale daylight gradient with blue, rose and mint light fields; glass panels
 with 24–30px blur, saturation lift, a bright inner edge, and soft ambient
-shadow. Archivo for display, Azeret Mono for labels and data. Rounded surfaces,
+shadow. Google Sans for display and body, ui-monospace for labels and data. Rounded surfaces,
 pill controls, one gradient accent reserved for actions and the headline phrase.
 
 ## Story
