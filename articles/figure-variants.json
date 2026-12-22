@@ -861,23 +861,23 @@
     }
   },
   "how-neural-networks-learned-to-change-the-world/05-gradient-descent.png": {
-    "source_sha256": "d64afadf36babd4667c111c1fa61aea454a6c8006eecbd29ce4fe12b2c451417",
+    "source_sha256": "bbac422e1981e67eef688a2865eacdc80fd9bb3d0ee00a153152971a67cacc92",
     "variants": {
       "1200": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-1200.webp",
-        "sha256": "e90e383861938a5bed1fd2d652506c11ca383d8c7e9e360e3ecda5c9532ad55c"
+        "sha256": "56223016f0371bdcfd1d103dd834266656efdb2f7fc85bc78982eea354e19efb"
       },
       "1344": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-1344.webp",
-        "sha256": "a7daa5609bf351decb16741e3bc771fb2d2bd21e35c51d35deeadbe5b2515f36"
+        "sha256": "c5ad192b0bd56b59ee1cf67212d6fa33d42a152f79670131fc713574e9f7fbd6"
       },
       "480": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-480.webp",
-        "sha256": "705eb5ac9ed82b71e2bc427ca0cd55bcaba71bf62db613d978172071217f49c3"
+        "sha256": "d9c50b3f36c17e2a83a724d4350d5391b2e51a737a5f920b6fff680064ada806"
       },
       "800": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/05-gradient-descent-800.webp",
-        "sha256": "d285732a9f763e823916c53bb24b56ad6219606475259fab696e46aac68cb9f9"
+        "sha256": "48bc07c61b3e1a70f5da5c8700c68e4ce81c7c31dc2f998406d4caa54be6185d"
       }
     }
   },
@@ -945,23 +945,23 @@
     }
   },
   "how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks.png": {
-    "source_sha256": "5ace4d864b20f1bcd2c87c66d3e41c205f6f5cb719ada8cd0d3193f3be59068a",
+    "source_sha256": "0457c12128799c2fb6a9e3d16b07ea9f64a6edc13d14e23ba526660efde88c50",
     "variants": {
       "1200": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-1200.webp",
-        "sha256": "28bd219bb4e1d25f7c3b8935b85ab143c3ecb19a1d68e287b542748e2f64ad46"
+        "sha256": "7adef5183f0501a4cb3dc238ab6bb91852937ce32fa4d4a7715354cc53cede1a"
       },
       "1344": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-1344.webp",
-        "sha256": "28cdecee893c770ece734343973974395c532ea562238747bd0804a32602987c"
+        "sha256": "7e75c88b4179b1081bfd9517f5c2240d0facd5b2a159866ad9226d15573a35a4"
       },
       "480": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-480.webp",
-        "sha256": "feca424bfa81155edd84e5f59c1f00bb89b992e7e817fa0c03d951b601346f47"
+        "sha256": "f3f0f95528c0665048e604f043a1c6afbae1143a423baf883392df3aca624bdf"
       },
       "800": {
         "path": "/images/writing/how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks-800.webp",
-        "sha256": "1e1604e9b98e5a4c507a7d29b72f4a85a04298853e555b12ba1ecb5bb1f3749d"
+        "sha256": "65126ef97858f0ab3b4feb7ea6338489e7e6f6664429c5416e9f01fe4258168d"
       }
     }
   }
