@@ -519,8 +519,8 @@ function renderWritingIndex(entries, cssVersion) {
   <main id="main">
     <article class="writing-index">
       <header class="essay-head wrap">
-        <p class="kicker">Writing</p>
-        <h1>Writing that does the work.</h1>
+        <p class="kicker">Articles &amp; essays</p>
+        <h1>Writing</h1>
         <p class="lede">Essays on expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
       </header>
       <div class="wrap">
