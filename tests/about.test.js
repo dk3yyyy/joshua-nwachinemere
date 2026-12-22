@@ -190,7 +190,8 @@ test('the Person and AboutPage graph points Google at the real portrait', () => 
   const homePerson = homeGraph.find((node) => node['@type'] === 'Person');
   const homeProfile = homeGraph.find((node) => node['@type'] === 'ProfilePage');
   assert.equal(homePerson.image.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait-square.jpg`);
-  assert.equal(homeProfile.dateModified, '2026-12-22');
+  assert.equal(homeProfile.dateModified, '2026-12-22T00:00:00+00:00');
+  assert.equal(about.dateModified, '2026-12-22T00:00:00+00:00');
   assert.match(home, /<nav class="primary-nav"[\s\S]*?<a href="%BASE_URL%about\/">About<\/a>/);
   assert.match(home, /<picture class="background-portrait">[\s\S]*?joshua-nwachinemere-portrait\.jpg[\s\S]*?alt="Portrait of Joshua Nwachinemere, AI Engineer"/);
   assert.match(home, /href="%BASE_URL%about\/">More about me /);
