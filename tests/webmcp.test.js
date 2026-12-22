@@ -88,6 +88,8 @@ test('open_portfolio_page navigates to an allowed page and rejects others', asyn
   assert.deepEqual(result, { url: `${ORIGIN}/writing/` });
   await open.execute({ path: '/#writing' });
   assert.equal(navigated, `${ORIGIN}/#writing`);
+  await open.execute({ path: '/about/' });
+  assert.equal(navigated, `${ORIGIN}/about/`);
   await assert.rejects(() => open.execute({ path: 'https://evil.example/' }), RangeError);
   await assert.rejects(() => open.execute({}), RangeError);
 });

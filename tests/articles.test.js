@@ -197,8 +197,9 @@ test('the home page writing list, hero count and sitemap follow the articles fol
   }
 });
 
-test('the Content-Security-Policy hashes cover every inline script on the home and essay pages', () => {
-  const pages = [indexHtml, ...articles.map((article) => byPath.get(article.path))];
+test('the Content-Security-Policy hashes cover every inline script on the home, About and essay pages', async () => {
+  const aboutHtml = await readFile(new URL('../public/about/index.html', import.meta.url), 'utf8');
+  const pages = [indexHtml, aboutHtml, ...articles.map((article) => byPath.get(article.path))];
   const expected = new Set(pages.flatMap((page) => inlineScripts(page)).map(sha256));
   const scriptSrc = headers.match(/script-src ([^;]+);/)?.[1] ?? '';
   const listed = new Set([...scriptSrc.matchAll(/'sha256-([^']+)'/g)].map((match) => match[1]));

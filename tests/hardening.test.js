@@ -81,7 +81,7 @@ test('preserves the current thirteen-contribution chatbot surface', () => {
 
 
 test('every page uses the same floating glass pill header', async () => {
-  for (const path of ['public/writing/article.css', 'public/evaluation/evaluation.css', 'public/privacy.css']) {
+  for (const path of ['public/writing/article.css', 'public/evaluation/evaluation.css', 'public/privacy.css', 'public/about/about.css']) {
     const sheet = await read(path);
     const block = sheet.match(/\.site-head \.head-inner\s*\{[^}]*\}/)?.[0] ?? '';
     assert.match(block, /border-radius:\s*999px/, `${path} header should be a curved pill`);
