@@ -45,17 +45,18 @@ test('the About page loads the portrait, work photo and personal photo from the 
   expect(errors).toEqual([]);
 });
 
-test('the About page plays its opening sequence once and settles at rest', async ({ page }) => {
+test('the About page plays its hero entrance once and settles at rest', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./about/', { waitUntil: 'domcontentloaded' });
   await expect(page.locator('html')).toHaveClass(/has-motion/);
   await expect(page.locator('html')).toHaveClass(/has-intro/);
-  await expect(page.locator('.intro-veil')).toBeVisible();
+  await expect(page.locator('.intro-veil')).toHaveCount(0);
+  await expect(page.locator('.hero-line-inner').first()).toHaveCSS('animation-name', 'about-hero-rise');
 
-  await expect(page.locator('html')).not.toHaveClass(/has-intro/, { timeout: 4000 });
-  await expect(page.locator('.intro-veil')).toBeHidden();
+  await expect(page.locator('html')).not.toHaveClass(/has-intro/, { timeout: 3000 });
   await expect(page.locator('.hero-line').first()).toBeVisible();
+  await expect(page.locator('.hero-line-inner').first()).toHaveCSS('animation-name', 'none');
   await expect(page.locator('.about-portrait img')).toHaveCSS('transform', 'none');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
@@ -76,21 +77,21 @@ test('About photos reveal when scrolled into view and settle visible', async ({ 
   }
 });
 
-test('reduced motion skips the intro, reveals and transform animations', async ({ browser }) => {
+test('reduced motion skips the entrance, reveals and transform animations', async ({ browser }) => {
   const context = await browser.newContext({ reducedMotion: 'reduce' });
   const page = await context.newPage();
   await page.goto('/about/');
   await expect(page.locator('html')).not.toHaveClass(/has-motion|has-intro|has-reveal/);
-  await expect(page.locator('.intro-veil')).toBeHidden();
+  await expect(page.locator('.intro-veil')).toHaveCount(0);
   await expect(page.locator('h1')).toBeVisible();
   const state = await page.evaluate(() => ({
-    intro: getComputedStyle(document.querySelector('.intro-veil')).display,
     line: getComputedStyle(document.querySelector('.hero-line-inner')).animationName,
     photoClip: getComputedStyle(document.querySelector('.about-photo picture')).clipPath,
     photoTransform: getComputedStyle(document.querySelector('.about-photo img')).transform,
     portraitClip: getComputedStyle(document.querySelector('.about-portrait picture')).clipPath,
+    progress: getComputedStyle(document.querySelector('.scroll-progress')).display,
   }));
-  expect(state).toEqual({ intro: 'none', line: 'none', photoClip: 'none', photoTransform: 'none', portraitClip: 'none' });
+  expect(state).toEqual({ line: 'none', photoClip: 'none', photoTransform: 'none', portraitClip: 'none', progress: 'none' });
   await context.close();
 });
 

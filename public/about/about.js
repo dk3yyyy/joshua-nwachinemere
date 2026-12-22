@@ -16,7 +16,7 @@
 
   if (!skipIntro) {
     root.classList.add('has-intro');
-    window.setTimeout(() => root.classList.remove('has-intro'), 2000);
+    window.setTimeout(() => root.classList.remove('has-intro'), 1500);
   }
 
   const canObserve = 'IntersectionObserver' in window;
@@ -39,7 +39,7 @@
     for (const target of [...textTargets, ...photos]) {
       const rect = target.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92) {
-        window.setTimeout(() => reveal(target), skipIntro ? 0 : 900);
+        window.setTimeout(() => reveal(target), skipIntro ? 0 : 500);
       } else {
         observer.observe(target);
       }
