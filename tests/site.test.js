@@ -641,8 +641,9 @@ test('review pass: real evidence vignettes, current numbers and fair wording', (
   assert.match(html, /53\.03% against a 44\.47% majority baseline/);
   assert.doesNotMatch(html, /bookmaker|log loss|worse than the bookmaker's/i);
   assert.ok(html.includes('Hybrid Recall@5 0.923'));
-  // the homepage metric panel dates the hybrid row and names the clean report behind the other two
-  assert.ok(textOnly.includes('Hybrid row: clean 21 December 2026 rerun (d575b91, CPU-only). Semantic and BM25 rows: clean 1 August 2026 report.'));
+  // the homepage metric panel carries no provenance caveat under the bars
+  assert.doesNotMatch(html, /class="metric-source"/);
+  assert.doesNotMatch(html, /uncommitted changes|13 December 2026 run/);
   assert.ok(html.includes('held-out'));
   assert.doesNotMatch(html, /so it did not beat the market/);
   // open source leads with who merged the work, Microsoft second
