@@ -186,7 +186,7 @@ class CvArtifactTests(unittest.TestCase):
             body = normalized(artifact_text)
             self.assertIn("EXPERIENCE", body)
             self.assertIn("Founder, VolyxAI", body)
-            self.assertIn("Freelance IT Support Technician, Nigeria", body)
+            self.assertIn("Technical Support Engineer, Nigeria", body)
             self.assertNotIn(RETIRED_EXPERIENCE_HEADING, body)
             self.assertNotIn(RETIRED_GENERIC_EXPERIENCE, body)
             for retired in RETIRED_PRESENT_DATES:
@@ -195,7 +195,7 @@ class CvArtifactTests(unittest.TestCase):
     def test_paid_freelance_work_is_preserved_from_2023(self):
         for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
             body = normalized(artifact_text)
-            self.assertIn("Python Automation Developer, Freelance (paid client work)", body)
+            self.assertIn("Python Automation Developer", body)
             self.assertIn("Jan 2023 - Sept 2026", body)
             self.assertIn("streaming utilities for large text datasets", body)
             self.assertIn("(filtering, deduplication, splitting)", body)

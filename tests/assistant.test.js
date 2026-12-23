@@ -139,11 +139,26 @@ test('employment questions return verified work history rather than project desc
     assert.equal(answer.outcome, 'answered', question);
     assert.deepEqual(citationIds(answer), ['work-history'], question);
     assert.match(answer.answer, /VolyxAI.*Nov 2025.*Sept 2026/i, question);
-    assert.match(answer.answer, /IT Support Technician.*May 2025.*Sept 2026/i, question);
+    assert.match(answer.answer, /Technical Support Engineer.*May 2025.*Sept 2026/i, question);
     assert.match(answer.answer, /Python Automation Developer.*Jan 2023.*Sept 2026/i, question);
     assert.doesNotMatch(answer.answer, /\bPresent\b/, question);
     assert.doesNotMatch(answer.answer, /macOS context assistant|wallet analyzer|social-video workflow/i, question);
   }
+});
+
+test('bot and automation questions combine the additional projects with the user-count bot', () => {
+  for (const question of [
+    'What bots and automation has Joshua built?',
+    'What Telegram bots has Joshua built?',
+  ]) {
+    const answer = answerQuestion(question);
+    assert.equal(answer.outcome, 'answered', question);
+    assert.deepEqual(citationIds(answer), ['backend-projects', 'user-count'], question);
+    assert.match(answer.answer, /Telegram social-video workflow/, question);
+    assert.match(answer.answer, /unique users/, question);
+  }
+  const named = answerQuestion('What does the User Count Telegram bot project do?');
+  assert.deepEqual(citationIds(named), ['user-count']);
 });
 
 test('natural education phrasing resolves to verified education evidence', () => {

@@ -144,6 +144,11 @@ test('assistant opens, answers from local evidence, and closes accessibly', asyn
   await expect(assistant.getByText(/Hybrid Recall@5 of 0\.923/)).toBeVisible();
   await expect(assistant.getByRole('link', { name: /Local Review Intelligence/ })).toHaveAttribute('href', '#project-local-ai');
 
+  await assistant.getByRole('button', { name: 'Bots and automation' }).click();
+  await expect(assistant.getByText(/Telegram social-video workflow/)).toBeVisible();
+  await expect(assistant.getByText(/unique users/)).toBeVisible();
+  await expect(assistant.getByRole('link', { name: /User Count Telegram Bot/ })).toHaveAttribute('href', 'https://github.com/dk3yyyy/user_count');
+
   const input = assistant.getByLabel('Ask a question about Joshua');
   await input.fill('What is Joshua’s home address?');
   await page.keyboard.press('Control+Enter');

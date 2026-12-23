@@ -92,7 +92,7 @@ test('the About page is self-canonical and presents the portrait + four photos',
 test('the About copy matches the CV dates and current study status', () => {
   assert.match(page, /From 2023 to September 2026 I built Python automation for clients/);
   assert.match(page, /where I built controlled AI workflows for operations teams until September 2026/);
-  assert.match(page, /freelance IT support for small businesses from May 2025 to September 2026/);
+  assert.match(page, /Technical Support Engineer for small businesses from May 2025 to September 2026/);
   assert.match(page, /I’m studying for an <strong>MSc in Artificial Intelligence<\/strong> at Northumbria University, expected in September 2027\./);
   assert.match(page, /I’m studying for an MSc in Artificial Intelligence at Northumbria University, expected September 2027/);
   assert.doesNotMatch(page, /Since 2023|where I build|finishing an MSc|finishing an <strong>MSc/);

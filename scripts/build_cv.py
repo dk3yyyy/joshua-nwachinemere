@@ -88,7 +88,7 @@ EXPERIENCE = [
         "tools": "Python, FastAPI, n8n, REST APIs, webhooks, Azure AI Foundry, OpenAI-compatible APIs, PostgreSQL, Redis",
     },
     {
-        "role": "Freelance IT Support Technician, Nigeria",
+        "role": "Technical Support Engineer, Nigeria",
         "org": "",
         "date": "May 2025 - Sept 2026",
         "bullets": [
@@ -105,7 +105,7 @@ EXPERIENCE = [
         "tools": "Windows, hardware diagnostics, OS installation, networking, cloud storage, user accounts, asset records",
     },
     {
-        "role": "Python Automation Developer, Freelance (paid client work)",
+        "role": "Python Automation Developer",
         "org": "",
         "date": "Jan 2023 - Sept 2026",
         "bullets": [
