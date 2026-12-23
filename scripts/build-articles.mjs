@@ -296,7 +296,7 @@ async function readArticle(file, root) {
           output: 'mathml',
           throwOnError: true,
         });
-        return `<div class="math-block">${html}</div>\n`;
+        return `<div class="math-block" tabindex="0">${html}</div>\n`;
       },
     }],
   });
