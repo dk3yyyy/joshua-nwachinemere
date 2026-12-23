@@ -2,44 +2,48 @@
 title: "From Expert Systems to Agentic AI: How Intelligent Systems Evolved"
 slug: "from-expert-systems-to-agentic-ai"
 date: "2026-12-21"
-updated: "2026-12-22"
+updated: "2026-12-23"
 description: "Expert systems were never replaced by a single successor. Their ideas split into several lines of work, and modern AI systems recombine those lines with learned models."
 tags: ["expert systems", "agentic AI", "knowledge representation", "RAG", "AI agents"]
 ---
 
 ## Introduction: integration, not replacement
 
-Ask a booking assistant for a beard trim with Sam tomorrow afternoon and the request passes through several kinds of software. A speech model turns the caller’s words into text. A language model pulls out the service, date and barber. A rule engine checks that the shop is open and that Sam is licensed for that service. The calendar API, not the model, decides whether the slot is free. None of those parts is an expert system in the 1980s sense, but the rule engine, the structured service catalogue and the refusal to let a language model overrule the booking system all echo its ideas.
+Speak to a booking assistant and ask for a beard trim with Sam tomorrow afternoon. You have just set off a small chain of handoffs.
 
-In the 1970s and 1980s, expert systems tried to capture a specialist’s judgement as explicit IF-THEN rules. MYCIN recommended antibiotics and XCON configured computer orders, and both showed this could work in narrow domains. Then the commercial market collapsed in the late 1980s, and the label fell out of fashion.
+A speech model turns your voice into text. A language model picks out three things: the service, the day and the barber. A rule engine consults a knowledge graph, a map of who can do what. It checks that the shop is open and that Sam is licensed for that service. The calendar system, not the language model, decides whether the slot is free.
 
-It is tempting to tell the rest as a relay race: expert systems handed over to machine learning, then to deep learning, then to AI agents. The record does not support that story. Rule engines still run pricing and eligibility decisions, knowledge graphs still organise clinical terminology, and well-built agents hand exact decisions to deterministic code.
+**The short version:** the model handles the conversation. The rulebook and the calendar handle the truth. In a well-built agent, the model suggests and the rulebook decides.
 
-A more useful question is which parts of the expert-system approach survived, which were absorbed into other technologies, and how they are combined with machine learning, foundation models and AI agents today.
+None of those parts is an expert system in the 1980s sense. Yet the rule engine, the structured service catalogue and the refusal to let a language model overrule the booking system all carry an old idea’s DNA.
+
+The idea has a history. In the 1970s and 1980s, expert systems tried to capture a specialist’s judgement as explicit IF-THEN rules. MYCIN recommended antibiotics and XCON configured computer orders. Both showed the approach could work in narrow domains. Then the commercial market collapsed in the late 1980s, and the label fell out of fashion.
+
+It is tempting to tell the rest as a relay race: expert systems handed over to machine learning, then to deep learning, then to AI agents. The record does not support that story. Rule engines still run pricing and eligibility decisions. Knowledge graphs still organise clinical terminology. Good agents hand exact decisions to ordinary code.
+
+A more useful question is which parts of the expert-system approach survived, and which were absorbed into other technologies. Modern systems combine those survivors with machine learning, foundation models and agents.
 
 ![Flow diagram: expert systems branch into explicit IF-THEN rules, structured domain knowledge, advice for human decisions, reasoning under uncertainty and explaining conclusions, which feed a hybrid and agentic systems column, with a separate learning-from-data line at the bottom](from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai.png "lineage · five expert-system ideas and a separate learning line")
 
 Five ideas from expert systems flow into today’s technologies, while learning from data arrives as a separate line. Modern hybrid and agentic systems draw on all of them at once.
 
-Those five ideas are explicit IF-THEN rules, structured domain knowledge, advice for human decisions, reasoning under uncertainty and explanations of conclusions. Each has a modern form: rules became policy engines, structured knowledge became ontologies and knowledge graphs, the advisory role persisted in clinical decision support descending from MYCIN, uncertainty reasoning became probabilistic modelling, and explanations became traceable logs and audit trails. The sections below follow how each idea survived and where it now sits in a system that also learns from data.
-
-This article starts with how expert systems worked and why they struggled, then traces the parallel rise of decision support and machine learning. It covers the return of explicit knowledge in knowledge graphs, rule engines and neuro-symbolic research, then large language models (LLMs), retrieval-augmented generation (RAG) and agents. It closes with a worked architecture for an appointment-booking assistant and the safety questions such systems raise.
+Those five ideas are explicit IF-THEN rules, structured domain knowledge, advice for human decisions, reasoning under uncertainty and explanations of conclusions. Each found a modern home. Rules became rule engines. Structured knowledge became ontologies and knowledge graphs. The advisory role survived in clinical decision support descending from MYCIN. Reasoning under uncertainty became probabilistic modelling. Explanations became traceable logs and audit trails.
 
 ## The expert-system era
 
-An expert system stored a specialist’s knowledge as explicit facts and rules, and used a separate inference engine to reason with them. That separation was the field’s central idea, and it is the part that has lasted longest.
+An expert system is software that tries to copy a specialist’s judgement. Its big idea is separation: a knowledge base holds the facts and rules, and an inference engine applies them.
 
 ### What an expert system contained
 
-A typical expert system had five runtime parts and one ongoing process. The **knowledge base** held domain facts, relationships and rules supplied by experts. The **inference engine** applied those rules to the facts of the current case, which sat in **working memory**.
+A typical expert system had five runtime parts and one ongoing human process. The **knowledge base** held domain facts, relationships and rules supplied by experts. The **inference engine** applied those rules to the facts of the current case, which sat in **working memory**. That separation was the field’s central idea: you could inspect the reasoning, change a rule or explain a conclusion without rebuilding the whole program.
 
-A **user interface** gathered facts and showed recommendations. In some systems an **explanation facility** answered WHY a question was being asked and HOW a conclusion was reached, by replaying the rules that had fired.
+A **user interface** gathered facts and showed recommendations. An **explanation facility** answered WHY a question was being asked and HOW a conclusion was reached, by replaying the rules that had fired. It worked like showing your working in a maths exam.
 
-The sixth part, **knowledge acquisition**, was not a software component at all. It was the slow human process of extracting, encoding, checking and updating an expert’s knowledge, and it became the field’s biggest bottleneck.
+The sixth part, **knowledge acquisition**, was not a software component at all. It was the slow human work of extracting, encoding, checking and updating an expert’s knowledge. It became the field’s biggest bottleneck.
 
 ![Architecture diagram: a domain expert and knowledge engineer feed a knowledge base through knowledge acquisition, while an inference engine combines rules with working memory, talks to the user interface and explains reasoning through the explanation facility](from-expert-systems-to-agentic-ai/02-expert-system-architecture.png "expert-system architecture · five runtime parts and one human process")
 
-The knowledge engineer turns an expert’s know-how into rules in the knowledge base. The inference engine combines those rules with the facts of the case, talks to the user through the interface, and hands its rule trace to the explanation facility.
+The knowledge engineer turns an expert’s know-how into rules in the knowledge base. The inference engine combines those rules with the facts of the case and talks to the user through the interface. It hands its rule trace to the explanation facility.
 
 Knowledge was usually written as production rules of the form IF condition(s) THEN conclusion or action. A simplified illustration, not a real financial rule:
 
@@ -53,9 +57,9 @@ MYCIN showed why keeping rules apart from the engine mattered. Its designers rem
 
 ### How inference worked: forward and backward chaining
 
-Inference engines reasoned in one of two directions. **Forward chaining** is data-driven: the engine starts from known facts and keeps firing any rule whose conditions match, until nothing new can be concluded. XCON assembled computer configurations this way.
+Inference engines reasoned in one of two directions. **Forward chaining** starts from known facts and keeps firing any rule whose conditions match, until nothing new can be concluded. Think of a clerk working through what the facts imply. XCON assembled computer configurations this way.
 
-**Backward chaining** is goal-driven: the engine starts from a hypothesis, such as “organism X is causing this infection”, and works back through the rules that could prove it. When a needed fact is missing, it asks the user. MYCIN’s consultations worked this way, which is why it could explain each question it asked.
+**Backward chaining** starts from a hypothesis, such as “organism X is causing this infection”, and works back through the rules that could prove it. When a needed fact is missing, it asks the user. MYCIN’s consultations worked this way, which is why it could explain each question it asked.
 
 ![Two side-by-side flowcharts comparing forward chaining, which starts from known facts and fires rules until nothing new is concluded, with backward chaining, which starts from a goal hypothesis and asks the user for missing facts](from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining.png "forward vs backward chaining · two directions of inference")
 
@@ -65,7 +69,7 @@ Not every system used one direction only. MYCIN’s successor, ONCOCIN, added fo
 
 ### Landmark systems
 
-Four systems did most to shape the field’s reputation, in research and in industry.
+Four systems did most to shape the field’s reputation. Two were research landmarks, one made a striking field discovery and one became the best-known commercial success.
 
 | System | Where and when | Domain | Reasoning style | What it showed |
 | --- | --- | --- | --- | --- |
@@ -80,15 +84,15 @@ Four systems did most to shape the field’s reputation, in research and in indu
 
 Every prescriber, human or program, was rated on the same 10 cases by evaluators who did not know whose therapy they were judging. MYCIN was rated acceptable in 65% of ratings, ahead of every one of the five Stanford faculty specialists, whose scores ranged from 42.5% to 62.5%.
 
-With only 10 cases, the sample was small. The result shows expert-level performance on a narrow, retrospective test. It is not evidence that MYCIN improved patient outcomes, and MYCIN never reached routine clinical use (covered in the next section).
+That result made the case that a program could perform at expert level in a narrow domain. Two caveats matter. Ten past cases, reviewed afterwards, is a tiny test. And none of it showed that MYCIN improved patient outcomes. MYCIN never reached routine clinical use, as the next section explains.
 
-**PROSPECTOR** reported a striking field result. Working from data gathered before drilling at Mount Tolman, Washington, it pointed to previously unknown molybdenum mineralisation ([Campbell et al., Science 1982](https://www.science.org/doi/10.1126/science.217.4563.927)). SRI’s Nils Nilsson later noted that the find was not an economic ore deposit at the time, so claims about its dollar value should be avoided ([Nilsson oral history](https://ethw.org/Oral-History:Nils_Nilsson)).
+**PROSPECTOR** produced a striking field result. Working from data gathered before drilling at Mount Tolman, Washington, it pointed to previously unknown molybdenum mineralisation ([Campbell et al., Science 1982](https://www.science.org/doi/10.1126/science.217.4563.927)). SRI’s Nils Nilsson later noted that the find was not an economic ore deposit at the time. Claims about its dollar value should therefore be avoided ([Nilsson oral history](https://ethw.org/Oral-History:Nils_Nilsson)).
 
-**XCON**, built by John McDermott at Carnegie Mellon, configured orders for Digital Equipment Corporation (DEC) and became the best-known commercial expert system (McDermott, *Artificial Intelligence* 19(1), 1982). DEC estimated it saved about $25 million a year. That figure is the company’s own estimate, not an audited one.
+**XCON**, built by John McDermott at Carnegie Mellon, configured orders for Digital Equipment Corporation (DEC) and became the best-known commercial expert system (McDermott, *Artificial Intelligence* 19(1), 1982). DEC estimated that it saved about $25 million a year. That was DEC’s own figure; no outside auditor checked it.
 
 ## Why expert systems struggled
 
-Expert systems rarely failed because their reasoning was poor. They failed on knowledge acquisition, maintenance, integration with everyday work and the handling of uncertainty, and the commercial market built around them collapsed in the late 1980s.
+Expert systems rarely failed because their reasoning was poor. They failed on knowledge acquisition, maintenance, integration with everyday work and the handling of uncertainty. The commercial market built around them collapsed in the late 1980s.
 
 ### The knowledge-acquisition bottleneck
 
@@ -102,25 +106,25 @@ All knowledge had to pass through a small number of knowledge engineers, and eve
 
 ### XCON: the success story and the maintenance warning
 
-XCON shows both sides of the story. When DEC took the system over from Carnegie Mellon, it found it could not simply keep it running as designed in the university. The knowledge had to be corrected and extended by people trained in knowledge acquisition, so DEC formed a dedicated group and needed about a year to take over maintenance ([Polit, *AI Magazine*](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/460/396)).
+XCON shows both sides of the story. When DEC took the system over from Carnegie Mellon, it found it could not simply keep it running as designed in the university. The knowledge had to be corrected and extended by people trained in knowledge acquisition. DEC formed a dedicated group and needed about a year to take over maintenance ([Polit, *AI Magazine*](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/460/396)).
 
-Bachant and McDermott’s “R1 Revisited: Four Years in the Trenches” (*AI Magazine*, 1984) records constant rule revision as DEC’s products changed. Reported rule counts differ because they describe different years, so they are best read as a growth series.
+Bachant and McDermott’s “R1 Revisited: Four Years in the Trenches” (*AI Magazine*, 1984) records constant rule revision as DEC’s products changed. Reported rule counts differ because they describe different years, so read them as a growth series, not competing totals.
 
 ![Chart of XCON's reported rule counts rising from about 750 rules in 1980 to about 1,000, then 2,500 in the mid-1980s and about 6,200 by 1987](from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png "XCON rule-base growth · reported counts, not to scale")
 
-The rule base grew roughly eightfold over seven years, to about 6,200 by 1987 ([Soloway, Bachant & Jensen, AAAI-87](https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf)), and every new product meant new rules and new rule interactions to test.
+The rule base grew roughly eightfold over seven years, to about 6,200 by 1987 ([Soloway, Bachant & Jensen, AAAI-87](https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf)). Every new product meant new rules and new rule interactions to test.
 
 ### Brittleness and rule conflicts
 
 Rule-based systems work inside the situations their authors anticipated. Outside them, with a missing fact, an unusual combination or a case from a neighbouring domain, they can fail abruptly rather than degrade gracefully.
 
-As rule bases grew into thousands of rules, rules overlapped and interacted in unexpected ways. Every change needed careful regression testing.
+As rule bases grew into thousands of rules, the rules overlapped and interacted in unexpected ways. Every change needed careful regression testing.
 
 ### Reasoning under uncertainty
 
-Real evidence is incomplete, and expert systems tried several ways to represent that. MYCIN used certainty factors (Shortliffe & Buchanan, *Mathematical Biosciences*, 1975), while PROSPECTOR used subjective-Bayesian odds.
+Real evidence is incomplete, and expert systems tried several ways to represent that. MYCIN used certainty factors, its own confidence scores for a conclusion (Shortliffe & Buchanan, *Mathematical Biosciences*, 1975), while PROSPECTOR used subjective-Bayesian odds.
 
-David Heckerman later showed that the original definition of certainty factors was inconsistent with the way MYCIN combined them ([Heckerman, UAI 1985](https://arxiv.org/pdf/1304.3419)). Analyses like this helped move the field towards Bayesian networks, which put uncertain reasoning on a sound probabilistic footing.
+David Heckerman later showed that the original definition of certainty factors was inconsistent with the way MYCIN combined them ([Heckerman, UAI 1985](https://arxiv.org/pdf/1304.3419)). Analyses like this helped move the field towards Bayesian networks, maps of probabilities that update as new evidence arrives.
 
 ### Why MYCIN was never used in practice
 
@@ -128,39 +132,37 @@ MYCIN never reached routine use, and its developers explained why in their own b
 
 ![MYCIN's advice was rated at expert level, but practical barriers kept it out of routine care: no felt need, a separate terminal, lab data typed in again, consultations of 30 minutes to an hour, and stalled maintenance. Liability is dashed because the developers did not put it first.](from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png "MYCIN adoption barriers · decision quality versus everyday use")
 
-Good advice was not enough. The practical barriers the developers named kept MYCIN out of routine use; liability, the reason most often repeated elsewhere, is dashed because the developers did not put it first.
+Good advice was not enough. MYCIN needed its own terminal, lab data typed in again, consultations of 30 minutes to an hour, and constant rule maintenance. Those practical barriers kept it out of routine care. Liability, the reason most often repeated elsewhere, was not what the developers put first.
 
-Secondary sources often give liability and ethics as the main reason. The developers’ own account puts workflow, integration and maintenance first. Those same issues still decide whether AI tools are adopted today.
+Secondary sources often give liability and ethics as the main reason. The developers’ own account puts workflow, integration and maintenance first. Either way, the lesson is the same: those practical issues still decide whether AI tools are adopted today.
 
 ### Boom, bust and survival
 
 The expert-system industry boomed in the early 1980s and collapsed late in the decade. Specialised Lisp machines lost their market around 1987, when cheaper general-purpose workstations could run Lisp adequately, and strategic AI funding was cut.
 
-Henry Kautz’s account of AI’s “summers” and “winters” stresses that research did not stop during the downturn; work on Bayesian networks, for example, continued ([Kautz, *AI Magazine*, 2022](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf)).
+Henry Kautz’s account of AI’s “summers” and “winters” stresses that research did not stop during the downturn. Work on Bayesian networks, for example, continued ([Kautz, *AI Magazine*, 2022](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf)).
 
 ![Timeline of the expert-system story in four phases: research systems, commercial boom, the late-1980s bust as Lisp-machine markets collapsed and funding was cut, and techniques surviving in rule engines, Bayesian networks, ontologies and decision support](from-expert-systems-to-agentic-ai/08-expert-system-boom-bust.png "expert-system industry · boom, bust and survival")
 
-The bust ended a hardware market and a business label. The ideas moved into products that rarely called themselves expert systems.
-
-What declined was the industry and the label, not the techniques. Rules, constraint solving and knowledge representation carried on under other names, as the following sections show.
+The bust ended a hardware market and a business label. The ideas moved into products that rarely called themselves expert systems. What declined was the industry and the label, not the techniques. Rules, constraint solving and knowledge representation carried on under other names.
 
 ## Parallel developments: decision support and learning from data
 
-Alongside expert systems, two other lines matured. Decision-support systems combined data, models and reports to help people decide, and machine learning removed the need to write knowledge by hand.
+Two other lines matured alongside expert systems. Decision-support systems combined data, models and reports to help people decide. Machine learning removed the need to write knowledge by hand.
 
 ### Decision support and “decision intelligence”
 
-A decision-support system (DSS) combines data, models, reports, optimisation and sometimes rules to help a person make a decision. The boundary with expert systems is less clean than the labels imply. MYCIN advised a physician, who kept the final call, while XCON acted on its own. What distinguished DSS as a field was its broader mix of data, models and reports, not a monopoly on human decision-making.
+A decision-support system (DSS) combines data, models, reports, optimisation and sometimes rules to help a person make a decision. The boundary with expert systems is less clean than the labels imply. MYCIN advised a physician, who kept the final call, while XCON acted on its own. What set DSS apart as a field was its broader mix of data, models and reports, not a monopoly on human decision-making.
 
 Modern clinical decision support sits directly in MYCIN’s lineage. MYCIN’s own successor, ONCOCIN, was redesigned specifically to overcome the barriers that had kept MYCIN out of clinical use ([Buchanan & Shortliffe, ch. 32](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf)).
 
-“Decision intelligence” is a newer practitioner and analyst term, used by Gartner, Lorien Pratt and Cassie Kozyrkov among others. It has no standard technical definition, so it is best treated as an evolving label rather than as a successor technology.
+“Decision intelligence” is a newer practitioner and analyst term, used by Gartner, Lorien Pratt and Cassie Kozyrkov among others. It has no standard technical definition. Treat it as an evolving label, not a successor technology.
 
 ### Machine learning and deep learning
 
-Machine learning (ML) learns a mapping from examples instead of following rules a person wrote. Classical statistical ML usually works on features that engineers design. Deep learning uses multi-layer neural networks to learn its own representations from raw data such as pixels, audio or text ([Goodfellow, Bengio & Courville, *Deep Learning*, 2016](https://www.deeplearningbook.org/)).
+Machine learning (ML) learns a mapping from examples instead of following rules a person wrote. Classical statistical ML usually works on features engineers design. Deep learning uses multi-layer neural networks. It learns its own representations from raw data such as pixels, audio or text ([Goodfellow, Bengio & Courville, *Deep Learning*, 2016](https://www.deeplearningbook.org/)).
 
-This attacked the knowledge-acquisition bottleneck directly: instead of interviewing experts, you collect data. The price was inspectability. A learned model can be highly accurate while its knowledge is spread across millions of weights that no one can read or edit one fact at a time.
+This attacked the knowledge-acquisition bottleneck directly: collect data instead of interviewing experts. The price was inspectability. A learned model can be highly accurate. Its knowledge is spread across millions of weights that no one can read or edit one fact at a time.
 
 ![Three-row comparison of symbolic AI, statistical machine learning and deep learning showing that moving down, less knowledge is hand-written by people and more is learned from data, at the cost of being harder to inspect](from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning.png "symbolic AI, statistical ML and deep learning · where people write the knowledge")
 
@@ -170,13 +172,13 @@ Learning-based methods became the default for perception and pattern tasks: imag
 
 ## The return of explicit knowledge
 
-Explicit knowledge never left. It moved into knowledge-based systems, ontologies, knowledge graphs and business-rule engines, and it is now being reconnected to neural networks in neuro-symbolic research.
+Explicit knowledge never left. It moved into knowledge-based systems, ontologies, knowledge graphs and business-rule engines. Now it is being reconnected to neural networks in neuro-symbolic research.
 
 ### Expert system, knowledge-based system or rule engine?
 
-The three terms are often mixed up, but they name different things. A **knowledge-based system (KBS)** is any system whose behaviour comes from an explicit representation of knowledge: rules, frames, ontologies or stored cases. An **expert system** is a KBS built to match a human specialist’s judgement in a narrow domain, usually with a consultation dialogue and an explanation facility.
+The three terms are often mixed up. A **knowledge-based system (KBS)** is any system whose behaviour comes from an explicit representation of knowledge: rules, frames, ontologies or stored cases. An **expert system** is a KBS built to match a human specialist’s judgement in a narrow domain, usually with a consultation dialogue and an explanation facility.
 
-A **rule engine** is only the machinery, a pattern matcher plus an agenda, that runs rules over data. It makes no claim to expertise. So every expert system is a KBS, while a rule engine is a component that may or may not be used to build one.
+A **rule engine** is only the machinery: a pattern matcher plus an agenda that runs rules over data. It makes no claim to expertise. Every expert system is a KBS, but a rule engine is a component that may or may not be used to build one.
 
 ![Containment diagram: knowledge-based systems include expert systems, ontology and knowledge-graph systems and case-based reasoners; a rule engine sits outside the family as a component that powers expert systems or business-rule apps](from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine.png "KBS, expert system and rule engine · how the terms relate")
 
@@ -184,19 +186,19 @@ Expert systems are one kind of knowledge-based system. A rule engine sits outsid
 
 ### Ontologies and knowledge graphs: storing versus reasoning
 
-An ontology defines classes, properties and axioms in a formal language. The W3C stack of RDF, RDFS and OWL is the common standard. SWRL, often used for rules, is a W3C member submission rather than a formal recommendation. A reasoner can then derive facts that were never stored: class membership through subclass links, inverse and transitive relations, or contradictions.
+An ontology is a shared, formal vocabulary for a field: the kinds of things in it, their properties and the axioms connecting them. The W3C stack of RDF, RDFS and OWL is the common standard. SWRL, often used for rules, is a W3C member submission rather than a formal recommendation. A reasoner can then derive facts that were never stored: class membership through subclass links, inverse and transitive relations, or contradictions.
 
-That is the difference between storing information and representing relationships that software can reason over. The illustration below uses the appointment-booking example that returns later in this article.
+That is the difference between storing information and representing relationships software can reason over. The next example uses the booking assistant from the opening.
 
 ![Stored facts say beard trim is a kind of barbering service, barbering service requires a licensed barber, and Sam is a licensed barber; a rule infers that Sam can perform a beard trim.](from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png "knowledge graph · three stored facts, one rule, one inferred fact")
 
-Nobody typed “Sam can perform a beard trim”. The reasoner derived it from three stored facts and one rule, and it changes automatically if any of them change.
+Nobody typed “Sam can perform a beard trim”. The reasoner derived it from three stored facts and one rule. A beard trim is a kind of barbering service. A barbering service requires a licensed barber. Sam is a licensed barber. Change one of those facts and the conclusion changes with it.
 
 Large knowledge graphs use formal reasoning to very different degrees. Clinical terminology such as SNOMED CT is built on description logic, while many enterprise graphs are used mainly for lookup and linking. Cyc, a decades-long effort to hand-encode common sense, shows the knowledge-acquisition bottleneck at its largest scale.
 
 ### Rule engines and the Rete algorithm
 
-Modern business-rule engines descend directly from the expert-system era. Charles Forgy’s Rete algorithm (1982) compiles rule conditions into a network of shared tests and remembers partial matches, so each new fact is checked only against the tests it can affect ([Forgy, *Artificial Intelligence* 19(1)](https://www.osti.gov/etdeweb/biblio/5363922)).
+Modern business-rule engines descend directly from the expert-system era. In 1982, Charles Forgy’s Rete algorithm made them much faster. It compiles rule conditions into a network of shared tests and remembers partial matches. Each new fact is checked only against the tests it can affect ([Forgy, *Artificial Intelligence* 19(1)](https://www.osti.gov/etdeweb/biblio/5363922)).
 
 Rete powered OPS5, the language XCON ran on. Its ideas live on in CLIPS, Drools, IBM Operational Decision Manager and FICO Blaze Advisor.
 
@@ -208,13 +210,13 @@ Rule engines are used where decisions must be exact, versioned and auditable: el
 
 ### Hybrid AI and neuro-symbolic AI
 
-Hybrid AI combines learned and symbolic methods in one application, usually as a pipeline: a neural model produces a label, and a rule engine applies policy to it. Neuro-symbolic AI aims for deeper integration, where symbolic knowledge shapes learning, neural components guide symbolic search, or logic becomes part of the training objective.
+Hybrid AI combines learned and symbolic methods in one application, usually as a pipeline. A neural model produces a label, and a rule engine applies policy to it. Neuro-symbolic AI aims for deeper integration. Symbolic knowledge can shape learning, neural components can guide symbolic search, or logic can become part of the training objective.
 
 ![Two panels comparing a hybrid pipeline, where input data flows through a neural model, label and score to a rule engine and decision, with neuro-symbolic integration, where a neural network and symbolic knowledge exchange proposals and feedback in both directions](from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic.png "hybrid pipeline vs neuro-symbolic integration")
 
 In a hybrid pipeline, each part works alone and errors flow one way. Neuro-symbolic systems connect the parts in both directions, so explicit knowledge can guide or correct what the network produces.
 
-Henry Kautz offered a widely cited taxonomy of six ways to combine the two in his AAAI Engelmore lecture, published as “The Third AI Summer” ([*AI Magazine* 43(1), 2022](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf)). He calls it only one possible taxonomy. The third type is printed as Neuro | Symbolic in the article and written Neuro;Symbolic in his lecture slides.
+Henry Kautz offered a widely cited taxonomy of six ways to combine the two in his AAAI Engelmore lecture. It was published as “The Third AI Summer” ([*AI Magazine* 43(1), 2022](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf)). He calls it only one possible taxonomy. The third type is printed as Neuro | Symbolic in the article and written Neuro;Symbolic in his lecture slides.
 
 | Kautz type | How the parts connect | Example |
 | --- | --- | --- |
@@ -231,7 +233,7 @@ Other key works include Garcez and Lamb’s “Neurosymbolic AI: the 3rd wave”
 
 The clearest recent success is DeepMind’s AlphaGeometry ([Trinh et al., *Nature* 625, 2024](https://doi.org/10.1038/s41586-023-06747-5)). A symbolic deduction engine tries to prove a geometry problem. When it gets stuck, a language model proposes an auxiliary construction, such as a new point, and the engine tries again.
 
-It solved 25 of the 30 problems in IMO-AG-30, a benchmark of International Mathematical Olympiad (IMO) geometry problems from 2000 onwards that its formal language can express. The previous best method, Wu’s method, solved 10. A follow-up preprint, AlphaGeometry2, reports solving 84% of IMO geometry problems from 2000 to 2024 ([arXiv:2502.03544](https://arxiv.org/pdf/2502.03544)).
+It solved 25 of the 30 problems in IMO-AG-30. That benchmark covers International Mathematical Olympiad (IMO) geometry problems from 2000 onwards that its formal language can express. The previous best method, Wu’s method, solved 10. A follow-up preprint, AlphaGeometry2, reports solving 84% of IMO geometry problems from 2000 to 2024 ([arXiv:2502.03544](https://arxiv.org/pdf/2502.03544)).
 
 ![AlphaGeometry loop: a symbolic deduction engine works on a geometry problem and either produces a checkable proof or asks a language model to propose a new point or line, reporting 25 of 30 IMO-AG-30 problems solved](from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove.png "AlphaGeometry · propose-and-prove loop")
 
@@ -243,11 +245,13 @@ Neuro-symbolic AI is an active research programme, not a solved or widely deploy
 
 ## The generative AI shift: LLMs and retrieval
 
-Large language models hold knowledge in learned parameters, not in addressable facts. That makes them flexible with language but unable, on their own, to guarantee correctness, provenance or logical validity.
+Large language models hold knowledge in learned parameters, not in addressable facts. That makes them flexible with language. It also makes them unable, on their own, to guarantee correctness, provenance or logical validity.
 
 ### How LLMs differ from explicit knowledge bases
 
-The original RAG paper states the problem plainly. Pre-trained language models store a great deal of factual knowledge in their parameters, but their ability to access and precisely use it is limited, and providing provenance for their outputs and updating their knowledge remain open problems ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).
+Ask a large language model whether Sam is free at 3pm and it will answer confidently. Unless something connects it to the calendar, it is guessing.
+
+The original RAG paper states the problem plainly. Pre-trained language models store a great deal of factual knowledge in their parameters, but their ability to access and use it precisely is limited. Providing provenance for their outputs and updating their knowledge remain open problems ([Lewis et al., 2020](https://arxiv.org/abs/2005.11401)).
 
 In a knowledge base, each fact is a separate entry you can source, correct, delete and reason over soundly. In an LLM, knowledge is spread across billions of weights and every output is sampled. The result can be fluent and still false, and it is not guaranteed to be logically valid. A generated “explanation” is more generated text, not a trace of how the answer was computed.
 
@@ -257,11 +261,11 @@ In a knowledge base you can find, cite, correct or delete a fact in one place. A
 
 ### Retrieval-augmented generation
 
-RAG connects a generative model to an external retrieval system. In the original design, a sequence-to-sequence generator was paired with a dense vector index of Wikipedia, combining what the authors called “parametric and non-parametric memory” ([Lewis et al., NeurIPS 2020](https://arxiv.org/abs/2005.11401)). At query time, relevant passages are retrieved and supplied to the model as context.
+RAG connects a generative model to an external retrieval system. Think of an open-book exam. In the original design, a sequence-to-sequence generator was paired with a dense vector index of Wikipedia. The authors called the combination “parametric and non-parametric memory” ([Lewis et al., NeurIPS 2020](https://arxiv.org/abs/2005.11401)). At query time, relevant passages are retrieved and supplied to the model as context.
 
 RAG addresses three real problems. Knowledge can be updated by changing the index rather than retraining the model. Answers can cite the passages they used. Organisation-specific information can be brought in without fine-tuning.
 
-RAG does not guarantee that the right documents are retrieved, that they are complete or current, or that the model interprets them correctly. Barnett et al. studied three RAG deployments and catalogued seven points where they failed ([CAIN 2024](https://dl.acm.org/doi/10.1145/3644815.3644945)). Their conclusion is that a RAG system can only be properly validated while it runs, and that its robustness grows through operation rather than being designed in at the start.
+RAG does not guarantee that the right documents are retrieved, that they are complete or current, or that the model interprets them correctly. Barnett et al. studied three RAG deployments and catalogued seven points where they failed ([CAIN 2024](https://dl.acm.org/doi/10.1145/3644815.3644945)). Their conclusion is that a RAG system can only be properly validated while it runs. Its robustness grows through operation rather than being designed in at the start.
 
 ![RAG pipeline diagram marking seven failure points between source documents, chunking and indexing, retrieval, context building, generation and the final answer](from-expert-systems-to-agentic-ai/16-rag-seven-failure-points.png "RAG pipeline · seven failure points")
 
@@ -273,13 +277,15 @@ GraphRAG and knowledge-graph-augmented retrieval are the closest bridge back to 
 
 ## The agentic era
 
-An AI agent lets a model choose tools and steps at run time instead of following a fixed script. That flexibility is its value and also its main risk.
+An AI agent lets a model choose tools and steps at run time instead of following a fixed script. That flexibility is its value and its main risk.
 
 ### Agent, chatbot or workflow?
 
 Russell and Norvig define an agent as anything that perceives its environment through sensors and acts on it through actuators (*Artificial Intelligence: A Modern Approach*, 4th ed.). By that definition a thermostat is an agent, so the word alone says nothing about sophistication.
 
 In practice the useful distinction is who decides the next step. A chatbot only produces text. A conventional workflow runs steps a developer fixed in advance, even if an LLM fills some of them in. An LLM agent chooses which tool to call, in what order, and when it is done.
+
+A chatbot can tell you how to book a beard trim. A workflow walks every customer through the same screens. An agent can check the calendar, look up Sam’s licence, read the shop’s cancellation policy and try another barber when Sam is busy. That flexibility is the point. It is also the risk.
 
 ![Autonomy spectrum from a chatbot to a fixed workflow, a tool-using agent and a multi-agent system, showing more decisions moving from the developer to the model](from-expert-systems-to-agentic-ai/17-autonomy-spectrum.png "autonomy spectrum · chatbot to multi-agent system")
 
@@ -301,19 +307,19 @@ The model only proposes. A policy check, and for high-risk actions a person, sit
 
 These patterns help, but agents remain unreliable on long, realistic tasks. Reflexion reports 91% pass@1 on the HumanEval coding benchmark, yet its own paper shows little gain over ReAct on the WebShop shopping task.
 
-On τ-bench, a benchmark of customer-service tasks with tools and policies, GPT-4o succeeded on 61.2% of retail tasks and 35.2% of airline tasks in a single try. Asked to succeed on the same retail task in all of eight tries, it managed fewer than 25% ([Yao et al., 2024](https://arxiv.org/abs/2406.12045), ICLR 2025).
+Take τ-bench, a benchmark of customer-service tasks with tools and policies. GPT-4o succeeded on 61.2% of retail tasks and 35.2% of airline tasks in a single try. Asked to succeed on the same retail task in all of eight tries, it managed fewer than 25% ([Yao et al., 2024](https://arxiv.org/abs/2406.12045), ICLR 2025).
 
-The same benchmark shows why written rules matter. In the paper’s policy-removal ablation, removing the domain policy from GPT-4o’s prompt lowered its success from 61.2% to 56.8% on retail tasks, whose rules are close to common sense, and from a 33.2% ablation baseline to 10.8% on airline tasks, whose rules are complex and specific to the airline.
+The same benchmark shows why written rules matter. In the paper’s policy-removal ablation, the researchers deleted the domain policy from GPT-4o’s prompt to see what changed. On retail tasks, where the rules are close to common sense, success fell from 61.2% to 56.8%. On airline tasks, where the rules are complex and specific, success fell from a 33.2% ablation baseline to 10.8%.
 
 ### Using deterministic rules to constrain an LLM
 
-The safest agents give the model as little final authority as possible. Deterministic code and rules can check the model’s work at four points: the shape of what it proposes, whether the action is allowed, what the tool can reach, and what goes back to the user.
+The safest agents give the model as little final authority as possible. Deterministic code and rules can check the model’s work at four points. They can check the shape of what it proposes, whether the action is allowed, what the tool can reach, and what goes back to the user.
 
 ![Four deterministic checks around an LLM: a schema check on the proposed request, policy rules, scoped execution with least-privilege credentials, and an output check against the system of record, with any failure stopping the action](from-expert-systems-to-agentic-ai/19-deterministic-constraints.png "deterministic constraints · four checks around an LLM")
 
 Each check can stop a bad proposal before it does harm, and none of them depends on the model judging its own work.
 
-This matches OWASP’s guidance on “Excessive Agency” (LLM06 in its 2025 Top 10 for LLM applications), which traces agent harm to three root causes: excessive functionality, excessive permissions and excessive autonomy.
+This matches OWASP’s guidance on “Excessive Agency” (LLM06 in its 2025 Top 10 for LLM applications). OWASP traces agent harm to three root causes: excessive functionality, excessive permissions and excessive autonomy.
 
 ### Uncertainty, tool failures and conflicting sources
 
@@ -327,9 +333,11 @@ A live system of record outranks a retrieved document, which outranks whatever t
 
 This is the same instinct behind MYCIN’s certainty factors and PROSPECTOR’s odds, applied to the whole system rather than to single rules.
 
-## A practical architecture: an appointment-booking assistant
+## Back to the booking assistant: who decides each step?
 
-The working rule is to give each subtask to the method whose failures are acceptable for it. A business voice assistant that books appointments shows how expert-system ideas and LLM capabilities fit together in one system.
+The principle is easy to agree with and harder to apply. Go back to the booking request from the opening and ask, at each step, who is allowed to decide. Give each subtask to the method whose failures are acceptable for it.
+
+A business voice assistant that books appointments shows how expert-system ideas and LLM capabilities fit together in one system.
 
 ![Ten stages coloured by method: learned models handle speech and intent, retrieval looks up policy, rules check constraints and approve actions, the calendar and booking APIs decide availability and confirm bookings, and people monitor and review exceptions.](from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png "booking assistant · ten stages coloured by method")
 
@@ -355,7 +363,7 @@ A language model should never be the authority on whether a slot is free or a pa
 
 Consider a caller who says, “I need a beard trim with Sam tomorrow at three.” The speech model returns text. The language model extracts a structured request: service `beard trim`, barber `Sam`, and the requested date and time. A schema check rejects the result if a required field is missing or the date is malformed.
 
-The rule layer then checks that the shop offers beard trims, that Sam is licensed for that service and that the appointment fits the opening hours and service duration. Only then is the calendar API queried for Sam’s actual availability. If the slot is taken, the model may suggest another time, but it cannot invent one.
+The rule layer then checks that the shop offers beard trims and that Sam is licensed for that service. It also checks that the appointment fits the opening hours and service duration. Only then is the calendar API queried for Sam’s actual availability. If the slot is taken, the model may suggest another time, but it cannot invent one.
 
 Once the request passes those checks, the booking API is called with a least-privilege token and an idempotency key. The confirmation is read back from the API response rather than written by the model. If a policy document and the booking system disagree about cancellation terms, the conflict is logged and escalated instead of being resolved by the model.
 
@@ -363,13 +371,15 @@ The trace shows the division of labour. Learned components handle language and a
 
 ## Safety and evaluation
 
-The questions expert-system builders faced return in agentic systems: how to explain a conclusion and how to test it. A third question, when a human must decide, is new because these systems can act through tools.
+Expert-system builders faced two questions: how to explain a conclusion and how to test it. Agentic systems face a third: when must a person decide? They can act through tools.
 
 ### Explaining a recommendation
 
 An expert system could replay the chain of rules it fired, so its explanation was a faithful trace of the computation. An LLM’s explanation of its own answer is generated text and may not reflect what actually produced the answer.
 
 In a hybrid system, the explanation should come from the steps that carried the decision: rules fired, API responses and retrieved passages. Those steps should be logged.
+
+Suppose an agent promises a refund. The record should show which policy passage it retrieved, which payment API answered, and who approved the exception. A paragraph the model writes afterwards is not evidence.
 
 ### Testing and auditing decisions
 
@@ -399,9 +409,9 @@ Measure each component separately as well as the whole task, and measure consist
 
 ### Security risks of giving agents tools
 
-The OWASP Top 10 for LLM Applications 2025 lists prompt injection first. The rest are sensitive information disclosure, supply chain, data and model poisoning, improper output handling, excessive agency, system prompt leakage, vector and embedding weaknesses, misinformation and unbounded consumption.
+The OWASP Top 10 for LLM Applications 2025 lists prompt injection first. The rest cover sensitive information disclosure, supply chain, data and model poisoning, improper output handling and excessive agency. They also cover system prompt leakage, vector and embedding weaknesses, misinformation and unbounded consumption.
 
-For agents, indirect prompt injection is the sharpest risk. Any agent that reads web pages, documents or emails can be handed instructions hidden in that content.
+For agents, indirect prompt injection is the sharpest risk. Any agent that reads web pages, documents or emails can be handed instructions hidden in that content. A customer email might contain a line telling the agent to ignore its rules and send the customer list.
 
 ![Attack chain for indirect prompt injection: poisoned content in a page, email or file enters an agent's context, the model treats it as an instruction, and a tool call runs with the agent's own permissions; controls mark data untrusted, check every action and limit damage](from-expert-systems-to-agentic-ai/23-indirect-prompt-injection.png "indirect prompt injection · attack path and controls")
 
@@ -422,6 +432,8 @@ Generative AI and agents have greatly widened what software can interpret and do
 Modern AI did not simply replace expert systems. It widened the set of methods for representing knowledge, learning from data, reasoning under constraints and acting on decisions, and the strongest systems combine them.
 
 Some questions remain open. Neuro-symbolic methods have shown striking results in formal domains such as geometry, but not yet in messy business domains. Agent reliability across repeated attempts remains low on realistic benchmarks. And the knowledge-acquisition bottleneck has changed shape rather than disappeared: someone still has to curate the documents, rules and policies that keep these systems honest.
+
+The next time you use an AI agent, ask which part is allowed to say yes. In a well-built system, the model suggests and the rulebook decides.
 
 ## References
 

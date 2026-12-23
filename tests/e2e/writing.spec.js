@@ -114,7 +114,7 @@ test('the expert-systems essay renders its figures, tables, code block and schem
   const post = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
   expect(post).toMatchObject({
     headline: 'From Expert Systems to Agentic AI: How Intelligent Systems Evolved',
-    timeRequired: 'PT29M',
+    timeRequired: 'PT30M',
   });
   expect(article['@graph'].some((node) => node['@type'] === 'FAQPage')).toBe(false);
 
