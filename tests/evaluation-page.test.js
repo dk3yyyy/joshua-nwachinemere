@@ -7,6 +7,8 @@ const page = await readFile(new URL('../public/evaluation/index.html', import.me
 const widths = await readFile(new URL('../public/evaluation/widths.css', import.meta.url), 'utf8');
 const report = JSON.parse(await readFile(new URL('../public/evidence/local-review-intelligence-evaluation-report.json', import.meta.url), 'utf8'));
 const data = JSON.parse(await readFile(new URL('../public/evidence/local-review-intelligence-cases.json', import.meta.url), 'utf8'));
+const css = await readFile(new URL('../public/evaluation/evaluation.css', import.meta.url), 'utf8');
+const homeCss = await readFile(new URL('../src/styles.css', import.meta.url), 'utf8');
 
 test('the committed report page is exactly what the generator builds from the data', async () => {
   const built = await buildEvaluationPage();
@@ -72,6 +74,18 @@ test('the page works under the site CSP and without JavaScript', () => {
   assert.equal((page.match(/<article class="case case--/g) || []).length, report.results.rag.case_count);
 });
 
+
+test('outcome colours are shared by tiles, legend and case pills, never colour alone', () => {
+  for (const kind of ['first', 'repaired', 'declined', 'missed', 'blocked']) {
+    const token = new RegExp(`var\\(--outcome-${kind}-bg\\)`);
+    assert.match(css, new RegExp(`\\.tile--${kind} \\{[^}]*background: ${token.source}`), `tile--${kind} should use its semantic fill`);
+    assert.match(css, new RegExp(`\\.pill--${kind} \\{[^}]*background: ${token.source}`), `pill--${kind} should use its semantic fill`);
+    if (kind !== 'blocked') assert.match(css, new RegExp(`\\.swatch\\.tile--${kind} \\{[^}]*border:`), `swatch--${kind} should keep a border alongside its fill`);
+  }
+  assert.match(css, /\.tile--declined::after/);
+  assert.match(css, /\.tile--missed \{[^}]*dashed/);
+  assert.equal((homeCss.match(/\.evidence-preview--(?:context|citation|evaluation) \{/g) || []).length, 6, 'each evidence preview needs a light and dark tint');
+});
 
 test('case disclosures use the custom chevron summary', () => {
   const count = (page.match(/<summary><span class="chev" aria-hidden="true"><\/span><span>Retrieved reviews/g) || []).length;
