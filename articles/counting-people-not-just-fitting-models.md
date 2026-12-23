@@ -10,7 +10,7 @@ tags: ["footfall", "pedestrian counts", "count regression", "time series", "fore
 
 ## Introduction: the number on the dashboard
 
-Every busy street, market and station seems to have a number attached to it. A sensor above a doorway ticks over, a dashboard reports “4,812 visitors today”, and someone decides whether to add staff, extend opening hours or approve another market pitch. That number is footfall, and it has become one of the most widely used signals of how a place is doing. Retail researchers describe it as a commonly used heuristic for town-centre vitality (Philp et al., 2022). Transport engineers use pedestrian volumes as the exposure term in safety models (Ryus et al., 2014). Event organisers use live counts to manage crowds.
+Every busy street, market and station seems to have a number attached to it. A sensor above a doorway ticks over, a dashboard reports “4,812 visitors today”, and someone decides whether to add staff, extend opening hours or approve another market pitch. The dashboard calls them visitors, but the sensor has counted crossings: the same shopper who walks past twice is two units. That number is footfall, and it has become one of the most widely used signals of how a place is doing. Retail researchers describe it as a commonly used heuristic for town-centre vitality (Philp et al., 2022). Transport engineers use pedestrian volumes as the exposure term in safety models (Ryus et al., 2014). Event organisers use live counts to manage crowds.
 
 It is tempting to treat footfall forecasting as purely a modelling problem: choose an algorithm, feed it the counts, read off tomorrow. Anyone who has worked with pedestrian counts has probably met Negative Binomial regression. It is the standard remedy when Poisson regression underestimates how variable the counts are, and it is a good tool. But look closely at how footfall is collected, cleaned and tested, and the model is rarely the weakest link.
 
@@ -18,7 +18,7 @@ This article argues that **reliable footfall forecasting is a measurement-and-de
 
 ![Seven connected cards labelled Define, Measure, Prepare, Explore, Model, Evaluate and Decide, with a dashed feedback arrow from Decide back to Measure.](counting-people-not-just-fitting-models/figure-01-pipeline.png "Figure 1. Footfall forecasting as a pipeline. Each stage constrains the next, and monitoring feeds back into recalibration.")
 
-The article follows that pipeline (Figure 1). It starts with what footfall is and how it is counted, moves to the statistical character of count data, and works through Poisson, Negative Binomial, time-series and machine-learning models. It ends with evaluation, a worked design, and the limits of footfall as a measure.
+The article follows that pipeline (Figure 1). It starts with what footfall is and how it is counted, moves to the statistical character of count data, and works through Poisson, Negative Binomial, time-series and machine-learning models. It ends with evaluation, a real case and worked design, and the limits of footfall as a measure.
 
 ## 1. What footfall is, and what it isn’t
 
@@ -26,7 +26,7 @@ In UK place-management research, footfall is defined as “the number of people 
 
 That distinction matters because several related measures are routinely confused (Figure 2). Footfall or volume counts crossings of a line. Divide by time and path width and you get a *flow rate*. *Density* is the number of people inside an area at one instant: a snapshot, not a movement. *Occupancy* is the number of people in a bounded space at one time: entries minus exits since opening, so small counting errors accumulate through the day. Counting *unique visitors* requires re-identifying individuals. A shopper who walks past a sensor, changes their mind and walks back adds two to footfall but only one visitor.
 
-![Plan view of a pedestrian street with a counting line, a shaded zone, a shop doorway with in and out arrows, and one walker whose path crosses the line twice.](counting-people-not-just-fitting-models/figure-02-what-is-counted.png "Figure 2. Four measures that are often confused. Definitions follow Ryus et al. (2014) and Mumford et al. (2021).")
+![Heads-up plan view of a pedestrian street with a counting line, a shaded zone, a shop doorway with in and out arrows, and one walker whose path crosses the line twice; four labelled cards define footfall, density, occupancy and unique visitors.](counting-people-not-just-fitting-models/figure-02-what-is-counted.png "Figure 2. Four measures that are often confused. Definitions follow Ryus et al. (2014) and Mumford et al. (2021).")
 
 Footfall is analysed at several spatial scales: a doorway, a street segment, a zone, a whole centre or a district. It is also analysed at several temporal scales, from one- to five-minute counts for crowd operations, through the hourly counts most open datasets publish, to daily and weekly totals for planning. The City of Melbourne, for example, has published hourly counts from its pedestrian sensor network since 2009. The right scale depends on the decision. Hourly counts suit staffing, while weekly totals suit trend reporting.
 
@@ -49,13 +49,13 @@ It also helps to be precise about the role each variable plays:
 
 Every footfall number comes from a measurement process with its own biases. Figure 4 summarises the main options.
 
-![Five cards comparing manual counting, infrared counters, overhead thermal or 3D sensors, CCTV with computer vision, and Wi-Fi or Bluetooth sensing, each with a small drawing and notes on what it counts, its errors, privacy and best use.](counting-people-not-just-fitting-models/figure-04-measurement-methods.png "Figure 4. Five ways to count pedestrians, each measuring something slightly different. Sources: Ryus et al. (2014); FHWA (2016); Ozan et al. (2021); Soundararaj, Cheshire and Longley (2020); ICO (2024, 2025).")
+![Five cards comparing manual counting, infrared counters, overhead thermal or 3D sensors, CCTV with computer vision, and Wi-Fi or Bluetooth sensing, each with a small drawing and notes on what it counts, its errors, privacy and best use.](counting-people-not-just-fitting-models/figure-04-measurement-methods.png "Figure 4. Five main ways to count pedestrians, each measuring something slightly different. Sources: Ryus et al. (2014); FHWA (2016); Ozan et al. (2021); Soundararaj, Cheshire and Longley (2020); ICO (2024, 2025).")
 
 **Manual counting** is the reference standard. Observers with tally counters or apps record crossings of a line. Soundararaj, Cheshire and Longley (2020) used a purpose-built Android app to timestamp each pedestrian. Manual counting tires observers, costs money and covers only short periods, but it remains the benchmark against which automated counters are validated. When a North Carolina team coded video manually to validate sensors, agreement between coders was very high: Lin’s concordance of 0.988 to 0.994 (Ozan et al., 2021). Short manual counts can then be scaled up to longer periods using *expansion factors* derived from permanent counters (Ryus et al., 2014).
 
-**Infrared counters** are the workhorses of long-term monitoring. Active systems count breaks in a beam; passive systems detect body heat crossing a field. Their characteristic failure is **occlusion**: two people walking side by side, or a tight group, can register as one (Figure 5). The undercount therefore grows with volume, which is exactly when accuracy matters most. In a North Carolina DOT field test on a greenway, two passive-infrared products undercounted pedestrians by 31% and 44% (Ozan et al., 2021). The usual remedy is a site-specific correction factor: the manual count divided by the device count over the same period (FHWA, 2016). Accuracy figures deserve care: secondary summaries of US pedestrian-counter validation studies report inconsistent numbers, which may reflect different error metrics. Cite the primary report rather than a summary.
+**Infrared counters** are the workhorses of long-term monitoring. Active systems count breaks in a beam; passive systems detect body heat crossing a field. Their characteristic failure is **occlusion**: two people walking side by side, or a tight group, can register as one (Figure 5). The undercount therefore grows with volume, which is exactly when accuracy matters most. In a North Carolina DOT field test on a shared path, one passive-infrared counter undercounted pedestrians by 31%; a second, which counted pedestrians and cyclists together, undercounted users by 44% (Ozan et al., 2021). The usual remedy is a site-specific correction factor: the manual count divided by the device count over the same period (FHWA, 2016). Accuracy figures deserve care: secondary summaries of US pedestrian-counter validation studies report inconsistent numbers, which may reflect different error metrics. Cite the primary report rather than a summary.
 
-![Three plan-view panels of a beam counter: a single walker counted correctly, two walkers side by side counted as one, and a group of three counted as one or two.](counting-people-not-just-fitting-models/figure-05-occlusion.png "Figure 5. Occlusion. Bodies crossing a beam at the same moment can register as a single break, and a close group may register as one or two people. Field evidence from Ozan et al. (2021); correction-factor method from FHWA (2016).")
+![Three plan-view panels of a beam counter: a single walker counted correctly, two walkers side by side counted as one, and a group of three counted as one or two, with a note below giving field evidence of 31% and 44% undercounts in North Carolina (Ozan et al., 2021) and the correction-factor method (FHWA, 2016).](counting-people-not-just-fitting-models/figure-05-occlusion.png "Figure 5. Occlusion. Bodies crossing a beam at the same moment can register as a single break, and a close group may register as one or two people. Field evidence from Ozan et al. (2021); correction-factor method from FHWA (2016).")
 
 **Overhead thermal and 3D sensors** count heads crossing a virtual line from above. They are less sensitive to lighting and usually store no identifiable image. Independent evaluations remain scarce, and performance is device-specific. In the same North Carolina test, one 3D unit at a very quiet site (about three pedestrians an hour) overcounted by a wide margin (Ozan et al., 2021). That reflects one demonstration unit in one place, not the whole technology.
 
@@ -63,9 +63,9 @@ Every footfall number comes from a measurement process with its own biases. Figu
 
 **Wi-Fi and Bluetooth sensing** listens for the “probe requests” phones broadcast while searching for networks. It is cheap and covers wide areas, but devices are not people. Some people carry no phone, some carry two, and phone shops, bus stops and seated customers add background noise. Modern phones also randomise their hardware addresses to protect privacy. Fenske et al. (2021) tested 264 devices spanning 160 models and found that randomisation behaviour varies by manufacturer and operating-system version.
 
-A detailed UK validation study shows just how much processing these counts need (Figure 6). In an Oxford Street pilot, raw probe counts had an error of around 425% against manual counts (Soundararaj, Cheshire and Longley, 2020). Filtering by signal strength reduced the error to 30%. Clustering by sequence number took it to −18%, now a slight undercount. After site-specific calibration, errors at five Central London sites ranged from 9% to 55%. The worst site had seating next to the sensor, so devices that lingered nearby kept being picked up. The authors report signed errors under the label MAPE, and their validation covered twelve half-hour sessions, so the figures are indicative rather than definitive.
+A detailed UK validation study shows how much processing these counts need before they approximate people (Soundararaj, Cheshire and Longley, 2020). Section 7 follows one of its sessions from raw probe requests to a calibrated count. The authors report signed errors under the label MAPE, and their validation covered twelve half-hour sessions, so the figures are indicative rather than definitive.
 
-![Two bar charts. Left: error falls from about 425% for raw probe requests to 30% after a signal-strength filter and minus 18% after sequence-number clustering. Right: final calibrated error of 9, 55, 10, 33 and 11 percent at five London sites.](counting-people-not-just-fitting-models/figure-06-wifi-error.png "Figure 6. Wi-Fi counts approximate people only after filtering and site calibration. Data from Soundararaj, Cheshire and Longley (2020); values as reported by the authors.")
+![Two bar charts. Left: error falls from about 425% for raw probe requests to 30% after a signal-strength filter and minus 18% after sequence-number clustering. Right: final calibrated error of 9%, 55%, 10%, 33% and 11% at five London sites.](counting-people-not-just-fitting-models/figure-06-wifi-error.png "Figure 6. Wi-Fi counts approximate people only after filtering and site calibration. Data from Soundararaj, Cheshire and Longley (2020); values as reported by the authors.")
 
 Privacy is not an afterthought here. The ICO’s UK GDPR guidance uses a Wi-Fi analytics example: if an individual can be identified from a MAC address, or other information the operator holds, the data are personal data (ICO, 2025). Hashing reduces the risk but is not the same as anonymisation.
 
@@ -97,7 +97,7 @@ Overdispersion should therefore be assessed relative to a fitted model. Useful c
 - The Pearson dispersion statistic: the sum of squared Pearson residuals divided by the residual degrees of freedom. Values well above 1 signal a problem.
 - A likelihood-ratio test of a Negative Binomial model against the Poisson.
 - A plot of squared residuals against fitted means (Ver Hoef and Boveng, 2007).
-- Calibration tools for count forecasts, such as the probability integral transform (Czado, Gneiting and Held, 2009).
+- Calibration tools for count forecasts, such as the non-randomised probability integral transform (Czado, Gneiting and Held, 2009).
 
 In footfall, overdispersion usually comes from unobserved heterogeneity (events, promotions, a busker), groups arriving together, missing covariates, aggregation over uneven sub-periods, serial correlation and multiplicative measurement error.
 
@@ -177,7 +177,7 @@ Interpretation works exactly as in the Poisson case. As an illustration with inv
 
 **Is the extra parameter worth it?** A likelihood-ratio test of Negative Binomial against Poisson is the usual starting point, with a subtlety. Because α = 0 sits on the boundary of the allowed values, the test statistic’s null distribution is a 50:50 mixture of χ²₀ and χ²₁, so the naive p-value should be halved. Beyond the test, compare information criteria, check that the Negative Binomial model’s own Pearson dispersion is close to 1, look at rootograms, and, most importantly, compare out-of-sample forecasts.
 
-**Negative Binomial or quasi-Poisson?** Both add a single parameter, but they make different bets about how noise grows with footfall (Figure 11). Quasi-Poisson assumes variance proportional to the mean (θμ). NB2 adds a quadratic term (μ + αμ²). Because fitted models weight each observation by the inverse of its variance, NB2 gives busy hours and busy sites relatively *less* influence than quasi-Poisson does. Ver Hoef and Boveng (2007) recommend choosing between them by plotting squared residuals against fitted means and seeing which shape fits.
+**Negative Binomial or quasi-Poisson?** Both add a single parameter, but they make different bets about how noise grows with footfall (Figure 11). Quasi-Poisson assumes variance proportional to the mean (φμ, where φ is a dispersion parameter). NB2 adds a quadratic term (μ + αμ²). Because fitted models weight each observation by the inverse of its variance, NB2 gives busy hours and busy sites relatively *less* influence than quasi-Poisson does. Ver Hoef and Boveng (2007) recommend choosing between them by plotting squared residuals against fitted means and seeing which shape fits.
 
 ![Line chart of variance against expected count: Poisson as a shallow line, quasi-Poisson as a steeper line, and the Negative Binomial as a curve that overtakes quasi-Poisson at an expected count of 150.](counting-people-not-just-fitting-models/figure-11-mean-variance.png "Figure 11. Each count model bets differently on how noise grows with footfall. Illustrative parameters; the weighting argument follows Ver Hoef and Boveng (2007).")
 
@@ -257,7 +257,7 @@ Most footfall modelling errors are made before any model is fitted. A sound work
 - **Outages:** separate them from true zeros using uptime logs, and never fill missing values with zero.
 - **Anomalies:** check spikes against event calendars before deciding whether they are errors or real events.
 - **Calibration:** apply calibration factors and record their uncertainty.
-- **Lags:** only use lags at least as long as the forecast horizon. A week-ahead hourly forecast cannot use yesterday’s count.
+- **Lags:** for direct h-step forecasts, only use lags at least as long as the horizon. A week-ahead hourly forecast cannot use yesterday’s count.
 
 That last point generalises into the most important rule in forecasting: **use only what you would know at the forecast origin** (Figure 14). Calendars, opening hours, planned events, weather *forecasts* and counts up to the origin are fair game. Observed weather, actual event attendance, unplanned disruptions and counts inside the target period are not. Using them makes backtests look better than real forecasts can achieve.
 
@@ -284,7 +284,7 @@ No single metric tells the whole story, and the common ones behave very differen
 | MASE | MAE divided by the in-sample seasonal-naive MAE (Hyndman and Koehler, 2006) | Below 1 means smaller MAE than that scaling factor, not automatically a test-set win; broadly comparable across sites with similar seasonal patterns |
 | Poisson or NB deviance | Fit on the count scale (in-sample, or out-of-sample predictive deviance) | Depends on the assumed distribution |
 | AIC and BIC | In-sample comparison on the same data | Say nothing directly about forecast accuracy |
-| Interval coverage, PIT | Whether the uncertainty is honest (Czado, Gneiting and Held, 2009) | Needs probabilistic forecasts |
+| Interval coverage, PIT | Whether the uncertainty is honest (Czado, Gneiting and Held, 2009); use the non-randomised PIT for counts | Needs probabilistic forecasts |
 
 Errors should be reported by site, weekday, hour, count range and event versus non-event periods, not just as a single average.
 
@@ -294,9 +294,29 @@ A forecast is a range, not a line (Figure 16). Report prediction intervals, and 
 
 ![Line chart of hourly footfall: three days of grey history, then a weekend forecast with a teal mean line inside shaded 50% and 90% bands, a dashed amber seasonal-naive line, and black dots for actual held-out values.](counting-people-not-just-fitting-models/figure-16-forecast-intervals.png "Figure 16. A forecast with 50% and 90% prediction intervals against a seasonal-naive benchmark. Illustrative synthetic data; intervals are Negative Binomial quantiles.")
 
-## 7. A worked design (synthetic)
+### The decision the forecast must support
 
-To make this concrete, imagine a town-centre market street with four counting locations. Two of them sit beside stalls that trade on Wednesdays and Saturdays. The goal is to forecast hourly footfall a week ahead for staffing, and to estimate the market-day effect. This is a design sketch with simulated data, not an empirical study.
+The fourth deciding factor lives in the meeting, not the notebook. Roster planning for a market street needs a one-week-ahead hourly count, a loss that punishes a short-staffed hour more than an overstaffed one, and intervals narrow enough to set a threshold. A quarterly report to a board, or a bid for market funding, needs a monthly or seasonal total, a roughly symmetric loss and an honest range around the change. Those briefs rarely want the same model: the first leans on recent lags, weather forecasts and rolling weekly backtests; the second on seasonal terms and a grain coarse enough to survive a sensor outage.
+
+Write the decision down before fitting anything: the horizon, the action the number triggers, and the cost of being wrong in each direction. If a forecast does not change a decision, its accuracy is a hobby.
+
+## 7. A worked case and a design template
+
+### A real case: one pavement on Oxford Street
+
+The clearest published demonstration that counting is design work comes from a Wi-Fi pilot on Oxford Street, London, on 20 December 2017 (Soundararaj, Cheshire and Longley, 2020). In half an hour from 12:30, a sensor recorded about 60,000 probe requests while a researcher on the pavement tallied 3,722 people with a counting app. Both measurements describe the same pavement and the same thirty minutes. Treating each probe request as a person produced a count with a mean absolute percentage error against the manual tally of about 425%.
+
+The authors then changed one design choice at a time (Figure 6). First they discarded probe requests below a signal-strength threshold of −71 dBm, which broadly separates devices carried past the sensor from those inside shops and nearby premises. The error fell to 30%. Next they grouped probe requests sharing sequence numbers, a fingerprint that survives MAC-address randomisation, and the error moved to −18%, now a slight undercount. Only after both steps did the series behave enough like a count of people to be calibrated.
+
+Calibration was necessary because phone ownership and sensor placement differ by site. Across five Central London locations, the authors collected manual counts in twelve half-hour sessions and computed an adjustment factor for each. Final errors were 9%, 55%, 10%, 33% and 11%. The worst site was not the busiest. It was a restaurant with seating on both sides of the sensor, where diners’ phones lingered within range; its adjustment factor was 0.51, where a kiosk overlooking a station entrance needed 1.60.
+
+Three lessons carry into forecasting. First, the raw series is not the quantity anyone wants to forecast: turning devices into people took a sequence of documented, site-specific transformations, and each step moved the answer further than most model choices will. Second, the errors are signed but labelled MAPE, and twelve half-hour sessions is a thin validation, so the numbers indicate magnitude rather than precision. Third, the decision that mattered most was not a model. It was what the sensor measured, and what the operator did with the signal before a number reached a spreadsheet.
+
+The decision this case supported was whether the Wi-Fi series could stand in for a footfall count at all, and what correction to apply if so. A town-centre team faces the same question before it can ask a model for a forecast: is this series a count of people, of devices or of crossings, and under which conditions? Sections 4 to 6 assume that question has been answered. This case shows how much work the answer takes.
+
+### A template for your own site
+
+The rest of this section turns the same sequence into a design template. Imagine a town-centre market street with four counting locations. Two of them sit beside stalls that trade on Wednesdays and Saturdays. The goal is to forecast hourly footfall a week ahead for staffing, and to estimate the market-day effect. This is a design sketch with simulated data, not an empirical study.
 
 The unit of observation is location × hour, with a schema along these lines:
 
@@ -330,6 +350,8 @@ import statsmodels.api as sm
 import statsmodels.formula.api as smf
 
 df = df.sort_values(["location_id", "timestamp"]).reset_index(drop=True)
+df["hour"] = df["timestamp"].dt.hour
+df["dow"] = df["timestamp"].dt.dayofweek
 cutoff = df["timestamp"].max() - pd.Timedelta(weeks=8)
 train = df[df["timestamp"] <= cutoff]
 
@@ -362,7 +384,7 @@ Even a perfectly evaluated model inherits the limits of its data.
 - **Correlated outages:** if sensors fail in storms, weather effects are biased.
 - **Drift:** new stations, redevelopment and changing work patterns cause the past to stop resembling the future, so residuals need monitoring and models need refitting.
 
-Most importantly, **footfall is not the same as value.** It measures activity, not spending, wellbeing, accessibility or inclusion. Trasberg, Soundararaj and Cheshire (2021) found footfall strongly related to retail turnover in their sample, but conversion varies by retailer and site. A crowded corridor can be a hostile through-route rather than a successful place. Footfall is best read alongside dwell time, the diversity of users, vacancy rates and qualitative evidence.
+Most importantly, **footfall is not the same as value.** It measures activity, not spending, wellbeing, accessibility or inclusion. Trasberg, Soundararaj and Cheshire (2021) found footfall strongly related to retail turnover in their sample, but the relationship varies by retailer and site. A crowded corridor can be a hostile through-route rather than a successful place. Footfall is best read alongside dwell time, the diversity of users, vacancy rates and qualitative evidence.
 
 Several research directions are active:
 
