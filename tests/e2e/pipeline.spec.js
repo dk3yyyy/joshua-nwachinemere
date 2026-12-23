@@ -159,6 +159,22 @@ test('keyboard focus reveals its card at once', async ({ page }) => {
   expect(revealed).toBe(true);
 });
 
+test('the evaluation report link stays right-aligned when the pipeline meta wraps on mobile', async ({ page }) => {
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('./');
+    const boxes = await page.evaluate(() => {
+      const meta = document.querySelector('.pipe-meta').getBoundingClientRect();
+      const link = document.querySelector('.pipe-eval').getBoundingClientRect();
+      const arrow = document.querySelector('.eval-arrow');
+      return { meta: { left: meta.left, right: meta.right, width: meta.width }, link: { left: link.left, right: link.right }, arrowTransform: getComputedStyle(arrow).transform };
+    });
+    expect(boxes.link.right, `${width}px link right edge`).toBeGreaterThan(boxes.meta.left + boxes.meta.width / 2);
+    expect(Math.abs(boxes.link.right - boxes.meta.right), `${width}px link flush with meta right`).toBeLessThanOrEqual(1);
+    expect(boxes.arrowTransform, `${width}px arrow stays unmirrored`).not.toContain('-1');
+  }
+});
+
 test('turning reduced motion on mid-visit settles everything at once', async ({ page }) => {
   await page.goto('./');
   await page.locator('#evidence .evidence-card').nth(2).scrollIntoViewIfNeeded();

@@ -249,7 +249,19 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 @keyframes about-stack-bob { from { transform: translateY(-4px); } to { transform: translateY(5px); } }
 
 /* Closing */
-.about-contact { padding: 72px 24px 78px; border-top: 1px solid var(--border); background: var(--surface); text-align: center; }
+.about-contact {
+  padding: 72px 24px 78px; border-top: 1px solid var(--border); text-align: center;
+  background:
+    radial-gradient(ellipse 72% 105% at 50% 0%, rgba(199, 213, 178, .38) 0%, rgba(199, 213, 178, 0) 70%),
+    linear-gradient(180deg, #FAFCF7 0%, var(--surface) 100%);
+}
+@media (prefers-color-scheme: dark) {
+  .about-contact {
+    background:
+      radial-gradient(ellipse 72% 105% at 50% 0%, rgba(169, 189, 141, .15) 0%, rgba(169, 189, 141, 0) 70%),
+      linear-gradient(180deg, #1A1D16 0%, var(--surface) 100%);
+  }
+}
 .about-contact-inner { width: min(100%, 780px); margin: 0 auto; }
 .availability { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 20px; color: var(--muted-strong); font-size: 12px; font-weight: 520; }
 .availability-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-deep); box-shadow: 0 0 0 4px rgba(102, 120, 78, .22); }
