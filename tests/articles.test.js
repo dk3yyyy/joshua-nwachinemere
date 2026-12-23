@@ -328,6 +328,28 @@ test('responsive figure verification rejects missing or stale variants', async (
   }
 });
 
+test('the footfall essay keeps its cover, 16 figures, display maths, tables and code', () => {
+  const article = articles.find(({ slug }) => slug === 'counting-people-not-just-fitting-models');
+  assert.ok(article, 'footfall essay is missing from articles/');
+  const page = byPath.get(article.path);
+  assert.equal(article.date, '2026-12-22');
+  assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 17);
+  assert.equal((page.match(/<figcaption>/g) ?? []).length, 17);
+  assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.equal((page.match(/<div class="table-wrap" tabindex="0"><table>/g) ?? []).length, 3);
+  assert.equal((page.match(/<div class="code-block">/g) ?? []).length, 1);
+  assert.equal((page.match(/<li><a href="#/g) ?? []).length, 12);
+  assert.match(page, /<link rel="stylesheet" href="\/writing\/article\.css\?v=[0-9a-f]{10}" \/>/);
+  assert.match(page, /<script src="\/writing\/code-blocks\.js\?v=[0-9a-f]{10}" defer><\/script>/);
+  assert.ok(page.includes('src="/images/writing/counting-people-not-just-fitting-models/cover.png"'));
+  assert.ok(page.includes('src="/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals.png"'));
+  assert.ok(page.includes('SYNTHETIC DATA ONLY'));
+  assert.ok(page.includes('Not every zero means nobody came'));
+  const withoutAnnotations = page.replace(/<annotation[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(withoutAnnotations, /\$\$|\\operatorname|\\frac|\\begin\{/);
+  assert.match(page, /<div class="math-block"><span class="katex"><math [^>]*display="block"/);
+});
+
 test('static resources stay embeddable so cross-posted copies can hotlink the essay figures', () => {
   // Hashnode, dev.to and Medium copies load the figures straight from /images/writing/...
   // A same-origin Cross-Origin-Resource-Policy would make browsers show them as broken.

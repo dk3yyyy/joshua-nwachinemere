@@ -87,7 +87,7 @@ code { font: 500 .86em var(--mono); }
 .prose h3 { margin: 1.85em 0 .5em; font: 700 23px/1.25 var(--display); letter-spacing: -.015em; scroll-margin-top: 84px; }
 .prose strong { font-weight: 650; }
 .prose em { font-style: italic; }
-.prose a { text-decoration: underline; text-decoration-color: var(--accent-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .15s ease; }
+.prose a { overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: var(--accent-deep); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: color .15s ease; }
 .prose a:hover { color: var(--accent-deep); }
 .prose ul, .prose ol { margin: 0 0 1.2em; padding-left: 1.5em; }
 .prose li { margin: 0 0 .55em; padding-left: .15em; }

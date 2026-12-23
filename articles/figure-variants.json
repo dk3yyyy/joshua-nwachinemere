@@ -272,6 +272,363 @@
       }
     }
   },
+  "counting-people-not-just-fitting-models/cover.png": {
+    "source_sha256": "2088403b79f07bb1a50ecec7ad010eca58ef7aabff37624a95a3946dc60296c6",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/cover-1200.webp",
+        "sha256": "4d8ae84dc2587b016c3a389ad421db1b452ef3810717140226967fa191d5ed15"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/cover-1440.webp",
+        "sha256": "db9aaafc96292f4e2d04981300b9d7008c4999bba9078aeb1d218c302ac98bd7"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/cover-480.webp",
+        "sha256": "1e980759431b8f57c0cb7e6b531eefcbc31a3b729dfb00a412387e4adac77381"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/cover-800.webp",
+        "sha256": "9bbd8a0f85f0a8cabb0c8ff2bf70c0135edc925aab0a1b1fef2f6a1f9e751a21"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-01-pipeline.png": {
+    "source_sha256": "65d60cc4a20fc82149097963dce55ff62274ee6c766e4a56ff4a6433732375e0",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-1200.webp",
+        "sha256": "1e34f93a43adfc7a9bb4e659447e5a08dab2cc24ac1140b265e82633e35fd446"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-1440.webp",
+        "sha256": "bff1668b771162712171a17c59f0dee4ee415fca12ed090e6243ccd81f12fde3"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-480.webp",
+        "sha256": "f2d4abc4e69826226a19807727423a36bb81d727e7fce00b2f51a19aca3cbe66"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-01-pipeline-800.webp",
+        "sha256": "0227bc9ac08ab865e2956af454084b8222412d320fb46d1c6718715709512c62"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-02-what-is-counted.png": {
+    "source_sha256": "542b0d8921414971546c44c260be413b5c8ee56a04efd903cf0aa89e3f082157",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-1200.webp",
+        "sha256": "17f2113eb3b6dc98dfe20d1b305d7f8686048be1bda3da67a97e61420e1550d1"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-1440.webp",
+        "sha256": "6cbe1cf10cee3e577aa4752bef84ca4b256e588aebc98a431266c1b8f4ba61c7"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-480.webp",
+        "sha256": "28a5e42492c3339e6aebccfe92d9ef8394a1d400e34cfe77763d60e828ed5aae"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-02-what-is-counted-800.webp",
+        "sha256": "8ccf6732dcbede285773a690ce1e6b61df72d092f4cc499ec46e102efa2faf98"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-03-footfall-signature.png": {
+    "source_sha256": "c8854860c5dc146bc3c1816737c3c6d771fc73279cdb88f0dc0b06a8e5eec75b",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-1200.webp",
+        "sha256": "3122d6a744d41d64abf077721d38045ca62f53fa9044608e965d7dce677a9b90"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-1440.webp",
+        "sha256": "a4955847482d7d81b572676ab88a5af1cbcbcec3da22358f8dddb5da71340f05"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-480.webp",
+        "sha256": "5966252e9d9273691c1596cdc26da45a5b7d476e17790b541aa335281858713f"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-03-footfall-signature-800.webp",
+        "sha256": "fe8eda98d9245ab26aa123799d000dc7d491410c0e56995a9cebc10a6382aa22"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-04-measurement-methods.png": {
+    "source_sha256": "0d8511e0f13f64a3a36a50194df43e86d6b527513c05f028c95ae134dcae25ae",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-1200.webp",
+        "sha256": "72428b2d7ed7135b0a5592e8034bb271a4b1d40a30a3b64e4534890c08ad79de"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-1440.webp",
+        "sha256": "75fbce188c931e0d1351aeca76e73f6799e7ead966e4e7d5426633713b0bb863"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-480.webp",
+        "sha256": "9c10805f9f9d64676bed9fd96cd7164853a29b9d44e264f09da732b0fcacbfa9"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-04-measurement-methods-800.webp",
+        "sha256": "5d43e9ccb0315154e39bb3dcc3b40780f93eebcf9dabc568317a5c7a014fa2e9"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-05-occlusion.png": {
+    "source_sha256": "a7094776684e1ded2564294fbdf1b27a5e059cd7b7e9629829a6ae2132b300f1",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-1200.webp",
+        "sha256": "8a615c7a58a282c60c01337ef10ed03e06217e0924b48b143fc378662b04a526"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-1440.webp",
+        "sha256": "224d710cbf9f0b75ae83de87bb59994f40df01526c02296b3e4e592ba676fede"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-480.webp",
+        "sha256": "5c73f863123d28e889ca209336125493d35c107371e432ba8727a031c8b5c283"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-05-occlusion-800.webp",
+        "sha256": "c2fdca9743cb11c09eca51924e02c653aa28c139e6c8ae72808be33425e34bba"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-06-wifi-error.png": {
+    "source_sha256": "84f26c91b66fa50af452c84b23d0554d529fa6ee8e9ed41ce3d358d40c250909",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-1200.webp",
+        "sha256": "091ec4b20fd33c5d748f6eee5001ca4ad65e64333b490955264b28131605e2bb"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-1440.webp",
+        "sha256": "1e3f48e7b43acc2f53dc527ed1d2c94c27cdc89b674c7b78a06040cf300bc58b"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-480.webp",
+        "sha256": "a0dad05e6c0b29845986087fefc81f18ba4ff0c62202f963b2e43aa6a589f7d2"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-06-wifi-error-800.webp",
+        "sha256": "7893efdb712e17208c0e5f04217d88bccdc5cea3ae01ec7ee6d443ea088939df"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-07-dispersion.png": {
+    "source_sha256": "7740bf5162328598a7d50dcefb59a8351c80a11de2d14c9bd0cc1934e261af1a",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-1200.webp",
+        "sha256": "f582e44189d62b49c7eb13fd606db97b25ef226e2734189eab9cd53abc1a5e3c"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-1440.webp",
+        "sha256": "2df8e1841509ef1f6d5cb36b7ea8ded834c009fff7f996e942889bcbddd582c3"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-480.webp",
+        "sha256": "4df242bf9a4872a1f249385023452de8cc26dba15de95a49fe0868530928bf90"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-07-dispersion-800.webp",
+        "sha256": "45b19ebfa7278445c4506f4d2c4f5a646cf0576a66da7e0f0792f2243dc44b0a"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-08-zeros.png": {
+    "source_sha256": "b34255bc248cbf3a4258b6cb2fe4ebba1abd22ba531c8fd1d7cc4e717e8d87a4",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-08-zeros-1200.webp",
+        "sha256": "fcb1263831ff0c02584883511f9fb03d78dae5ebb2331f32ea84951da0c920b4"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-08-zeros-1440.webp",
+        "sha256": "1c598d7e69f2877bb8bec5eb6a4f69f2547419c9cc43c47f277f9284fbd6914d"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-08-zeros-480.webp",
+        "sha256": "e3d70e4422b505108027fc3f933ff6b6ac3ac46f26a7d76df0a47f3b5a1b5758"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-08-zeros-800.webp",
+        "sha256": "8662b1bb17bd68d189de913571dd9e0fb6fde9e3b2453dbfebf1a377d36aabff"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-09-exposure-offset.png": {
+    "source_sha256": "a41b19afd6c1f09684b2e4b709390022b6a80d13f89cfe53b0ced1a7cc301e2b",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-1200.webp",
+        "sha256": "6d86439e08f0a99296ea3de2d1d172e23182708ad564a7863394dac92eaa92aa"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-1440.webp",
+        "sha256": "d93073a055bdb5c9d7c7bce0fcb6375adab1853b6b291204873a9c3c7c6a9779"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-480.webp",
+        "sha256": "baa5cc5f1e7b7f10693f596dda9794cede533a27bebcf75f175cfa1c8a76b162"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-09-exposure-offset-800.webp",
+        "sha256": "6ea860cabd2431ba215b6ab8133097dd7f42dbca43163a58264f4cf05029ca6b"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-10-poisson-vs-nb.png": {
+    "source_sha256": "49918277142b2b8335291defb22372d328df212f97b685d3397f8eb6b0867992",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-1200.webp",
+        "sha256": "103ccf6c49d7447ead05c2c775b8b9167471997b4930daeef2de297797d01204"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-1440.webp",
+        "sha256": "1b016fadc0c66213dca8839690325a64fc12a2add921e92c149f3fe0bf564f53"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-480.webp",
+        "sha256": "c1a1bb8f348fb3cdb60e6e6ce92172fb000f56f9071987f55b9aa05390b55cea"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-10-poisson-vs-nb-800.webp",
+        "sha256": "bf64d7e3d44254c3afba3df4d740c1cdfa832f23d29f9f1f506f696c5dded725"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-11-mean-variance.png": {
+    "source_sha256": "71002e045e2c36ff8974d98ad09078c786c8dd76a401d01545e02f7f3415c2d1",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-1200.webp",
+        "sha256": "6a62c9a5823442cff0b68ced35da426903c4bb8b38dd18ab3debf8d7cfeb81b3"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-1440.webp",
+        "sha256": "087d3aae19be65858e53db87ecd2d55c7250d1f046280ae4efb24cb8f6c36033"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-480.webp",
+        "sha256": "873ce77ab45147c4c9488f80fe852146920a3396e07b4a523c144d32368736ba"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-11-mean-variance-800.webp",
+        "sha256": "ee432237a678daf132cee625b39afd8d4eea7a89e062cc9539dbf14042338e54"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle.png": {
+    "source_sha256": "23bbaff9516aa6ac26b25730fcf536d8c0fb46d13dea00a3d36552bf70ae3409",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-1200.webp",
+        "sha256": "4eabfcdffeecae4fa873af89285581aa42ac7fd8103201b7a1e23a3c2055885c"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-1440.webp",
+        "sha256": "bd5692728bb1f59c7da26bd1c6cf9d4510acb616a89e2f18637578588a93559e"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-480.webp",
+        "sha256": "b7a254c124e497472b02ee0870c935a2fa198a54628346ea6598039988eaf354"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-12-zi-vs-hurdle-800.webp",
+        "sha256": "1adacfbf91bc2ea64bc9bedc765692549d52f9f775da9aec02a3257d9c3840c8"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-13-model-choice.png": {
+    "source_sha256": "d22fea4bfa03e0684e24f3a22a702e2ccabce1edaa0d495f3b7245f3ba255388",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-1200.webp",
+        "sha256": "00f8dfb68cea21f6345cc892c1d46735d421e6e1ee082f49cf1855b04a116144"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-1440.webp",
+        "sha256": "32513211c6f7329ce4d16a87c9deaa66636cc516406a6ab733d0d164e96b0cae"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-480.webp",
+        "sha256": "1d2ee45544a33005fc4ab4cdc270fd044c8a5221ab50a087a4accc22698cf7a3"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-13-model-choice-800.webp",
+        "sha256": "8d953ab0f06ae18052c7adbec6f8e8afaaf58a6dd3df1757b51818c219d91fa2"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-14-leakage.png": {
+    "source_sha256": "60c1a435a932a5740336ba78ce4672b18edf67824b32e5c88cc5705df820c66e",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-14-leakage-1200.webp",
+        "sha256": "cd4240b1e6ed526919b14ecea3bab901313147d7c05d5c3a9783a9ed0f1a402f"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-14-leakage-1440.webp",
+        "sha256": "7190cf6aa0bb61d453bdaf3cbd9f7a2eb0902deac51e0e179f9c299377c3c9dc"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-14-leakage-480.webp",
+        "sha256": "d164d23c16f7e1b706f44f9d59233acc571d07ace90e9af3f1a2d0f1ad914c48"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-14-leakage-800.webp",
+        "sha256": "2b4bf59ca95beeb814b06c04fe971bd662fa50876f7f1721605db4b5be622b8e"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-15-validation.png": {
+    "source_sha256": "999b82485bd970ca018a107c7eb53f5c6fa778ad4d09488522dd0cba8b7b5a37",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-15-validation-1200.webp",
+        "sha256": "9a8035708fdf9c004ac54fa23bde6e6cf4466d709f17b2220d5dfa2a084532a4"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-15-validation-1440.webp",
+        "sha256": "6deec29c134583eb2e6e60a36512f7afacfc38e69b305f61288858612a53099c"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-15-validation-480.webp",
+        "sha256": "a6c489baead541d26cad470890dc23ab2c17193c703c517fa81cb6296b590b7c"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-15-validation-800.webp",
+        "sha256": "bf8ee969a0bffe6b6176fc52861ffe520ef451042d4226845629b17d7b6127e2"
+      }
+    }
+  },
+  "counting-people-not-just-fitting-models/figure-16-forecast-intervals.png": {
+    "source_sha256": "292c7d9ad7591a14d7121492ef200f5ba640b1b29d65a9954bb10da41ebec8b3",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-1200.webp",
+        "sha256": "97196b5518cd21568b308ec637922623c56ffd8860c6b75041eb5777d980fcae"
+      },
+      "1440": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-1440.webp",
+        "sha256": "b5ade9adf0ae457772181c4bc929926b45542574a879648f687634cce0662682"
+      },
+      "480": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-480.webp",
+        "sha256": "60c6d3f09cb60fbd90bfeaea27f7e15230119eed0568c8c982f53ca2a5d558f7"
+      },
+      "800": {
+        "path": "/images/writing/counting-people-not-just-fitting-models/figure-16-forecast-intervals-800.webp",
+        "sha256": "42d1d98ecae23b91d6bda6aaa11ec8cfe3a0159350c4535486b2799acc25d8d7"
+      }
+    }
+  },
   "from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai.png": {
     "source_sha256": "ca12eee57cc7eab5fd7c527b276b2e1fa2d8a42c0be01a386f8792090721c057",
     "variants": {
