@@ -183,7 +183,10 @@ test('includes a grounded corner chatbot with an accessible popup and explicit s
 });
 
 test('renders exactly three featured and two additional projects in source order', () => {
-  assert.equal((html.match(/class="project-card project-card--primary"/g) || []).length, 3);
+  assert.equal((html.match(/class="project-card project-card--primary(?: project-card--[a-z]+)?"/g) || []).length, 3);
+  for (const kind of ['lens', 'review', 'football']) {
+    assert.ok(html.includes(`class="project-card project-card--primary project-card--${kind}"`), `Missing project tint modifier: ${kind}`);
+  }
   assert.equal((html.match(/class="more-work-item"/g) || []).length, 2);
   assert.equal((html.match(/<h3[^>]*data-project-name/g) || []).length, 3);
   assert.equal((html.match(/class="more-work-item"/g) || []).length, 2);

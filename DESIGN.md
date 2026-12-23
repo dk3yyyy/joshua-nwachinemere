@@ -28,12 +28,16 @@ Yellow is a highlighter, not a surface. It appears on the word `checked.`, the
 primary action, the logo tile and small evidence marks. Everything else is ink,
 paper or a hairline rule.
 
-Supporting tints stay muted and semantic, never decorative: on `/evaluation/`,
+Supporting tints stay muted and semantic, never decorative. On `/evaluation/`,
 sage marks first-attempt answers, dusty blue repaired answers, warm ochre
 declines, pale clay misses and ink blocked cases (each also has a border,
-strike or dashed edge); the three evidence previews use soft sage, teal and
-sand fields to separate them at a glance; and the closing section sits on a
-low-contrast sage wash.
+strike or dashed edge), the headline score cards carry soft corner washes and
+the two case answers use their outcome tint. Across the portfolio, the same
+sage/blue/sand trio colours the hero project chips, the project-card preview
+fields and category tags, the ledger breakdown and the evidence preview
+fields. Writing pages and the essay author card use low-contrast sage/blue
+washes with sage table headers; the closing sections on `/` and `/about/` sit
+on a soft sage wash.
 
 ## Type
 
