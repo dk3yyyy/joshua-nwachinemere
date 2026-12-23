@@ -28,6 +28,13 @@ Yellow is a highlighter, not a surface. It appears on the word `checked.`, the
 primary action, the logo tile and small evidence marks. Everything else is ink,
 paper or a hairline rule.
 
+Supporting tints stay muted and semantic, never decorative: on `/evaluation/`,
+sage marks first-attempt answers, dusty blue repaired answers, warm ochre
+declines, pale clay misses and ink blocked cases (each also has a border,
+strike or dashed edge); the three evidence previews use soft sage, teal and
+sand fields to separate them at a glance; and the closing section sits on a
+low-contrast sage wash.
+
 ## Type
 
 - Display and body: **Google Sans** variable, 400–700, self-hosted.
