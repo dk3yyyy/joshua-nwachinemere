@@ -270,12 +270,12 @@ test('the A* essay renders display maths as static MathML and keeps all its figu
   assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 13);
   assert.equal((page.match(/<figcaption>Figure \d+:/g) ?? []).length, 13);
   assert.equal((page.match(/<div class="table-wrap" tabindex="0"><table>/g) ?? []).length, 7);
-  assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.equal((page.match(/<div class="math-block" tabindex="0">/g) ?? []).length, 6);
   assert.equal((page.match(/<math [^>]*display="block"/g) ?? []).length, 6);
   assert.doesNotMatch(page, /\sstyle="/, 'maths must not emit inline styles blocked by the CSP');
   const withoutAnnotations = page.replace(/<annotation[\s\S]*?<\/annotation>/g, '');
   assert.doesNotMatch(withoutAnnotations, /\$\$|\\begin\{aligned\}|\\sum_|\\sqrt\{/, 'raw LaTeX must not be visible as page text');
-  assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.equal((page.match(/<div class="math-block" tabindex="0">/g) ?? []).length, 6);
   assert.ok(page.includes('<div class="code-block" data-runner="astar-trap">'), 'Python code card should expose its runnable example');
   assert.ok(page.includes('<pre tabindex="0"><code class="hljs language-python">'), 'Python code block should be keyboard-scrollable and build-time highlighted');
   assert.ok(page.includes('<button type="button" class="code-copy" aria-label="Copy code"'), 'code card should have a copy button');
@@ -335,7 +335,7 @@ test('the footfall essay keeps its cover, 16 figures, display maths, tables and 
   assert.equal(article.date, '2026-12-22');
   assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 17);
   assert.equal((page.match(/<figcaption>/g) ?? []).length, 17);
-  assert.equal((page.match(/<div class="math-block">/g) ?? []).length, 6);
+  assert.equal((page.match(/<div class="math-block" tabindex="0">/g) ?? []).length, 6);
   assert.equal((page.match(/<div class="table-wrap" tabindex="0"><table>/g) ?? []).length, 3);
   assert.equal((page.match(/<div class="code-block">/g) ?? []).length, 1);
   assert.equal((page.match(/<li><a href="#/g) ?? []).length, 12);
@@ -347,7 +347,7 @@ test('the footfall essay keeps its cover, 16 figures, display maths, tables and 
   assert.ok(page.includes('Not every zero means nobody came'));
   const withoutAnnotations = page.replace(/<annotation[\s\S]*?<\/annotation>/g, '');
   assert.doesNotMatch(withoutAnnotations, /\$\$|\\operatorname|\\frac|\\begin\{/);
-  assert.match(page, /<div class="math-block"><span class="katex"><math [^>]*display="block"/);
+  assert.match(page, /<div class="math-block" tabindex="0"><span class="katex"><math [^>]*display="block"/);
 });
 
 test('static resources stay embeddable so cross-posted copies can hotlink the essay figures', () => {
