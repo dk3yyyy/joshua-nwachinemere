@@ -120,8 +120,8 @@ export const evidence = Object.freeze([
     title: 'Work history',
     href: '#background',
     routerOnly: true,
-    keywords: 'work worked employer employment experience career freelance client volyxai founder it support technician helpdesk current role job roles history',
-    text: 'Joshua’s CV lists three roles, all ending in September 2026 when he started his MSc: Founder of VolyxAI (Nov 2025 – Sept 2026), freelance IT Support Technician (May 2025 – Sept 2026) and freelance Python Automation Developer on paid client work (Jan 2023 – Sept 2026). He is currently studying for an MSc in Artificial Intelligence at Northumbria University.',
+    keywords: 'work worked employer employment experience career freelance client volyxai founder technical support engineer it support helpdesk current role job roles python automation developer history',
+    text: 'Joshua’s CV lists three roles, all ending in September 2026 when he started his MSc: Founder of VolyxAI (Nov 2025 – Sept 2026), Technical Support Engineer (May 2025 – Sept 2026) and Python Automation Developer (Jan 2023 – Sept 2026). He is currently studying for an MSc in Artificial Intelligence at Northumbria University.',
   },
   {
     id: 'background',
@@ -294,6 +294,10 @@ export function directEvidenceIds(rawQuestion) {
     add('backend-projects');
   }
   if (/\b(?:noughtline|tic[ -]?tac[ -]?toe.*(?:project|multiplayer)|server-authoritative multiplayer|stale socket|socket.*reconnect)\b/i.test(question)) add('noughtline');
+  if (/\b(?:telegram bots|bots?(?: and| &)? automation|bot projects?|telegram automation)\b/i.test(question)) {
+    add('backend-projects');
+    add('user-count');
+  }
   if (/\b(?:user count telegram bot|user_count|milestone notifications?|registers? unique users)\b/i.test(question)) add('user-count');
 
   const { matching: matchingContributions, mentionsAnyPrNumber } = contributionRoutingFor(question);

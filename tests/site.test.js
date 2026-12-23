@@ -176,7 +176,8 @@ test('includes a grounded corner chatbot with an accessible popup and explicit s
   assert.match(assistant, /Answers are assembled from reviewed portfolio evidence/);
   assert.match(assistant, /The guide is not a secure channel/);
   assert.match(assistant, /Answers are assembled from reviewed portfolio evidence/);
-  assert.equal((assistant.match(/data-question=/g) || []).length, 3);
+  assert.equal((assistant.match(/data-question=/g) || []).length, 4);
+  assert.match(assistant, /data-question="What bots and automation has Joshua built\?">Bots and automation</);
   assert.match(css, /\.assistant-widget \{[^}]*position: fixed;/);
   assert.match(css, /\.assistant-panel \{[^}]*position: absolute;/);
   assert.match(css, /\.assistant-conversation \{[^}]*overflow-y: auto;/);
@@ -307,8 +308,8 @@ test('includes the approved background, contact, and footer copy', () => {
   }
   assert.ok(textOnly.includes('Founder, VolyxAI'));
   assert.ok(textOnly.includes('November 2025 to September 2026'));
-  assert.ok(textOnly.includes('Freelance IT support'));
-  assert.ok(textOnly.includes('Python automation, freelance'));
+  assert.ok(textOnly.includes('Technical Support Engineer'));
+  assert.ok(textOnly.includes('Python Automation Developer'));
   assert.ok(!/\b(?:November 2025|2023)–present\b/.test(textOnly));
   assert.ok(textOnly.includes('I’m Joshua Nwachinemere, an AI Engineer based in the UK, studying for an MSc in Artificial Intelligence at Northumbria University (expected September 2027).'));
   assert.ok(textOnly.includes('I’m looking for AI Engineer or Applied AI Engineer work on Python services, retrieval and context systems, multimodal or voice workflows, and evaluation.'));

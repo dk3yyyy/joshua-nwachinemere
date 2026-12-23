@@ -689,7 +689,7 @@
       "id": "role-python-automation-freelance",
       "type": "employment",
       "subject": "Joshua Nwachinemere",
-      "title": "Python Automation Developer (Freelance)",
+      "title": "Python Automation Developer",
       "aliases": [
         "freelance",
         "Python Automation Developer",
@@ -734,7 +734,7 @@
       },
       "status": "completed",
       "asOf": "2026-12-13",
-      "text": "From January 2023 to September 2026 Joshua worked as a freelance Python Automation Developer on paid client work: streaming utilities for large text datasets (domain filtering, deduplication, splitting, list curation), Telegram integrations, asynchronous services on PostgreSQL/Redis/Docker, and licensing and key-management components for proprietary Python tools.",
+      "text": "From January 2023 to September 2026 Joshua worked as a Python Automation Developer on paid client work: streaming utilities for large text datasets (domain filtering, deduplication, splitting, list curation), Telegram integrations, asynchronous services on PostgreSQL/Redis/Docker, and licensing and key-management components for proprietary Python tools.",
       "source": {
         "title": "Joshua Nwachinemere CV",
         "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
@@ -757,8 +757,9 @@
       "id": "role-it-support-freelance",
       "type": "employment",
       "subject": "Joshua Nwachinemere",
-      "title": "Freelance IT Support Technician (May 2025 – September 2026)",
+      "title": "Technical Support Engineer (May 2025 – September 2026)",
       "aliases": [
+        "Technical Support Engineer",
         "IT support",
         "IT Support Technician",
         "helpdesk",
@@ -796,7 +797,7 @@
       },
       "status": "completed",
       "asOf": "2026-12-13",
-      "text": "From May 2025 to September 2026 Joshua worked as a freelance IT support technician in Nigeria. He was the first point of contact for small businesses and individuals, diagnosed and repaired computers, monitors, printers, mobile phones and peripherals, installed operating systems and software, set up user accounts and workstations, fixed cloud storage and local network faults, moved client files to the cloud, repaired and updated company websites, and kept records of IT assets and serial numbers.",
+      "text": "From May 2025 to September 2026 Joshua worked as a Technical Support Engineer in Nigeria. He was the first point of contact for small businesses and individuals, diagnosed and repaired computers, monitors, printers, mobile phones and peripherals, installed operating systems and software, set up user accounts and workstations, fixed cloud storage and local network faults, moved client files to the cloud, repaired and updated company websites, and kept records of IT assets and serial numbers.",
       "source": {
         "title": "Joshua Nwachinemere CV",
         "url": "https://joshuanwachinemere.dev/Joshua_Nwachinemere_CV.pdf",
