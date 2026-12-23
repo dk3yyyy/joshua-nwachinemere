@@ -31,7 +31,7 @@ Those five ideas are explicit IF-THEN rules, structured domain knowledge, advice
 
 ## The expert-system era
 
-An expert system is software that tries to copy a specialist’s judgement. It keeps what the specialist knows in two separate boxes: a knowledge base and an inference engine.
+An expert system is software that tries to copy a specialist’s judgement. Its big idea is separation: a knowledge base holds the facts and rules, and an inference engine applies them.
 
 ### What an expert system contained
 
