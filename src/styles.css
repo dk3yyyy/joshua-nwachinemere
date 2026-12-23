@@ -304,7 +304,6 @@ h1 {
 .metric-panel { display: flex; width: 100%; max-width: 255px; flex-direction: column; justify-content: center; padding: 16px; border: 1px solid rgba(17,17,16,.18); border-radius: 10px; background: #fff; box-shadow: 0 16px 28px -22px rgba(0,0,0,.45); }
 .metric-bar { height: 5px; margin: 5px 0 7px; overflow: hidden; border-radius: 99px; background: #f1efe8; }
 .metric-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent-deep); }
-.metric-source { margin: 5px 0 0; color: var(--muted); font-size: 10.5px; line-height: 1.35; text-wrap: pretty; }
 .evidence-body { padding: 18px 20px 21px; }
 .evidence-icon { display: inline-grid; width: 25px; height: 25px; place-items: center; color: var(--accent-ink); background: var(--accent); border-radius: 7px; font-size: 13px; font-weight: 700; }
 .evidence-body h3 { margin: 13px 0 7px; font-size: 18px; font-weight: 650; letter-spacing: -.025em; }

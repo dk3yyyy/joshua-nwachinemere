@@ -83,7 +83,8 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   Meeting audio off), Citations you can check (a verbatim Local Review answer,
   "The grease problem in negative reviews is severe. [1][2][3]", its three
   source IDs and "3 of 3 citations verified"), Evaluation with a baseline
-  (three Recall@5 bars: hybrid 0.923, semantic 0.913, BM25 0.770; answer
+  (three Recall@5 bars: hybrid 0.923 from the clean 21 December rerun,
+  semantic 0.913 and BM25 0.770 from the clean 1 August report; answer
   success 0.84 to 0.96; the forecasting result with the 0-of-3 folds caveat;
   links to every run and to the evaluation report).
 - **Open-source ledger**: two-pane sheet led by who merged the work (OpenAI,
