@@ -157,6 +157,8 @@ test('bot and automation questions combine the additional projects with the user
     assert.match(answer.answer, /Telegram social-video workflow/, question);
     assert.match(answer.answer, /unique users/, question);
   }
+  const named = answerQuestion('What does the User Count Telegram bot project do?');
+  assert.deepEqual(citationIds(named), ['user-count']);
 });
 
 test('natural education phrasing resolves to verified education evidence', () => {

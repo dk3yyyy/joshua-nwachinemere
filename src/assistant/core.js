@@ -294,11 +294,14 @@ export function directEvidenceIds(rawQuestion) {
     add('backend-projects');
   }
   if (/\b(?:noughtline|tic[ -]?tac[ -]?toe.*(?:project|multiplayer)|server-authoritative multiplayer|stale socket|socket.*reconnect)\b/i.test(question)) add('noughtline');
-  if (/\b(?:telegram bots|bots?(?: and| &)? automation|bot projects?|telegram automation)\b/i.test(question)) {
-    add('backend-projects');
-    add('user-count');
-  }
-  if (/\b(?:user count telegram bot|user_count|milestone notifications?|registers? unique users)\b/i.test(question)) add('user-count');
+  if (/\b(?:telegram bots|bots?(?: and| &)? automation|telegram automation)\b/i.test(question)) {
+    if (/\b(?:user[ _-]?count|milestone notifications?|registers? unique users)\b/i.test(question)) {
+      add('user-count');
+    } else {
+      add('backend-projects');
+      add('user-count');
+    }
+  } else if (/\b(?:user[ _-]?count|milestone notifications?|registers? unique users)\b/i.test(question)) add('user-count');
 
   const { matching: matchingContributions, mentionsAnyPrNumber } = contributionRoutingFor(question);
   for (const contribution of matchingContributions) add(contribution.id);
