@@ -108,3 +108,7 @@
 
 /site.webmanifest
   Cache-Control: public, max-age=300
+
+/feed.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=300

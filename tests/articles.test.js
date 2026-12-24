@@ -16,6 +16,7 @@ const byPath = new Map(outputs.map((output) => [output.path, output.contents]));
 const indexHtml = byPath.get('index.html');
 const sitemap = byPath.get('public/sitemap.xml');
 const headers = byPath.get('public/_headers');
+const feed = byPath.get('public/feed.xml');
 const external = JSON.parse(await readFile(new URL('articles/external.json', root), 'utf8'));
 
 const inlineScripts = (html) => [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
@@ -211,6 +212,63 @@ test('the home page writing list, hero count and sitemap follow the articles fol
     if (article.images[0]) {
       assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${article.images[0].dest.replace(/^public/, '')}</image:loc>`), `sitemap is missing the lead image for ${article.slug}`);
     }
+  }
+});
+
+test('the home page, writing index and every essay advertise the RSS feed', () => {
+  const autodiscovery = `<link rel="alternate" type="application/rss+xml" title="Joshua Nwachinemere · Writing" href="${ORIGIN}/feed.xml">`;
+  assert.ok(indexHtml.includes(autodiscovery), 'homepage needs the RSS autodiscovery link');
+  const writingIndex = byPath.get('public/writing/index.html');
+  assert.ok(writingIndex.includes(autodiscovery), 'writing index needs the RSS autodiscovery link');
+  for (const article of articles) {
+    assert.ok(byPath.get(article.path).includes(autodiscovery), `${article.slug}: essay page needs the RSS autodiscovery link`);
+  }
+});
+
+test('the RSS feed is generated from local articles, newest first, with no external entries', () => {
+  assert.ok(feed, 'public/feed.xml is missing from build outputs');
+  assert.ok(outputs.some((output) => output.path === 'public/feed.xml'), 'build outputs must include public/feed.xml');
+  assert.match(feed, /^<\?xml version="1\.0" encoding="UTF-8"\?>\n<rss version="2\.0" /);
+  assert.match(feed, /<channel>/);
+  assert.match(feed, /<title>Joshua Nwachinemere · Writing<\/title>/);
+  assert.match(feed, new RegExp(`<link>${ORIGIN}/writing/</link>`));
+  assert.match(feed, /<description>All writing by Joshua Nwachinemere:/);
+  assert.match(feed, /<language>en-gb<\/language>/);
+  const latestUpdated = articles.map((article) => article.updated).sort().at(-1);
+  assert.ok(feed.includes(`<lastBuildDate>${new Date(`${latestUpdated}T00:00:00Z`).toUTCString()}</lastBuildDate>`), 'channel date should come from the newest article update');
+  const itemLinks = [...feed.matchAll(/<item>[\s\S]*?<link>([^<]+)<\/link>[\s\S]*?<\/item>/g)].map((match) => match[1]);
+  assert.deepEqual(itemLinks, articles.map((article) => article.canonical), 'feed items should match local articles newest first');
+  assert.equal((feed.match(/<item>/g) ?? []).length, articles.length, 'feed should contain one item per local article');
+  for (const entry of external) {
+    assert.ok(!feed.includes(`<link>${entry.url}</link>`), `external entry should not appear as a feed item: ${entry.title}`);
+  }
+});
+
+test('the feed carries full absolute article content and all required metadata', () => {
+  const expert = articles.find(({ slug }) => slug === 'from-expert-systems-to-agentic-ai');
+  assert.ok(expert, 'expert-systems essay is missing');
+  const item = (feed.match(/<item>[\s\S]*?<\/item>/g) ?? []).find((block) => block.includes('<title>From Expert Systems to Agentic AI: How Intelligent Systems Evolved</title>'));
+  assert.ok(item, 'expert-systems item is missing from the feed');
+  assert.ok(item.includes(`<link>${expert.canonical}</link>`));
+  assert.ok(item.includes(`<guid isPermaLink="true">${expert.canonical}</guid>`));
+  assert.ok(item.includes('<pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>'));
+  assert.ok(item.includes('<dc:creator>Joshua Nwachinemere</dc:creator>'));
+  assert.ok(item.includes('<description>Expert systems were never replaced by a single successor.'));
+  for (const tag of expert.tags) assert.ok(item.includes(`<category>${tag}</category>`), `missing category ${tag}`);
+  assert.match(item, /<content:encoded><!\[CDATA\[[\s\S]*<h2 id="introduction-integration-not-replacement">/);
+  assert.ok(item.includes(`<img src="${ORIGIN}/images/writing/from-expert-systems-to-agentic-ai/`), 'content needs absolute image URLs');
+  assert.doesNotMatch(feed, /\s(?:src|href)=["']\/(?!\/)/, 'feed must not contain root-relative src or href attributes');
+  assert.doesNotMatch(feed, /\bsrcset=["']\/(?!\/)/, 'feed must not contain root-relative srcset URLs');
+  for (const article of articles) {
+    assert.ok(feed.includes(`<guid isPermaLink="true">${article.canonical}</guid>`), `${article.slug}: missing permalink guid`);
+  }
+});
+
+test('the feed is served as RSS with caching and convenience aliases', async () => {
+  assert.match(headers, /^\/feed\.xml\n {2}Content-Type: application\/rss\+xml; charset=utf-8\n {2}Cache-Control: public, max-age=300$/m);
+  const redirects = await readFile(new URL('../public/_redirects', import.meta.url), 'utf8');
+  for (const from of ['/feed', '/rss', '/rss.xml']) {
+    assert.match(redirects, new RegExp(`^${from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} /feed\\.xml 301$`, 'm'), `${from} should redirect to /feed.xml`);
   }
 });
 
