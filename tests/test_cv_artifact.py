@@ -28,8 +28,11 @@ EXPECTED_HEADINGS = [
 ]
 
 EXPECTED_CREDENTIALS = [
-    ("Google AI Professional Certificate, Google / Coursera, Feb 2026", "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"),
+    ("Claude Code in Action, Anthropic, Mar 2026", "https://verify.skilljar.com/c/7oike5at9evh"),
+    ("AI Fluency: Framework & Foundations, Anthropic, Mar 2026", None),
     ("Model Context Protocol: Advanced Topics, Anthropic, Mar 2026", "https://verify.skilljar.com/c/fwqra86yief7"),
+    ("Introduction to Model Context Protocol, Anthropic, Apr 2026", "https://verify.skilljar.com/c/aunpkvm7t7f6"),
+    ("Google AI Professional Certificate, Google / Coursera, Feb 2026", "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"),
     ("Scientific Computing with Python, freeCodeCamp, May 2026", "https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7"),
 ]
 EXPECTED_EMAIL = "joshua0nwachinemere@gmail.com"
@@ -52,7 +55,7 @@ EXPECTED_CONTRIBUTIONS = [
     ("FastStream #2961, #2976, #2984 and FastStream FastAPI #2", "https://github.com/ag2ai/faststream/pull/2984"),
     ("Also merged: Apache Arrow Rust #10486, Altair #4089, Calkit #1028", "https://github.com/apache/arrow-rs/pull/10486"),
 ]
-EXPECTED_HYPERLINKS = 17
+EXPECTED_HYPERLINKS = 19
 
 
 def xml_part(name):
@@ -199,8 +202,8 @@ class CvArtifactTests(unittest.TestCase):
             self.assertIn("Jan 2023 - Sept 2026", body)
             self.assertIn("streaming utilities for large text datasets", body)
             self.assertIn("(filtering, deduplication, splitting)", body)
-            self.assertIn("Telegram integrations and async services", body)
-            self.assertIn("(aiohttp, PostgreSQL, Redis, Docker)", body)
+            self.assertIn("Telegram bots and integrations", body)
+            self.assertIn("async API services (aiohttp, PostgreSQL, Redis, Docker)", body)
             self.assertIn("explicit error handling, rate limiting and logging", body)
             self.assertIn("licensing and key-management components", body)
             self.assertNotIn("combo-splitter and combosorter", body)
@@ -217,7 +220,7 @@ class CvArtifactTests(unittest.TestCase):
         for artifact_text in (doc_text(xml_part("word/document.xml")), pdf_text()):
             body = normalized(artifact_text)
             self.assertNotIn(RETIRED_FOOTBALL_INTERPRETATION, body)
-            self.assertIn("reported that the model did not outperform it", body)
+            self.assertIn("reported that the model did not beat the closing odds", body)
 
     def test_major_sections_use_heading_one_outline_semantics(self):
         root = xml_part("word/document.xml")
@@ -300,7 +303,7 @@ class CvArtifactTests(unittest.TestCase):
         self.assertLess(text.index("PROFILE"), text.index("CORE SKILLS"))
         self.assertLess(text.index("CORE SKILLS"), text.index("EXPERIENCE"))
         self.assertLess(text.index("EXPERIENCE"), text.index("SELECTED AI AND ML PROJECTS"))
-        for fact in ["53.03%", "55.03%", "1,520", "v0.9.0"]:
+        for fact in ["51.60%", "0.997", "0.978", "1,752", "0.923", "0.980", "0.96", "0.84", "v0.9.0"]:
             self.assertIn(fact, text)
 
     def test_selected_credentials_are_named_dated_and_verifiable(self):
@@ -309,14 +312,15 @@ class CvArtifactTests(unittest.TestCase):
         paragraphs = ["".join(paragraph.itertext()).strip() for paragraph in root.findall(f".//{W}p")]
         with zipfile.ZipFile(DOCX) as archive:
             rels = archive.read("word/_rels/document.xml.rels").decode()
-        expected_paragraphs = [f"{label} | Verify credential" for label, _ in EXPECTED_CREDENTIALS]
-        self.assertEqual(len([p for p in paragraphs if p.endswith("Verify credential")]), 3)
-        self.assertEqual([p for p in paragraphs if p.endswith("Verify credential")], expected_paragraphs)
-        self.assertEqual(text.count("Verify credential"), 3)
+        expected_verified = [f"{label} | Verify credential" for label, url in EXPECTED_CREDENTIALS if url]
+        self.assertEqual(len([p for p in paragraphs if p.endswith("Verify credential")]), len(expected_verified))
+        self.assertEqual([p for p in paragraphs if p.endswith("Verify credential")], expected_verified)
+        self.assertEqual(text.count("Verify credential"), len(expected_verified))
         for label, url in EXPECTED_CREDENTIALS:
             self.assertIn(label, text)
-            self.assertIn(url, rels)
-        for excluded in [RETIRED_GOOGLE_CREDENTIAL, "Google Cybersecurity Professional Certificate", "Claude Code in Action", "Introduction to Model Context Protocol", "AI Fluency"]:
+            if url:
+                self.assertIn(url, rels)
+        for excluded in [RETIRED_GOOGLE_CREDENTIAL, "Google Cybersecurity Professional Certificate"]:
             self.assertNotIn(excluded, text)
 
     def test_rebuilds_are_byte_reproducible(self):
@@ -339,7 +343,7 @@ class CvArtifactTests(unittest.TestCase):
         text = normalized("\n".join(page.extract_text() or "" for page in reader.pages))
         for expected in [
             "JOSHUA NWACHINEMERE",
-            "AI Engineer | RAG, Agents & Evaluation",
+            "AI Engineer | Agents, RAG & LLM Evaluation",
             "PROFILE",
             "CORE SKILLS",
             "EXPERIENCE",
@@ -349,6 +353,9 @@ class CvArtifactTests(unittest.TestCase):
             "Microsoft Agent Framework #7391",
             "EDUCATION AND CERTIFICATIONS",
             "MSc Artificial Intelligence, Northumbria University | Sept 2026 - Sept 2027 (expected)",
+            "Claude Code in Action, Anthropic, Mar 2026",
+            "AI Fluency: Framework & Foundations, Anthropic, Mar 2026",
+            "Introduction to Model Context Protocol, Anthropic, Apr 2026",
             "Google AI Professional Certificate, Google / Coursera, Feb 2026",
         ]:
             self.assertIn(expected, text)

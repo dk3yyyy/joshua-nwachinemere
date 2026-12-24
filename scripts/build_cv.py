@@ -18,14 +18,14 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
-from docx.shared import Inches, Mm, Pt
+from docx.shared import Inches, Mm, Pt, RGBColor
 from reportlab import rl_config
 from reportlab.lib import colors
-from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.enums import TA_LEFT
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
-from reportlab.platypus import KeepTogether, PageBreak, Paragraph, SimpleDocTemplate
+from reportlab.platypus import HRFlowable, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate
 
 rl_config.invariant = 1
 
@@ -36,10 +36,10 @@ DOCX_PATH = PUBLIC / "Joshua_Nwachinemere_CV.docx"
 PDF_PATH = PUBLIC / "Joshua_Nwachinemere_CV.pdf"
 
 NAME = "JOSHUA NWACHINEMERE"
-HEADLINE = "AI Engineer | RAG, Agents & Evaluation"
+HEADLINE = "AI Engineer | Agents, RAG & LLM Evaluation"
 EMAIL = "joshua0nwachinemere@gmail.com"
 PHONE = "+44 7344 403642"
-LOCATION = "Newcastle upon Tyne"
+LOCATION = "Newcastle upon Tyne, UK | Open to relocation"
 WORK_RIGHT = "Right to work in the UK: Student visa"
 
 GITHUB_URL = "https://github.com/dk3yyyy"
@@ -47,26 +47,30 @@ LINKEDIN_URL = "https://www.linkedin.com/in/joshua-nwachinemere"
 PORTFOLIO_URL = os.environ.get("SITE_ORIGIN", "https://joshuanwachinemere.dev").rstrip("/")
 PORTFOLIO_LABEL = re.sub(r"^https?://", "", PORTFOLIO_URL)
 URL_PATTERN = re.compile(r"https://[^\s|]+")
+ACCENT_HEX = "1F3A5F"
+ACCENT_PDF = colors.HexColor(f"#{ACCENT_HEX}")
+ACCENT_DOCX = RGBColor(0x1F, 0x3A, 0x5F)
+MUTED_DOCX = RGBColor(0x44, 0x44, 0x44)
 
 SUMMARY = (
-    "AI engineer building Python systems for retrieval-augmented generation (RAG), multimodal inference and model "
-    "evaluation, with hands-on IT support experience. Founded VolyxAI, a controlled AI workflow product with human "
-    "approval and audit built in; released a cross-platform desktop AI assistant; and had 13 pull requests merged "
-    "into projects including the OpenAI Agents SDK and Microsoft Agent Framework. Studying MSc Artificial "
-    "Intelligence at Northumbria University."
+    "AI engineer building reliable LLM systems in Python: agent workflows, hybrid retrieval, citation validation "
+    "and measurable evaluation. Founded VolyxAI, shipped the open-source Volyx Lens desktop assistant (v0.9.0), and "
+    "had 13 pull requests merged into projects including the OpenAI Agents SDK and Microsoft Agent Framework. "
+    "Studying MSc Artificial Intelligence at Northumbria University (expected Sept 2027), with client-facing "
+    "technical support experience explaining trade-offs and fixes in plain language."
 )
 
 SKILLS = [
-    "Languages: Python, SQL, JavaScript (Electron), Swift",
-    "LLM and retrieval: RAG, semantic retrieval, BM25, ChromaDB, LangChain, citation validation, structured outputs, "
-    "provider routing, multimodal inference, voice AI; OpenAI, Anthropic, Gemini and Azure AI Foundry APIs, Ollama, "
-    "Deepgram, whisper.cpp",
-    "ML and evaluation: retrieval benchmarking, temporal (rolling-origin) evaluation, scikit-learn, XGBoost, pandas, "
-    "feature engineering",
-    "Backend and infrastructure: FastAPI, asyncio, REST APIs, n8n, webhooks, SQLAlchemy, Streamlit, PostgreSQL, "
-    "SQLite, Redis, Docker, GitHub Actions, Linux, pytest",
-    "IT support: first-line support, ticket logging, hardware troubleshooting, OS installation, software set-up, "
-    "user accounts, network and cloud troubleshooting, asset records",
+    "Languages: Python, TypeScript, JavaScript (Node.js, Electron), SQL, Swift",
+    "AI and LLM: agents, RAG, Model Context Protocol (MCP), tool use, structured outputs, citation validation, "
+    "safe abstention, human-in-the-loop approval; OpenAI, Anthropic Claude and Claude Code, Gemini, Azure AI "
+    "Foundry, Ollama, Deepgram, whisper.cpp",
+    "Retrieval and evaluation: hybrid retrieval (semantic + BM25, weighted reciprocal rank fusion), ChromaDB, "
+    "LangChain, recall@k, MRR, citation validity, calibration, scikit-learn, SciPy, pandas",
+    "Backend and infrastructure: FastAPI, Hono, asyncio, REST APIs, webhooks, n8n, SQLAlchemy, PostgreSQL, "
+    "SQLite, Redis, Docker, GitHub Actions, Linux, pytest, Streamlit",
+    "Support and delivery: client requirements, first-line IT support, hardware and network troubleshooting, "
+    "OS installation, user accounts, cloud storage migration, asset records",
 ]
 
 EXPERIENCE = [
@@ -75,13 +79,14 @@ EXPERIENCE = [
         "org": "",
         "date": "Nov 2025 - Sept 2026",
         "bullets": [
-            "Founded VolyxAI to build controlled AI workflows for operations teams in logistics, business operations, "
-            "hospitality, transport and aviation, covering intake, scheduling, document collection and follow-up.",
-            "Designed a configurable autonomy model, set per workflow and per step: AI drafts only, AI runs with human "
-            "approval, or AI runs within limits the customer sets.",
-            "Built approval gates and guardrails so consequential actions (bookings, prices, contract terms, invoices, "
-            "payments) stop for a named approver, with an audit trail of what ran, who approved it and when; AI never "
-            "makes safety or maintenance decisions.",
+            "Founded VolyxAI to build controlled AI workflows for operations teams across logistics, business "
+            "operations, hospitality, transport and aviation, covering intake, scheduling, document collection and "
+            "follow-up.",
+            "Designed configurable autonomy per workflow and step: AI drafts only, AI runs with human approval, or "
+            "AI runs within customer-set limits.",
+            "Built approval gates and guardrails so consequential actions (bookings, prices, contract terms, "
+            "invoices, payments) stop for a named approver, with an audit trail of what ran, who approved it and "
+            "when; AI never makes safety or maintenance decisions.",
             "Developed the Python services and n8n workflows behind it: retrieval, multimodal and voice inputs, "
             "structured outputs, webhooks, validation, retries, logging and provider fallback.",
         ],
@@ -92,15 +97,12 @@ EXPERIENCE = [
         "org": "",
         "date": "May 2025 - Sept 2026",
         "bullets": [
-            "First point of contact for small businesses and individuals with technical issues; logged problems and "
-            "resolved hardware and software faults.",
-            "Diagnosed and repaired computers, monitors, printers, mobile phones and peripheral devices.",
-            "Installed operating systems, configured standard software, created user accounts and set up new "
-            "workstations.",
-            "Fixed cloud storage problems, moved client files to the cloud, diagnosed internet and local network "
-            "faults, and repaired and updated company websites.",
-            "Kept accurate records of IT assets, serial numbers and equipment assignments; ordered replacement parts "
-            "and prepared IT equipment for despatch.",
+            "First point of contact for small businesses and individuals; diagnosed and resolved hardware, software, "
+            "network and cloud-storage issues and explained fixes in plain language.",
+            "Installed operating systems and software, set up user accounts and workstations, migrated client files "
+            "to cloud storage, and kept accurate IT asset and serial-number records.",
+            "Repaired computers, monitors, printers, mobile phones and peripherals, and prepared equipment for "
+            "despatch.",
         ],
         "tools": "Windows, hardware diagnostics, OS installation, networking, cloud storage, user accounts, asset records",
     },
@@ -109,11 +111,12 @@ EXPERIENCE = [
         "org": "",
         "date": "Jan 2023 - Sept 2026",
         "bullets": [
-            "Delivered Python tooling to client requirements, including streaming utilities for large text datasets "
-            "(filtering, deduplication, splitting).",
-            "Built Telegram integrations and async services (aiohttp, PostgreSQL, Redis, Docker) with explicit error "
-            "handling, rate limiting and logging.",
-            "Developed licensing and key-management components for proprietary Python tools; published reusable "
+            "Gathered requirements directly from clients and delivered Python tooling to spec, including Telegram "
+            "bots and integrations and streaming utilities for large text datasets (filtering, deduplication, "
+            "splitting).",
+            "Built async API services (aiohttp, PostgreSQL, Redis, Docker) with explicit error handling, rate "
+            "limiting and logging.",
+            "Developed licensing and key-management components for proprietary Python tools and published reusable "
             "command-line utilities for large text datasets.",
         ],
         "tools": "Python, asyncio, aiohttp, Telegram Bot API, PostgreSQL, Redis, Docker, REST APIs",
@@ -123,48 +126,51 @@ EXPERIENCE = [
 PROJECTS = [
     {
         "name": "Volyx Lens | Privacy-first cross-platform AI assistant",
-        "stack": "JavaScript, Electron, Swift, Azure AI Foundry",
+        "stack": "JavaScript (Electron), Swift, Azure AI Foundry | https://github.com/dk3yyyy/volyx-lens",
         "bullets": [
-            "Built and released (v0.9.0, Apache 2.0) an Electron assistant for macOS, Windows and Linux, combining "
-            "selected screen context, separate microphone and meeting-audio transcription, and structured meeting "
-            "notes.",
-            "Routes requests directly to 9 response and 6 transcription providers, including local Ollama and "
-            "whisper.cpp, with fast/smart model tiers, fallback, and bounded, relevance-ranked context (hash and "
-            "visual deduplication; local OCR on macOS).",
-            "Hardened with a sandboxed renderer, keychain-backed secrets and explicit data-sharing and cost "
-            "confirmations; automated tests, secret scanning and cross-platform release CI with checksums and SBOMs.",
-            "Source: https://github.com/dk3yyyy/volyx-lens",
+            "Built and released v0.9.0 (Apache 2.0) for macOS, Windows and Linux: screen context, separate "
+            "mic/meeting-audio transcription, structured notes, project-folder search with file/line citations and "
+            "offline speech models.",
+            "Routes requests to 12 response providers (including Anthropic, OpenAI, Gemini and Ollama) and multiple "
+            "realtime/batch transcription services; sandboxed renderer, keychain secrets and SHA-256 model checks.",
+            "Release CI runs tests and secret scanning and publishes per-file SHA-256 checksums and CycloneDX SBOMs "
+            "for each installer.",
         ],
     },
     {
         "name": "Local Review Intelligence | Local RAG and evaluation",
-        "stack": "Python, Ollama, ChromaDB, LangChain, Streamlit",
+        "stack": "Python, Ollama, ChromaDB, LangChain, Streamlit | https://github.com/dk3yyyy/local_AI_agent",
         "bullets": [
-            "Built a local-first RAG application for review data: adaptive CSV mapping, content-addressed ChromaDB "
-            "storage with reconciled indexing, Streamlit dashboard and installable CLI.",
-            "Implemented stable source IDs, validated citations, bounded answer repair and safe abstention; compared "
-            "semantic retrieval with BM25 on a versioned 30-case evaluation set.",
-            "Source: https://github.com/dk3yyyy/local_AI_agent",
+            "Built a local-first RAG application for restaurant reviews: adaptive CSV mapping, content-addressed "
+            "ChromaDB storage with reconciled indexing, Streamlit dashboard and installable CLI.",
+            "Added citation validation, one bounded repair attempt, safe abstention and hybrid retrieval (semantic + "
+            "BM25 fused by weighted reciprocal rank fusion).",
+            "On a versioned 30-case evaluation, hybrid retrieval reached Recall@5 0.923 and MRR@5 0.980 (BM25: 0.770 "
+            "and 0.753); JSON answers raised answer success to 0.96 from 0.84 for free text.",
         ],
     },
     {
         "name": "Football Forecasting Lab | Temporal ML evaluation pipeline",
-        "stack": "Python, scikit-learn, SciPy, FastAPI, SQLAlchemy, Streamlit",
+        "stack": "Python, scikit-learn, SciPy, FastAPI, SQLAlchemy, Streamlit | https://github.com/dk3yyyy/football_predictor",
         "bullets": [
-            "Built scrapers, temporal feature engineering, online team ratings with a Poisson goal model "
-            "and a regularised logistic outcome classifier, a FastAPI service and a Streamlit dashboard.",
-            "Rolling-origin evaluation on 1,520 Premier League matches: 53.03% outcome accuracy against a 55.03% "
-            "bookmaker-implied benchmark; reported that the model did not outperform it.",
-            "Source: https://github.com/dk3yyyy/football_predictor",
+            "Built a hash-pinned data pipeline, temporal feature engineering, online team ratings with a Poisson "
+            "goal model and regularised logistic outcome classifier, a FastAPI service and Streamlit dashboard.",
+            "Scored once on a sealed 2025-26 season across five European leagues (1,752 matches): 51.60% accuracy "
+            "and log loss 0.997 vs 0.978 for bookmaker closing odds; reported that the model did not beat the "
+            "closing odds.",
         ],
     },
     {
         "name": "Bug Hunter | AI pull request reviewer (Hacktoberfest 2026)",
-        "stack": "Python, Gemini",
+        "stack": "TypeScript, Hono, Node.js, PostgreSQL | https://github.com/dk3yyyy/bug-hunter",
         "bullets": [
-            "Open-source tool that reviews pull requests for bugs using Gemini or other models and posts structured "
-            "reports; built for the GDG Sunderland Hacktoberfest AI Hack Day.",
-            "Source: https://github.com/dk3yyyy/bug-hunter",
+            "Built an open-source GitHub App and webhook service that reviews pull request diffs with the user's "
+            "model (Claude, Gemini, OpenAI, Ollama or any OpenAI-compatible endpoint) and posts a report, inline fix "
+            "suggestions and a commit status.",
+            "Added a second skeptical verifier pass to drop weak findings, detection of hidden prompt-injection "
+            "attempts in PR text, signed-webhook checks, secret scrubbing, token budgets, a monthly spend cap and an "
+            "offline evaluation harness against seeded-bug fixtures in CI. Built for the GDG Sunderland "
+            "Hacktoberfest AI Hack Day.",
         ],
     },
 ]
@@ -225,9 +231,9 @@ OPEN_SOURCE_CONTRIBUTIONS = [
 EDUCATION = [
     {
         "line": "MSc Artificial Intelligence, Northumbria University | Sept 2026 - Sept 2027 (expected)",
-        "detail": "Relevant modules: AI and Digital Technology (KV7003), Programming with Python (KV7008). KV7003 "
-        "consultancy proposal for Grainger Market, Newcastle: footfall forecasting and an expert-system discovery "
-        "engine to help shoppers find stalls and give smaller traders fair visibility.",
+        "detail": "Relevant modules: AI and Digital Technology (KV7003), Programming with Python (KV7008). Grainger "
+        "Market consultancy proposal: footfall forecasting and an expert-system discovery engine for shoppers and "
+        "smaller traders.",
     },
     {
         "line": "BTech Mathematics, Federal University of Technology, Owerri (FUTO), Nigeria | 2016 - 2021",
@@ -236,8 +242,11 @@ EDUCATION = [
 ]
 
 CERTIFICATIONS = [
-    {"text": "Google AI Professional Certificate, Google / Coursera, Feb 2026", "url": "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"},
+    {"text": "Claude Code in Action, Anthropic, Mar 2026", "url": "https://verify.skilljar.com/c/7oike5at9evh"},
+    {"text": "AI Fluency: Framework & Foundations, Anthropic, Mar 2026", "url": ""},
     {"text": "Model Context Protocol: Advanced Topics, Anthropic, Mar 2026", "url": "https://verify.skilljar.com/c/fwqra86yief7"},
+    {"text": "Introduction to Model Context Protocol, Anthropic, Apr 2026", "url": "https://verify.skilljar.com/c/aunpkvm7t7f6"},
+    {"text": "Google AI Professional Certificate, Google / Coursera, Feb 2026", "url": "https://www.coursera.org/account/accomplishments/professional-cert/L1UIFMPUME30"},
     {"text": "Scientific Computing with Python, freeCodeCamp, May 2026", "url": "https://www.freecodecamp.org/certification/joshua_nwachinemere/scientific-computing-with-python-v7"},
 ]
 
@@ -256,14 +265,10 @@ def configure_docx() -> Any:
     section = doc.sections[0]
     section.page_width = Mm(210)
     section.page_height = Mm(297)
-    section.top_margin = Inches(0.48)
-    section.bottom_margin = Inches(0.48)
-    section.left_margin = Inches(0.58)
-    section.right_margin = Inches(0.58)
-    section.different_first_page_header_footer = True
-    header = section.header.paragraphs[0]
-    header.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    header.add_run("Joshua Nwachinemere | AI Engineer").font.size = Pt(8)
+    section.top_margin = Inches(0.4)
+    section.bottom_margin = Inches(0.4)
+    section.left_margin = Inches(0.5)
+    section.right_margin = Inches(0.5)
     doc.core_properties.title = "Joshua Nwachinemere CV"
     doc.core_properties.author = "Joshua Nwachinemere"
     doc.core_properties.subject = "AI Engineer CV"
@@ -273,7 +278,9 @@ def configure_docx() -> Any:
     normal = doc.styles["Normal"]
     normal.font.name = "Arial"
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), "Arial")
-    normal.font.size = Pt(10.5)
+    normal.font.size = Pt(9.8)
+    normal.paragraph_format.space_after = Pt(0)
+    normal.paragraph_format.line_spacing = 1.0
     return doc
 
 
@@ -307,15 +314,27 @@ def add_text_with_links(paragraph, text: str) -> None:
     paragraph.add_run(text[cursor:])
 
 
+def add_bottom_border(paragraph, color: str = ACCENT_HEX, size: str = "6", space: str = "2") -> None:
+    properties = paragraph._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), size)
+    bottom.set(qn("w:space"), space)
+    bottom.set(qn("w:color"), color)
+    borders.append(bottom)
+    properties.append(borders)
+
+
 def add_docx_contact(doc: Document) -> None:
     first = doc.add_paragraph()
-    first.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    first.alignment = WD_ALIGN_PARAGRAPH.LEFT
     first.paragraph_format.space_after = Pt(0)
     add_hyperlink(first, EMAIL, f"mailto:{EMAIL}")
     first.add_run(f" | {PHONE} | {LOCATION}")
 
     second = doc.add_paragraph()
-    second.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    second.alignment = WD_ALIGN_PARAGRAPH.LEFT
     second.paragraph_format.space_after = Pt(0)
     add_hyperlink(second, "github.com/dk3yyyy", GITHUB_URL)
     second.add_run(" | ")
@@ -324,25 +343,45 @@ def add_docx_contact(doc: Document) -> None:
     add_hyperlink(second, PORTFOLIO_LABEL, PORTFOLIO_URL)
 
     third = doc.add_paragraph()
-    third.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    third.paragraph_format.space_after = Pt(4)
-    third.add_run(WORK_RIGHT)
+    third.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    third.paragraph_format.space_after = Pt(6)
+    run = third.add_run(WORK_RIGHT)
+    run.font.size = Pt(8.5)
+    run.font.color.rgb = MUTED_DOCX
+    add_bottom_border(third, size="8", space="4")
 
 
 def add_docx_heading(doc: Document, text: str) -> None:
     p = doc.add_paragraph(style="Heading 1")
-    p.paragraph_format.space_before = Pt(6)
+    p.paragraph_format.space_before = Pt(5)
     p.paragraph_format.space_after = Pt(2)
+    p.paragraph_format.keep_with_next = True
     r = p.add_run(text)
     r.bold = True
-    r.font.size = Pt(11.5)
+    r.font.size = Pt(10.6)
+    r.font.color.rgb = ACCENT_DOCX
+    add_bottom_border(p, size="6", space="2")
 
 
 def add_docx_stack(doc: Any, text: str) -> None:
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
-    if text:
-        p.add_run(text).italic = True
+    if not text:
+        return
+    cursor = 0
+    for match in URL_PATTERN.finditer(text):
+        if match.start() > cursor:
+            run = p.add_run(text[cursor:match.start()])
+            run.italic = True
+            run.font.size = Pt(9.2)
+            run.font.color.rgb = MUTED_DOCX
+        add_hyperlink(p, match.group(0), match.group(0))
+        cursor = match.end()
+    if cursor < len(text):
+        run = p.add_run(text[cursor:])
+        run.italic = True
+        run.font.size = Pt(9.2)
+        run.font.color.rgb = MUTED_DOCX
 
 
 def add_docx_bullets(doc: Any, bullets: Sequence[str | dict[str, str]]) -> None:
@@ -356,23 +395,29 @@ def add_docx_bullets(doc: Any, bullets: Sequence[str | dict[str, str]]) -> None:
         abstract.set(qn("w:abstractNumId"), str(abstract_id))
         level = OxmlElement("w:lvl"); level.set(qn("w:ilvl"), "0")
         fmt = OxmlElement("w:numFmt"); fmt.set(qn("w:val"), "bullet")
+        suff = OxmlElement("w:suff"); suff.set(qn("w:val"), "space")
         text = OxmlElement("w:lvlText"); text.set(qn("w:val"), "•")
-        level.extend([fmt, text]); abstract.append(level); numbering.append(abstract)
+        level_props = OxmlElement("w:pPr")
+        indent = OxmlElement("w:ind"); indent.set(qn("w:left"), "288"); indent.set(qn("w:hanging"), "173")
+        level_props.append(indent)
+        level.extend([fmt, suff, text, level_props]); abstract.append(level); numbering.append(abstract)
         num = OxmlElement("w:num"); num.set(qn("w:numId"), str(num_id))
         ref = OxmlElement("w:abstractNumId"); ref.set(qn("w:val"), str(abstract_id)); num.append(ref); numbering.append(num)
         doc._cv_bullet_num_id = num_id
     for bullet in bullets:
         p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Inches(0.2)
-        p.paragraph_format.first_line_indent = Inches(-0.12)
-        p.paragraph_format.space_after = Pt(0)
         num_pr = OxmlElement("w:numPr")
         ilvl = OxmlElement("w:ilvl"); ilvl.set(qn("w:val"), "0")
         num_id = OxmlElement("w:numId"); num_id.set(qn("w:val"), str(doc._cv_bullet_num_id))
         num_pr.extend([ilvl, num_id]); p._p.get_or_add_pPr().append(num_pr)
+        p.paragraph_format.left_indent = Inches(0.2)
+        p.paragraph_format.first_line_indent = Inches(-0.12)
+        p.paragraph_format.space_after = Pt(0)
         if isinstance(bullet, dict):
-            p.add_run(f"{bullet['text']} | ")
-            add_hyperlink(p, "Verify credential", bullet["url"])
+            p.add_run(bullet["text"])
+            if bullet.get("url"):
+                p.add_run(" | ")
+                add_hyperlink(p, "Verify credential", bullet["url"])
         else:
             add_text_with_links(p, bullet)
 
@@ -414,7 +459,9 @@ def update_extended_properties(path: Path) -> None:
 def add_docx_entry(doc: Any, title: str, subtitle: str, bullets: Sequence[str]) -> None:
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
-    p.add_run(title).bold = True
+    run = p.add_run(title)
+    run.bold = True
+    run.font.color.rgb = ACCENT_DOCX
     add_docx_stack(doc, subtitle)
     add_docx_bullets(doc, bullets)
 
@@ -422,18 +469,20 @@ def add_docx_entry(doc: Any, title: str, subtitle: str, bullets: Sequence[str]) 
 def build_docx(output_path: Path = DOCX_PATH) -> None:
     doc = configure_docx()
     p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     r = p.add_run(NAME)
     r.bold = True
-    r.font.size = Pt(16)
+    r.font.size = Pt(18)
+    r.font.color.rgb = ACCENT_DOCX
     p.paragraph_format.space_after = Pt(1)
 
     p = doc.add_paragraph()
-    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     r = p.add_run(HEADLINE)
     r.bold = True
-    r.font.size = Pt(10.5)
-    p.paragraph_format.space_after = Pt(1)
+    r.font.size = Pt(11)
+    r.font.color.rgb = ACCENT_DOCX
+    p.paragraph_format.space_after = Pt(2)
 
     add_docx_contact(doc)
 
@@ -480,19 +529,33 @@ def build_docx(output_path: Path = DOCX_PATH) -> None:
 def pdf_styles():
     styles = getSampleStyleSheet()
     return {
-        "name": ParagraphStyle("CVName", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=16, leading=18, alignment=TA_CENTER, spaceAfter=2),
-        "headline": ParagraphStyle("CVHeadline", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.5, leading=12, alignment=TA_CENTER, spaceAfter=2),
-        "contact": ParagraphStyle("CVContact", parent=styles["Normal"], fontName="Helvetica", fontSize=8.1, leading=10, alignment=TA_CENTER, spaceAfter=5),
-        "section": ParagraphStyle("CVSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11.5, leading=14, textColor=colors.HexColor("#111111"), spaceBefore=7, spaceAfter=3, borderWidth=0, borderPadding=0),
-        "closing_section": ParagraphStyle("CVClosingSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=colors.HexColor("#111111"), spaceBefore=5, spaceAfter=3, borderWidth=0, borderPadding=0),
-        "role": ParagraphStyle("CVRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.4, leading=12.6, spaceBefore=4, spaceAfter=1.5, keepWithNext=True),
-        "org": ParagraphStyle("CVOrg", parent=styles["Normal"], fontName="Helvetica-Oblique", fontSize=10, leading=12.5, spaceAfter=1.5, keepWithNext=True),
-        "body": ParagraphStyle("CVBody", parent=styles["Normal"], fontName="Helvetica", fontSize=10.1, leading=12.2, spaceAfter=1.8),
-        "tools": ParagraphStyle("CVTools", parent=styles["Normal"], fontName="Helvetica", fontSize=9.9, leading=12.5, spaceAfter=5),
-        "contribution_role": ParagraphStyle("CVContributionRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10, leading=11.5, spaceBefore=3, spaceAfter=.5),
-        "contribution_body": ParagraphStyle("CVContributionBody", parent=styles["Normal"], fontName="Helvetica", fontSize=9.9, leading=11.5, spaceAfter=0.8),
-        "credential": ParagraphStyle("CVCredential", parent=styles["Normal"], fontName="Helvetica", fontSize=9.7, leading=11.2, spaceAfter=0),
+        "name": ParagraphStyle("CVName", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=19, leading=21, textColor=ACCENT_PDF, alignment=TA_LEFT, spaceAfter=1),
+        "headline": ParagraphStyle("CVHeadline", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=11, leading=13, textColor=ACCENT_PDF, alignment=TA_LEFT, spaceAfter=2),
+        "contact": ParagraphStyle("CVContact", parent=styles["Normal"], fontName="Helvetica", fontSize=8.6, leading=10.4, alignment=TA_LEFT, spaceAfter=4),
+        "section": ParagraphStyle("CVSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.6, leading=12.8, textColor=ACCENT_PDF, spaceBefore=6, spaceAfter=1, borderWidth=0, borderPadding=0),
+        "closing_section": ParagraphStyle("CVClosingSection", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.6, leading=12.8, textColor=ACCENT_PDF, spaceBefore=6, spaceAfter=1, borderWidth=0, borderPadding=0),
+        "role": ParagraphStyle("CVRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=10.2, leading=12, spaceBefore=3.5, spaceAfter=1, keepWithNext=True),
+        "org": ParagraphStyle("CVOrg", parent=styles["Normal"], fontName="Helvetica-Oblique", fontSize=9.4, leading=11.4, textColor=colors.HexColor("#444444"), spaceAfter=1, keepWithNext=True),
+        "body": ParagraphStyle("CVBody", parent=styles["Normal"], fontName="Helvetica", fontSize=9.8, leading=11.8, spaceAfter=1.4),
+        "tools": ParagraphStyle("CVTools", parent=styles["Normal"], fontName="Helvetica", fontSize=9.7, leading=12.2, spaceAfter=4),
+        "contribution_role": ParagraphStyle("CVContributionRole", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=9.8, leading=11.2, textColor=ACCENT_PDF, spaceBefore=2.5, spaceAfter=.3),
+        "contribution_body": ParagraphStyle("CVContributionBody", parent=styles["Normal"], fontName="Helvetica", fontSize=9.5, leading=10.9, spaceAfter=0.6),
+        "credential": ParagraphStyle("CVCredential", parent=styles["Normal"], fontName="Helvetica", fontSize=9.3, leading=10.7, spaceAfter=0),
     }
+
+
+def pdf_section(text: str, style: ParagraphStyle) -> list[Any]:
+    return [
+        Paragraph(text, style),
+        HRFlowable(width="100%", thickness=0.55, color=ACCENT_PDF, spaceBefore=0, spaceAfter=4),
+    ]
+
+
+def linkify(text: str) -> str:
+    return URL_PATTERN.sub(
+        lambda match: f'<link href="{match.group(0)}" color="#1155CC">{match.group(0)}</link>',
+        text,
+    )
 
 
 def bullet_list(lines: Sequence[str | dict[str, str]], style: ParagraphStyle) -> KeepTogether:
@@ -506,12 +569,13 @@ def bullet_list(lines: Sequence[str | dict[str, str]], style: ParagraphStyle) ->
     return KeepTogether(
         [Paragraph(
             "- " + (
-                f"{line['text']} | <link href=\"{line['url']}\" color=\"#1155CC\">Verify credential</link>"
-                if isinstance(line, dict)
-                else URL_PATTERN.sub(
-                    lambda match: f'<link href="{match.group(0)}" color="#1155CC">{match.group(0)}</link>',
-                    line,
+                (
+                    f"{line['text']} | <link href=\"{line['url']}\" color=\"#1155CC\">Verify credential</link>"
+                    if line.get("url")
+                    else line["text"]
                 )
+                if isinstance(line, dict)
+                else linkify(line)
             ),
             bullet_style,
         ) for line in lines]
@@ -550,11 +614,12 @@ def build_pdf(output_path: Path = PDF_PATH) -> None:
         Paragraph(NAME, styles["name"]),
         Paragraph(HEADLINE, styles["headline"]),
         Paragraph(contact_markup, styles["contact"]),
-        Paragraph(SECTION_HEADINGS["profile"], styles["section"]),
+        HRFlowable(width="100%", thickness=0.9, color=ACCENT_PDF, spaceBefore=1, spaceAfter=5),
+        *pdf_section(SECTION_HEADINGS["profile"], styles["section"]),
         Paragraph(SUMMARY, styles["body"]),
-        Paragraph(SECTION_HEADINGS["skills"], styles["section"]),
+        *pdf_section(SECTION_HEADINGS["skills"], styles["section"]),
         bullet_list(SKILLS, styles["body"]),
-        Paragraph(SECTION_HEADINGS["experience"], styles["section"]),
+        *pdf_section(SECTION_HEADINGS["experience"], styles["section"]),
     ]
     for item in EXPERIENCE:
         story.append(Paragraph(f"{item['role']} | {item['date']}", styles["role"]))
@@ -563,28 +628,28 @@ def build_pdf(output_path: Path = PDF_PATH) -> None:
         story.append(bullet_list(item["bullets"], styles["body"]))
 
     story.append(PageBreak())
-    story.append(Paragraph(SECTION_HEADINGS["projects"], styles["section"]))
+    story.extend(pdf_section(SECTION_HEADINGS["projects"], styles["section"]))
     for project in PROJECTS:
         story.append(Paragraph(project["name"], styles["role"]))
         if project["stack"]:
-            story.append(Paragraph(project["stack"], styles["org"]))
+            story.append(Paragraph(linkify(project["stack"]), styles["org"]))
         story.append(bullet_list(project["bullets"], styles["body"]))
 
-    story.append(Paragraph(SECTION_HEADINGS["contributions"], styles["closing_section"]))
+    story.extend(pdf_section(SECTION_HEADINGS["contributions"], styles["closing_section"]))
     for contribution in OPEN_SOURCE_CONTRIBUTIONS:
         story.append(Paragraph(contribution["name"], styles["contribution_role"]))
         if contribution["stack"]:
-            story.append(Paragraph(contribution["stack"], styles["org"]))
+            story.append(Paragraph(linkify(contribution["stack"]), styles["org"]))
         story.append(bullet_list(contribution["bullets"], styles["contribution_body"]))
 
-    story.append(Paragraph(SECTION_HEADINGS["education"], styles["closing_section"]))
+    story.extend(pdf_section(SECTION_HEADINGS["education"], styles["closing_section"]))
     for item in EDUCATION:
         story.append(Paragraph(f"<b>{item['line']}</b>", styles["credential"]))
         if item["detail"]:
             story.append(Paragraph(item["detail"], styles["credential"]))
     story.append(bullet_list(CERTIFICATIONS, styles["credential"]))
 
-    doc.build(story, onLaterPages=draw_later_page_header)
+    doc.build(story)
 
 
 if __name__ == "__main__":
