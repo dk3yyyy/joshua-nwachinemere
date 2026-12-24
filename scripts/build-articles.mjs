@@ -134,6 +134,13 @@ function absoluteHtmlUrls(html) {
 
 const cdata = (value) => `<![CDATA[${String(value ?? '').replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
 
+function feedContentHtml(html) {
+  const withoutControls = html
+    .replace(/<div class="code-bar">[\s\S]*?<\/div>\n?/g, '')
+    .replace(/<div class="code-output"[^>]*><\/div>\n?/g, '');
+  return absoluteHtmlUrls(withoutControls);
+}
+
 function renderFeed(articles) {
   const latestUpdated = articles.map((article) => article.updated).sort().at(-1);
   const items = articles.map((article) => {
@@ -145,7 +152,7 @@ function renderFeed(articles) {
       <pubDate>${formatRfc822(article.date)}</pubDate>
       <dc:creator>${esc(AUTHOR)}</dc:creator>
 ${categories ? `${categories}\n` : ''}      <description>${esc(article.description)}</description>
-      <content:encoded>${cdata(absoluteHtmlUrls(article.bodyHtml))}</content:encoded>
+      <content:encoded>${cdata(feedContentHtml(article.bodyHtml))}</content:encoded>
     </item>`;
   }).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>

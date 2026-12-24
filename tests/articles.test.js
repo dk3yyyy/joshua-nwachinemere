@@ -259,6 +259,8 @@ test('the feed carries full absolute article content and all required metadata',
   assert.ok(item.includes(`<img src="${ORIGIN}/images/writing/from-expert-systems-to-agentic-ai/`), 'content needs absolute image URLs');
   assert.doesNotMatch(feed, /\s(?:src|href)=["']\/(?!\/)/, 'feed must not contain root-relative src or href attributes');
   assert.doesNotMatch(feed, /\bsrcset=["']\/(?!\/)/, 'feed must not contain root-relative srcset URLs');
+  assert.doesNotMatch(feed, /<button\b|class="code-bar"|class="code-copy"|class="code-run"|class="code-output"/, 'feed content must not include dead code toolbars or hidden controls');
+  assert.match(feed, /<div class="code-block"[^>]*>\s*<pre tabindex="0"><code class="hljs language-python">/, 'feed content should keep the code block itself');
   for (const article of articles) {
     assert.ok(feed.includes(`<guid isPermaLink="true">${article.canonical}</guid>`), `${article.slug}: missing permalink guid`);
   }
