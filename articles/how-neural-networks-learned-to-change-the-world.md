@@ -2,7 +2,7 @@
 title: "How neural networks learned to change the world"
 slug: "how-neural-networks-learned-to-change-the-world"
 date: "2026-12-20"
-updated: "2026-12-22"
+updated: "2026-12-24"
 description: "Behind chatbots, weather forecasts and Nobel-winning science sits one surprisingly simple idea. Here is how it works, where it came from, and what it still gets wrong."
 tags: ["neural networks", "deep learning", "artificial intelligence"]
 ---
@@ -13,7 +13,9 @@ That machine was Frank Rosenblatt’s perceptron, one of the first artificial ne
 
 Then, in October 2024, two Nobel Prizes went to neural-network research in the same week. The [physics prize](https://www.nobelprize.org/prizes/physics/2024/press-release/) honoured John Hopfield and Geoffrey Hinton for the foundations of machine learning. Half of the [chemistry prize](https://www.nobelprize.org/prizes/chemistry/2024/press-release/) went to the creators of AlphaFold, a neural network that predicts the 3D shapes of proteins.
 
-Between those two moments, neural networks went from a written-off idea to the engine of modern AI. They power chatbots used by over a billion people a week, the face unlock on your phone and, increasingly, the weather forecast you checked this morning. This article explains how they work, why they suddenly took off, and where they still fall short.
+Between those two moments, neural networks went from a written-off idea to the engine of modern AI. They power chatbots used by more than a billion people a week and the face unlock on your phone. Increasingly, they also power the weather forecast you checked this morning.
+
+**The short version:** a neural network is a simple arithmetic loop repeated at enormous scale. Multiply inputs by weights, add them up, bend the result, compare it with the answer, nudge the weights, and repeat. In 1958 that loop was a curiosity. In 2024 it won Nobel Prizes.
 
 ## What a neural network actually is
 
@@ -25,13 +27,13 @@ Neural networks are one family of machine-learning models. Deep learning simply 
 
 ### The artificial neuron
 
-A neural network is built from tiny units called artificial neurons. Each one does something almost embarrassingly simple. It takes in a few numbers, multiplies each by a “weight”, adds them up with a small offset called a bias, and passes the result through an activation function.
+A neural network is built from tiny units called artificial neurons. Each one does something almost embarrassingly simple. It takes in a few numbers and multiplies each by a “weight”. It adds them up with a small offset called a bias, then passes the total through an activation function.
 
 ![Diagram of one artificial neuron: three inputs multiplied by weights, summed with a bias, passed through an activation function to an output](how-neural-networks-learned-to-change-the-world/02-one-artificial-neuron.png "One artificial neuron · inputs, weights, sum, activation")
 
 Think of the weights as volume knobs on a mixing desk. A large weight turns an input up; a weight near zero mutes it. The activation function then decides how strongly the neuron “fires”. A popular choice, ReLU, simply turns any negative number into zero.
 
-That last step matters more than it looks. Without it, any stack of neurons collapses into a single straight-line calculation, however many you add. With it, a network can bend to fit the curves and tangles of real data.
+That last step matters more than it looks. Without it, any stack of neurons collapses into one straight-line calculation, however many you add. With it, a network can bend to fit the curves and tangles of real data.
 
 ### From neurons to networks
 
@@ -45,9 +47,9 @@ All the weights and biases together are called parameters, and they are the netw
 
 ### Is it really like a brain?
 
-Only loosely. Neural networks were inspired by biology the way aeroplanes were inspired by birds: they share a principle, not a mechanism. Real neurons talk in timed electrical spikes and learn continuously from a handful of examples, while artificial ones pass plain numbers and learn offline from millions.
+Only loosely. Neural networks were inspired by biology the way aeroplanes were inspired by birds: they share a principle, not a mechanism. Real neurons talk in timed electrical spikes and learn continuously from a handful of examples. Artificial ones pass plain numbers and learn offline from millions.
 
-The efficiency gap is striking. The human brain has about 86 billion neurons and, by one rough estimate cited by [NIST](https://www.nist.gov/blogs/taking-measure/brain-inspired-computing-can-help-us-create-faster-more-energy-efficient), does an exaflop’s worth of work on about 20 watts. Training a frontier AI model takes data centres drawing many megawatts, with the largest runs now above 100 megawatts (Epoch AI, 2025).
+The efficiency gap is striking. The human brain has about 86 billion neurons. By one rough estimate cited by [NIST](https://www.nist.gov/blogs/taking-measure/brain-inspired-computing-can-help-us-create-faster-more-energy-efficient), it does an exaflop’s worth of work on about 20 watts. Training a frontier AI model takes data centres drawing many megawatts, with the largest runs now above 100 megawatts (Epoch AI, 2025).
 
 ## How a network learns
 
@@ -57,13 +59,13 @@ The process is a loop with four steps.
 
 ![The training loop: forward pass, loss, backpropagation, update weights, then repeat](how-neural-networks-learned-to-change-the-world/04-the-training-loop.png "The training loop · four repeating steps")
 
-First comes the forward pass: an example, say a photo of a cat, flows through the network and produces a guess. Second, a loss function scores how wrong that guess was.
+First comes the forward pass. An example, say a photo of a cat, flows through the network and produces a guess. Second, a loss function scores how wrong that guess was.
 
 Third comes backpropagation, the clever part. Using the chain rule from calculus, the network works backwards from the error and calculates how much each weight contributed to it. It is a precise game of blame.
 
 Finally, every weight is nudged slightly in the direction that would have reduced the error. Then the loop runs again on the next batch of examples, millions or billions of times. Backpropagation was popularised by David Rumelhart, Geoffrey Hinton and Ronald Williams in a 1986 *Nature* paper, and it still trains almost every network today.
 
-Language models use the same loop with a different kind of label. Text is split into tokens, each token is mapped to a list of numbers called an embedding, and the model is trained on raw text by predicting the next token: the next token in the text is the answer. That self-supervised objective turns books and web pages into training examples without hand-labelling. After pretraining, instruction tuning trains the model on demonstrations of following instructions, and reinforcement learning from human feedback then adjusts the weights using a learned preference reward ([Ouyang et al., 2022](https://arxiv.org/abs/2203.02155)). The model still generates one token at a time, but its training objective is no longer just next-token prediction.
+Language models use the same loop with a different kind of label. Text is split into tokens, and each token is mapped to a list of numbers called an embedding. The model is trained on raw text by predicting the next token: the next token in the text is the answer. That self-supervised objective turns books and web pages into training examples without hand-labelling. After pretraining, instruction tuning trains the model on demonstrations of following instructions. Reinforcement learning from human feedback then adjusts the weights using a learned preference reward ([Ouyang et al., 2022](https://arxiv.org/abs/2203.02155)). The model still generates one token at a time, but its training objective is no longer just next-token prediction.
 
 ### Walking down a foggy mountain
 
@@ -81,9 +83,9 @@ To catch it, engineers hold back test data the network never sees during trainin
 
 ### Why it suddenly worked in 2012
 
-Most of these ideas are decades old. What was missing was data and computing power. In 2012, a network called AlexNet brought both together, training on ImageNet’s 1.2 million labelled photos using two gaming graphics cards for five to six days.
+Most of these ideas are decades old. What was missing was data and computing power. In 2012, a network called AlexNet brought both together. It trained on ImageNet’s 1.2 million labelled photos using two gaming graphics cards for five to six days.
 
-Its winning entry in that year’s ImageNet contest, an ensemble of seven networks, had a top-5 error rate of 15.3%, meaning the right label was missing from its five best guesses for 15.3% of photos. The runner-up managed 26.2% ([Dive into Deep Learning](https://d2l.ai/chapter_convolutional-modern/alexnet.html)). The gap was so large that the field changed direction almost overnight, and graphics chips built for video games turned out to be ideal for the enormous number of multiplications neural networks need.
+Its winning entry in that year’s ImageNet contest, an ensemble of seven networks, had a top-5 error rate of 15.3%. That means the right label was missing from its five best guesses for 15.3% of photos. The runner-up managed 26.2% ([Dive into Deep Learning](https://d2l.ai/chapter_convolutional-modern/alexnet.html)). The gap was so large that the field changed direction almost overnight. Graphics chips built for video games turned out to be ideal for the enormous number of multiplications neural networks need.
 
 ## The main designs
 
@@ -95,7 +97,7 @@ Convolutional neural networks (CNNs) are built for images. Instead of connecting
 
 ![Stages of a vision network: pixels, then edges, then shapes, then parts, then a prediction of cat](how-neural-networks-learned-to-change-the-world/06-how-a-vision-network-builds-a-picture.png "How a vision network builds up a picture · four stages")
 
-Early layers react to edges and blobs of colour. Middle layers combine those into curves and textures, deeper layers respond to parts such as eyes and ears, and the final layers name the whole object.
+Early layers react to edges and blobs of colour. Middle layers combine those into curves and textures. Deeper layers respond to parts such as eyes and ears, and the final layers name the whole object.
 
 Nobody programs these stages: they emerge from training. When researchers looked inside AlexNet, its first-layer filters had turned themselves into edge and colour detectors.
 
@@ -103,11 +105,11 @@ Nobody programs these stages: they emerge from training. When researchers looked
 
 In 2017, a team of Google researchers published a paper with a cheeky title: [“Attention Is All You Need”](https://arxiv.org/abs/1706.03762). It introduced the transformer, the design behind ChatGPT, Gemini and Claude.
 
-The key idea is self-attention. When the network processes a word, it compares that word with other words in the passage and decides which ones matter most for understanding it. In an encoder such as BERT, every word can look both backwards and forwards. In the decoder-only transformers behind ChatGPT, Gemini and Claude, causal masking blocks future words: at each position, the model can attend only to itself and earlier tokens.
+The key idea is self-attention. When the network processes a word, it compares that word with other words in the passage and decides which ones matter most for understanding it. In an encoder such as BERT, every word can look both backwards and forwards. In the decoder-only transformers behind ChatGPT, Gemini and Claude, causal masking blocks future words. At each position, the model can attend only to itself and earlier tokens.
 
 ![Bidirectional self-attention over the words The, cat, sat, because, it, was, tired, with lines from it to every word; the line to cat is thickest](how-neural-networks-learned-to-change-the-world/07-self-attention.png "Bidirectional self-attention · one word weighing every other word; decoder-only models mask future words")
 
-On its own, “it” is ambiguous. Attention lets the network link it strongly to “cat”, much as you tune in to your own name across a noisy room. Because attention for every position can be computed in parallel across a sequence, transformers train efficiently on graphics chips, which made today’s giant language models possible.
+On its own, “it” is ambiguous. Attention lets the network link it strongly to “cat”, much as you tune in to your own name across a noisy room. Because attention for every position can be computed in parallel across a sequence, transformers train efficiently on graphics chips. That is what made today’s giant language models possible.
 
 ### The rest of the family
 
@@ -128,13 +130,13 @@ The story of neural networks is a cycle of big promises, cold winters and unexpe
 
 It began in 1943, when Warren McCulloch and Walter Pitts described the neuron as a simple logic switch. Rosenblatt’s perceptron followed in 1958, along with that famously over-the-top newspaper story.
 
-In 1969, Marvin Minsky and Seymour Papert published [*Perceptrons*](https://mitpress.mit.edu/9780262630221/perceptrons/). It showed that single-layer networks could not solve even simple problems, such as telling whether exactly one of two inputs is switched on. The book is often credited with cooling funding and interest for more than a decade, though historians debate how much it, rather than wider funding cuts, brought on the first “AI winter”.
+In 1969, Marvin Minsky and Seymour Papert published [*Perceptrons*](https://mitpress.mit.edu/9780262630221/perceptrons/). It showed that single-layer networks could not solve even simple problems, such as telling whether exactly one of two inputs is switched on. The book is often credited with cooling funding and interest for more than a decade. Historians debate how much it, rather than wider funding cuts, brought on the first “AI winter”.
 
 The comeback began with backpropagation in 1986, which made networks with hidden layers trainable. LeCun’s cheque-reading networks proved they could do real work. But by the 1990s other methods were winning again, and a second winter set in. Hinton and a small group kept working through it.
 
 Then came AlexNet in 2012, and the dam broke. In 2016, DeepMind’s [AlphaGo](https://deepmind.google/research/alphago/) beat Go champion Lee Sedol 4–1 in Seoul, in a match watched, according to DeepMind, by over 200 million people. Its 37th move in game two, a placement professionals would never have chosen, stunned commentators.
 
-The transformer arrived in 2017. ChatGPT launched in November 2022, reaching a million users in five days and about 100 million monthly users within two months. In 2024 came the two Nobel Prizes, and in July 2025 systems from Google DeepMind and OpenAI each reached gold-medal level at the International Mathematical Olympiad, though only DeepMind’s result was officially graded.
+The transformer arrived in 2017. ChatGPT launched in November 2022, reaching a million users in five days and about 100 million monthly users within two months. In 2024 came the two Nobel Prizes. In July 2025, systems from Google DeepMind and OpenAI each reached gold-medal level at the International Mathematical Olympiad, though only DeepMind’s result was officially graded.
 
 ## Neural networks in an ordinary day
 
@@ -142,11 +144,11 @@ You have probably used several neural networks today without noticing any of the
 
 ![Six everyday uses of neural networks: morning weather forecast, commute driverless taxi, work chatbots and coding, phone face unlock and photos, evening recommendations, clinic reading scans](how-neural-networks-learned-to-change-the-world/09-a-day-with-neural-networks.png "A day with neural networks · six everyday uses")
 
-**The forecast.** GenCast, a Google DeepMind model, can produce each of its 15-day forecasts in about eight minutes on a single chip, running the 50 or more forecasts in an ensemble side by side. In results published in *Nature* in December 2024, it beat Europe’s leading physics-based ensemble forecast on 97.2% of 1,320 targets. The European Centre for Medium-Range Weather Forecasts now runs its own AI model, which uses about 1,000 times less energy per forecast.
+**The forecast.** GenCast, a Google DeepMind model, can produce each of its 15-day forecasts in about eight minutes on a single chip. It runs the 50 or more forecasts in an ensemble side by side. In results published in *Nature* in December 2024, it beat Europe’s leading physics-based ensemble forecast on 97.2% of 1,320 targets. The European Centre for Medium-Range Weather Forecasts now runs its own AI model, which uses about 1,000 times less energy per forecast.
 
 **The commute.** [Waymo’s driverless taxis](https://waymo.com/blog/2026/12/2026-year-in-review/) gave about 925,000 paid rides a week by December 2026, and the company [passed 20 million lifetime rides](https://waymo.com/blog/2026/02/waymo-raises-usd16-billion-investment-round) in December 2025. It is not all smooth: in November 2026, Waymo paused driverless freeway rides after [California regulators intervened](https://apnews.com/article/waymo-driverless-vehicle-california-freeway-ban-37bcd5371a4699a1850b7666b271946b) following a series of incidents.
 
-**The working day.** ChatGPT had [1.2 billion weekly users by September 2026](https://www.theverge.com/ai-artificial-intelligence/1002265/chatgpt-now-has-1-2-billion-weekly-users-openai-says), and [more than 80% of US high school and college students](https://hai.stanford.edu/ai-index/2026-ai-index-report) use AI for schoolwork. Coding assistants improved just as fast. On SWE-bench Verified, a benchmark of real GitHub issues, top models went from solving about 60% to nearly all of them in a single year ([Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)); OpenAI [stopped reporting it in February 2026](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), saying the benchmark was increasingly contaminated and many of its tests rejected correct fixes.
+**The working day.** ChatGPT had [1.2 billion weekly users by September 2026](https://www.theverge.com/ai-artificial-intelligence/1002265/chatgpt-now-has-1-2-billion-weekly-users-openai-says). [More than 80% of US high school and college students](https://hai.stanford.edu/ai-index/2026-ai-index-report) use AI for schoolwork. Coding assistants improved just as fast. On SWE-bench Verified, a benchmark of real GitHub issues, top models went from solving about 60% of tasks to nearly all of them in a single year ([Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report)). OpenAI [stopped reporting it in February 2026](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/), saying the benchmark was increasingly contaminated and many of its tests rejected correct fixes.
 
 **The phone.** Face unlock, photo search, voice assistants and instant translation all run on neural networks. Google switched its translator to a neural network in 2016.
 
@@ -154,19 +156,19 @@ You have probably used several neural networks today without noticing any of the
 
 **The clinic.** By June 2026, the US Food and Drug Administration had listed 1,614 AI-enabled medical devices, about three-quarters of them in radiology ([Sequenex analysis](https://sequenex.com/fda-ai-medical-device-authorizations-analysis/)). It authorised 335 in 2025 alone, against six in 2015, though authorisation is not proof of patient benefit.
 
-Businesses are following, if unevenly. [McKinsey’s 2026 survey](https://www.mckinsey.com/our-insights/the-state-of-ai) found nearly nine in ten respondents say their organisation uses AI in at least one business function, and 44% now scale it across the enterprise: up from 38% a year earlier, but still a minority.
+Businesses are following, if unevenly. [McKinsey’s 2026 survey](https://www.mckinsey.com/our-insights/the-state-of-ai) found nearly nine in ten respondents say their organisation uses AI in at least one business function. 44% now scale it across the enterprise, up from 38% a year earlier, but still a minority.
 
 ## A new microscope for science
 
-The most striking results may be in science, where neural networks are now cracking problems that resisted researchers for decades. When the 2024 physics prize was announced, Ellen Moons, chair of the Nobel Committee for Physics, said physicists now use neural networks “in a vast range of areas, such as developing new materials with specific properties” ([Nobel Prize](https://www.nobelprize.org/prizes/physics/2024/press-release/)).
+The most striking results may be in science, where neural networks are now cracking problems that resisted researchers for decades. When the 2024 physics prize was announced, Ellen Moons, chair of the Nobel Committee for Physics, described the breadth. Physicists now use neural networks “in a vast range of areas, such as developing new materials with specific properties” ([Nobel Prize](https://www.nobelprize.org/prizes/physics/2024/press-release/)).
 
 Proteins are the molecular machines of life, and their function depends on the 3D shape they fold into. Working out a single shape by experiment could take years. By the 2020s, scientists had determined about 200,000 structures this way.
 
-AlphaFold2 changed that. Google DeepMind’s network has predicted more than 200 million protein structures, and more than three million researchers in over 190 countries have used it ([Google DeepMind, 2025](https://deepmind.google/blog/alphafold-five-years-of-impact/)). Biologist Andrei Lupas said it gave his team their structure “in half an hour, after we had spent a decade trying everything” ([*Nature*](https://www.nature.com/articles/d41586-020-03348-4)[, 2020](https://www.nature.com/articles/d41586-020-03348-4)). AlphaFold 3, released in 2024, goes further, modelling how proteins bind to DNA, RNA and drug-like molecules.
+AlphaFold2 changed that. Google DeepMind’s network has predicted more than 200 million protein structures. More than three million researchers in over 190 countries have used it ([Google DeepMind, 2025](https://deepmind.google/blog/alphafold-five-years-of-impact/)). Biologist Andrei Lupas said it gave his team their structure “in half an hour, after we had spent a decade trying everything” ([*Nature*, 2020](https://www.nature.com/articles/d41586-020-03348-4)). AlphaFold 3, released in 2024, goes further, modelling how proteins bind to DNA, RNA and drug-like molecules.
 
-Weather is another example. Traditional forecasts run physics equations on supercomputers. Neural networks such as GraphCast and GenCast learn the patterns from decades of past weather instead, and now match or beat the physics models on most measures. In 2025, Google’s WeatherNext model predicted five days in advance that Hurricane Melissa would hit Jamaica at Category 5 strength, with about 80% confidence, according to [Google DeepMind](https://deepmind.google/blog/how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-jamaica/). The US National Hurricane Center used its guidance.
+Weather is another example. Traditional forecasts run physics equations on supercomputers. Neural networks such as GraphCast and GenCast learn the patterns from decades of past weather instead. They now match or beat the physics models on most measures. In 2025, Google’s WeatherNext model predicted five days ahead that Hurricane Melissa would hit Jamaica at Category 5 strength. Its confidence was about 80%, according to [Google DeepMind](https://deepmind.google/blog/how-weathernext-helped-the-national-hurricane-center-better-predict-hurricane-melissas-historic-landfall-in-jamaica/). The US National Hurricane Center used its guidance.
 
-Even mathematics, long seen as a human stronghold, is moving. In 2025, AI systems working in plain language reached gold-medal level at the International Mathematical Olympiad, solving problems in the same four-and-a-half-hour sessions as the teenage contestants.
+Even mathematics, long seen as a human stronghold, is moving. In 2025, AI systems working in plain language reached gold-medal level at the International Mathematical Olympiad. They solved problems in the same four-and-a-half-hour sessions as the teenage contestants.
 
 ## Strange and surprising
 
@@ -178,7 +180,7 @@ In 2014, researchers [took a photo of a panda](https://arxiv.org/abs/1412.6572) 
 
 ### Gold in maths, stumped by a clock
 
-The same generation of AI that won Olympiad gold reads an analog clock correctly only about half the time, against 90.1% for humans, according to the [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report). Researchers call this the “jagged frontier”. Brilliance in one task says little about competence in the next.
+The same generation of AI that won Olympiad gold reads an analogue clock correctly only about half the time. Humans manage 90.1%, according to the [Stanford AI Index 2026](https://hai.stanford.edu/ai-index/2026-ai-index-report). Researchers call this the “jagged frontier”. Brilliance in one task says little about competence in the next.
 
 ### It plans its rhymes
 
@@ -198,7 +200,7 @@ This is the deepest disagreement in the field. Geoffrey Hinton argues large mode
 
 The same features that make neural networks powerful also create real problems, and some of them are growing.
 
-**Energy.** The human brain runs on about 20 watts; AI runs on data centres. The [International Energy Agency](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary) estimates data centres used about 485 terawatt-hours of electricity in 2025, up 17% in a year, and projects roughly 950 terawatt-hours by 2030, about 3% of the world’s total. Efficiency is improving fast, though, and some AI models, such as weather forecasters, use far less energy than the systems they replace.
+**Energy.** The human brain runs on about 20 watts; AI runs on data centres. The [International Energy Agency](https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary) estimates data centres used about 485 terawatt-hours of electricity in 2025, up 17% in a year. It projects roughly 950 terawatt-hours by 2030, about 3% of the world’s total. Efficiency is improving fast, though, and some AI models, such as weather forecasters, use far less energy than the systems they replace.
 
 **Bias.** A network learns whatever patterns are in its data, including unfair ones. That matters when AI helps decide who gets a job interview, a loan or a correct face match.
 
@@ -218,9 +220,9 @@ The experts agree that neural networks are still improving fast. They disagree s
 
 The big AI labs are betting on more of the same, done smarter. “Reasoning” models now think step by step before answering, the approach behind the 2025 Olympiad gold. AI agents go further, planning and carrying out multi-step tasks across software. Both are still early: in [McKinsey’s 2026 survey](https://www.mckinsey.com/our-insights/the-state-of-ai), about two in ten organisations were scaling AI agents across the business. Among large companies, 40% were scaling them in at least one function, up from 27% a year earlier.
 
-Efficiency is the other race. Mixture-of-experts designs switch on only part of a model for each word: DeepSeek-V3 has 671 billion parameters but uses just 37 billion at a time. Meanwhile, the cost of running a model as capable as the original ChatGPT fell more than 280-fold between November 2022 and October 2024 (Stanford AI Index 2025).
+Efficiency is the other race. Mixture-of-experts designs switch on only part of a model for each word: DeepSeek-V3 has 671 billion parameters but uses just 37 billion at a time. Meanwhile, the cost of running a model as capable as the original ChatGPT fell more than 280-fold. That drop ran from November 2022 to October 2024 (Stanford AI Index 2025).
 
-The sceptics’ camp is led by Yann LeCun, who left Meta to co-found AMI Labs, which raised $1.03 billion in March 2026 ([TechCrunch](https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/)). He argues that language models will never reach human-level intelligence because they learn from text rather than from the physical world, and is betting on “world models” instead. Early results, such as the LeWorldModel research he co-authored, are promising but limited to small simulated tasks, so it remains an unproven research bet.
+The sceptics’ camp is led by Yann LeCun, who left Meta to co-found AMI Labs, which raised $1.03 billion in March 2026 ([TechCrunch](https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/)). He argues that language models will never reach human-level intelligence because they learn from text rather than from the physical world. He is betting on “world models” instead. Early results, such as the LeWorldModel research he co-authored, are promising but limited to small simulated tasks, so it remains an unproven research bet.
 
 A third group, including Hinton, worries less about which approach wins and more about whether we can stay in control of whichever does. With incidents rising and transparency falling, that question may matter most of all.
 
