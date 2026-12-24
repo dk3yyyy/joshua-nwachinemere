@@ -48,7 +48,7 @@ test('the home page lists the self-hosted essays first and opens one', async ({ 
   const post = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
   const faq = article['@graph'].find((node) => node['@type'] === 'FAQPage');
   expect(post).toMatchObject({ headline: 'How neural networks learned to change the world' });
-  expect(post.dateModified).toContain('2026-12-22');
+  expect(post.dateModified).toContain('2026-12-24');
   expect(faq.mainEntity).toHaveLength(6);
   expect(faq.mainEntity[0]).toMatchObject({ '@type': 'Question', name: 'What is a token?' });
   expect(errors).toEqual([]);
