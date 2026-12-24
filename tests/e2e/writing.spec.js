@@ -21,10 +21,13 @@ test('the home page lists the self-hosted essays first and opens one', async ({ 
 
   await page.goto('./');
   const rows = page.locator('#writing .writing-row');
-  await expect(rows).toHaveCount(9);
-  await expect(rows.first()).toContainText('Counting People, Not Just Fitting Models');
+  await expect(rows).toHaveCount(10);
+  await expect(rows.first()).toContainText('The intelligence paradox: why AI can solve complex problems but fail at simple tasks');
   await expect(rows.first()).toContainText('Essay');
-  await expect(rows.first()).toHaveAttribute('href', FOOTFALL_ESSAY);
+  await expect(rows.first()).toHaveAttribute('href', '/writing/the-intelligence-paradox/');
+  const footfallRow = page.locator(`#writing .writing-row[href="${FOOTFALL_ESSAY}"]`);
+  await expect(footfallRow).toContainText('Counting People, Not Just Fitting Models');
+  await expect(footfallRow).toContainText('Essay');
   const agentRow = page.locator(`#writing .writing-row[href="${AGENT_ESSAY}"]`);
   await expect(agentRow).toContainText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
   await expect(agentRow).toContainText('Essay');
@@ -78,17 +81,48 @@ test('the /writing/ index lists all writing and links to each piece', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Writing');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/writing\/$/);
   const rows = page.locator('.writing-index-row');
-  await expect(rows).toHaveCount(9);
-  await expect(rows.first()).toContainText('Counting People, Not Just Fitting Models');
-  await expect(rows.first()).toHaveAttribute('href', '/writing/counting-people-not-just-fitting-models/');
-  await expect(rows.nth(1)).toContainText('A* Search: The Mathematics Behind Intelligent Pathfinding');
-  await expect(rows.nth(2)).toContainText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
-  await expect(rows.nth(3)).toContainText('How neural networks learned to change the world');
-  await expect(rows.nth(4)).toContainText('A Million-Token Context Is Not Memory');
-  await expect(rows.nth(4)).toHaveAttribute('target', '_blank');
+  await expect(rows).toHaveCount(10);
+  await expect(rows.first()).toContainText('The intelligence paradox: why AI can solve complex problems but fail at simple tasks');
+  await expect(rows.first()).toHaveAttribute('href', '/writing/the-intelligence-paradox/');
+  await expect(rows.nth(1)).toContainText('Counting People, Not Just Fitting Models');
+  await expect(rows.nth(1)).toHaveAttribute('href', '/writing/counting-people-not-just-fitting-models/');
+  await expect(rows.nth(2)).toContainText('A* Search: The Mathematics Behind Intelligent Pathfinding');
+  await expect(rows.nth(3)).toContainText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
+  await expect(rows.nth(4)).toContainText('How neural networks learned to change the world');
+  await expect(rows.nth(5)).toContainText('A Million-Token Context Is Not Memory');
+  await expect(rows.nth(5)).toHaveAttribute('target', '_blank');
   await expect(page.locator('a.back')).toHaveAttribute('href', '/');
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('the intelligence paradox essay renders its cover, seventeen inline figures, table and captions', async ({ page }) => {
+  const errors = [];
+  page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('./writing/the-intelligence-paradox/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The intelligence paradox: why AI can solve complex problems but fail at simple tasks');
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/writing\/the-intelligence-paradox\/$/);
+  await expect(page.locator('.figure')).toHaveCount(18);
+  await expect(page.locator('.prose .table-wrap')).toHaveCount(1);
+  await expect(page.locator('.toc a')).toHaveCount(8);
+  await expect(page.locator('.figure img[src*="01-cover.png"]')).toHaveCount(1);
+  await expect(page.locator('.figure img[src*="10-desk.png"]')).toHaveCount(1);
+  await expect(page.locator('.prose')).toContainText('AI reads tokens, not letters');
+  await expect(page.locator('.prose')).toContainText('Four questions are more useful before you hand over a task.');
+
+  const article = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  const post = article['@graph'].find((node) => node['@type'] === 'BlogPosting');
+  expect(post).toMatchObject({
+    headline: 'The intelligence paradox: why AI can solve complex problems but fail at simple tasks',
+    datePublished: '2026-12-24T00:00:00+00:00',
+  });
+  expect(article['@graph'].some((node) => node['@type'] === 'FAQPage')).toBe(false);
+
+  await page.evaluate(() => document.fonts.ready);
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
   expect(errors).toEqual([]);
