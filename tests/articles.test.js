@@ -290,11 +290,30 @@ test('the expert-systems essay keeps corrected alt text and continuous reference
   const article = articles.find(({ slug }) => slug === 'from-expert-systems-to-agentic-ai');
   assert.ok(article, 'expert-systems essay is missing from articles/');
   const page = byPath.get(article.path);
+  assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 28);
+  assert.ok(page.includes(`"image": "${ORIGIN}/images/writing/${article.slug}/00-cover.png"`), 'the new cover should be the article image in structured data');
+  assert.ok(sitemap.includes(`<image:loc>${ORIGIN}/images/writing/${article.slug}/00-cover.png</image:loc>`), 'the new cover should be the lead image in the sitemap');
   const altOf = (file) => {
     const match = page.match(new RegExp(`<img src="/images/writing/${article.slug}/${file}" alt="([^"]*)"`));
     assert.ok(match, `missing figure ${file}`);
     return match[1];
   };
+  const alt00 = altOf('00-cover.png');
+  assert.match(alt00, /old computer terminal for a head holds a calendar/);
+  assert.match(alt00, /smiling rulebook holds up a green tick/);
+
+  const alt25 = altOf('25-four-lines-timeline.png');
+  assert.match(alt25, /rules and knowledge from 1965/);
+  assert.match(alt25, /language models and agents from 2020/);
+
+  const alt26 = altOf('26-one-request-end-to-end.png');
+  assert.match(alt26, /Six-panel comic/);
+  assert.match(alt26, /agent reads back the result/);
+
+  const alt27 = altOf('27-agent-reliability.png');
+  assert.match(alt27, /61\.2% of retail tasks/);
+  assert.match(alt27, /33\.2% to 10\.8%/);
+
   const alt07 = altOf('07-mycin-adoption-barriers.png');
   assert.match(alt07, /30 minutes to an hour/);
   assert.match(alt07, /Liability is dashed because the developers did not put it first/);

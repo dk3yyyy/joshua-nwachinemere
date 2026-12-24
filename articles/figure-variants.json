@@ -629,507 +629,591 @@
       }
     }
   },
+  "from-expert-systems-to-agentic-ai/00-cover.png": {
+    "source_sha256": "642269e63b8a3363d0b60b88ab3b65ae14922db07025ab6eaf31797dbf4d9c77",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/00-cover-1200.webp",
+        "sha256": "3250c2c6439819460f6802f0889f61bd1704a1a46e77a21d5a1ce9a8172a1309"
+      },
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/00-cover-1440.webp",
+        "sha256": "63b5502526a6032807d7f7bfffc77a88324011da9236cfacf113d29ffb2e4b06"
+      },
+      "480": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/00-cover-480.webp",
+        "sha256": "48cd6302625a0eb24a18209a0c1f0d8b0d81df30df41289f0e8bc3e1bb136bfd"
+      },
+      "800": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/00-cover-800.webp",
+        "sha256": "3c8ec0132f8914a5c34e99cb86cf6aa38e0e4cb02e076d36de3820f97e45e8b0"
+      }
+    }
+  },
   "from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai.png": {
-    "source_sha256": "ca12eee57cc7eab5fd7c527b276b2e1fa2d8a42c0be01a386f8792090721c057",
+    "source_sha256": "d30c9f52b25312f7785ec9aa143ef250061c4bf4ce0e46ca7e863dc95234dc48",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-1200.webp",
-        "sha256": "bf16e67036d1b2a000d538e36e551e10006ce58c405d4aa149b84eefcd70b8a5"
+        "sha256": "5a1716120cad59ecc1f51fc1983ea30e6dfd8f2aaa4fee090e56d588791982f5"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-1344.webp",
-        "sha256": "2e0d641bad883832d0c08411525d775ce9edaca3103e50cde0ed17c1fb0719f4"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-1440.webp",
+        "sha256": "1c5b910178ea0bbad35eda74f2756dee3c419cfc603602baf596bbdda594e8b6"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-480.webp",
-        "sha256": "49b540161b941562e584daaaa163ea0b39a94fef8759d89b9a18cd7581e3b652"
+        "sha256": "76dcd29d65e29e904710840ce986018ff53c3d36db8c51b38ee2cbb9c899ec76"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai-800.webp",
-        "sha256": "864fbdc8ac360d805bfaa93795fa537c1a737b8e6ce939b836ccfaf29d8bd762"
+        "sha256": "4cc2f36351d153a313f0af21351f70530dfa879f942073cb5ad614ad003ee186"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/02-expert-system-architecture.png": {
-    "source_sha256": "ab39114cda6c5915d73f0e492965ca6577bff1c65b21308932875d07a0d6f189",
+    "source_sha256": "a4f6e0bcea89be57804786942ffdec23fb445af65ab6e82925a6197db6f9a070",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-1200.webp",
-        "sha256": "4ae6c91f10cff1e6921d0d65aef26a35fd148be4a20a079472351ffd4fca4ef7"
+        "sha256": "fe8e9ad74577d1ce4a5565c2ee332e71c4d6a1c6773a10984dd72debe793a67b"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-1344.webp",
-        "sha256": "bdfc36df04d91d8e3ca922a3b18e6e9c202765773339cebc592d7b0ac5b9b24d"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-1440.webp",
+        "sha256": "9d2e70247ab564c30777ec0d917980112ed3e8424c29041ae1755185d2aabeee"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-480.webp",
-        "sha256": "81d1d6886853ab73ac714f0e25ab96ede343e19cdbba504383fe97f5790c066f"
+        "sha256": "24512b8399229d118811674d8dc9c1b42624b37f31c852be6917348f362e787b"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/02-expert-system-architecture-800.webp",
-        "sha256": "2a7701192929acea9572dc37bbc6b576452682432f3ecc1ad75ddc82fe124288"
+        "sha256": "e9f4413721b0e302e601deadc8a707433bc71af0100caa90d0b4e7db49f0cf1c"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining.png": {
-    "source_sha256": "1385690bd84ca58c248bd058abf59f526fe38c8f1f450835ea325d0750b9f750",
+    "source_sha256": "1b3c4a611a368ee779815d0ca98b507e1e9a226d8ca789fe067d29af329ce593",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-1200.webp",
-        "sha256": "308cf74e7cf31bbdc2bbbb26184402614da11d0548cdf0c400e3b22766b985e1"
+        "sha256": "f0bf21435147fcebb2bde49289c604f0c7911cb5bb1c58e363edacfb8fccee6a"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-1344.webp",
-        "sha256": "c099f034d266b864acbdcd6380c6492134207562d71f21b9d4cd8f446d0bec0d"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-1440.webp",
+        "sha256": "ae0850515ad058b34af816bf5c5697504fff84103b79f225eb39937f2d5dca41"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-480.webp",
-        "sha256": "4610a17b6af539e66f8cb28715df2b939819b84cd201593c8445589d34dd6458"
+        "sha256": "9bf7a8fd41ba69b80d42219a646ae330715cad3748c73d99f1ebb88498d1f504"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining-800.webp",
-        "sha256": "b2920068aa72d2a67679ed2fbe854f649d4d22b8c4bab9774786ff4d9692b8e5"
+        "sha256": "598ecaec5f646c4b70e86abcc8b15e0c36b5ff81699e1850da30eacdb298af9b"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation.png": {
-    "source_sha256": "e74805f4e0984bcaec4c8ae207bdcb4b691a7985b9f9ae959990a6d12e7f91b9",
+    "source_sha256": "593b8777d7623cd8c3f191e8f565c679807f53c6dbad9326b8963fceb8d616f9",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-1200.webp",
-        "sha256": "da5192d688706d19769dc1e6c773ff08c4617456826016a48b279a66aec86f2b"
+        "sha256": "4f2aa647ceb58a25e65c4adf2be456bd9895e5a18ce06da994e11a37102eaffd"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-1344.webp",
-        "sha256": "e6d796b0010968000a5040fb6d3ba67d99a2eba66689987a800d5d2c28af3c46"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-1440.webp",
+        "sha256": "8f2ea5f9875ce2f29a5800e46b18924a668d36c524777053c6ac180debae16f7"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-480.webp",
-        "sha256": "7e67ff9b225048eec6b512cfb74663b53a0069ef92505fb061a66428e3488fd2"
+        "sha256": "c99f6dfb581fab64c5c27e46ffeee10f163660c5bf1214737fc2642898b638d7"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation-800.webp",
-        "sha256": "e81977bf83522e57e97c0e1baa818f677688ddd293403a7a927910db9c223290"
+        "sha256": "9c89b6fdf66919dc0a7410db8bde80a0efb5ab8e3e7cb8176394b7b2ae775772"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck.png": {
-    "source_sha256": "13506a280609577077b0ec62d14dd589055a952d3f659c0353ba2d7d1b0d2138",
+    "source_sha256": "8bbffc194dbe09be12a369493e19f2a2a2276c8cfc3f26576cdf6dbb13327ae6",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-1200.webp",
-        "sha256": "5068a2dbdba3761e4b23330316db631de9172998c440d90964f19f9f5aa13f0b"
+        "sha256": "4b3c46185099f59a875e46acbefd3321219c6cb6159ebf67cfeef891d783df18"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-1344.webp",
-        "sha256": "8815d4fa150d63e3068e82820e1856b1e702114e7ed63b50ad6a77addc1ee40f"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-1440.webp",
+        "sha256": "e315ff4d448783068bf248cfedd5e98db4c32432a6bae060e7dadb394eb8efd9"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-480.webp",
-        "sha256": "cf796b008ac9e827df1b97735f39a3f02334bd63a12508099fc629c09d289cc6"
+        "sha256": "c3468d743b8384cda69ac0c3832e3a297bc19a45a04b45b8fd3eb468c2443cc4"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck-800.webp",
-        "sha256": "6002eb3cf7ac6d04fc146b03417abb71484e0e25cf451cbb0f0b466854d57d5a"
+        "sha256": "063b5025952945eef00b50fc029531dbb1693d1b690d53b20df0851c5692315c"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png": {
-    "source_sha256": "3d5d1407a3527a70fb0ad8caff7aca9855ed3608b9e1def6e34a7ad65a83c860",
+    "source_sha256": "7e0c92d905d46b433ddac03fdbb169c9a209139e4a0a4360745ffcdaac079f80",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1200.webp",
-        "sha256": "79cb5dbc580d11d0cd9645c7ac1f62ac9cd07ba25eb24f203eef6ad2a30f45a8"
+        "sha256": "8622eafe3fcbd4e2e30ba06272284af4d90943c9e031716f4cb6af1895a48b6c"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1344.webp",
-        "sha256": "c00f7375c8bfbc46f94aca2a566c7f145ea2434c5b1f305b288cb8b706d7bab7"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-1440.webp",
+        "sha256": "6e3e0ef7a2fb7667ba699399fdfdf4be4f58f94b82496ab94a7c3fa00aa509ba"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-480.webp",
-        "sha256": "fa9682edf0b2c44cbb459153a8818fe2acefd38398f6e12b2629b831c242ae6e"
+        "sha256": "4669aaa34d8b31c7489e1ea687f164adb5393cd4bd59722eb43f88040d512560"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth-800.webp",
-        "sha256": "d6701c9d0dbc2f52343877142c6a362f83e57318d4db7252b6c3f0d4fd7129db"
+        "sha256": "410715e75dc7b758a0a20605ca439a01955818fc09e8fd1a9f0b608c89a58c58"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png": {
-    "source_sha256": "974d7e371b28053e094c70b0715d7bb2fd31587e2b1518f8f7a76e377c93b3ee",
+    "source_sha256": "5c9fcd7425ad4f53313f8d656056d860aa0e641d74544a84ce85d9c262deb56f",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-1200.webp",
-        "sha256": "bb376f3f1287d8f557632d7ff571f8a9adcbc4554a00d1f5fec23a180ee06cab"
+        "sha256": "969e461c628c38ab9c3e6c5ba7b2ec8b47aa00ba307786fd832e99e9008622c4"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-1344.webp",
-        "sha256": "5ada2da3c6fc93757e34cb69cf124a281b986cd1c564375be877e5194d650b0c"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-1440.webp",
+        "sha256": "9f18b5fe225f8786be29f8a382b13adb1b29296712ccffc2ce264669fbee9442"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-480.webp",
-        "sha256": "b850555d5987bd00b90c20cc026e1341d368ad84bfcab76de74a062f17fb2949"
+        "sha256": "1f39ca5c7e241c3c055b52730cec683fcb37e2327e5071e96789224a5218bb87"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers-800.webp",
-        "sha256": "4cd6d8ba281b5a50ede030f5351160cfc5f194f99af48adda6fa3d81ddc4a116"
+        "sha256": "f652dd31d10bee0431aa314cc553bb8da43a24612f76979ea9b92a5fcd8c72ba"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/08-expert-system-boom-bust.png": {
-    "source_sha256": "2e0b0171fa6d3d66105c1d30d22f753a6016b68fc36b49c4c81d14888e3337a1",
+    "source_sha256": "ccea7fd9df376377a1f1a540d400792d00fc3038672548fb0286a7b54a4d168a",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-1200.webp",
-        "sha256": "aef03cc4b2779c09ed7a864f691275375f5cf6cffe83e4ade5fe6167d984faad"
+        "sha256": "9ee3a3fef78004b1ed8f5185eb27757ca2b5046c720fe6791c1d0f031b64f803"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-1344.webp",
-        "sha256": "6fadc338756a0899246833e8d130d6f7c27de977076d220ae773a32d22cdb753"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-1440.webp",
+        "sha256": "a843f5b0a0cd4b8f2e0f63904796f45e9db7740423e2a3d52266391ee7467eeb"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-480.webp",
-        "sha256": "01bd971ecee8e563559d740bb217fa26ca34b2b1dc71c1d7a37964aa078fc85d"
+        "sha256": "4f37fce6ab65e949baf6941fe28fa085b2ec45cee860cb9709123c91d75f0170"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/08-expert-system-boom-bust-800.webp",
-        "sha256": "79a975ac56fb233e7268ea965e20c14812a6e0e40e6c7bfe074455aad4022d41"
+        "sha256": "6c1e46836ea0fc2bc5170bc3faf39b1b1d838dadb3f63247c5f3405e2d16da0c"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning.png": {
-    "source_sha256": "c863956fab3dfbf471fd3632ab9dd4da9fdb330ab1f72dd4d6a62b14e81698fe",
+    "source_sha256": "c385c4d3c4be20bd5c6d79f0a04ee210d02836fd301a780b7b1b69a13ffd4de6",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-1200.webp",
-        "sha256": "59e20b4857d615edcdf533f27b2e73c3fa67a59641fa67a86f7ef11a34a11f1b"
+        "sha256": "94e2e2718f9c2c26c60ddceb47cad0eab0447f89c3b0a50ca5a89e748788cd54"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-1344.webp",
-        "sha256": "baa4b4b4fbd7296dfb752d0582f9d54319dba79c9b170f350ce8308b8a73530f"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-1440.webp",
+        "sha256": "01c42b5c7c02759cd4dc33e52062368e3d16f8294a3b96a8710458cf798f1d1c"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-480.webp",
-        "sha256": "d96ad1d07b6010cb4ed21b85756893b23ba08e7cfc98bff213f1f3dc070516d1"
+        "sha256": "2a85431f2e40e494b65342443485cbb1326df6875133deeb209a2047cc9db825"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning-800.webp",
-        "sha256": "5c670462868482775fd8db17fe09721674a793843355b088460e40e594f80732"
+        "sha256": "b16457c2783cca656da644fe8641c5aa6183f906d433b81b7c3918dc8821dede"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine.png": {
-    "source_sha256": "11fb1cff65ac365c3b86b2bb9195b80ce34b1dcdc3e7370bac9ef16877326ce5",
+    "source_sha256": "1216008860e90eb385fa9603e56f75b85a6efb9d6d07c923aa67d9119a63f91b",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-1200.webp",
-        "sha256": "1cc86e4eadd2106034b0c802b2775994d569e020be17097396f27f0591fcc31c"
+        "sha256": "22f6b95ad44b109da331f8b4bad5ccab912d54d05fd82449e2d68bd606423f96"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-1344.webp",
-        "sha256": "0555bf40d08bac2e91eb8b9550ac69108cf078adb99d3de7c7f97c00eafb1655"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-1440.webp",
+        "sha256": "512a1ef0f19e4837396ae21849ce31a7ff5ce32f4d4d83f92684ae9376a10271"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-480.webp",
-        "sha256": "facc51a6da21826a1b277830d0bd3d89aa98ada19b8e970de25d9791bb18a1b3"
+        "sha256": "8ab706354d336dd674e5d6405d0e6d3054aef9df8585e0dfd13d843e6e80ea74"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine-800.webp",
-        "sha256": "24f87c964979283586a89e0323886f0d9d9709520aa7616c8e9007b7f51af9f2"
+        "sha256": "9e7460478b05579ad6603b6c47ece5982db8771c6a1afa8aad573aede0bf769f"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png": {
-    "source_sha256": "f97a74abb2c92d399e466b0e3b90e8d3e8b18f3a2db12d1e5560a04fe3846f89",
+    "source_sha256": "9f386480d563511a1f9a9ec54922472d3c558f07ea5ae901da4c043d419940a5",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-1200.webp",
-        "sha256": "7ab31c8bd7456926a54d0ff7e2ea5c4391f9569320fbebf556c91b74f2028962"
+        "sha256": "3c6a2d220c687835e7bc8c96f09d9a9c469abd7f9aa3d15bc0425a51e8cc0d27"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-1344.webp",
-        "sha256": "3cb9b7d7e3b73fafc865e43fab41e073c6b8128db3b6e683028d67e09a6f3e41"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-1440.webp",
+        "sha256": "671f0e5b4ea66e7f464b5350f096b9140ccf6dcd721ea72af5a9fb7de01ca40f"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-480.webp",
-        "sha256": "84871a39ea1aae4a81c886406aec038357a0a42e88568ca5dacc419ae90fa772"
+        "sha256": "6ab00d621cfd587e01b3424f661f196b9dc5ebc1c374d734866613b13c71e8e1"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/11-knowledge-graph-inference-800.webp",
-        "sha256": "7bd26f7ca36eef5c55ffd8f4b18a3a1ae422b0a0bdf574e95e5e53adfb7cab9e"
+        "sha256": "8dca936b9b68a717714737f113cbd4a56d7d338f0cd520de191d1703b9585e60"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/12-rete-network.png": {
-    "source_sha256": "bf53ce10d861611c227fd49059d550976d9653dc1603b13446d5b9a8918f49fe",
+    "source_sha256": "a6a54aa457ad188a3461bdebd9b3929e3aa432cb654601ebc1c738c9a9bbeb3a",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/12-rete-network-1200.webp",
-        "sha256": "5e0695db7c9e6ff5b43c384036867ffc35de3dd7bf5e1c76b96f74ab3ac9f508"
+        "sha256": "fc17fc5276ee5c5aca9d344aad513d3fa7abdfe215ad8b4ae4d69fe6a89a24c7"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/12-rete-network-1344.webp",
-        "sha256": "7bc3ce79c46171ee903a7119fd717c9e8e59b1cd482bb0d5c0d9204b8472efe4"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/12-rete-network-1440.webp",
+        "sha256": "791a4d5db5857e8eef8f8c22b8fdc9f8b8391c17c19c60cf1db2667072a94050"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/12-rete-network-480.webp",
-        "sha256": "d9f1b500192d3cca0b6f7351badea3fb70c71c76b5e5b4c180d4bc75ee5184eb"
+        "sha256": "d855b4a4e74f8a7fca7e37a959933ff56cef8ff2f76e5ca549a8dc5f038f3b5b"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/12-rete-network-800.webp",
-        "sha256": "1c331017e3e361605434016e7c1be2a5af2397068c804b96ffbb6c37ade14bd6"
+        "sha256": "91d9ae9e579719333c3fef1b3d28369e86b90017646590e46674dac1de02223b"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic.png": {
-    "source_sha256": "45856cdeb38dde07ed31373463273ffad0798efd84e131f5f80c75d87b121066",
+    "source_sha256": "8247f42654d0e68ef090d63ba6a7dbec30b31f49ff2625a99abed90307234221",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-1200.webp",
-        "sha256": "988116235f6b63ea567c40d191d854be5669df9c89ab177ade399b508ffcc3f5"
+        "sha256": "8999a9187464375b106376bffa63da6045406b5516f52ffebcf1c1db43872c22"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-1344.webp",
-        "sha256": "5162387790324d7b03fc668ecc20b6fdbeba2214192f98e766d9c7fe11fff02a"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-1440.webp",
+        "sha256": "49d53c7bfed915af374bc215efab84c041750ed37f9f293a83390b54218eb10c"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-480.webp",
-        "sha256": "a20290f8b09a32dd372bcb4b1543781a589c975542f68930cc895b2e072645c2"
+        "sha256": "cce5bddf2422aa9751cbadeab0d127a15b24b970f77185f71ea15d76a6855334"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic-800.webp",
-        "sha256": "47c6d8ddb020e13a5bb5abd0d3655aab14b9ea563e324650893a8750e1bdb31f"
+        "sha256": "6013487620681a8ef587ec97466c95c3db51dd70026942626b0e34db493076cc"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove.png": {
-    "source_sha256": "77c3c8b36b640b97488f9e7b20dbdf85053d17675967e9a6dd08d878f766e19b",
+    "source_sha256": "0cfea37fbe8fd4b10bc3a32cddcc2e648a027246f2b9aee0f6262c46d8cf62c2",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-1200.webp",
-        "sha256": "14c93a9b0f6579fca9a239e471f56b1982000ddbd331914a1ff8e03ff2dfee6d"
+        "sha256": "4ba41a68cdb0ca71469b64f0a51474bc74af900fd73437b84c23632829676662"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-1344.webp",
-        "sha256": "fc137c9583c144a719de8ffa2acdd824461a1218ad464079d2ca896de4b6953e"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-1440.webp",
+        "sha256": "0ef169285b1c1f0b1270d8210dc85b972be6788331d7c5a35c68582a7c43e598"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-480.webp",
-        "sha256": "5e56dfceb0cd35bfcc5ccf34003147bd63839b5dc2b30dbec97c293f503a4ba4"
+        "sha256": "6c30e97d3e75aa6cbc019e12e8a2bff99a63ddeb181168ee23de06d373fc9c21"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove-800.webp",
-        "sha256": "b1ad1961ab8977d44d8929b2e4ace53d20ea4e731360da40566a525ccc35d72c"
+        "sha256": "300dd6f21d5711bd18f6f3e7b50ff67e2d70887087b24106930575f331db47fe"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm.png": {
-    "source_sha256": "ecd15d4b0d740ae8e9d75205c2033b8d92445a14d26eac5ceed9b2b9b7729f82",
+    "source_sha256": "f8478a5c0db3eae9bad18fd29b95705ce5490a2c7587231be3743fdcbe2e4016",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-1200.webp",
-        "sha256": "aedfc7cfeebe5d22a7c3c1ae22c4e445528275338d5d1cadab2c368c0b8295a5"
+        "sha256": "4a4502ad66332add142fbb3a4c0d1c4588f6e82d6704c889f530b0fbede5d7af"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-1344.webp",
-        "sha256": "6cf36948baf5d8e606d7e8c9dbecd84c2b9f2d58493a7c1d6a57093e7e6a2ee3"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-1440.webp",
+        "sha256": "6e8f824a3eea2c186a16715d5469f1e70d1a2805049083e3847ed324ae935ac2"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-480.webp",
-        "sha256": "1f1561d1591d04e67885b2898d055dd37831db19b325623abc518aa5186cdb7a"
+        "sha256": "7840a3fe4b813406ff4e4e4d03aa432b788110e3bc00e9b1a84326232e609640"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm-800.webp",
-        "sha256": "481101e6ce2c7489b3c44cf865cf36c1183da1fddb96a2a3210983f98d505b19"
+        "sha256": "9d2b2fda65f16277342bfe9490f9a7d11fc828fedd28320c38c44c672ca2ca08"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/16-rag-seven-failure-points.png": {
-    "source_sha256": "3a6b5e2673e578915dbc8d72beedf9832d411b9169d1b97fc5edc03232bac489",
+    "source_sha256": "cfff5c8de2762a3c8973941b87bf9de5908be0169b172ca9555582e7d62b974b",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-1200.webp",
-        "sha256": "6b3764113b1413ee5662b927e9ec2847ceb8c3506a1b340279bd19ede7860a2d"
+        "sha256": "7291007fd4a841640880dca73302c541a8d3c8b4c1fe2ec7c802fb758abdff2c"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-1344.webp",
-        "sha256": "93cbee789f219221ac8e0c98dcf208112e2c116a1298e4f3664c3613ca6a98f9"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-1440.webp",
+        "sha256": "48cac1e5774c89af64b60e88baf06ca6269b6e7146d567a41b1c0bbd420ba4f3"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-480.webp",
-        "sha256": "e9bb2652e3c475f0927e2a5ca0f7c6d74a198318b8e363cb1030e281627ef167"
+        "sha256": "4f804337cf1ae39250d12c77bdccca95f67bddc2903c7e31b5ed4ec367e6ac3c"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/16-rag-seven-failure-points-800.webp",
-        "sha256": "0ffe361ddc1a7c3b4e008abfd0383111cbeeb42f2bace24a1d9a98d369d00880"
+        "sha256": "431b140f6d5710e928750a05b478cd18626373db0f6a357563a7c46c205a77c2"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/17-autonomy-spectrum.png": {
-    "source_sha256": "c2160fcc1c0beacb1d86a915e611c219c95b53c5af934cf4d1847d76b70ed80c",
+    "source_sha256": "a801983077b82949f5db98ac80c97e52b5cef3a05551da6b5859701598a968c1",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-1200.webp",
-        "sha256": "9550bbacec374f69cf3eb19f163d6cadeeb7c19720edbe62c2257d484e0de571"
+        "sha256": "4286252fd8c068c3cc1679618a8947a34c3445616aa8c4397b1071f98d6c46c0"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-1344.webp",
-        "sha256": "e8235caadd2e8a5a623ea62084da3035cee5d4a45a0413f9256783b08b4de0db"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-1440.webp",
+        "sha256": "074d3fa5791740f86eb88a0c34c5bef1f550a06d1f76dbb260d0c55de5145a66"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-480.webp",
-        "sha256": "b7397046d9e9d971633afd14872bcea0666f787a25e28c01914dccc7abddffdf"
+        "sha256": "d0a4027644abff28e8ec78730f7c3838dc49117eef621af6f86725012e739ee3"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/17-autonomy-spectrum-800.webp",
-        "sha256": "f27632ac98cdfe87a2168fbc1fc26b78413683f8e935a19f2f084d514434d84f"
+        "sha256": "4d1438867dbb0eeb38e6fb26bcac2862a7bb3ef3d004759e7b49ae390b1a61f1"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/18-agent-loop.png": {
-    "source_sha256": "a74b3699916853a99d84040bf055c58c5554782c4b69c4af901962722d8695ab",
+    "source_sha256": "ee455a9e6a31578f3ebfcb46617f6140cf8bb887ecbcdfb24957d7845847622c",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-1200.webp",
-        "sha256": "d07aad3319f146b22efee13ab00e9e8027463220e1191f780bfc4c0cfe9ba3a8"
+        "sha256": "39f5a324a6fa73dd5ffac49f983f8a82dbf47fd9529d6ab6acc0061d74d60b82"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-1344.webp",
-        "sha256": "c84a737f31f20d4890a081670c6f6f6ce8d8397fb45cf913ab09e9cd02b08c18"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-1440.webp",
+        "sha256": "3b4c794b1cadcc11e0f60b9e00e0e943390de4a915cdcc9f3c4f37c5715a6a44"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-480.webp",
-        "sha256": "f9a69594bd433bc03fd8e0433c1dad4261907b322b593a39db32a6367b5b76f5"
+        "sha256": "7b91ac117007e9f4d96a2faa551d7192402dee9063301ed263fdafdfb17d11e7"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/18-agent-loop-800.webp",
-        "sha256": "cf774c9053abca55bb5f66a6f96d4775295093d714d136a1949af8e31d2262a5"
+        "sha256": "991cdb620f8aabbdef8284414890d6d1c8fe96b48284467925c0fb6e47b1bd92"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/19-deterministic-constraints.png": {
-    "source_sha256": "d0104454eea9aac0a30561660cc3a270b822253107834e33088080143981f821",
+    "source_sha256": "ab5287641f2ff7992ad243a10fdb57144d59b7433d695026e3c204b5a6eeb30f",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-1200.webp",
-        "sha256": "8b45a9ac5d7348d5412835c54d13bd6fe67f02fd5c15660a6cbec96a9385bc9e"
+        "sha256": "2b015c62c3a4dd9323615add0d0a80ecf57ae7b0d48d718d792f7701737568ee"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-1344.webp",
-        "sha256": "cc7db81090a6553e408fe4b24a4e71baab56aecbc44e910e8916cd0dd43e47d8"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-1440.webp",
+        "sha256": "308a2f84c93fe8bc57edc52fa4f3b0c62e98d1e9aae8ff9b65950f4a9e59109d"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-480.webp",
-        "sha256": "83cb03af616a0aa547fd468d463cfe943cc92486693830870067f0ca45dbded7"
+        "sha256": "17a310505aca7de8be2e84364d543e781c42fa61a9301ace5654af5a0dbc89dd"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/19-deterministic-constraints-800.webp",
-        "sha256": "d85d01ec1461dfe14ba2baa3e82943f4bf36aa50c267ff9052ba750ed8b7451d"
+        "sha256": "3eb0c4be98964131165ae585703569542ff776073fc29c914eb760dfcc12cfdd"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/20-source-authority.png": {
-    "source_sha256": "60376bc2c22ab5178436c54649671ec924800d6bd3e58fc5484a7db2a594ff63",
+    "source_sha256": "2a31b27da0de047c835c05f198495def2ed5877641b26d4cd77b268dd03627c8",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/20-source-authority-1200.webp",
-        "sha256": "287a263e8faf05da1795c61bbe1c4821c8def234e32f129da7205519702edbd3"
+        "sha256": "2b4294a385e9f35afc10d3d1de86ef7db0d8d5980934b1be82497e0a4405781c"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/20-source-authority-1344.webp",
-        "sha256": "1106502e0dfd9f1e6c89e21520bb86ddbdc186cff2f5a39964f441712f998b2b"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/20-source-authority-1440.webp",
+        "sha256": "49503a384874e62abc6abfa3f70cdfeeeb4e9df672cb713228973f660eb8d42d"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/20-source-authority-480.webp",
-        "sha256": "d4d88307d4730e38775877b277732251279f9bef1dd2e91dbac51a9dfbcfe2b1"
+        "sha256": "1fcca1ec6bfe9e5203b934b9ea63eb7299e2ae26fea0a3b4209d3cb0f7b5052d"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/20-source-authority-800.webp",
-        "sha256": "b51347594c8b513bd5220b2ae19e98a3448c31ea1731b1055f29f08c093bb446"
+        "sha256": "40479e03f71e0b1041c45bfebad3e28ddc2d069c91aeebc4082ee1fe1e50abfa"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png": {
-    "source_sha256": "c55faa293f332a20d04b0ed352327d3b8b42b02ec2bccc929488b19ad65d0a86",
+    "source_sha256": "ccc210a550b979023aac9ba6e425a56dd2561b1c3a75d871574c9ce24f08d09b",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-1200.webp",
-        "sha256": "6ad88831cf17b467d45d87deeea950c70f59eba4a1aa9c4583027f4d213f0b6d"
+        "sha256": "4a775747c17cb550dd306e3ae5ea08f10650d7ae768e56fda8fc08e8c1098149"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-1344.webp",
-        "sha256": "2d0cf27fd435b402095050307633c4902cc8d14d80c19d9efcce89a277db6b32"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-1440.webp",
+        "sha256": "5ae948b2668a4a9b58ab8333002e570f66410eba47f53975e2710bbfb356e201"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-480.webp",
-        "sha256": "63ae9491d99ef02a25d03124c382850aaf2dba5ed37b0a7b59ab6d811ec6e6ca"
+        "sha256": "17551ff84d20b4fa053f4eb5772d376a436aacc133993f51018d302a7e39d5ef"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/21-booking-assistant-stages-800.webp",
-        "sha256": "8b15954a3d7f62c61636c55485a87d08b7d41cc58c873049c6595ef56a7a633e"
+        "sha256": "b6352812fa26bf04715df68b17cd8e83af806d14a22c2fc0badd78b70a05b99d"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/22-human-approval-matrix.png": {
-    "source_sha256": "119a922c11cdec80c23388c90b3349ec26daf6516d65c6cf0e54b2c230d2eb3f",
+    "source_sha256": "cf8d637f65046fe92a836543f8bbf677df1f52b06ce779300dc95a62965d4b26",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-1200.webp",
-        "sha256": "f4a1a1e43fc5558236d16affe62b7cfa11451a150e89f5e767168ca7673ad85d"
+        "sha256": "b20eb4c30726420b23c30652445a3b2a72ce6a250c61f8ce8e5f10bd6678be75"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-1344.webp",
-        "sha256": "ddf7a356ccec5a42b38aa707e80ab514ed7dd0768279beab908cebfc632f2eb5"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-1440.webp",
+        "sha256": "b1b8624d26ab3fe99722c33af7b8e79da7d58cf303a3adc1a66ff939af10921c"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-480.webp",
-        "sha256": "e479de59c7229841bfc7b5b69c4dd155f127e0956a94b16761cd2723af18580b"
+        "sha256": "3376e2c5a9ff20d138a3fce849701b840b8dd2368d6e7da4554fe4a74c6cf89f"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/22-human-approval-matrix-800.webp",
-        "sha256": "c147f24fd03663fd9ea6365d6c4ec9a03142047bc5d26d3b6d33c0da30e5120c"
+        "sha256": "405fe6747c4242bb41d36efa5957763b88961c9c94edeb9be74873837bb07f16"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/23-indirect-prompt-injection.png": {
-    "source_sha256": "0f40dec28e3676189899ddefecc16d541a78dde09672b856d99e4fdca3e39bee",
+    "source_sha256": "9ab7d6aea1bb35a7e7b0393473f02e310971d1b37820a11760a269a43cdfcbbc",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-1200.webp",
-        "sha256": "26a6da623a408fe8c3d21f3ec56fc0158c8dda805541a568b948c12f226a02f9"
+        "sha256": "12f8fe080195b11c16371579260798d56622f12705ceb7382d12c577b5832dd3"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-1344.webp",
-        "sha256": "c09d289bc6205ca78640558389b6826cf8e580af807dad4a0d451368cdf7e8b1"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-1440.webp",
+        "sha256": "25c1301e0c30dbbc2e9544c97a1099b4e005960f0c5253a76bfbf746a85c650b"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-480.webp",
-        "sha256": "9e6b7bcc41df7f16796beb91af5e861c34be9434aa6684dc0e89fec861b48a82"
+        "sha256": "4cc444ab103ea360255e0326028d682e8a05880b3eb16f118d344d6e4e83694a"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/23-indirect-prompt-injection-800.webp",
-        "sha256": "39b91ea8f9432fa6e1f1017d1f34187ae1860027f5908d8b17014d084758e05b"
+        "sha256": "50b5540021962fa48a6c2cfa1e1d9a0c93cbda2282f92b1822a6031dd14802b8"
       }
     }
   },
   "from-expert-systems-to-agentic-ai/24-what-changed-what-stayed.png": {
-    "source_sha256": "8128c2761580bd2205af8f3690ec9275218665dd33d4fa30fa533c59026770a3",
+    "source_sha256": "741d78fc8d7f52c9e466c1c3ab4af1088b2c8a1751e3c9e0ab0ac62726961a30",
     "variants": {
       "1200": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-1200.webp",
-        "sha256": "6abd1ee833408f2c0f1ac2420da99c72395603d78191abfcdc3507ac595adb04"
+        "sha256": "342e6595962463800bd182a4f6e05e72922ac20ff51cb52fd3db4424db07a4f0"
       },
-      "1344": {
-        "path": "/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-1344.webp",
-        "sha256": "337894695c5e7cb096fbbf2c548534321596acb5d9d298165551ec78aaf5d755"
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-1440.webp",
+        "sha256": "f2c608bfbb241de2da7f5fe488707e24b285c5e2d0604959755abad27a7b579d"
       },
       "480": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-480.webp",
-        "sha256": "7a5ecf1248bf09ed66fa2739131721f0448e4eae5665c9558ee68d3004568ba8"
+        "sha256": "3b9212c0d74c676da9676f13761c6c940a23914201a75428bfa5f14eaa31d1ef"
       },
       "800": {
         "path": "/images/writing/from-expert-systems-to-agentic-ai/24-what-changed-what-stayed-800.webp",
-        "sha256": "41e8557a07f82e35063c2b6fd19e943f6e05e545668aff83815d41790454cf04"
+        "sha256": "3154f6e533e7180e84d88578b0347884152cff23083b522ffaa367478c47bf0d"
+      }
+    }
+  },
+  "from-expert-systems-to-agentic-ai/25-four-lines-timeline.png": {
+    "source_sha256": "12bae8df88fbf06c7d39ac86662b45114f0d0931a30c9faeb0cdf5b7b0c759f2",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/25-four-lines-timeline-1200.webp",
+        "sha256": "ef79bebfae5bb2ef0e22095d2746c207e72aa09bf143735d5994e0b5132652c9"
+      },
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/25-four-lines-timeline-1440.webp",
+        "sha256": "a8d74d90eaf11cbe9fafc1d80c9f455ee87bb86d2d9c5e32cfadf34163fddb17"
+      },
+      "480": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/25-four-lines-timeline-480.webp",
+        "sha256": "2f66db5eeead86b53f7dc7d90ff7fced04a2e950e3525710b3972b33646aa1a6"
+      },
+      "800": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/25-four-lines-timeline-800.webp",
+        "sha256": "329c3ec6fe5bea9a2f7235cb012df26c3953dc54e970d81de8d7f0b790305ec0"
+      }
+    }
+  },
+  "from-expert-systems-to-agentic-ai/26-one-request-end-to-end.png": {
+    "source_sha256": "6fef672cc838baa2788abf72a0e474ed25720fd8bc132ab773aa7082879e4f78",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/26-one-request-end-to-end-1200.webp",
+        "sha256": "a20d1f1fa0f337359eb460376d66cc2d161375c6647c27702463599f5cbf4634"
+      },
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/26-one-request-end-to-end-1440.webp",
+        "sha256": "a83f904e779a7bc07599808651bc49b223eee7611a2cd15310f4e8090a7fbc0c"
+      },
+      "480": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/26-one-request-end-to-end-480.webp",
+        "sha256": "d367a8bb52057251a76d726310bb4c431e67c7564076dca249b5000bb6fe3eae"
+      },
+      "800": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/26-one-request-end-to-end-800.webp",
+        "sha256": "e7ec46b29e0af3a5b295bc1fafa6423920f754b5b185f26eaf4ba3002d762fa4"
+      }
+    }
+  },
+  "from-expert-systems-to-agentic-ai/27-agent-reliability.png": {
+    "source_sha256": "0568da2b3f487e7341d2a28057afae0aebd76a5c18cd4bf216b891328197d7ee",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/27-agent-reliability-1200.webp",
+        "sha256": "8b2f23583d5b25ff5b93eca79ffeae743cae1917bb18c04017fe0962894031a9"
+      },
+      "1440": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/27-agent-reliability-1440.webp",
+        "sha256": "736e99b7894a4f4bcbe13252789c0f1e69947be0c4545efbf94c4c492c19239c"
+      },
+      "480": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/27-agent-reliability-480.webp",
+        "sha256": "e87b9225269d798d0c782cac6eda9d25c29ee3283a847ace3ebd3b645e3c9893"
+      },
+      "800": {
+        "path": "/images/writing/from-expert-systems-to-agentic-ai/27-agent-reliability-800.webp",
+        "sha256": "adc0d265dd2ec25609002b8a3b4324f234535bb7907ddd2389c4ddbc63a1f1a5"
       }
     }
   },
