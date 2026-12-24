@@ -3,8 +3,9 @@
 //
 // Each articles/<slug>.md becomes a self-hosted essay page at public/writing/<slug>/index.html
 // with its own canonical URL, Open Graph metadata and BlogPosting structured data. The same
-// run keeps the #writing list in index.html, the hero essay count, public/sitemap.xml and the
-// inline-script hashes in the Content-Security-Policy (public/_headers) in step.
+// run keeps the #writing list in index.html, the hero essay count, public/sitemap.xml,
+// public/feed.xml (RSS 2.0) and the inline-script hashes in the Content-Security-Policy
+// (public/_headers) in step.
 //
 // Images referenced from an article live next to its Markdown (articles/<slug>/<file>) and
 // are copied to public/images/writing/<slug>/<file>. Entries published elsewhere (Hashnode,
@@ -27,6 +28,8 @@ const ROOT = new URL('../', import.meta.url);
 const ORIGIN = 'https://joshua-nwachinemere.pages.dev'; // rewritten to the live domain at build
 const AUTHOR = 'Joshua Nwachinemere';
 const SITE_NAME = 'Joshua Nwachinemere · AI Engineer';
+const WRITING_TITLE = 'Joshua Nwachinemere · Writing';
+const WRITING_DESCRIPTION = 'All writing by Joshua Nwachinemere: essays and notes on AI engineering, expert systems, neural networks, pathfinding, footfall forecasting, retrieval, agent memory and tool contracts.';
 const OG_IMAGE = '/og-card-v15.png';
 const WORDS_PER_MINUTE = 220;
 
@@ -34,6 +37,7 @@ const EXTERNAL_PATH = 'articles/external.json';
 const INDEX_PATH = 'index.html';
 const SITEMAP_PATH = 'public/sitemap.xml';
 const HEADERS_PATH = 'public/_headers';
+const FEED_PATH = 'public/feed.xml';
 
 const WRITING_START = '<!-- writing:start -->';
 const WRITING_END = '<!-- writing:end -->';
@@ -112,6 +116,58 @@ const formatMonth = (value) => {
     month: 'short', year: 'numeric', timeZone: 'UTC',
   });
 };
+
+const formatRfc822 = (iso) => new Date(`${iso}T00:00:00Z`).toUTCString();
+
+function absoluteHtmlUrls(html) {
+  return html
+    .replace(/\b(src|href)=(["'])\/(?!\/)([^"']*)\2/g, (_, attr, quote, path) => `${attr}=${quote}${ORIGIN}/${path}${quote}`)
+    .replace(/\bsrcset=(["'])([^"']*)\1/g, (_, quote, value) => {
+      const candidates = value.split(',').map((candidate) => {
+        const [url, ...descriptor] = candidate.trim().split(/\s+/);
+        const absolute = url.startsWith('/') && !url.startsWith('//') ? `${ORIGIN}${url}` : url;
+        return [absolute, ...descriptor].filter(Boolean).join(' ');
+      }).join(', ');
+      return `srcset=${quote}${candidates}${quote}`;
+    });
+}
+
+const cdata = (value) => `<![CDATA[${String(value ?? '').replace(/]]>/g, ']]]]><![CDATA[>')}]]>`;
+
+function feedContentHtml(html) {
+  const withoutControls = html
+    .replace(/<div class="code-bar">[\s\S]*?<\/div>\n?/g, '')
+    .replace(/<div class="code-output"[^>]*><\/div>\n?/g, '');
+  return absoluteHtmlUrls(withoutControls);
+}
+
+function renderFeed(articles) {
+  const latestUpdated = articles.map((article) => article.updated).sort().at(-1);
+  const items = articles.map((article) => {
+    const categories = article.tags.map((tag) => `      <category>${esc(tag)}</category>`).join('\n');
+    return `    <item>
+      <title>${esc(article.title)}</title>
+      <link>${article.canonical}</link>
+      <guid isPermaLink="true">${article.canonical}</guid>
+      <pubDate>${formatRfc822(article.date)}</pubDate>
+      <dc:creator>${esc(AUTHOR)}</dc:creator>
+${categories ? `${categories}\n` : ''}      <description>${esc(article.description)}</description>
+      <content:encoded>${cdata(feedContentHtml(article.bodyHtml))}</content:encoded>
+    </item>`;
+  }).join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>${esc(WRITING_TITLE)}</title>
+    <link>${ORIGIN}/writing/</link>
+    <description>${esc(WRITING_DESCRIPTION)}</description>
+    <language>en-gb</language>
+    <atom:link href="${ORIGIN}/feed.xml" rel="self" type="application/rss+xml" />
+${latestUpdated ? `    <lastBuildDate>${formatRfc822(latestUpdated)}</lastBuildDate>\n` : ''}${items}
+  </channel>
+</rss>
+`;
+}
 
 function imageSize(buffer, label) {
   if (buffer.length > 24 && buffer.toString('ascii', 1, 4) === 'PNG') {
@@ -411,6 +467,7 @@ ${tagMeta}
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="${WRITING_TITLE}" href="${ORIGIN}/feed.xml">
   <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/writing/article.css?v=${article.assets.css}" />
@@ -485,7 +542,7 @@ function renderWritingIndex(entries, cssVersion) {
         </li>`;
   }).join('\n');
   const canonical = `${ORIGIN}/writing/`;
-  const description = 'All writing by Joshua Nwachinemere: essays and notes on AI engineering, expert systems, neural networks, pathfinding, footfall forecasting, retrieval, agent memory and tool contracts.';
+  const description = WRITING_DESCRIPTION;
   const count = entries.length;
   return `<!doctype html>
 <html lang="en-GB">
@@ -518,6 +575,7 @@ function renderWritingIndex(entries, cssVersion) {
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
   <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="${WRITING_TITLE}" href="${ORIGIN}/feed.xml">
   <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/writing/article.css?v=${cssVersion}" />
@@ -683,6 +741,10 @@ export async function buildArticles(root = ROOT) {
   outputs.push({
     path: 'public/writing/index.html',
     contents: renderWritingIndex(entries, await assetVersion(root, 'public/writing/article.css')),
+  });
+  outputs.push({
+    path: FEED_PATH,
+    contents: renderFeed(articles),
   });
 
   const indexHtml = await readFile(new URL(INDEX_PATH, root), 'utf8');
