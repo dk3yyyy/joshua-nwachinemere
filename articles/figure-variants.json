@@ -1321,5 +1321,383 @@
         "sha256": "65126ef97858f0ab3b4feb7ea6338489e7e6f6664429c5416e9f01fe4258168d"
       }
     }
+  },
+  "the-intelligence-paradox/01-cover.png": {
+    "source_sha256": "54a1220b9d95b12551c20eef28fcfdaf0aefe3cffbdd9b94dbfcacc19cf2d961",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/01-cover-1200.webp",
+        "sha256": "510d5932b4329250fe73dbe876121f919093776cdb2e3a7fa10b530626f5ce14"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/01-cover-1440.webp",
+        "sha256": "30ded42e60b6ce4649ab26619ff92e4349b485a0e17bea39f4fd46039953201d"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/01-cover-480.webp",
+        "sha256": "19fddfa65aa8155077d4c59860e768d80d348cf732e181d4c31dc0cf7a6364d9"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/01-cover-800.webp",
+        "sha256": "9f614c42ff0adb9b39ce9a3fe1a92c219d7ffe45afebf44598512bd7add68823"
+      }
+    }
+  },
+  "the-intelligence-paradox/02-two-maps.png": {
+    "source_sha256": "c584e0142dc1509ac23a46d1c39d5f508f3dcf4b8ea97f94d4d07fee49011545",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/02-two-maps-1200.webp",
+        "sha256": "ef06b7dd3923eb91063b3ff7c11134128afef52f835c08f86fa2d6c459643755"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/02-two-maps-1440.webp",
+        "sha256": "6cc1ce2e954d353068489812c4280b7a44bd13683eb09e301c6cefe2f754e4f6"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/02-two-maps-480.webp",
+        "sha256": "849c73d8aff4faee9107ace14fb849cb3a129f3b457d9e396f7696b722b2c743"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/02-two-maps-800.webp",
+        "sha256": "2e598a6cbefa6a237e1dd7bfd24c85a22d82f0338bd316e7b06b69f059585352"
+      }
+    }
+  },
+  "the-intelligence-paradox/03-consultants.png": {
+    "source_sha256": "7a462cade389a269fe8639627dbc75ac5cb5bd07d40f806731e08d71bd6e980a",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/03-consultants-1200.webp",
+        "sha256": "3333d25555c8d94ae379c6b5adb9d794e836bfa718e92678be83d406db3af3f0"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/03-consultants-1440.webp",
+        "sha256": "17095bff1d6be25b263f764a61be572a3b65c70b2e3fa4f014451da43983c944"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/03-consultants-480.webp",
+        "sha256": "f521359f3682a70b8d44c3176b6d828446485d9e9621af873c9258e5539b8a5e"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/03-consultants-800.webp",
+        "sha256": "06da4df28fcec1b25e2b46ddd6183b8f07d9397b2e4992d577819d38f0938949"
+      }
+    }
+  },
+  "the-intelligence-paradox/04-strawberry.png": {
+    "source_sha256": "287e856e0ff4cbd76ecf47991d12051da7f440d3c88a3bc6de3a8929c728cea4",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/04-strawberry-1200.webp",
+        "sha256": "e286cd18b1f8493ebe4fab765d76dc9ca7ad301a1d9074ab9daaad09f795b0ce"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/04-strawberry-1440.webp",
+        "sha256": "daa94760435047cbc3f7e6df54a816917c21cae373759eb95b7f078e032120d2"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/04-strawberry-480.webp",
+        "sha256": "d6cc1834b458e577bcb6cdd606b912f89200c9ae02698a8cfa33dccbe84aaf10"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/04-strawberry-800.webp",
+        "sha256": "b1838e33585117b07c30ef675295725d93ab937347697a7a6f7e41ce524aefa8"
+      }
+    }
+  },
+  "the-intelligence-paradox/05-digit-groups.png": {
+    "source_sha256": "ac041b265269dae4862592aaaf668db96b735465ba34ec3dc1ebc868f71a3ec2",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/05-digit-groups-1200.webp",
+        "sha256": "efb9c22ed5291cd980af37ccf2d377db4f7515ea0e26185c2da1cacdd71c898d"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/05-digit-groups-1440.webp",
+        "sha256": "3dde765a7b21b2910d02cd68ee190e2723f3f91ab544c2d5d5096052d4d4cbf2"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/05-digit-groups-480.webp",
+        "sha256": "3e50b111178e0f4eba059b3897d47e4289894dd3565ffb9411360e4270c3a552"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/05-digit-groups-800.webp",
+        "sha256": "05c2528a72bcc8a81f4c81a27d72a82c97a1bbe4483767487866fdbe662a9cb8"
+      }
+    }
+  },
+  "the-intelligence-paradox/06-multiplication.png": {
+    "source_sha256": "cca3bae2f56c1e6bc582af96ca30157183d398c980c305bf55b01a54981a424c",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/06-multiplication-1200.webp",
+        "sha256": "c79752cd459bf3b819cc03138a0859767bace4bfd625703dccbeca7d8f4a483e"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/06-multiplication-1440.webp",
+        "sha256": "4b100231e64a8736d1e6336b7776aaa133e99e6ee6a3b630127d9bdf43943278"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/06-multiplication-480.webp",
+        "sha256": "d8e207119136dd64a1ae43e6ece6dfb24eda21d4fc2b8a1857349aabf85d2217"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/06-multiplication-800.webp",
+        "sha256": "336ebcee71a509d54eea2ba290bb50f98db9b42e16bed37f88ce0f7a70838454"
+      }
+    }
+  },
+  "the-intelligence-paradox/07-kiwis.png": {
+    "source_sha256": "df76beafad3c981963d6d88a9921790e98cddf10af70427e54120721be1cc651",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/07-kiwis-1200.webp",
+        "sha256": "f2923eedf05554e0f1095e728e7ab6b050781e0720053b558f2d164e905fb6b4"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/07-kiwis-1440.webp",
+        "sha256": "69f82a635019a818967dd5a7194bc63d3b064e45ed5037935529b87135b1da53"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/07-kiwis-480.webp",
+        "sha256": "14d566c4454b88dbc40aebb11292e5aeeee667a59b528f55c6d2c0872b87c8fa"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/07-kiwis-800.webp",
+        "sha256": "76136a30783571157353bb062ef02321cf4d359ae813d5d0796b91c7d22bb831"
+      }
+    }
+  },
+  "the-intelligence-paradox/08-reversal.png": {
+    "source_sha256": "82388269fb512252f899379064e8472089766794f567a676238f10e871a41762",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/08-reversal-1200.webp",
+        "sha256": "037cc719731ccbbfd35d0b66515b0d02f4b9075f3a8aa15a3ab69302156c57dc"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/08-reversal-1440.webp",
+        "sha256": "2b823108be5bdbb38801d7df5a5f1c36dd857c90d7c6d46e10415d1820b19e25"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/08-reversal-480.webp",
+        "sha256": "98a1048daad31fe452169cb25a4dbd88d0d96f8e0e933110e8a586a556358275"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/08-reversal-800.webp",
+        "sha256": "cf7cf0e4f7fb7807fa8939e8e01d062532fc090a13c8fa93c393743b441c45bc"
+      }
+    }
+  },
+  "the-intelligence-paradox/09-lost-in-the-middle.png": {
+    "source_sha256": "42537f866e858b7772797ff81aaa9c423c46187b699ca4774cbc9d5df469d67b",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/09-lost-in-the-middle-1200.webp",
+        "sha256": "2ce830a54c67bd1c16d840a91c02dc9e63c7b1063f228d5d7a22bf63829ab333"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/09-lost-in-the-middle-1440.webp",
+        "sha256": "1525a8f8918d15cdd41ca0748fbed3912797e0258bcad9049cda2e86023adeb8"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/09-lost-in-the-middle-480.webp",
+        "sha256": "e2a56f328963b1d300ed4895f4c95d661a6cd33f3766401afe8ab4863a265c2d"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/09-lost-in-the-middle-800.webp",
+        "sha256": "5579a5dbb89c0697b2bd47de0afb385abb7297f49798854a01f905093898588b"
+      }
+    }
+  },
+  "the-intelligence-paradox/10-desk.png": {
+    "source_sha256": "ce186c0634946a4ec5cda2fb9a1aad179d904a87819b7be0627361d049532f12",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/10-desk-1200.webp",
+        "sha256": "3d38bb060ec76b0217d03da6d2995491783d5726b8bd89e442465f4be4476672"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/10-desk-1440.webp",
+        "sha256": "e0754c5f34a3a45a2199f1752ba45fc92bbd2735d70a1aa9ba08e5dff829eba4"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/10-desk-480.webp",
+        "sha256": "86e1be70bdb929d9f9387203fdae9ec7f2723fc11070ed54489e55873716fe32"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/10-desk-800.webp",
+        "sha256": "79cca7f798527b410ac111ecc961d01940052cd539e319bd352cef91347255ea"
+      }
+    }
+  },
+  "the-intelligence-paradox/11-long-text.png": {
+    "source_sha256": "458a1dbc79ba7f09647792d751aef42866fa9433221fe510c92a7d1defa162fa",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/11-long-text-1200.webp",
+        "sha256": "3e1d2235780f8255cb14fc216e80f99e03edf8aadcf1edf0c2c887e02e3b3621"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/11-long-text-1440.webp",
+        "sha256": "c8f07afce31587b36871cc74ed658c3cc2e1b5b80866be52683d9a3e3e2d6100"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/11-long-text-480.webp",
+        "sha256": "af687d06ef013b4af0abc1625ea3be7a401b622aaa414e0e69331e24575453f4"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/11-long-text-800.webp",
+        "sha256": "98d678f3f5b70fa186549a452d3d25f2082d35fee48cead9ce43ed93f9102f40"
+      }
+    }
+  },
+  "the-intelligence-paradox/12-conversation.png": {
+    "source_sha256": "01d81fa27cf309520bdbf942369c40649892681c939c8c145b627bbcdf3aaa78",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/12-conversation-1200.webp",
+        "sha256": "731bc27633793da62dd3d1b0b4b6c4f381ad9a5cab1e822547549a9be0fc30a9"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/12-conversation-1440.webp",
+        "sha256": "aed05ba1fab22f92e21734dffdc1f0484f640b74ccd8e731b27d89c35ee66de4"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/12-conversation-480.webp",
+        "sha256": "d7e1dc2b17e9b5ca5bbb4f2de44dfdbb912711076fecd270a8ccdd949e9a01e0"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/12-conversation-800.webp",
+        "sha256": "715e2438cbcc201244bc7fb118b24aa098009ef1b35c61aaf737c1f2f503994a"
+      }
+    }
+  },
+  "the-intelligence-paradox/13-calculator.png": {
+    "source_sha256": "fa69f87cf166424729c1aa2ba4edfc2e205c5c410e19051e1bcad0c7dc97e838",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/13-calculator-1200.webp",
+        "sha256": "f942ab1ff2169d131ec124ab77da8b80dfc351df7ea6abf341e6a5b00429bc3e"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/13-calculator-1440.webp",
+        "sha256": "a705fc4adae54e42ee57d9c547c77bf3b4dfb7e7bee8fc115b255e7a535e9468"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/13-calculator-480.webp",
+        "sha256": "884d3a259184d8683c06ef4d37946481ee84b187f7dc1a8d7b3ed7d90c6fbb53"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/13-calculator-800.webp",
+        "sha256": "7cd2f3a588b7355a8fa9d3193694ec6ddf475a93c51074152b7e35d4d46d7ef7"
+      }
+    }
+  },
+  "the-intelligence-paradox/14-self-check.png": {
+    "source_sha256": "ede122e5526fe5a6e14b61a63986e2debc1bb28d30c413010f0ba6700d4d484c",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/14-self-check-1200.webp",
+        "sha256": "60dc25defa93ded36afb14abe354e721622b047f3af482e3d7ff92e54ee1de7e"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/14-self-check-1440.webp",
+        "sha256": "26b2454d8752ff00b26dac4a1a29827bf1df11369036b60834bf9555da89bcf2"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/14-self-check-480.webp",
+        "sha256": "1359c0887fd05ce0d8bdc80d7de6509b8c6a51f6799239c2e52a1cea7c2d147f"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/14-self-check-800.webp",
+        "sha256": "16374277c2386a1fac3cc73c30ac86bb4d1c8fd285dfb346ada4f2be2eaa3804"
+      }
+    }
+  },
+  "the-intelligence-paradox/15-two-paths.png": {
+    "source_sha256": "8885a458f22556c00d6b6d6a2e427c91d4d50e8d58437a67dd679f030cd309d3",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/15-two-paths-1200.webp",
+        "sha256": "981801c20db50ab1c5e459c9201ff642651ee8359cbf228cd85cf2a26380ec9d"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/15-two-paths-1440.webp",
+        "sha256": "52f3f46381992573c6b1e9b85e78d49402e868f2bf9f903625b71664e44761b8"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/15-two-paths-480.webp",
+        "sha256": "f9cb60b756fdb6d9f5f8902a79b8e3df3deb37041f822d8a448574ee7cc535a2"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/15-two-paths-800.webp",
+        "sha256": "6d040fbb00b82b66040d7916ca23bc4e21e8e74fe57dc07516657c3d91196de8"
+      }
+    }
+  },
+  "the-intelligence-paradox/16-agent-loop.png": {
+    "source_sha256": "e90d272c479a4a90adb029613a2b16d58e7b58ebbfba91653a4fdd5ac94c8d0c",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/16-agent-loop-1200.webp",
+        "sha256": "bc09630c5a13872e1ff6dedea908919203f55e4a2994b54bb665c70e4ad9f610"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/16-agent-loop-1440.webp",
+        "sha256": "e484a10e310a66fb4c1999f50d7b87e03089900a9da35e65a079ab1fe9b6feb1"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/16-agent-loop-480.webp",
+        "sha256": "9fbfc17497e563f268ee44c7205745f9dffef70e19d3ee15b04cea6e97d93e59"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/16-agent-loop-800.webp",
+        "sha256": "3b740d0f2553b26ebcbcca1cfd7aa3374dfe5faf78a73e274bfa83e65020eeb2"
+      }
+    }
+  },
+  "the-intelligence-paradox/17-eight-attempts.png": {
+    "source_sha256": "61649595f77807123ae49de250dc7716aa602f92250f91b40637afbe44b3815b",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/17-eight-attempts-1200.webp",
+        "sha256": "41bfc4f3bdd7e504c824f8ca8873e988b4dcb5275b78ecb61bee701f3a02507f"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/17-eight-attempts-1440.webp",
+        "sha256": "c34aff76daf82c43c9a580dae25ea1b4bcd931bb9b50c76ba38f4a7d8f6bd775"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/17-eight-attempts-480.webp",
+        "sha256": "b3fb88dd64e056186361a7ef43b537d57a440904c710d94ee75b58bd1890889a"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/17-eight-attempts-800.webp",
+        "sha256": "426d9e801ccf99a989accb5a7b04bc902224eae1016cada753e39dce1e9963aa"
+      }
+    }
+  },
+  "the-intelligence-paradox/18-four-questions.png": {
+    "source_sha256": "ed5259b503233a3fc862dd9b358c18144eb7265357741311d2ddb9e1d01477e3",
+    "variants": {
+      "1200": {
+        "path": "/images/writing/the-intelligence-paradox/18-four-questions-1200.webp",
+        "sha256": "4238c70cd8a28406738e7ff4dcd5e02af5eb292423f4f0a7e6bb7aa352ffce50"
+      },
+      "1440": {
+        "path": "/images/writing/the-intelligence-paradox/18-four-questions-1440.webp",
+        "sha256": "290a55ed538aa449e5d7f171ff2486105a8c76592d6a3cab79f6de67b7fa5202"
+      },
+      "480": {
+        "path": "/images/writing/the-intelligence-paradox/18-four-questions-480.webp",
+        "sha256": "1bfc98764ce58b968266b81d46e8844dd48e14ccb95d8c39ce5b74042b0a28cb"
+      },
+      "800": {
+        "path": "/images/writing/the-intelligence-paradox/18-four-questions-800.webp",
+        "sha256": "6f4e491dfdaba2069cb27d1f6525a86a914904d9f91d744821fc0c94922bd6a1"
+      }
+    }
   }
 }

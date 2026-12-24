@@ -8,6 +8,281 @@
     <atom:link href="https://joshua-nwachinemere.pages.dev/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
+      <title>The intelligence paradox: why AI can solve complex problems but fail at simple tasks</title>
+      <link>https://joshua-nwachinemere.pages.dev/writing/the-intelligence-paradox/</link>
+      <guid isPermaLink="true">https://joshua-nwachinemere.pages.dev/writing/the-intelligence-paradox/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <dc:creator>Joshua Nwachinemere</dc:creator>
+      <category>AI evaluation</category>
+      <category>large language models</category>
+      <category>reasoning</category>
+      <category>benchmarks</category>
+      <category>tokenization</category>
+      <description>AI can win maths olympiad gold and still miscount strawberry. Why human difficulty is a poor guide to machine difficulty, and what to check before trusting a result.</description>
+      <content:encoded><![CDATA[<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/01-cover-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/01-cover-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/01-cover-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/01-cover-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/01-cover.png" alt="Cover illustration: a proud robot on a podium marked 35 out of 42, beside the same kind of robot looking baffled by a giant strawberry" width="1600" height="920" decoding="async" />
+</picture>
+<figcaption>Same technology, two very different results · a gold-medal maths score beside a strawberry it cannot count</figcaption>
+</figure>
+<p>In July 2025, an AI system solved five of the six problems at the International Mathematical Olympiad. An advanced version of Google DeepMind’s Gemini Deep Think scored 35 points out of 42, <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noreferrer">graded by the olympiad’s own coordinators</a> to the same criteria as the students. That was exactly the gold medal mark, which <a href="https://www.imo-official.org/results/individual/year/2025/" target="_blank" rel="noreferrer">72 of the 630 contestants</a> reached.</p>
+<p>Two months earlier, researchers had published a much less flattering test. They gave 15 leading AI models the same tasks in two ways. When every instruction came at once, the models averaged about 90%. When the same instructions arrived bit by bit over a conversation, <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noreferrer">they averaged 65%</a>.</p>
+<p>So is AI brilliant or hopeless? Both results are real. The confusion comes from the words “easy” and “hard”, which describe how a task feels to a person. AI systems find different things difficult, for reasons that can be explained, measured and often fixed.</p>
+<p>One caution before the evidence. Many famous AI failures come from models released in 2023 and 2024, so this article names the model each time. A result about GPT-3.5 says little about the systems of late 2026.</p>
+<h2 id="easy-for-whom">Easy for whom?</h2>
+<p>The mismatch is older than chatbots. In 1988 the roboticist Hans Moravec observed that computers could manage adult-level intelligence tests far more readily than <a href="https://en.wikipedia.org/wiki/Moravec%27s_paradox" target="_blank" rel="noreferrer">the perception and movement of a one-year-old</a>.</p>
+<p>Language models have their own version. A task feels hard to a person when it takes years of training. It tends to be hard for a language model when one of these is true:</p>
+<ul>
+<li><strong>The model can’t see what it needs.</strong> Text is converted before the model reads it, and details get lost on the way.</li>
+<li><strong>Many exact steps must all be right.</strong> One slip early on ruins the answer.</li>
+<li><strong>The problem differs from the training examples.</strong> Even one odd detail can be enough.</li>
+<li><strong>The work stretches over a long exchange.</strong> Facts get buried, and early guesses stick.</li>
+</ul>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/02-two-maps-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/02-two-maps-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/02-two-maps-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/02-two-maps-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/02-two-maps.png" alt="Four-part map of tasks by difficulty for people and AI: easy for both; easy for people but hard for AI, such as counting repeated letters; hard for both, such as five-digit multiplication and banking with many policies. Placement is illustrative, based on tests in this article from 2023 to 2026" width="1600" height="1380" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Two maps of difficulty · easy for people is not the same as easy for AI</figcaption>
+</figure>
+<p>The mismatch shows up at work too. In a <a href="https://doi.org/10.1287/orsc.2025.21838" target="_blank" rel="noreferrer">field experiment with 758 consultants</a> from Boston Consulting Group, those using GPT-4 on suitable tasks finished 12.2% more of them, 25.1% faster. The researchers also set one task chosen to sit just outside GPT-4’s abilities. There, 84.5% of the people working without AI got the right answer. With AI, only 60% to 70.6% did.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/03-consultants-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/03-consultants-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/03-consultants-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/03-consultants-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/03-consultants.png" alt="Bar chart of correct answers on a consulting task outside GPT-4's ability: 84.5% without AI, 70.6% with GPT-4, and 60% with GPT-4 and a prompting guide" width="1600" height="1000" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Past the edge of its ability · AI help lowered the hit rate on one task</figcaption>
+</figure>
+<p>The authors call this uneven boundary the jagged frontier. Tasks that look equally difficult to a person can fall on opposite sides of it, and nothing warns you when you cross.</p>
+<h2 id="ai-reads-tokens-not-letters">AI reads tokens, not letters</h2>
+<p>Ask a person how many r’s are in “strawberry” and they look at ten letters. A language model never receives the letters. Its text is first cut into tokens, which are common chunks of text, and each chunk is swapped for a number.</p>
+<p>Running the word through <a href="https://github.com/openai/tiktoken" target="_blank" rel="noreferrer">OpenAI’s published tokenisers</a> shows what that means. In the middle of a sentence, “strawberry” is a single token. The tokeniser used by GPT-4 turns it into 73700, and the one used by GPT-4o turns it into 101830. The three r’s appear in neither number. The word only breaks into pieces when it stands alone, and even then the pieces are “str, aw, berry” for one tokeniser and “st, raw, berry” for the other.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/04-strawberry-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/04-strawberry-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/04-strawberry-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/04-strawberry-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/04-strawberry.png" alt="The ten letters of strawberry, with three r's highlighted, above the single token number 101830 that the model receives" width="1600" height="1060" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Three r’s go in, one token comes out · why models miss letters they never see</figcaption>
+</figure>
+<h3 id="numbers-get-chopped-up-too">Numbers get chopped up too</h3>
+<p>The same tokenisers split long numbers into groups of three, starting from the left. So 1234567 becomes 123, 456 and 7. People group digits from the right, as in 1,234,567, because that keeps the units, thousands and millions lined up.</p>
+<p><a href="https://arxiv.org/abs/2402.14903" target="_blank" rel="noreferrer">Researchers tested whether this matters</a> by adding commas, which forces the grouping to start from the right. In tests with eight worked examples, on sums with numbers of seven to nine digits, GPT-3.5 went from 75.6% to 97.8% correct. GPT-4 went from 84.4% to 98.9%. The models were unchanged. Only the way the numbers were written was different.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/05-digit-groups-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/05-digit-groups-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/05-digit-groups-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/05-digit-groups-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/05-digit-groups.png" alt="Addition accuracy when numbers are split from the left or the right, with eight worked examples. GPT-3.5 rises from 75.6% to 97.8% and GPT-4 from 84.4% to 98.9%" width="1600" height="1000" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Same model, same sum, different grouping · cutting numbers from the right helps</figcaption>
+</figure>
+<h3 id="tokens-are-only-part-of-the-story">Tokens are only part of the story</h3>
+<p>A <a href="https://arxiv.org/abs/2412.18626" target="_blank" rel="noreferrer">2024 study of letter counting</a> found that models could recognise which letters a word contained and still fail to count them. Mistakes were most closely tied to repeated letters, and most of the models tested could not handle words where a letter appeared more than twice. “Strawberry” has three r’s.</p>
+<p>Spelling is one problem and counting is another. The strawberry question is also now so famous that it makes a poor test, because a newer model may simply have learned the answer.</p>
+<h2 id="where-reasoning-holds-and-where-it-slips">Where reasoning holds, and where it slips</h2>
+<h3 id="one-slip-ruins-a-long-calculation">One slip ruins a long calculation</h3>
+<p>Long multiplication needs patience more than insight. Every small step must be right, and there are a lot of them. In <a href="https://arxiv.org/abs/2305.18654" target="_blank" rel="noreferrer">tests published in 2023</a>, GPT-4 worked without tools and got 99% of two-digit by two-digit problems right. With three digits it managed 59%. With four digits it managed 4%, and with five it got none.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/06-multiplication-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/06-multiplication-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/06-multiplication-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/06-multiplication-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/06-multiplication.png" alt="GPT-4 multiplication accuracy by number of digits: 100% for one digit, 99% for two, 59% for three, 4% for four and 0% for five" width="1600" height="1140" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Two more digits, and GPT-4 falls off a cliff · accuracy without tools</figcaption>
+</figure>
+<p>Small error rates add up quickly. Suppose a system gets each step right 98% of the time. Over 30 steps, the chance of a perfect run is only about 55%.</p>
+<h3 id="one-irrelevant-detail-can-derail-it">One irrelevant detail can derail it</h3>
+<p>Here is a problem from a <a href="https://arxiv.org/abs/2410.05229" target="_blank" rel="noreferrer">2024 study by Apple researchers</a>, slightly reworded. Oliver picks 44 kiwis on Friday and 58 on Saturday. On Sunday he picks double Friday’s number, but five of them are a bit smaller than average. How many kiwis does he have?</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/07-kiwis-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/07-kiwis-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/07-kiwis-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/07-kiwis-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/07-kiwis.png" alt="Three crates of kiwis holding 44, 58 and 88. The right total is 190, but o1-mini answered 185 after taking away five small kiwis" width="1600" height="1060" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Five small kiwis fooled the model · small kiwis still count</figcaption>
+</figure>
+<p>The answer is 190, because small kiwis still count. OpenAI’s o1-mini subtracted the five and said 185. Across a full set of questions with a distracting detail added, GPT-4o scored 63.1%, against 95.2% on the original school maths benchmark. The reasoning model o1-preview held up better but still fell from 94.9% to 77.4%.</p>
+<p>Another claim from the same paper needs more care. It reported that models also got worse when only the names and numbers in a question changed. A <a href="https://arxiv.org/abs/2605.28700" target="_blank" rel="noreferrer">2026 re-analysis of 20 open models</a> found a statistically significant change in just 8 of them, and traced part of the effect to the new questions using larger numbers. The re-analysis did not cover the distracting-detail questions.</p>
+<h3 id="some-facts-only-work-in-one-direction">Some facts only work in one direction</h3>
+<p>GPT-4 could name a celebrity’s parent <a href="https://arxiv.org/abs/2309.12288" target="_blank" rel="noreferrer">79% of the time</a>. Given the parent and asked for the famous child, it managed 33%. Both questions rest on the same fact, but a fact the model had learnt in one order was not reliably available in the other.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/08-reversal-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/08-reversal-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/08-reversal-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/08-reversal-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/08-reversal.png" alt="A thick arrow from famous child to parent marked 79%, and a thin arrow back marked 33%" width="1600" height="1000" loading="lazy" decoding="async" />
+</picture>
+<figcaption>The same fact, asked from both ends · 79% one way, 33% the other</figcaption>
+</figure>
+<h3 id="some-walls-have-already-fallen">Some walls have already fallen</h3>
+<p>ARC-AGI is a set of puzzles designed to be easy for people and hard for AI. GPT-4o scored 5% on the first version in 2024. By December 2026, <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank" rel="noreferrer">three frontier models had near-perfect scores on all three versions</a>, according to the organisation that runs it. Any list of things AI can’t do needs a date on it.</p>
+<h2 id="a-long-context-is-not-a-memory">A long context is not a memory</h2>
+<p>Four different things get called AI “memory”. Picture someone working at a desk:</p>
+<ul>
+<li><strong>The context window is the desk.</strong> It is everything the model can work with in one go.</li>
+<li><strong>Attention is the lamp.</strong> It decides which papers on the desk get the most light.</li>
+<li><strong>Retrieval is the trip to the bookshelf.</strong> The system searches for useful pages and puts them on the desk.</li>
+<li><strong>Persistent memory is the notebook in the drawer.</strong> It survives after the desk is cleared, but only if the product has one.</li>
+</ul>
+<p>A bigger desk helps with none of the other three.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/10-desk-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/10-desk-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/10-desk-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/10-desk-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/10-desk.png" alt="Illustration of a desk as the context window, a lamp as attention, a bookshelf as retrieval and a notebook in a drawer as persistent memory" width="1600" height="1240" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Four things people call AI memory · a desk, a lamp, a bookshelf and a notebook</figcaption>
+</figure>
+<h3 id="information-gets-lost-in-the-middle">Information gets lost in the middle</h3>
+<p>In <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noreferrer">one well-known experiment</a>, GPT-3.5-Turbo was given 20 documents, one of which held the answer. With that document first, it got 75.8% right. With the document tenth, it got 53.8%. With no documents at all, it got 56.1%. Burying the answer in the middle was slightly worse than not providing it.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/09-lost-in-the-middle-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/09-lost-in-the-middle-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/09-lost-in-the-middle-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/09-lost-in-the-middle-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/09-lost-in-the-middle.png" alt="Line chart of GPT-3.5-Turbo accuracy by position of the answer in 20 documents: 75.8% when first, 57.2% at the fifth, 53.8% at the tenth, 55.4% at the fifteenth and 63.2% at the twentieth, against 56.1% with no documents" width="1600" height="1060" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Lost in the middle · burying the answer can be worse than providing no document</figcaption>
+</figure>
+<p>Later models handle position better when the question and the answer share the same words. Take the shared words away and the problem returns. In a <a href="https://arxiv.org/abs/2502.05167" target="_blank" rel="noreferrer">2025 test</a>, GPT-4o scored 99.3% on short texts, 69.7% at 32,000 tokens and 56.0% at 128,000.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/11-long-text-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/11-long-text-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/11-long-text-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/11-long-text-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/11-long-text.png" alt="Area chart of GPT-4o accuracy falling from 99.3% on short texts to 69.7% at 32,000 tokens and 56.0% at 128,000 tokens" width="1600" height="1100" loading="lazy" decoding="async" />
+</picture>
+<figcaption>The longer the text, the more it misses · GPT-4o when wording does not match literally</figcaption>
+</figure>
+<h3 id="conversations-drift">Conversations drift</h3>
+<p>The 90% to 65% drop from the start of this article has the same flavour. The models hadn’t lost much ability: their best attempts were only about 16% worse. Their consistency collapsed, with the gap between best and worst attempts <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noreferrer">more than doubling</a>. They tended to guess before they had all the facts, and then hold on to the guess.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/12-conversation-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/12-conversation-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/12-conversation-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/12-conversation-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/12-conversation.png" alt="A robot on a straight road to a flag, marked all at once and 90%, beside a dizzy robot on a tangled road, marked bit by bit and 65%" width="1600" height="1040" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Same instructions, two ways to deliver them · 90% at once, 65% bit by bit</figcaption>
+</figure>
+<p>This one can be improved. Researchers reported in 2026 that extra training brought small open models back to <a href="https://arxiv.org/abs/2605.24432" target="_blank" rel="noreferrer">92% to 100% of their single-message performance</a>.</p>
+<h3 id="better-notes-beat-a-bigger-brain">Better notes beat a bigger brain</h3>
+<p>The clearest recent example comes from the third ARC-AGI test, which asks a system to work out the rules of an unfamiliar game. OpenAI’s GPT-6.2 Astra scored 56%. With an add-on that let it carry its working from one move to the next, the same model <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank" rel="noreferrer">scored 100%</a>.</p>
+<h2 id="tools-help-marking-your-own-homework-doesn-t">Tools help, marking your own homework doesn’t</h2>
+<h3 id="hand-the-sums-to-a-calculator">Hand the sums to a calculator</h3>
+<p>In <a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noreferrer">a 2022 study</a>, researchers took school maths problems and swapped in very large numbers. OpenAI’s Codex model, reasoning step by step in words, got 23.1% right. When the same model wrote a short program and let the computer run it, it got 61.2%.</p>
+<p>In many cases the model already knew what to calculate. It was failing at the calculating, which is a job computers solved decades ago.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/13-calculator-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/13-calculator-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/13-calculator-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/13-calculator-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/13-calculator.png" alt="Codex accuracy on sums with large numbers: 5.0% answering straight away, 23.1% thinking in words, 61.2% writing and running a program" width="1600" height="1000" loading="lazy" decoding="async" />
+</picture>
+<figcaption>It knew the sum, it needed a calculator · letting Codex run its own code</figcaption>
+</figure>
+<h3 id="are-you-sure-makes-things-worse">“Are you sure?” makes things worse</h3>
+<p>Asking a model to check its own answer sounds sensible. When <a href="https://arxiv.org/abs/2310.01798" target="_blank" rel="noreferrer">researchers tried it</a> on school maths, with no outside feedback, GPT-4 dropped from 95.5% to 91.5% after one round of review and 89.0% after two. It talked itself out of correct answers more often than it fixed wrong ones.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/14-self-check-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/14-self-check-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/14-self-check-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/14-self-check-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/14-self-check.png" alt="Accuracy after zero, one and two rounds of self-checking. GPT-4 falls from 95.5% to 91.5% to 89.0%; GPT-3.5 from 75.9% to 75.1% to 74.7%; and Llama 2 70B from 62.0% to 43.5% to 36.5%" width="1600" height="1100" loading="lazy" decoding="async" />
+</picture>
+<figcaption>“Check your answer” made things worse · unaided self-correction on school maths</figcaption>
+</figure>
+<p>A check works when it brings in something new, such as a test that runs, a source to compare against, a rule or a person.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/16-agent-loop-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/16-agent-loop-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/16-agent-loop-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/16-agent-loop-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/16-agent-loop.png" alt="A loop of four steps around a robot: plan, act, check against something outside, and note what changed" width="1600" height="1200" loading="lazy" decoding="async" />
+</picture>
+<figcaption>A dependable agent checks outside itself · plan, act, check, note</figcaption>
+</figure>
+<h3 id="a-model-can-t-always-tell-you-how-it-got-there">A model can’t always tell you how it got there</h3>
+<p>Anthropic researchers traced how Claude 3.5 Haiku <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noreferrer">adds 36 and 59</a>. Inside the model, one path estimated the rough size of the answer while another worked out the last digit, and the two combined to give 95. Asked how it did the sum, the model described adding the ones and carrying the 1, the method taught in school.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/15-two-paths-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/15-two-paths-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/15-two-paths-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/15-two-paths-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/15-two-paths.png" alt="Diagram of 36 plus 59 splitting into a rough-size path about 92 and a last-digit path ending in 5 that combine to 95, above the model's claim that it carried the 1" width="1600" height="1180" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Right answer, wrong explanation · the stated method was not the path it took</figcaption>
+</figure>
+<p>The answer was right and the explanation was wrong. So a neat explanation is weak evidence that the work behind it was sound.</p>
+<h3 id="tools-are-not-a-cure">Tools are not a cure</h3>
+<p>A <a href="https://arxiv.org/abs/2603.04370" target="_blank" rel="noreferrer">2026 benchmark</a> asked AI agents to handle banking requests using 698 policy documents. Even when agents were handed exactly the documents they needed, the best one completed only 39.7% of the tasks. Finding the right page is one job. Applying it correctly, step after step, is another.</p>
+<h2 id="what-engineers-can-do">What engineers can do</h2>
+<h3 id="test-it-more-than-once">Test it more than once</h3>
+<p>A demo shows that something can work. Users need it to work every time. One <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noreferrer">customer service benchmark</a> measures this by running each task repeatedly and counting only the tasks that succeed on every attempt. In its retail test, GPT-4o completed 61.2% of tasks on a single attempt, but fewer than 25% on all eight.</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/17-eight-attempts-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/17-eight-attempts-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/17-eight-attempts-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/17-eight-attempts-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/17-eight-attempts.png" alt="Two grids of 100 dots. 61 are filled for retail tasks completed by GPT-4o on one attempt, and fewer than 25 for tasks completed on all eight attempts" width="1600" height="1120" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Working once is not working every time · 61 in 100 on one try, fewer than 25 in 100 on all eight</figcaption>
+</figure>
+<p>The pattern was still there in 2026. On the banking benchmark above, the best single-attempt score was 25.5%. The best score for getting the same task right four times running was 13.4%.</p>
+<h3 id="match-the-fix-to-the-failure">Match the fix to the failure</h3>
+<div class="table-wrap" tabindex="0"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>Likely cause</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Wrong counts or sums</td>
+<td>Hidden letters, or too many exact steps</td>
+<td>Send the task to code</td>
+</tr>
+<tr>
+<td>Misses a fact in a long document</td>
+<td>The fact is buried, or worded differently</td>
+<td>Send less text, put key facts first or last, and test by position</td>
+</tr>
+<tr>
+<td>Drifts during a long chat</td>
+<td>An early guess that stuck</td>
+<td>Restate every requirement in one message, or start again from a summary</td>
+</tr>
+<tr>
+<td>Confident but wrong</td>
+<td>Nothing outside the model to check against</td>
+<td>Add a test, a source or a human review</td>
+</tr>
+<tr>
+<td>Worked in the demo, fails in use</td>
+<td>Results vary from run to run</td>
+<td>Repeat each test and report how often every run succeeds</td>
+</tr>
+</tbody></table>
+</div>
+<p class="table-hint">Scroll sideways to see all columns.</p>
+<h3 id="check-the-test-before-blaming-the-model">Check the test before blaming the model</h3>
+<p>A failure can come from the model, from the product around it or from the test itself. A model with no calculator, a reply cut off by a length limit and a badly worded question can all look like the same mistake. Work out which one you have before you try to fix it.</p>
+<h2 id="what-the-evidence-supports">What the evidence supports</h2>
+<p>Four points stand on solid ground. AI difficulty doesn’t follow human difficulty. The way text and numbers are cut into tokens causes some simple mistakes, though not all of them. Results get less dependable over long documents, long conversations and repeated attempts. Tools and outside checks help, while unaided self-checking made results worse in the models tested.</p>
+<p>Two questions are still open. The research behind this article found no independent 2026 test showing whether the newest models still miscount letters or fail long multiplication without tools. It’s also unclear how much of the recent progress comes from better models and how much from better notes, tools and set-up around them.</p>
+<p>The paradox gets smaller once you stop asking whether AI is clever. Four questions are more useful before you hand over a task. Can the model see what it needs? How many steps must be exactly right? What can it check its answer against? And would it get the same result if you asked eight times?</p>
+<figure class="figure">
+<picture>
+<source type="image/webp" srcset="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/18-four-questions-480.webp 480w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/18-four-questions-800.webp 800w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/18-four-questions-1200.webp 1200w, https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/18-four-questions-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 720px" />
+<img src="https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/18-four-questions.png" alt="Four cards asking: can it see it; how many exact steps; what checks it; would it do it again" width="1600" height="1120" loading="lazy" decoding="async" />
+</picture>
+<figcaption>Four questions before you hand over a task · can it see it, how many exact steps, what checks it, would it do it again</figcaption>
+</figure>
+<h2 id="references">References</h2>
+<ul>
+<li>ARC Prize Foundation (2026) <a href="https://arcprize.org/blog/arc-prize-2026-results-analysis" target="_blank" rel="noreferrer">ARC Prize 2026 results and analysis</a>.</li>
+<li>Berglund, L. et al. (2024) <a href="https://arxiv.org/abs/2309.12288" target="_blank" rel="noreferrer">The reversal curse</a>. ICLR 2024.</li>
+<li>Chen, T., Wu, S. and Leskovec, J. (2026) <a href="https://arxiv.org/abs/2605.24432" target="_blank" rel="noreferrer">Found in Conversation</a>. NeurIPS 2026.</li>
+<li>Dell’Acqua, F. et al. (2026) <a href="https://doi.org/10.1287/orsc.2025.21838" target="_blank" rel="noreferrer">Navigating the jagged technological frontier</a>. Organization Science, 37(2), pp. 403-423.</li>
+<li>Długosz, D.A., Oliveira, A.L. and Díaz-Rodríguez, N. (2026) <a href="https://arxiv.org/abs/2605.28700" target="_blank" rel="noreferrer">The importance of being statistically earnest</a>. Preprint.</li>
+<li>Dziri, N. et al. (2023) <a href="https://arxiv.org/abs/2305.18654" target="_blank" rel="noreferrer">Faith and fate: limits of transformers on compositionality</a>. NeurIPS 2023.</li>
+<li>Fu, T. et al. (2024) <a href="https://arxiv.org/abs/2412.18626" target="_blank" rel="noreferrer">Why do large language models struggle to count letters?</a> Preprint.</li>
+<li>Gao, L. et al. (2023) <a href="https://arxiv.org/abs/2211.10435" target="_blank" rel="noreferrer">PAL: program-aided language models</a>. ICML 2023.</li>
+<li>Google DeepMind (2025) <a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noreferrer">Gemini Deep Think at the International Mathematical Olympiad</a>.</li>
+<li>Huang, J. et al. (2024) <a href="https://arxiv.org/abs/2310.01798" target="_blank" rel="noreferrer">Large language models cannot self-correct reasoning yet</a>. ICLR 2024.</li>
+<li>International Mathematical Olympiad (2025) <a href="https://www.imo-official.org/results/individual/year/2025/" target="_blank" rel="noreferrer">Individual results</a>.</li>
+<li>Laban, P. et al. (2026) <a href="https://arxiv.org/abs/2505.06120" target="_blank" rel="noreferrer">LLMs get lost in multi-turn conversation</a>. ICLR 2026.</li>
+<li>Lindsey, J. et al. (2025) <a href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html" target="_blank" rel="noreferrer">On the biology of a large language model</a>. Anthropic.</li>
+<li>Liu, N.F. et al. (2024) <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noreferrer">Lost in the middle</a>. TACL, 12.</li>
+<li>Mirzadeh, I. et al. (2025) <a href="https://arxiv.org/abs/2410.05229" target="_blank" rel="noreferrer">GSM-Symbolic</a>. ICLR 2025.</li>
+<li>Modarressi, A. et al. (2025) <a href="https://arxiv.org/abs/2502.05167" target="_blank" rel="noreferrer">NoLiMa: long-context evaluation beyond literal matching</a>. ICML 2025.</li>
+<li>Moravec, H. (1988) Mind Children. Harvard University Press. Quoted in <a href="https://en.wikipedia.org/wiki/Moravec%27s_paradox" target="_blank" rel="noreferrer">Wikipedia</a>.</li>
+<li>OpenAI, <a href="https://github.com/openai/tiktoken" target="_blank" rel="noreferrer">tiktoken</a> tokeniser library. Token splits in this article were produced with it in December 2026.</li>
+<li>Singh, A.K. and Strouse, D.J. (2024) <a href="https://arxiv.org/abs/2402.14903" target="_blank" rel="noreferrer">Tokenization counts</a>. Preprint.</li>
+<li><a href="https://arxiv.org/abs/2603.04370" target="_blank" rel="noreferrer">τ-Knowledge</a> (2026). Preprint. Source of the banking benchmark.</li>
+<li>Yao, S. et al. (2024) <a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noreferrer">τ-bench</a>. Preprint. Source of the retail benchmark.</li>
+</ul>]]></content:encoded>
+    </item>
+    <item>
       <title>Counting People, Not Just Fitting Models</title>
       <link>https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/</link>
       <guid isPermaLink="true">https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/</guid>

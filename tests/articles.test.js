@@ -388,6 +388,24 @@ test('responsive figure verification rejects missing or stale variants', async (
   }
 });
 
+test('the intelligence paradox keeps its cover, seventeen inline figures, captions and reference list', () => {
+  const article = articles.find(({ slug }) => slug === 'the-intelligence-paradox');
+  assert.ok(article, 'intelligence-paradox essay is missing from articles/');
+  const page = byPath.get(article.path);
+  assert.equal(article.date, '2026-12-24');
+  assert.equal((page.match(/<figure class="figure">/g) ?? []).length, 18);
+  assert.equal((page.match(/<figcaption>/g) ?? []).length, 18);
+  assert.equal((page.match(/<div class="table-wrap" tabindex="0"><table>/g) ?? []).length, 1);
+  assert.equal((page.match(/<li><a href="#/g) ?? []).length, 8);
+  assert.match(page, /<img src="\/images\/writing\/the-intelligence-paradox\/01-cover\.png" alt="Cover illustration:/);
+  assert.ok(page.includes('src="/images/writing/the-intelligence-paradox/10-desk.png"'));
+  assert.ok(page.includes('src="/images/writing/the-intelligence-paradox/09-lost-in-the-middle.png"'));
+  assert.ok(page.includes('src="/images/writing/the-intelligence-paradox/16-agent-loop.png"'));
+  assert.match(page, /id="references"/);
+  assert.ok(page.includes('https://arxiv.org/abs/2505.06120'));
+  assert.ok(page.includes('https://arcprize.org/blog/arc-prize-2026-results-analysis'));
+});
+
 test('the footfall essay keeps its cover, 16 figures, display maths, tables and code', () => {
   const article = articles.find(({ slug }) => slug === 'counting-people-not-just-fitting-models');
   assert.ok(article, 'footfall essay is missing from articles/');

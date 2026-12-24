@@ -53,6 +53,15 @@
   </url>
   <!-- writing:start -->
   <url>
+    <loc>https://joshua-nwachinemere.pages.dev/writing/the-intelligence-paradox/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <image:image>
+      <image:loc>https://joshua-nwachinemere.pages.dev/images/writing/the-intelligence-paradox/01-cover.png</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://joshua-nwachinemere.pages.dev/writing/counting-people-not-just-fitting-models/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
