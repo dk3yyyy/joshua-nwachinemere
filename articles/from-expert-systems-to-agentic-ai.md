@@ -2,10 +2,12 @@
 title: "From Expert Systems to Agentic AI: How Intelligent Systems Evolved"
 slug: "from-expert-systems-to-agentic-ai"
 date: "2026-12-21"
-updated: "2026-12-23"
+updated: "2026-12-24"
 description: "Expert systems were never replaced by a single successor. Their ideas split into several lines of work, and modern AI systems recombine those lines with learned models."
 tags: ["expert systems", "agentic AI", "knowledge representation", "RAG", "AI agents"]
 ---
+
+![A robot with an old computer terminal for a head holds a calendar and asks for Sam at 3. Beside it, a smiling rulebook holds up a green tick.](from-expert-systems-to-agentic-ai/00-cover.png "the model suggests, the rulebook decides")
 
 ## Introduction: integration, not replacement
 
@@ -23,7 +25,7 @@ It is tempting to tell the rest as a relay race: expert systems handed over to m
 
 A more useful question is which parts of the expert-system approach survived, and which were absorbed into other technologies. Modern systems combine those survivors with machine learning, foundation models and agents.
 
-![Flow diagram: expert systems branch into explicit IF-THEN rules, structured domain knowledge, advice for human decisions, reasoning under uncertainty and explaining conclusions, which feed a hybrid and agentic systems column, with a separate learning-from-data line at the bottom](from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai.png "lineage · five expert-system ideas and a separate learning line")
+![Five expert-system ideas and where each lives now: IF-THEN rules in rule engines, organised facts in knowledge graphs, advice for people in decision support, handling doubt in Bayesian networks, and explaining answers in audit trails. Learning from data is a separate line. All of them feed hybrid and agentic systems.](from-expert-systems-to-agentic-ai/01-lineage-expert-systems-to-agentic-ai.png "lineage · five old ideas and a separate learning line")
 
 Five ideas from expert systems flow into today’s technologies, while learning from data arrives as a separate line. Modern hybrid and agentic systems draw on all of them at once.
 
@@ -41,7 +43,7 @@ A **user interface** gathered facts and showed recommendations. An **explanation
 
 The sixth part, **knowledge acquisition**, was not a software component at all. It was the slow human work of extracting, encoding, checking and updating an expert’s knowledge. It became the field’s biggest bottleneck.
 
-![Architecture diagram: a domain expert and knowledge engineer feed a knowledge base through knowledge acquisition, while an inference engine combines rules with working memory, talks to the user interface and explains reasoning through the explanation facility](from-expert-systems-to-agentic-ai/02-expert-system-architecture.png "expert-system architecture · five runtime parts and one human process")
+![A domain expert and a knowledge engineer fill a knowledge base. An inference engine applies its rules to working memory, talks to the user through an interface, and passes its steps to an explanation facility.](from-expert-systems-to-agentic-ai/02-expert-system-architecture.png "expert-system architecture · five runtime parts and one human process")
 
 The knowledge engineer turns an expert’s know-how into rules in the knowledge base. The inference engine combines those rules with the facts of the case and talks to the user through the interface. It hands its rule trace to the explanation facility.
 
@@ -61,7 +63,7 @@ Inference engines reasoned in one of two directions. **Forward chaining** starts
 
 **Backward chaining** starts from a hypothesis, such as “organism X is causing this infection”, and works back through the rules that could prove it. When a needed fact is missing, it asks the user. MYCIN’s consultations worked this way, which is why it could explain each question it asked.
 
-![Two side-by-side flowcharts comparing forward chaining, which starts from known facts and fires rules until nothing new is concluded, with backward chaining, which starts from a goal hypothesis and asks the user for missing facts](from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining.png "forward vs backward chaining · two directions of inference")
+![Forward chaining starts from facts, finds matching rules, fires one and repeats until nothing is new. Backward chaining starts from a goal, finds rules that prove it, works out what they need and asks when a fact is missing.](from-expert-systems-to-agentic-ai/03-forward-vs-backward-chaining.png "forward vs backward chaining · two directions of inference")
 
 Forward chaining runs from the facts towards whatever conclusions they support. Backward chaining starts from one hypothesis and gathers only the facts needed to prove or reject it.
 
@@ -80,7 +82,7 @@ Four systems did most to shape the field’s reputation. Two were research landm
 
 **MYCIN** was the research landmark. By the late 1970s it held roughly 450 to 500 rules plus about 1,000 facts in tables, not the “about 600” often repeated ([Buchanan & Shortliffe, ch. 36](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-36.pdf)). In a blinded study, eight outside infectious-disease specialists rated therapy choices for 10 meningitis cases ([Yu et al., JAMA 1979](https://jamanetwork.com/journals/jama/article-abstract/366606)).
 
-![Evaluation design: 10 meningitis cases, 10 prescribers per case and 8 outside specialists rating therapies; MYCIN was rated acceptable in 65% of its 80 ratings against 55.5% for five Stanford faculty specialists](from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation.png "MYCIN blinded evaluation · design and headline result")
+![Bar chart of the share of 80 blind ratings judged acceptable: MYCIN 65%, Stanford faculty members 62.5%, 60%, 57.5%, 55% and 42.5%, infectious disease fellow 60%, therapy patients really got 57.5%, resident 45%, medical student 30%.](from-expert-systems-to-agentic-ai/04-mycin-blinded-evaluation.png "MYCIN blinded evaluation · every prescriber’s score")
 
 Every prescriber, human or program, was rated on the same 10 cases by evaluators who did not know whose therapy they were judging. MYCIN was rated acceptable in 65% of ratings, ahead of every one of the five Stanford faculty specialists, whose scores ranged from 42.5% to 62.5%.
 
@@ -100,7 +102,7 @@ A system can only reason with knowledge someone has written down for it. Edward 
 
 The work never finished. Whenever the domain changed, through a new drug, a new product line or a new policy, the rules had to change too.
 
-![Bottleneck diagram: domain experts explain their know-how to a small number of knowledge engineers, who encode rules in the rule base and system; when the domain changes the rules must change too, looping back through the same bottleneck](from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck.png "knowledge-acquisition bottleneck · one narrow point, an endless loop")
+![Many experts pour know-how into a funnel that narrows to a few knowledge engineers, who turn it into IF, AND, THEN rules. When the domain changes, the work goes round again.](from-expert-systems-to-agentic-ai/05-knowledge-acquisition-bottleneck.png "knowledge-acquisition bottleneck · one narrow point, an endless loop")
 
 All knowledge had to pass through a small number of knowledge engineers, and every change in the domain sent work back through that same narrow point.
 
@@ -110,9 +112,9 @@ XCON shows both sides of the story. When DEC took the system over from Carnegie 
 
 Bachant and McDermott’s “R1 Revisited: Four Years in the Trenches” (*AI Magazine*, 1984) records constant rule revision as DEC’s products changed. Reported rule counts differ because they describe different years, so read them as a growth series, not competing totals.
 
-![Chart of XCON's reported rule counts rising from about 750 rules in 1980 to about 1,000, then 2,500 in the mid-1980s and about 6,200 by 1987](from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png "XCON rule-base growth · reported counts, not to scale")
+![Line chart of XCON’s reported rule count, to scale: 250 in April 1979, about 750 by October 1979, about 500 after a rewrite in 1980, about 3,300 in November 1983 and about 6,200 in 1987, when half of them changed every year.](from-expert-systems-to-agentic-ai/06-xcon-rule-base-growth.png "XCON rule-base growth · reported counts, drawn to scale")
 
-The rule base grew roughly eightfold over seven years, to about 6,200 by 1987 ([Soloway, Bachant & Jensen, AAAI-87](https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf)). Every new product meant new rules and new rule interactions to test.
+The dip in 1980 came from a rewrite in a new rule language. From about 750 rules, the count then grew roughly eightfold, to about 6,200 by 1987 ([Soloway, Bachant & Jensen, AAAI-87](https://cdn.aaai.org/AAAI/1987/AAAI87-148.pdf)). Every new product meant new rules and new rule interactions to test.
 
 ### Brittleness and rule conflicts
 
@@ -130,7 +132,7 @@ David Heckerman later showed that the original definition of certainty factors w
 
 MYCIN never reached routine use, and its developers explained why in their own book. They state plainly that MYCIN “was never used routinely in patient-care settings” ([Buchanan & Shortliffe, ch. 32](https://www.shortliffe.net/Buchanan-Shortliffe-1984/Chapter-32.pdf)). They had expected rejection for mundane reasons, quite separate from the quality of its decisions.
 
-![MYCIN's advice was rated at expert level, but practical barriers kept it out of routine care: no felt need, a separate terminal, lab data typed in again, consultations of 30 minutes to an hour, and stalled maintenance. Liability is dashed because the developers did not put it first.](from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png "MYCIN adoption barriers · decision quality versus everyday use")
+![A robot rated acceptable in 65% of ratings faces five hurdles before routine patient care: doctors felt no need, a separate terminal, lab results typed in again, consultations of 30 minutes to an hour, and experts and funding running short. Liability is dashed because the developers did not put it first.](from-expert-systems-to-agentic-ai/07-mycin-adoption-barriers.png "MYCIN adoption barriers · decision quality versus everyday use")
 
 Good advice was not enough. MYCIN needed its own terminal, lab data typed in again, consultations of 30 minutes to an hour, and constant rule maintenance. Those practical barriers kept it out of routine care. Liability, the reason most often repeated elsewhere, was not what the developers put first.
 
@@ -142,13 +144,15 @@ The expert-system industry boomed in the early 1980s and collapsed late in the d
 
 Henry Kautz’s account of AI’s “summers” and “winters” stresses that research did not stop during the downturn. Work on Bayesian networks, for example, continued ([Kautz, *AI Magazine*, 2022](https://www.cs.virginia.edu/~rmw7my/papers/AI%20Magazine%20-%202022%20-%20Kautz%20-%20The%20third%20AI%20summer%20%20AAAI%20Robert%20S%20%20Engelmore%20Memorial%20Lecture.pdf)).
 
-![Timeline of the expert-system story in four phases: research systems, commercial boom, the late-1980s bust as Lisp-machine markets collapsed and funding was cut, and techniques surviving in rule engines, Bayesian networks, ontologies and decision support](from-expert-systems-to-agentic-ai/08-expert-system-boom-bust.png "expert-system industry · boom, bust and survival")
+![A roller coaster in four phases: research in the 1960s and 70s, boom in the early 1980s, bust in the late 1980s as Lisp machines lost their market, and survival from the 1990s as rules, ontologies and Bayesian networks carried on. The curve is an illustration.](from-expert-systems-to-agentic-ai/08-expert-system-boom-bust.png "expert-system industry · boom, bust and survival")
 
 The bust ended a hardware market and a business label. The ideas moved into products that rarely called themselves expert systems. What declined was the industry and the label, not the techniques. Rules, constraint solving and knowledge representation carried on under other names.
 
 ## Parallel developments: decision support and learning from data
 
 Two other lines matured alongside expert systems. Decision-support systems combined data, models and reports to help people decide. Machine learning removed the need to write knowledge by hand.
+
+![Timeline with four lanes side by side: rules and knowledge from 1965, handling doubt from 1975, learning from data throughout, and language models and agents from 2020.](from-expert-systems-to-agentic-ai/25-four-lines-timeline.png "four lines of work · running in parallel")
 
 ### Decision support and “decision intelligence”
 
@@ -164,7 +168,7 @@ Machine learning (ML) learns a mapping from examples instead of following rules 
 
 This attacked the knowledge-acquisition bottleneck directly: collect data instead of interviewing experts. The price was inspectability. A learned model can be highly accurate. Its knowledge is spread across millions of weights that no one can read or edit one fact at a time.
 
-![Three-row comparison of symbolic AI, statistical machine learning and deep learning showing that moving down, less knowledge is hand-written by people and more is learned from data, at the cost of being harder to inspect](from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning.png "symbolic AI, statistical ML and deep learning · where people write the knowledge")
+![Grid of three approaches. In expert systems people write everything and the rules can be read. In statistical learning people choose the features and the rest is learned. In deep learning both are learned, and it is hardest to read.](from-expert-systems-to-agentic-ai/09-symbolic-vs-statistical-vs-deep-learning.png "symbolic AI, statistical ML and deep learning · where people write the knowledge")
 
 Moving down the rows, less knowledge is written by people and more is learned from data. The price is that the result becomes harder to read, check and edit.
 
@@ -180,7 +184,7 @@ The three terms are often mixed up. A **knowledge-based system (KBS)** is any sy
 
 A **rule engine** is only the machinery: a pattern matcher plus an agenda that runs rules over data. It makes no claim to expertise. Every expert system is a KBS, but a rule engine is a component that may or may not be used to build one.
 
-![Containment diagram: knowledge-based systems include expert systems, ontology and knowledge-graph systems and case-based reasoners; a rule engine sits outside the family as a component that powers expert systems or business-rule apps](from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine.png "KBS, expert system and rule engine · how the terms relate")
+![A house labelled knowledge-based systems holds expert systems, knowledge graphs and case-based systems. Outside it, a rule engine drawn as gears can power the house but mostly runs business rules today.](from-expert-systems-to-agentic-ai/10-kbs-expert-system-rule-engine.png "KBS, expert system and rule engine · how the terms relate")
 
 Expert systems are one kind of knowledge-based system. A rule engine sits outside that family: it can power an expert system, but today it mostly runs business rules.
 
@@ -190,7 +194,7 @@ An ontology is a shared, formal vocabulary for a field: the kinds of things in i
 
 That is the difference between storing information and representing relationships software can reason over. The next example uses the booking assistant from the opening.
 
-![Stored facts say beard trim is a kind of barbering service, barbering service requires a licensed barber, and Sam is a licensed barber; a rule infers that Sam can perform a beard trim.](from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png "knowledge graph · three stored facts, one rule, one inferred fact")
+![Three stored facts: a beard trim is a kind of barbering service, a barbering service requires a licensed barber, and Sam is a licensed barber. A yellow dashed link shows the new conclusion: Sam can perform a beard trim.](from-expert-systems-to-agentic-ai/11-knowledge-graph-inference.png "knowledge graph · three stored facts, one rule, one inferred fact")
 
 Nobody typed “Sam can perform a beard trim”. The reasoner derived it from three stored facts and one rule. A beard trim is a kind of barbering service. A barbering service requires a licensed barber. Sam is a licensed barber. Change one of those facts and the conclusion changes with it.
 
@@ -202,7 +206,7 @@ Modern business-rule engines descend directly from the expert-system era. In 198
 
 Rete powered OPS5, the language XCON ran on. Its ideas live on in CLIPS, Drools, IBM Operational Decision Manager and FICO Blaze Advisor.
 
-![Rete network diagram: a new or changed fact feeds two shared condition tests for an overdue account and a missing payment, whose partial matches join into rule firings that flag the account or send a payment reminder](from-expert-systems-to-agentic-ai/12-rete-network.png "Rete network · two rules sharing one condition test")
+![A new fact goes to two checks: is the account overdue, and has payment not arrived. The overdue check feeds rule 2, which sends a reminder, and also joins the payment check to fire rule 1, which flags the account for review.](from-expert-systems-to-agentic-ai/12-rete-network.png "Rete network · two rules sharing one condition test")
 
 Both rules need the “account is overdue” test, so Rete runs it once and shares the result. When a payment arrives later, only the payment test and the join are checked again.
 
@@ -212,7 +216,7 @@ Rule engines are used where decisions must be exact, versioned and auditable: el
 
 Hybrid AI combines learned and symbolic methods in one application, usually as a pipeline. A neural model produces a label, and a rule engine applies policy to it. Neuro-symbolic AI aims for deeper integration. Symbolic knowledge can shape learning, neural components can guide symbolic search, or logic can become part of the training objective.
 
-![Two panels comparing a hybrid pipeline, where input data flows through a neural model, label and score to a rule engine and decision, with neuro-symbolic integration, where a neural network and symbolic knowledge exchange proposals and feedback in both directions](from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic.png "hybrid pipeline vs neuro-symbolic integration")
+![Top: a hybrid pipeline where data goes to a model, its label and score go to a rulebook, and a decision comes out. Bottom: a neuro-symbolic pair, with proposals going from model to rulebook and feedback coming back.](from-expert-systems-to-agentic-ai/13-hybrid-vs-neurosymbolic.png "hybrid pipeline vs neuro-symbolic integration")
 
 In a hybrid pipeline, each part works alone and errors flow one way. Neuro-symbolic systems connect the parts in both directions, so explicit knowledge can guide or correct what the network produces.
 
@@ -235,7 +239,7 @@ The clearest recent success is DeepMind’s AlphaGeometry ([Trinh et al., *Natur
 
 It solved 25 of the 30 problems in IMO-AG-30. That benchmark covers International Mathematical Olympiad (IMO) geometry problems from 2000 onwards that its formal language can express. The previous best method, Wu’s method, solved 10. A follow-up preprint, AlphaGeometry2, reports solving 84% of IMO geometry problems from 2000 to 2024 ([arXiv:2502.03544](https://arxiv.org/pdf/2502.03544)).
 
-![AlphaGeometry loop: a symbolic deduction engine works on a geometry problem and either produces a checkable proof or asks a language model to propose a new point or line, reporting 25 of 30 IMO-AG-30 problems solved](from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove.png "AlphaGeometry · propose-and-prove loop")
+![A logic engine that is stuck asks a language model, which suggests a new point on a triangle so the engine can try again. AlphaGeometry solved 25 of 30 olympiad problems and Wu’s method 10 of 30.](from-expert-systems-to-agentic-ai/14-alphageometry-propose-prove.png "AlphaGeometry · propose-and-prove loop")
 
 The language model never writes the proof. It only suggests constructions; every proof step comes from the symbolic engine, which is why each result can be checked.
 
@@ -255,7 +259,7 @@ The original RAG paper states the problem plainly. Pre-trained language models s
 
 In a knowledge base, each fact is a separate entry you can source, correct, delete and reason over soundly. In an LLM, knowledge is spread across billions of weights and every output is sampled. The result can be fluent and still false, and it is not guaranteed to be logically valid. A generated “explanation” is more generated text, not a trace of how the answer was computed.
 
-![Side-by-side comparison: an explicit knowledge base stores facts as separate entries you can cite, correct or delete, while a large language model spreads a fact across many weights, with no single place to audit or update](from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm.png "knowledge base vs LLM · where a fact lives")
+![A cabinet keeps each fact in its own drawer, where it can be found, cited, fixed or deleted. A language model scatters one fact across many dots, with no single place to check or fix.](from-expert-systems-to-agentic-ai/15-knowledge-base-vs-llm.png "knowledge base vs LLM · where a fact lives")
 
 In a knowledge base you can find, cite, correct or delete a fact in one place. An LLM has no such place, which is why grounding and verification have to come from outside the model.
 
@@ -267,7 +271,7 @@ RAG addresses three real problems. Knowledge can be updated by changing the inde
 
 RAG does not guarantee that the right documents are retrieved, that they are complete or current, or that the model interprets them correctly. Barnett et al. studied three RAG deployments and catalogued seven points where they failed ([CAIN 2024](https://dl.acm.org/doi/10.1145/3644815.3644945)). Their conclusion is that a RAG system can only be properly validated while it runs. Its robustness grows through operation rather than being designed in at the start.
 
-![RAG pipeline diagram marking seven failure points between source documents, chunking and indexing, retrieval, context building, generation and the final answer](from-expert-systems-to-agentic-ai/16-rag-seven-failure-points.png "RAG pipeline · seven failure points")
+![A retrieval pipeline with seven numbered failure points: missing from the documents, ranked too low, dropped from the context, missed by the model, wrong format, too vague or too detailed, and incomplete.](from-expert-systems-to-agentic-ai/16-rag-seven-failure-points.png "RAG pipeline · seven failure points")
 
 Four of the seven failure points arise at generation, after the right text may already have been found. Testing retrieval alone is therefore not enough.
 
@@ -287,7 +291,7 @@ In practice the useful distinction is who decides the next step. A chatbot only 
 
 A chatbot can tell you how to book a beard trim. A workflow walks every customer through the same screens. An agent can check the calendar, look up Sam’s licence, read the shop’s cancellation policy and try another barber when Sam is busy. That flexibility is the point. It is also the risk.
 
-![Autonomy spectrum from a chatbot to a fixed workflow, a tool-using agent and a multi-agent system, showing more decisions moving from the developer to the model](from-expert-systems-to-agentic-ai/17-autonomy-spectrum.png "autonomy spectrum · chatbot to multi-agent system")
+![Four rising steps: a chatbot only writes text, a workflow follows fixed steps, an agent picks its own tools, and an agent team hands work around. Decisions move from the developer to the model.](from-expert-systems-to-agentic-ai/17-autonomy-spectrum.png "autonomy spectrum · chatbot to multi-agent system")
 
 Moving right, the model takes over decisions the developer used to fix in code. Each step adds capability and also adds new ways to fail.
 
@@ -301,7 +305,7 @@ A widely cited survey organises LLM agents into four modules: a profile (role an
 2. **Toolformer** teaches a model to decide for itself when to call an API (Schick et al., NeurIPS 2023).
 3. **Reflexion** stores verbal self-critique in memory and retries the task ([Shinn et al., NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/file/1b44b878bb782e6954cd888628510e90-Paper-Conference.pdf)).
 
-![Agent loop flow: plan the next step with an LLM, pass a policy check and if high-risk a human approval, act with a tool or API, observe the result and repeat until done before answering the user](from-expert-systems-to-agentic-ai/18-agent-loop.png "agent loop · plan, check, act, observe")
+![A loop of plan, check, act and observe. Rules decide at the check, and risky actions go to a person for approval. When the goal is met, the agent answers.](from-expert-systems-to-agentic-ai/18-agent-loop.png "agent loop · plan, check, act, observe")
 
 The model only proposes. A policy check, and for high-risk actions a person, sits between every proposal and the tool that would carry it out.
 
@@ -311,11 +315,13 @@ Take τ-bench, a benchmark of customer-service tasks with tools and policies. GP
 
 The same benchmark shows why written rules matter. In the paper’s policy-removal ablation, the researchers deleted the domain policy from GPT-4o’s prompt to see what changed. On retail tasks, where the rules are close to common sense, success fell from 61.2% to 56.8%. On airline tasks, where the rules are complex and specific, success fell from a 33.2% ablation baseline to 10.8%.
 
+![Two charts for GPT-4o. It completed 61.2% of retail tasks in one try but under 25% when all eight tries had to succeed. Without the written policy, retail success fell from 61.2% to 56.8% and airline success from 33.2% to 10.8%.](from-expert-systems-to-agentic-ai/27-agent-reliability.png "agent reliability · repeat attempts, and the value of written rules")
+
 ### Using deterministic rules to constrain an LLM
 
 The safest agents give the model as little final authority as possible. Deterministic code and rules can check the model’s work at four points. They can check the shape of what it proposes, whether the action is allowed, what the tool can reach, and what goes back to the user.
 
-![Four deterministic checks around an LLM: a schema check on the proposed request, policy rules, scoped execution with least-privilege credentials, and an output check against the system of record, with any failure stopping the action](from-expert-systems-to-agentic-ai/19-deterministic-constraints.png "deterministic constraints · four checks around an LLM")
+![A robot carrying a request faces four gates: shape, policy, reach and reply. Any no stops the action, which is rejected, sent back to the user or passed to a person.](from-expert-systems-to-agentic-ai/19-deterministic-constraints.png "deterministic constraints · four checks around an LLM")
 
 Each check can stop a bad proposal before it does harm, and none of them depends on the model judging its own work.
 
@@ -327,7 +333,7 @@ Agents need explicit rules for when things go wrong. Treat tool outputs as data,
 
 When sources disagree, trust them in order of authority, and escalate to a person when a consequential fact is in dispute.
 
-![Source authority ranking: a live system of record outranks curated documents, which outrank the model's memory; when sources disagree on a consequential fact such as a slot or a price, the case escalates to a person](from-expert-systems-to-agentic-ai/20-source-authority.png "source authority · ranking and escalation")
+![A podium of sources: the live system first, checked documents second, the model’s memory third. If they disagree on something that matters, a person decides.](from-expert-systems-to-agentic-ai/20-source-authority.png "source authority · ranking and escalation")
 
 A live system of record outranks a retrieved document, which outranks whatever the model remembers. When sources disagree on something that matters, a person decides.
 
@@ -339,7 +345,7 @@ The principle is easy to agree with and harder to apply. Go back to the booking 
 
 A business voice assistant that books appointments shows how expert-system ideas and LLM capabilities fit together in one system.
 
-![Ten stages coloured by method: learned models handle speech and intent, retrieval looks up policy, rules check constraints and approve actions, the calendar and booking APIs decide availability and confirm bookings, and people monitor and review exceptions.](from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png "booking assistant · ten stages coloured by method")
+![Ten booking steps coloured and marked by who decides. Learned models hear the words and pick out details, retrieval finds the policy, rules check constraints and approve actions, systems of record handle availability, booking and read-back, and people monitor and review exceptions.](from-expert-systems-to-agentic-ai/21-booking-assistant-stages.png "booking assistant · ten stages coloured by method")
 
 Learned models handle the caller’s words. Rules, the calendar and the booking API decide what is true and what happens, and people review the exceptions. The table below gives the reason for each choice.
 
@@ -367,6 +373,8 @@ The rule layer then checks that the shop offers beard trims and that Sam is lice
 
 Once the request passes those checks, the booking API is called with a least-privilege token and an idempotency key. The confirmation is read back from the API response rather than written by the model. If a policy document and the booking system disagree about cancellation terms, the conflict is logged and escalated instead of being resolved by the model.
 
+![Six-panel comic: a caller asks for a beard trim with Sam at three, the model fills in a form, the rulebook checks it, the calendar shows Sam is free, the system books it, and the agent reads back the result.](from-expert-systems-to-agentic-ai/26-one-request-end-to-end.png "one request · six steps")
+
 The trace shows the division of labour. Learned components handle language and ambiguity; the symbolic layer checks constraints; the system of record decides facts. That arrangement is not a compromise between two eras. It is what lets a probabilistic model take part in a decision that still has to be exact.
 
 ## Safety and evaluation
@@ -391,7 +399,7 @@ LLM components need held-out evaluation sets and monitoring in production. Every
 
 Require human approval for actions that are irreversible, financial, safety- or health-related, legally binding, or that disclose personal data. OWASP lists high-impact actions taken without a human in the loop (“excessive autonomy”) as a root cause of agent harm.
 
-![Impact if wrong plotted against how hard an action is to undo: easy-to-undo actions are automated, with notification and logging when impact is high; hard-to-undo, low-impact actions ask the customer to confirm; hard-to-undo, high-impact actions such as refunds need human approval.](from-expert-systems-to-agentic-ai/22-human-approval-matrix.png "human approval · reversibility versus impact")
+![Impact plotted against how hard an action is to undo. Easy to undo, low impact: just do it. Easy to undo, high impact: do it, then tell someone. Hard to undo, low impact: ask the customer to confirm. Hard to undo, high impact: ask a person first.](from-expert-systems-to-agentic-ai/22-human-approval-matrix.png "human approval · reversibility versus impact")
 
 Only the top-right corner needs a person to approve each action. Elsewhere the system can act on its own, notify someone afterwards, or ask the customer to confirm.
 
@@ -413,7 +421,7 @@ The OWASP Top 10 for LLM Applications 2025 lists prompt injection first. The res
 
 For agents, indirect prompt injection is the sharpest risk. Any agent that reads web pages, documents or emails can be handed instructions hidden in that content. A customer email might contain a line telling the agent to ignore its rules and send the customer list.
 
-![Attack chain for indirect prompt injection: poisoned content in a page, email or file enters an agent's context, the model treats it as an instruction, and a tool call runs with the agent's own permissions; controls mark data untrusted, check every action and limit damage](from-expert-systems-to-agentic-ai/23-indirect-prompt-injection.png "indirect prompt injection · attack path and controls")
+![A trap hidden in an email is read by an agent, obeyed as if the user had asked, and causes damage with the agent’s own access. Each step has a control: limit sources, mark content untrusted, check each action and limit access.](from-expert-systems-to-agentic-ai/23-indirect-prompt-injection.png "indirect prompt injection · attack path and controls")
 
 No single control is enough, because a model cannot reliably tell instructions from data. Layered controls limit the damage an obeyed injection can do and keep it from reaching actions outside the permissions and policies the system has authorised.
 
@@ -423,7 +431,7 @@ OWASP published a separate Top 10 for Agentic Applications in December 2025. It 
 
 Expert systems were an early, partly successful attempt to make specialist knowledge usable by computers. Their explicit rules and knowledge bases did not vanish when machine learning rose. They moved into rule engines, knowledge graphs and decision support, and they now constrain systems built around learned models.
 
-![Summary of what changed and what stayed relevant. What changed: learning patterns from data, natural-language interfaces, access to live data and APIs, text, images and audio as input, agents that run multi-step tasks, and cloud services to combine parts. What stayed relevant: knowledge representation, rules and constraints, inference and reasoning, domain expertise, explanation and traceability, validation and verification, and human oversight. Today's strongest systems combine both: learned models for language and perception, and rules, knowledge and people for decisions that must be right.](from-expert-systems-to-agentic-ai/24-what-changed-what-stayed.png "what changed and what stayed · summary")
+![What changed: learning from data, plain-language requests, live data and APIs, images and audio, agents that run multi-step tasks, and cloud building blocks. What stayed: organised knowledge, rules and limits, reasoning, expert know-how, showing the working, testing and people in charge.](from-expert-systems-to-agentic-ai/24-what-changed-what-stayed.png "what changed and what stayed · summary")
 
 The left column explains why modern systems can do far more than expert systems could. The right column explains why they still need what expert-system builders cared about.
 

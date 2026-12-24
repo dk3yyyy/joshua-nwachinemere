@@ -136,7 +136,11 @@ test('the expert-systems essay renders its figures, tables, code block and schem
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('From Expert Systems to Agentic AI: How Intelligent Systems Evolved');
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${AGENT_ESSAY}$`));
   await expect(page.locator('.lede')).toContainText('Expert systems were never replaced by a single successor.');
-  await expect(page.locator('.figure')).toHaveCount(24);
+  await expect(page.locator('.figure')).toHaveCount(28);
+  await expect(page.locator('.figure img[src*="00-cover.png"]')).toHaveCount(1);
+  await expect(page.locator('.figure img[src*="25-four-lines-timeline.png"]')).toHaveCount(1);
+  await expect(page.locator('.figure img[src*="26-one-request-end-to-end.png"]')).toHaveCount(1);
+  await expect(page.locator('.figure img[src*="27-agent-reliability.png"]')).toHaveCount(1);
   await expect(page.locator('.prose .table-wrap')).toHaveCount(4);
   await expect(page.locator('.prose pre code')).toContainText('THEN flag_account_for_review');
   await expect(page.locator('.prose ol')).toHaveCount(6);
