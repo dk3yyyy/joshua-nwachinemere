@@ -99,21 +99,16 @@ test('the /writing/ index lists all writing and links to each piece', async ({ p
   expect(errors).toEqual([]);
 });
 
-test('the writing drawing follows the list, can be paused and stays still with reduced motion', async ({ page }) => {
+test('the writing drawing follows the list, loops continuously and stays still with reduced motion', async ({ page }) => {
   await page.goto('./writing/');
   const rows = page.locator('.writing-index-row');
-  const pause = page.getByRole('button', { name: 'Pause the drawings' });
+  await expect(page.locator('.writing-figure button')).toHaveCount(0);
   await expect(rows.first()).toHaveClass(/is-drawn/);
   await expect(rows.nth(1)).toHaveClass(/is-drawn/, { timeout: 8000 });
-  await pause.click();
-  await expect(page.getByRole('button', { name: 'Play the drawings' })).toBeVisible();
-  await page.waitForTimeout(5500);
-  await expect(rows.nth(1)).toHaveClass(/is-drawn/);
-  await page.keyboard.press('Tab');
-  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await expect(rows.nth(2)).toHaveClass(/is-drawn/, { timeout: 8000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('./writing/');
-  await expect(page.locator('[data-figure-toggle]')).toBeHidden();
+  await expect(page.locator('.writing-figure button')).toHaveCount(0);
   await page.waitForTimeout(5500);
   await expect(rows.first()).toHaveClass(/is-drawn/);
   const painted = await page.locator('.writing-figure canvas').evaluate((c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v > 0));
@@ -124,22 +119,38 @@ test('the writing drawing follows the list, can be paused and stays still with r
   }
 });
 
-test('pausing freezes an in-flight drawing and play resumes it from the same point', async ({ page }) => {
+test('the drawing stops off-screen and resumes when it returns', async ({ page }) => {
   await page.goto('./writing/');
   const rows = page.locator('.writing-index-row');
   const canvas = page.locator('.writing-figure canvas');
   await expect(rows.first()).toHaveClass(/is-drawn/);
   await page.waitForTimeout(150);
-  await page.getByRole('button', { name: 'Pause the drawings' }).click();
-  await expect(page.getByRole('button', { name: 'Play the drawings' })).toBeVisible();
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(400);
   const frozen = await canvas.evaluate((c) => c.toDataURL());
   await page.waitForTimeout(900);
-  expect(await canvas.evaluate((c) => c.toDataURL()), 'the canvas must not keep moving after pausing').toBe(frozen);
-  await page.getByRole('button', { name: 'Play the drawings' }).click();
-  await expect(page.getByRole('button', { name: 'Pause the drawings' })).toBeVisible();
+  expect(await canvas.evaluate((c) => c.toDataURL()), 'the canvas must not keep moving off-screen').toBe(frozen);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(450);
-  expect(await canvas.evaluate((c) => c.toDataURL()), 'play should resume the frozen transition').not.toBe(frozen);
-  await expect(rows.nth(1)).toHaveClass(/is-drawn/, { timeout: 8000 });
+  expect(await canvas.evaluate((c) => c.toDataURL()), 'returning to the canvas should resume the drawing').not.toBe(frozen);
+});
+
+test('reduced motion repaints the still drawing when another piece is focused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const canvas = page.locator('.writing-figure canvas');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  const first = await canvas.evaluate((c) => c.toDataURL());
+  await page.keyboard.press('Tab');
+  let focused = 0;
+  for (let i = 0; i < 20 && focused <= 0; i += 1) {
+    focused = await page.evaluate(() => [...document.querySelectorAll('.writing-index-row')].indexOf(document.activeElement));
+    if (focused <= 0) await page.keyboard.press('Tab');
+  }
+  expect(focused).toBeGreaterThan(0);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  await expect.poll(() => canvas.evaluate((c) => c.toDataURL()), { timeout: 3000 }).not.toBe(first);
 });
 
 test('hovering another piece does not cancel a focused row when the pointer leaves', async ({ page, isMobile }) => {

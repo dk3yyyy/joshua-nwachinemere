@@ -595,7 +595,7 @@ function renderWritingIndex(entries, { cssVersion, figureCss, figureJs }) {
         <p class="lede">Essays on footfall forecasting, pathfinding and search, expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
         <figure class="writing-figure" data-writing-figure>
           <canvas aria-hidden="true"></canvas>
-          <figcaption><span data-figure-caption></span><button class="figure-toggle" type="button" data-figure-toggle data-state="playing" aria-label="Pause the drawings" hidden><svg class="icon-pause" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"></path></svg><svg class="icon-play" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.5 6z"></path></svg></button></figcaption>
+          <figcaption><span data-figure-caption></span></figcaption>
         </figure>
       </header>
       <div class="wrap">

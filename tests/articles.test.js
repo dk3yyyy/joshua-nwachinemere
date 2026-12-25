@@ -196,11 +196,15 @@ test('the /writing/ index has the dotted-field drawing, wired for the CSP and mo
   assert.match(page, /<script src="\/writing\/writing-figure\.js\?v=[0-9a-f]{10}" defer><\/script>/);
   assert.match(page, /<link rel="stylesheet" href="\/writing\/writing-figure\.css\?v=[0-9a-f]{10}" \/>/);
   assert.match(page, /<canvas aria-hidden="true"><\/canvas>/);
-  assert.match(page, /data-figure-toggle[^>]*aria-label="Pause the drawings" hidden/);
+  assert.match(page, /<figcaption><span data-figure-caption><\/span><\/figcaption>/);
+  assert.doesNotMatch(page, /data-figure-toggle|figure-toggle|Pause the drawings|Play the drawings/);
   assert.doesNotMatch(page, /\sstyle="/);
   const script = await readFile(new URL('../public/writing/writing-figure.js', import.meta.url), 'utf8');
   assert.match(script, /prefers-reduced-motion: reduce/);
   assert.match(script, /visibilitychange/);
+  assert.doesNotMatch(script, /figure-toggle|data-figure-toggle|Pause the drawings|Play the drawings|syncToggle|\bpaused\b/);
+  const figureCss = await readFile(new URL('../public/writing/writing-figure.css', import.meta.url), 'utf8');
+  assert.doesNotMatch(figureCss, /figure-toggle/);
   for (const entry of entries) {
     const slug = entry.kind === 'local' ? entry.slug : new URL(entry.url).pathname.split('/').filter(Boolean).pop();
     if (!script.includes(`'${slug}'`)) console.log(`note: ${slug} uses the default page drawing`);

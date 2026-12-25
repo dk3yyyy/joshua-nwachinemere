@@ -157,7 +157,6 @@
   if (!context || !rows.length) return;
 
   const caption = root.querySelector('[data-figure-caption]');
-  const toggle = root.querySelector('[data-figure-toggle]');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const MOVE = 900;
   const PULSE = 1500;
@@ -200,13 +199,12 @@
   let frame = 0;
   let timer = 0;
   let visible = true;
-  let paused = false;
   let held = false;
   let hovered = -1;
   let focused = -1;
-  let manual = false;
 
   const TOTAL = MOVE + 350 + PULSE + 400;
+  const visibleNow = () => visible && !document.hidden;
 
   const readColours = () => {
     const style = getComputedStyle(document.documentElement);
@@ -214,10 +212,6 @@
   };
 
   const ease = (t) => 1 - (1 - t) ** 3;
-
-  // Frames only run while the canvas is on screen in a visible tab, motion is allowed,
-  // and the loop is not paused (unless the reader is holding a drawing by hover or focus).
-  const framesAllowed = () => !reduced.matches && visible && !document.hidden && (!paused || (manual && held));
 
   function draw(now) {
     frame = 0;
@@ -240,7 +234,9 @@
       context.arc(d.x * scale, d.y * scale, radius * scale, 0, 2 * Math.PI);
       context.fill();
     }
-    if (!reduced.matches && elapsed < TOTAL && framesAllowed()) {
+    // Once the drawing has settled (or with reduced motion) nothing moves, so stop
+    // asking for frames. Leaving the screen cancels the pending frame instead.
+    if (!reduced.matches && elapsed < TOTAL && visibleNow()) {
       lastFrame = now;
       frame = requestAnimationFrame(draw);
     }
@@ -248,21 +244,19 @@
 
   const redraw = () => { if (!frame) frame = requestAnimationFrame(draw); };
 
-  // Drop pending frames when motion is not allowed, keeping elapsed time frozen so
-  // resuming continues from the same point instead of jumping ahead.
+  // Stop only the animation loop when the canvas is off-screen or the tab is hidden.
+  // Elapsed time stays frozen so returning continues from the same point instead of
+  // jumping ahead. With reduced motion a single still frame is still wanted.
   function syncFrames() {
-    if (!framesAllowed()) {
+    if (!visibleNow()) {
       if (frame) { cancelAnimationFrame(frame); frame = 0; }
       lastFrame = 0;
-    } else if (elapsed < TOTAL) redraw();
+    } else if (reduced.matches) redraw();
+    else if (elapsed < TOTAL) redraw();
   }
 
-  function show(index, fromHold = false) {
-    if (index === shown) {
-      if (fromHold) manual = true;
-      redraw();
-      return;
-    }
+  function show(index) {
+    if (index === shown) return;
     shown = index;
     const slug = new URL(rows[index].href).pathname.split('/').filter(Boolean).pop();
     const chosen = assign(slug);
@@ -276,22 +270,15 @@
     caption.textContent = FIGURES[slug]?.[1] ?? 'A new page';
     elapsed = reduced.matches ? TOTAL : 0;
     lastFrame = 0;
-    manual = fromHold;
     redraw();
   }
 
-  // One rule for moving on: motion allowed, not paused, not held by a hovered or
-  // focused piece, on screen, in a visible tab.
+  // One rule for moving on: motion allowed, not held by a hovered or focused piece,
+  // on screen, in a visible tab.
   function schedule() {
     clearTimeout(timer);
-    if (reduced.matches || paused || held || !visible || document.hidden) return;
+    if (reduced.matches || held || !visibleNow()) return;
     timer = setTimeout(() => { show((shown + 1) % rows.length); schedule(); }, HOLD);
-  }
-
-  function syncToggle() {
-    toggle.hidden = reduced.matches;
-    toggle.dataset.state = paused ? 'paused' : 'playing';
-    toggle.setAttribute('aria-label', paused ? 'Play the drawings' : 'Pause the drawings');
   }
 
   function resize() {
@@ -304,12 +291,11 @@
     redraw();
   }
 
-  toggle.addEventListener('click', () => { paused = !paused; syncToggle(); syncFrames(); schedule(); });
   // Keep pointer hover and keyboard focus separate so leaving one never cancels the other.
   function hold() {
     const index = hovered >= 0 ? hovered : focused;
     held = index >= 0;
-    if (held) show(index, true);
+    if (held) show(index);
     syncFrames();
     schedule();
   }
@@ -341,15 +327,13 @@
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColours(); redraw(); });
   reduced.addEventListener('change', () => {
     if (reduced.matches) elapsed = TOTAL;
-    syncToggle();
     syncFrames();
-    redraw();
+    if (visibleNow()) redraw();
     schedule();
   });
 
   readColours();
   resize();
-  syncToggle();
   show(0);
   schedule();
 })();

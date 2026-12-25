@@ -165,8 +165,8 @@ motion or without JavaScript every element is simply in its final state.
 
 `/writing/` has the one other loop: a dotted field beside the title whose dots
 gather into a small drawing for each piece, in list order, and mark that piece's
-number in the list. Hovering or focusing a piece draws it straight away. It has the
-same round pause button as the hero, stops off-screen and in hidden tabs, and with
+number in the list. Hovering or focusing a piece draws it straight away. It loops
+continuously with no pause control, stops off-screen and in hidden tabs, and with
 reduced motion shows a still drawing. Colours are the sage, blue and sand family
 plus a clay for warmth (`--fig-*` in `writing-figure.css`). New pieces get a plain
 page drawing until they are given their own in `writing-figure.js`.
