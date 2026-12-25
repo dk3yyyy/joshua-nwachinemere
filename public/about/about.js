@@ -73,8 +73,9 @@
     let onScreen = true;
     const queue = (delay) => {
       window.clearTimeout(timer);
+      if (reduce.matches) return;
       timer = window.setTimeout(() => {
-        if (!onScreen || name.dataset.act) return;
+        if (!onScreen || name.dataset.act || reduce.matches) return;
         name.dataset.act = acts[next];
         next = (next + 1) % acts.length;
         ending = next === 0;
@@ -88,6 +89,14 @@
       // Out of sight after the high-five: swap sides for the next round.
       if (ending) name.toggleAttribute('data-swapped');
       queue(REST);
+    });
+    reduce.addEventListener('change', () => {
+      if (reduce.matches) {
+        window.clearTimeout(timer);
+        delete name.dataset.act;
+      } else if (onScreen && !name.dataset.act) {
+        queue(REST);
+      }
     });
     if (canObserve) {
       new IntersectionObserver(([entry]) => {

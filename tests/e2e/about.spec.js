@@ -107,6 +107,21 @@ test('a robot and an alien take turns behind the surname, meet, and swap sides',
   await expect(alien).toBeHidden();
 });
 
+test('turning on reduced motion after load hides the friends and restarts when off', async ({ page }) => {
+  await page.goto('./about/');
+  const name = page.getByRole('heading', { level: 1, name: 'Joshua Nwachinemere.' });
+  const friendVisible = () => page.evaluate(() => [...document.querySelectorAll('.about-robot')].some((node) => getComputedStyle(node).display !== 'none'));
+  await expect(name).toHaveAttribute('data-act', /robot|alien|both/, { timeout: 6000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => name.evaluate((node) => node.dataset.act || '')).toBe('');
+  expect(await friendVisible()).toBe(false);
+  await page.waitForTimeout(1500);
+  expect(await friendVisible()).toBe(false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(friendVisible, { timeout: 6000 }).toBe(true);
+  await expect(name).toHaveAttribute('data-act', /robot|alien|both/, { timeout: 6000 });
+});
+
 test('the About page plays its hero entrance once and settles at rest', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
