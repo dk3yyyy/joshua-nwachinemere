@@ -108,6 +108,11 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   reproduce block. It is generated from the report JSON and its companion
   case data by `scripts/build-evaluation-page.mjs` (run before every build);
   nothing on it is typed by hand, and a test fails if it drifts from the data.
+- **About friends**: a small robot and an alien in a matching suit (sage hands and
+  skin, sand and blue lights) hide behind the surname on `/about/`. They loop while
+  the name is on screen: robot waves, alien waves, both come up and high-five, then
+  they swap sides for the next round.
+  Absent with reduced motion or without JavaScript.
 - **Assistant**: white popup with moss seal tile, restrained message bubbles
   and an explicit busy state.
 

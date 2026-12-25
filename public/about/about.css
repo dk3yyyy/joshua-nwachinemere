@@ -83,7 +83,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-o
 .has-reveal .about-contact-inner.is-inview { opacity: 1; transform: none; }
 
 /* Hero entrance: plays once on load. Without .has-intro the page is at rest. */
-.about-hero h1 { margin: 0; font: 700 clamp(46px, 6.6vw, 82px)/1.1 var(--display); letter-spacing: -.04em; text-wrap: balance; }
+/* 78px keeps the whole surname, full stop included, inside its column. */
+.about-hero h1 { position: relative; margin: 0; font: 700 clamp(46px, 6.6vw, 78px)/1.1 var(--display); letter-spacing: -.04em; text-wrap: balance; }
 .hero-line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
 .hero-line-inner { display: block; }
 .hero-line--last { margin-top: .015em; }
@@ -103,6 +104,82 @@ html.has-intro .about-hero .lede { animation: about-fade-up 520ms cubic-bezier(.
 html.has-intro .about-hero .about-actions { animation: about-fade-up 520ms cubic-bezier(.22, 1, .36, 1) 360ms both; }
 html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-bezier(.22, 1, .36, 1) 420ms both; }
 /* The portrait is the LCP element, so it must paint on the first frame. */
+/* Two friends hide behind the surname: a robot and an alien in the same kind of suit.
+   They loop: the robot waves, the alien waves, both come up and high-five, then they swap sides.
+   about.js sets data-act on the heading; everything else is here. Sized in em, so
+   they stay over the same letters at every width. */
+.about-robot { display: none; position: absolute; top: .059em; width: 1.4em; overflow: visible; pointer-events: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+.about-robot--robot { left: 3.35em; }
+.about-robot--alien { left: 4.62em; }
+/* Every other round they swap sides. Flipping each one keeps them face to face. */
+[data-swapped] .about-robot--robot { left: 4.62em; transform: scaleX(-1); }
+[data-swapped] .about-robot--alien { left: 3.35em; transform: scaleX(-1); }
+[data-act="robot"] .about-robot--robot, [data-act="alien"] .about-robot--alien, [data-act="both"] .about-robot { display: block; }
+.robot-paper { fill: var(--surface); }
+.robot-ear, .robot-badge, .robot-hand, .robot-grip rect, .alien-skin { fill: var(--accent); }
+.about-robot--alien .robot-badge, .about-robot--alien .robot-light { fill: #8fb3c6; }
+.robot-light { fill: #dcb365; }
+.robot-screen, .alien-eye { fill: #1d211a; }
+.alien-eye { stroke: none; }
+.alien-glint { fill: #f3f0e7; stroke: none; }
+.alien-smile { stroke: #1d211a; }
+.robot-tube { stroke-width: 13; }
+.robot-tube-fill { stroke: var(--surface); stroke-width: 7.8; }
+.robot-eyes { fill: #c7d5b2; stroke: none; }
+.robot-smile { stroke: #c7d5b2; }
+.robot-spark { display: none; position: absolute; left: 4.49em; top: .1em; width: .4em; overflow: visible; fill: none; stroke: #dcb365; stroke-width: 5; stroke-linecap: round; }
+[data-act="both"] .robot-spark { display: block; opacity: 0; animation: robot-spark 5.6s linear; }
+
+.robot-body { animation: robot-visit 4.4s linear both; }
+.robot-head { transform-origin: 61px 72px; animation: robot-tilt 4.4s ease-in-out both; }
+.robot-eyes, .alien-eyes { transform-origin: 61px 45px; animation: robot-look 4.4s ease-in-out both; }
+.alien-eyes { transform-origin: 61px 42px; animation-name: alien-look; }
+.robot-arm { transform-origin: 85px 91px; animation: robot-wave 4.4s ease-in-out both; }
+.robot-light { animation: robot-light .7s ease-in-out 1.5s 3; }
+.robot-grip { animation: robot-grip 4.4s linear both; }
+[data-act="both"] .robot-body { animation: both-visit 5.6s linear both; }
+[data-act="both"] .robot-head { animation: both-tilt 5.6s ease-in-out both; }
+[data-act="both"] .robot-eyes, [data-act="both"] .alien-eyes { animation: both-look 5.6s ease-in-out both; }
+[data-act="both"] .robot-arm { animation: both-arm 5.6s ease-in-out both; }
+[data-act="both"] .robot-grip { animation: both-grip 5.6s linear both; }
+@keyframes robot-visit {
+  0% { transform: translateY(112px); animation-timing-function: cubic-bezier(.22, 1, .36, 1); }
+  11%, 27% { transform: translateY(37px); animation-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+  38%, 86% { transform: translateY(0); }
+  90% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.6, 0, .9, .4); }
+  98%, 100% { transform: translateY(112px); }
+}
+@keyframes robot-tilt { 0%, 38% { transform: none; } 45%, 74% { transform: rotate(-6deg); } 84%, 100% { transform: none; } }
+@keyframes robot-look {
+  0%, 12% { transform: none; } 15%, 18% { transform: translateX(-6px); } 21%, 25% { transform: translateX(6px); } 29%, 47% { transform: none; }
+  49% { transform: scaleY(.1); } 51%, 68% { transform: none; } 70% { transform: scaleY(.1); } 72%, 100% { transform: none; }
+}
+@keyframes alien-look {
+  0%, 12% { transform: none; } 15%, 18% { transform: translateX(-4px); } 21%, 25% { transform: translateX(4px); } 29%, 47% { transform: none; }
+  49% { transform: scaleY(.1); } 51%, 68% { transform: none; } 70% { transform: scaleY(.1); } 72%, 100% { transform: none; }
+}
+@keyframes robot-wave {
+  0%, 36% { transform: rotate(62deg); } 43% { transform: rotate(-8deg); } 49% { transform: rotate(20deg); } 55% { transform: rotate(-10deg); }
+  61% { transform: rotate(20deg); } 67% { transform: rotate(-10deg); } 73% { transform: rotate(20deg); } 80%, 100% { transform: rotate(4deg); }
+}
+@keyframes robot-light { 50% { fill: #f6e3b4; } }
+@keyframes robot-grip { 0%, 8% { opacity: 0; transform: translateY(7px); } 13%, 87% { opacity: 1; transform: none; } 91%, 100% { opacity: 0; transform: translateY(7px); } }
+/* Together: up, notice each other, high-five, wave, down. The alien is mirrored, so
+   "towards the other one" is the same direction for both. */
+@keyframes both-visit {
+  0% { transform: translateY(112px); animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); }
+  12%, 32% { transform: translateY(0); } 36% { transform: translateY(5px); } 40% { transform: translateY(-5px); } 45%, 88% { transform: translateY(0); }
+  91% { transform: translateY(-5px); animation-timing-function: cubic-bezier(.6, 0, .9, .4); } 98%, 100% { transform: translateY(112px); }
+}
+@keyframes both-tilt { 0%, 14% { transform: none; } 20%, 46% { transform: rotate(5deg); } 54%, 80% { transform: rotate(-4deg); } 87%, 100% { transform: none; } }
+@keyframes both-look { 0%, 14% { transform: none; } 19%, 46% { transform: translateX(4px); } 52%, 64% { transform: none; } 66% { transform: scaleY(.1); } 68%, 100% { transform: none; } }
+@keyframes both-arm {
+  0%, 18% { transform: rotate(62deg); } 30%, 34% { transform: rotate(-22deg); } 40%, 45% { transform: rotate(9deg); }
+  53% { transform: rotate(-12deg); } 59% { transform: rotate(8deg); } 65% { transform: rotate(-12deg); } 71% { transform: rotate(8deg); } 77% { transform: rotate(-12deg); } 85%, 100% { transform: rotate(2deg); }
+}
+@keyframes both-grip { 0%, 6% { opacity: 0; transform: translateY(7px); } 11%, 89% { opacity: 1; transform: none; } 92%, 100% { opacity: 0; transform: translateY(7px); } }
+@keyframes robot-spark { 0%, 38% { opacity: 0; transform: scale(.4); } 41% { opacity: 1; transform: scale(1.1); } 46% { opacity: 1; transform: none; } 50%, 100% { opacity: 0; transform: translateY(-4px); } }
+
 @keyframes about-header-in { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
 @keyframes about-hero-rise { from { transform: translateY(112%); } to { transform: translateY(0); } }
 @keyframes about-marker-swipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
@@ -323,6 +400,7 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .about-robot, .robot-spark { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .scroll-progress { display: none !important; }
   .has-reveal .about-story > div, .has-reveal .about-prose, .has-reveal .about-copy, .has-reveal .about-stack-head, .has-reveal .about-contact-inner { opacity: 1 !important; transform: none !important; }
@@ -342,6 +420,7 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
   .button { border: 1px solid ButtonText; }
 }
 @media print {
+  .about-robot, .robot-spark { display: none !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .scroll-progress { display: none !important; }
   .has-reveal .about-story > div, .has-reveal .about-prose, .has-reveal .about-copy, .has-reveal .about-stack-head, .has-reveal .about-contact-inner { opacity: 1 !important; transform: none !important; transition: none !important; }

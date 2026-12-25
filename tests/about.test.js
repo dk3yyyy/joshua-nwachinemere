@@ -67,7 +67,9 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /<meta property="og:image:alt" content="About Joshua Nwachinemere, AI Engineer, portrait in an olive green jumper and cap" \/>/);
   assert.match(page, /<meta name="twitter:image:alt" content="About Joshua Nwachinemere, AI Engineer, portrait in an olive green jumper and cap" \/>/);
   assert.match(page, /<meta name="twitter:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/og-card\.png" \/>/);
-  assert.match(page, /<h1 id="about-title">\s*<span class="hero-line"><span class="hero-line-inner">Joshua<\/span><\/span>\s*<span class="hero-line hero-line--last"><span class="hero-line-inner"><mark>Nwachinemere\.<\/mark><\/span><\/span>\s*<\/h1>/);
+  assert.match(page, /<h1 id="about-title">\s*<span class="hero-line"><span class="hero-line-inner">Joshua<\/span><\/span>\s*<span class="hero-line hero-line--last"><span class="hero-line-inner"><mark>Nwachinemere\.<\/mark><\/span><\/span>\s*(?:<svg class="(?:about-robot about-robot--(?:robot|alien)|robot-spark)" [^>]*aria-hidden="true" focusable="false">[\s\S]*?<\/svg>\s*){3}<\/h1>/);
+  const name = page.slice(page.indexOf('<h1 id="about-title">'), page.indexOf('</h1>'));
+  assert.equal((name.match(/<g[ >]/g) ?? []).length, (name.match(/<\/g>/g) ?? []).length, 'every group in the drawings is closed');
   assert.equal((page.match(/<picture>/g) ?? []).length, 4);
   assert.match(page, /<section class="about-section about-stack" aria-labelledby="stack-title">/);
   assert.match(page, /<h2 id="stack-title">The stack behind the work\.<\/h2>/);

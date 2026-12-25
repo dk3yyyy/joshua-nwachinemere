@@ -68,6 +68,60 @@ test('the hero portrait is fetched once from the preloaded candidate', async ({ 
   expect(requests).toHaveLength(1);
 });
 
+test('a robot and an alien take turns behind the surname, meet, and swap sides', async ({ page }) => {
+  test.setTimeout(90000);
+  await page.goto('./about/');
+  const name = page.getByRole('heading', { level: 1, name: 'Joshua Nwachinemere.' });
+  const robot = page.locator('.about-robot--robot');
+  const alien = page.locator('.about-robot--alien');
+  const act = async (value, robotOut, alienOut) => {
+    await expect(name).toHaveAttribute('data-act', value, { timeout: 12000 });
+    await expect(robot).toBeVisible({ visible: robotOut });
+    await expect(alien).toBeVisible({ visible: alienOut });
+  };
+  const robotIsLeft = () => page.evaluate(() => {
+    const left = (selector) => document.querySelector(selector).getBoundingClientRect().left;
+    return left('.about-robot--robot') < left('.about-robot--alien');
+  });
+  await act('robot', true, false);
+  await act('alien', false, true);
+  await act('both', true, true);
+  expect(await robotIsLeft()).toBe(true);
+  await act('robot', true, false);
+  await act('alien', false, true);
+  await act('both', true, true);
+  expect(await robotIsLeft(), 'they swap sides every round').toBe(false);
+  for (const width of [320, 390, 880, 881, 1180, 1366, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const fits = await page.evaluate(() => {
+      const mark = document.querySelector('.hero-line--last mark');
+      return mark.getBoundingClientRect().right <= mark.closest('.hero-line').getBoundingClientRect().right + 1
+        && document.documentElement.scrollWidth <= innerWidth + 1;
+    });
+    expect(fits, `surname fits at ${width}px`).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./about/');
+  await page.waitForTimeout(2000);
+  await expect(robot).toBeHidden();
+  await expect(alien).toBeHidden();
+});
+
+test('turning on reduced motion after load hides the friends and restarts when off', async ({ page }) => {
+  await page.goto('./about/');
+  const name = page.getByRole('heading', { level: 1, name: 'Joshua Nwachinemere.' });
+  const friendVisible = () => page.evaluate(() => [...document.querySelectorAll('.about-robot')].some((node) => getComputedStyle(node).display !== 'none'));
+  await expect(name).toHaveAttribute('data-act', /robot|alien|both/, { timeout: 6000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => name.evaluate((node) => node.dataset.act || '')).toBe('');
+  expect(await friendVisible()).toBe(false);
+  await page.waitForTimeout(1500);
+  expect(await friendVisible()).toBe(false);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await expect.poll(friendVisible, { timeout: 6000 }).toBe(true);
+  await expect(name).toHaveAttribute('data-act', /robot|alien|both/, { timeout: 6000 });
+});
+
 test('the About page plays its hero entrance once and settles at rest', async ({ page }) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
