@@ -45,10 +45,16 @@ test('the echo demo explains each case, and nothing overflows', async ({ page })
   }
 });
 
-test('the football game plays five matches and adds up the score', async ({ page }) => {
+test('the football game plays five fixed matches and adds up the score', async ({ page }) => {
   test.setTimeout(120000);
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
+  const matches = JSON.parse(await readFile(new URL('../../public/work/football-forecasting-lab/matches.json', import.meta.url), 'utf8'));
+  const fixedMatches = matches.slice(0, 5);
+  await page.route('**/matches.json', (route) => route.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify(fixedMatches),
+  }));
   await page.goto('./');
   const source = page.getByRole('link', { name: 'View Football Forecasting Lab repository' });
   await expect(source).toHaveAttribute('href', 'https://github.com/dk3yyyy/football_predictor');
@@ -56,25 +62,39 @@ test('the football game plays five matches and adds up the score', async ({ page
   await page.locator('#project-football .project-card-link').click();
   await expect(page).toHaveURL(/\/work\/football-forecasting-lab\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Football forecasts you can trust.');
-  let you = 0;
-  for (let round = 1; round <= 5; round += 1) {
-    await expect(page.locator('[data-round]')).toContainText(`Match ${round} of 5`);
-    await expect(page.locator('[data-score]')).toHaveText('?');
-    await page.locator('.guess').nth(round % 3).click();
-    await expect(page.locator('[data-score]')).toHaveText(/^\d+ – \d+$/);
-    await expect(page.locator('.chances .is-result')).toHaveCount(1);
-    you += await page.locator('.pick').first().evaluate((pick) => Number(pick.classList.contains('is-right')));
-    if (round === 1) {
-      for (const colorScheme of ['light', 'dark']) {
-        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
-        const axe = await new AxeBuilder({ page }).analyze();
-        expect(axe.violations, colorScheme).toEqual([]);
+  const scenarios = [
+    { result: 'home', guess: 0, totals: ['3/5', '2/5', '3/5'], verdict: 'You beat my model!' },
+    { result: 'draw', guess: 1, totals: ['2/5', '2/5', '3/5'], verdict: 'You matched my model.' },
+    { result: 'away', guess: 2, totals: ['0/5', '2/5', '3/5'], verdict: 'My model wins this one.' },
+  ];
+  for (const [index, scenario] of scenarios.entries()) {
+    for (let round = 1; round <= 5; round += 1) {
+      await expect(page.locator('[data-round]')).toContainText(`Match ${round} of 5`);
+      await expect(page.locator('[data-score]')).toHaveText('?');
+      const home = await page.locator('[data-home]').textContent();
+      const away = await page.locator('[data-away]').textContent();
+      const match = fixedMatches.find((item) => item.home === home && item.away === away);
+      expect(match, `${home} v ${away}`).toBeTruthy();
+      await page.locator('.guess').nth(scenario.guess).click();
+      await expect(page.locator('[data-score]')).toHaveText(`${match.score[0]} – ${match.score[1]}`);
+      await expect(page.locator('.chances .is-result')).toHaveCount(1);
+      const result = match.score[0] > match.score[1] ? 'home' : match.score[0] < match.score[1] ? 'away' : 'draw';
+      const expectedMarks = [scenario.result === result, match.modelPick === result, match.bookmaker === result];
+      const marks = await page.locator('.pick').evaluateAll((picks) => picks.map((pick) => pick.classList.contains('is-right')));
+      expect(marks, `${home} v ${away}`).toEqual(expectedMarks);
+      if (index === 0 && round === 1) {
+        for (const colorScheme of ['light', 'dark']) {
+          await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+          const axe = await new AxeBuilder({ page }).analyze();
+          expect(axe.violations, colorScheme).toEqual([]);
+        }
       }
+      await page.locator('.game .button').click();
     }
-    await page.locator('.game .button').click();
+    await expect(page.locator('.finals strong')).toHaveText(scenario.totals);
+    await expect(page.locator('.game-ask')).toHaveText(scenario.verdict);
+    await page.locator('.game').getByRole('button', { name: 'Play again' }).click();
   }
-  await expect(page.locator('.finals strong').first()).toHaveText(`${you}/5`);
-  await page.locator('.game').getByRole('button', { name: 'Play again' }).click();
   await expect(page.locator('[data-round]')).toContainText('Match 1 of 5');
   const seasons = {
     s3: ['Learns', 'Learns', 'Tunes', 'Tested', 'Hidden', 'Hidden', 'Hidden'],

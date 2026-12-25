@@ -35,7 +35,14 @@
 
   function deal() {
     // Work through all 120 before any match comes round again.
-    if (queue.length < ROUNDS) queue = [...matches].sort(() => Math.random() - 0.5);
+    if (queue.length < ROUNDS) {
+      queue = [...matches];
+      // Fisher-Yates: every match has the same chance of appearing in any position.
+      for (let i = queue.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [queue[i], queue[j]] = [queue[j], queue[i]];
+      }
+    }
     round = 0;
     right = { you: 0, model: 0, bookmaker: 0 };
   }
