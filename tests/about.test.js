@@ -227,9 +227,11 @@ test('the Person and AboutPage graph points Google at the real portrait', () => 
   assert.match(home, /<picture class="background-portrait">[\s\S]*?joshua-nwachinemere-portrait\.jpg[\s\S]*?alt="Portrait of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap"/);
   assert.match(home, /class="page-link page-link--card" href="%BASE_URL%about\/">About me <svg class="link-arrow"/);
   assert.match(home, /class="footer-pages" aria-label="More pages"/);
+  const footerPages = home.match(/<nav class="footer-pages"[\s\S]*?<\/nav>/)?.[0] ?? '';
   for (const [href, label] of [['%BASE_URL%about/', 'About'], ['%BASE_URL%writing/', 'Writing'], ['%BASE_URL%evaluation/', 'Evaluation'], ['/privacy', 'Privacy']]) {
-    assert.ok(home.includes(`class="footer-page-link" href="${href}">${label} <svg class="link-arrow"`), `footer page link ${label}`);
+    assert.ok(footerPages.includes(`class="footer-page-link" href="${href}">${label}</a>`), `footer page link ${label}`);
   }
+  assert.doesNotMatch(footerPages, /<svg|link-arrow/);
   assert.match(home, /class="section-heading-top">\s*<h2 id="writing-title">Writing<\/h2>\s*<a class="page-link" href="%BASE_URL%writing\/">All writing <svg class="link-arrow"/);
   assert.equal((home.match(/class="row-arrow" aria-hidden="true"/g) ?? []).length, 10, 'each writing row needs a persistent arrow');
   assert.doesNotMatch(home, /↗|background-more/);

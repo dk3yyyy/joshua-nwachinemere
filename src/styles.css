@@ -358,7 +358,7 @@ h1 {
   transition: background-color .2s ease, border-color .2s ease, transform .2s var(--ease);
 }
 .page-link:hover { background: var(--field); border-color: var(--ink); }
-.page-link:hover .link-arrow, .page-link:focus-visible .link-arrow, .writing-item:hover .link-arrow, .writing-item:focus-visible .link-arrow, .footer-page-link:hover .link-arrow, .footer-page-link:focus-visible .link-arrow { transform: translateX(3px); }
+.page-link:hover .link-arrow, .page-link:focus-visible .link-arrow, .writing-item:hover .link-arrow, .writing-item:focus-visible .link-arrow { transform: translateX(3px); }
 .page-link:active { transform: translateY(1px); }
 
 .writing-list { border-top: 1px solid var(--border); }
@@ -416,7 +416,6 @@ h1 {
 .footer-inner p { margin: 0; }
 .footer-pages { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
 .footer-page-link { display: inline-flex; align-items: center; gap: 4px; padding: 5px 7px; color: var(--muted-strong); border-radius: 999px; text-decoration: none; transition: color .18s ease, background-color .18s ease; }
-.footer-page-link .link-arrow { width: 14px; height: 10px; }
 .footer-page-link:hover, .footer-page-link:focus-visible { color: var(--ink); background: var(--field); }
 .back-top { margin-left: auto; color: var(--ink); text-underline-offset: 3px; }
 @media (prefers-color-scheme: dark) {
