@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="Joshua Nwachinemere" />
+  <meta name="description" content="How Joshua Nwachinemere built Football Forecasting Lab, a model whose percentages you can trust. Guess five real matches and see how you compare." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://joshua-nwachinemere.pages.dev/work/football-forecasting-lab/" />
+  <meta property="og:title" content="Football Forecasting Lab · A project by Joshua Nwachinemere" />
+  <meta property="og:description" content="How Joshua Nwachinemere built Football Forecasting Lab, a model whose percentages you can trust. Guess five real matches and see how you compare." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Joshua Nwachinemere · AI Engineer" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://joshua-nwachinemere.pages.dev/work/football-forecasting-lab/" />
+  <meta property="og:image" content="https://joshua-nwachinemere.pages.dev/images/football-forecasting-dashboard-12cff076.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="833" />
+  <meta property="og:image:alt" content="The Football Forecasting Lab dashboard with fixture probabilities" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/work/project.css?v=b991a84c2a" />
+  <link rel="stylesheet" href="/work/football-forecasting-lab/page.css?v=42dc6bf23c" />
+  <script src="/work/football-forecasting-lab/game.js?v=1f699bbf3f" defer></script>
+  <title>Football Forecasting Lab · Joshua Nwachinemere</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div class="head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span><span>Joshua Nwachinemere</span></a><a class="back" href="/#work">All work</a></div></header>
+
+  <main id="main">
+    <article>
+      <section class="project-hero wrap" aria-labelledby="project-title">
+        <p class="project-name"><svg class="logo-ball" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1B241A"></rect><circle cx="20" cy="20" r="12.5" fill="#F3F0E7"></circle><path d="M20 14.5L25.3 18.3L23.3 24.5H16.7L14.7 18.3Z" fill="#1B241A"></path><path d="M20 14.5V7.5M25.3 18.3L32 16M23.3 24.5L27.3 30.2M16.7 24.5L12.7 30.2M14.7 18.3L8 16" stroke="#1B241A" stroke-width="1.8"></path></svg>Football Forecasting Lab <span>Research</span></p>
+        <h1 id="project-title">Football forecasts <mark>you can trust.</mark></h1>
+        <p class="lede">I built a model that forecasts Premier League matches, then tested it on 1,520 games it had never seen. When it gives something a 60% chance, it happens about 60% of the time.</p>
+        <div class="project-actions"><a class="button button-primary" href="#game">Try to beat it</a><a class="button button-secondary" href="https://github.com/dk3yyyy/football_predictor" target="_blank" rel="noreferrer">Read the code</a></div>
+        <ul class="project-facts" aria-label="Project facts"><li>Python, scikit-learn</li><li>FastAPI, Streamlit</li><li>4 seasons tested</li><li>Open source, MIT</li></ul>
+
+        <div class="game" id="game" data-game="/work/football-forecasting-lab/matches.json" role="group" aria-label="Guess the result">
+          <div class="game-top"><p><strong>You against my model.</strong> Five real matches. Who won?</p><p class="game-round" data-round>Example · August 2022</p></div>
+          <div class="game-pitch">
+            <div class="team"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="f-sand" d="M22 9L8 17L13 31L19 28V55H45V28L51 31L56 17L42 9Q32 19 22 9Z"></path><path d="M22 9Q32 19 42 9"></path></svg><strong data-home>Tottenham</strong><small>At home</small></div>
+            <div class="game-score" data-score>4 – 1</div>
+            <div class="team"><svg viewBox="0 0 64 64" aria-hidden="true"><path class="f-blue" d="M22 9L8 17L13 31L19 28V55H45V28L51 31L56 17L42 9Q32 19 22 9Z"></path><path d="M22 9Q32 19 42 9"></path></svg><strong data-away>Southampton</strong><small>Away</small></div>
+          </div>
+          <div class="game-body" data-body>
+            <p class="game-ask">Before kick-off, my model said:</p>
+            <ul class="chances"><li class="is-result"><span>Tottenham win</span><span class="chance"><i class="x-0"></i></span><span>66%</span></li><li><span>Draw</span><span class="chance"><i class="x-1"></i></span><span>20%</span></li><li><span>Southampton win</span><span class="chance"><i class="x-2"></i></span><span>14%</span></li></ul>
+          </div>
+          <p class="game-note">120 matches picked at random from the 1,520 test games. The bookmakers’ pick is the favourite in the closing odds. Match data: <a class="text-link" href="https://www.football-data.co.uk/" target="_blank" rel="noreferrer">football-data.co.uk</a>. This is a research project, not betting advice.</p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="why-title">
+        <div class="wrap">
+          <p class="kicker">The challenge</p>
+          <h2 id="why-title">Football is hard to call, even for the experts.</h2>
+          <p class="section-intro">Picking the home team every time gets you 44%. Bookmakers, with huge teams and live information, reach 55%. My model uses only past results and gets most of the way there.</p>
+          <ol class="ladder">
+            <li><div><strong>Always pick home</strong><small>The simplest strategy</small></div><div class="rung r-44 bg-clay">44.5%</div></li>
+            <li><div><strong>My model</strong><small>Past results only</small></div><div class="rung r-53 bg-sage">53.0%</div></li>
+            <li><div><strong>The bookmakers</strong><small>Everything known at kick-off</small></div><div class="rung r-55 bg-blue">55.0%</div></li>
+          </ol>
+          <p class="note"><strong>That closes four-fifths of the gap</strong> between the simplest strategy and the professionals. <a class="text-link" href="https://github.com/dk3yyyy/football_predictor/blob/main/docs/evaluation/e0-rolling-1920-2223-2324-2425-2526.md" target="_blank" rel="noreferrer">See the full results</a></p>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="how-title">
+        <div class="wrap">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">From old results to a fair percentage.</h2>
+          <ol class="steps">
+            <li><svg class="bg-sand" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="f-paper" d="M60 100V34H92V100ZM99 100V52H131V100ZM138 100V22H170V100Z"></path><path class="f-sand" d="M60 100V66H92V100ZM99 100V74H131V100ZM138 100V46H170V100Z"></path><path d="M46 100H184"></path></svg><div><span>1</span><strong>Rate every team</strong><p>Each club has a score for attack and one for defence. Both move after every match.</p></div></li>
+            <li><svg class="bg-blue" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="f-paper" d="M52 98V34H146V98"></path><path d="M52 50H146M52 66H146M52 82H146M68 34V98M84 34V98M100 34V98M116 34V98M132 34V98" stroke-width="1.2"></path><circle class="f-blue" cx="174" cy="82" r="15"></circle><path d="M154 92Q148 84 142 80" stroke-dasharray="2 7"></path></svg><div><span>2</span><strong>Estimate the goals</strong><p>Two ratings meet, plus home advantage, to give the goals each side should score.</p></div></li>
+            <li><svg class="bg-sage" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><circle class="f-paper" cx="115" cy="65" r="42"></circle><path class="f-sage" d="M115 65V23A42 42 0 0 1 131 104Z"></path><path class="f-sand" d="M115 65L131 104A42 42 0 0 1 78 86Z"></path><path d="M115 65L78 86"></path></svg><div><span>3</span><strong>Turn them into chances</strong><p>Two methods each give a chance of a win, a draw and a loss. I average them.</p></div></li>
+            <li><svg class="bg-clay" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="f-paper" d="M115 24V96M85 104H145M62 42H168"></path><path class="f-paper" d="M62 42L44 76H80ZM168 42L150 76H186Z"></path><circle class="f-clay" cx="115" cy="24" r="6"></circle></svg><div><span>4</span><strong>Check they’re fair</strong><p>A separate season is used to correct the percentages if they run too high or too low.</p></div></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="project-section project-section--soft" aria-labelledby="hard-title">
+        <div class="wrap">
+          <p class="kicker">The hard part</p>
+          <h2 id="hard-title">Making sure it never sees the future.</h2>
+          <p class="section-intro">It’s easy to look clever about a match you already know. So for every season I test, everything after it stays hidden, and each forecast uses only results from before kick-off.</p>
+          <div class="seasons">
+            <fieldset class="season-tabs"><legend>Pick a season to test</legend>
+              <label><input id="s3" type="radio" name="season" />2022–23</label><label><input id="s4" type="radio" name="season" />2023–24</label><label><input id="s5" type="radio" name="season" checked />2024–25</label><label><input id="s6" type="radio" name="season" />2025–26</label>
+            </fieldset>
+            <ol class="strip"><li>19–20</li><li>20–21</li><li>21–22</li><li>22–23</li><li>23–24</li><li>24–25</li><li>25–26</li></ol>
+            <p class="season-note"><strong class="t-blue">Learns</strong> from the early seasons, <strong class="t-sand">tunes</strong> its percentages on the next one, then is <strong class="t-sage">tested</strong> once.</p>
+          </div>
+          <div class="decision">
+            <div>
+              <h3>The choice I made</h3>
+              <p><strong>I locked the final season away.</strong> I didn’t look at 2025–26 until every design decision was fixed, then scored it once.</p>
+              <p>That matters because you can fool yourself without meaning to. Tweak a model often enough while watching the score, and it starts to fit the test instead of the game.</p>
+            </div>
+            <div>
+              <h3>What it proved</h3>
+              <p>Across five leagues and 1,752 matches in that locked season, the new version gave <strong>better percentages than my old one</strong> on matches neither had seen.</p>
+              <p>Anyone can repeat it. One command downloads the same files, checks they haven’t changed, and rebuilds every number. <a class="text-link" href="https://github.com/dk3yyyy/football_predictor/blob/main/docs/evaluation/v4-rating-model.md" target="_blank" rel="noreferrer">Read how it was tested</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="results-title">
+        <div class="wrap">
+          <p class="kicker">Results</p>
+          <h2 id="results-title">It knows how sure to be.</h2>
+          <p class="section-intro">I grouped all 1,520 forecasts by how confident the model was, then counted how often its pick came true. <strong>Every group landed within two points.</strong></p>
+          <div class="trust">
+            <table><caption>What the model said, and what happened</caption>
+              <thead><tr><th scope="col">Its pick was</th><th scope="col">It said, on average</th><th scope="col">It was right</th></tr></thead>
+              <tbody><tr><th scope="row">Slight favourite</th><td>41%<span class="meter meter--said" aria-hidden="true"><i class="w-41"></i></span></td><td class="good">40%<span class="meter meter--was" aria-hidden="true"><i class="w-40"></i></span></td></tr><tr><th scope="row">Likely</th><td>50%<span class="meter meter--said" aria-hidden="true"><i class="w-50"></i></span></td><td class="good">49%<span class="meter meter--was" aria-hidden="true"><i class="w-49"></i></span></td></tr><tr><th scope="row">Strong</th><td>60%<span class="meter meter--said" aria-hidden="true"><i class="w-60"></i></span></td><td class="good">61%<span class="meter meter--was" aria-hidden="true"><i class="w-61"></i></span></td></tr><tr><th scope="row">Very strong</th><td>71%<span class="meter meter--said" aria-hidden="true"><i class="w-71"></i></span></td><td class="good">72%<span class="meter meter--was" aria-hidden="true"><i class="w-72"></i></span></td></tr></tbody></table>
+            <p class="trust-note">Groups split at 45%, 55% and 65%. <a class="text-link" href="/work/football-forecasting-lab/forecasts.csv" download>Download all 1,520 forecasts</a> and check for yourself.</p>
+          </div>
+          <ul class="results">
+            <li class="bg-sage"><strong>1,520</strong><p>Premier League matches forecast across four seasons, all unseen.</p><a href="https://github.com/dk3yyyy/football_predictor/blob/main/docs/evaluation/e0-rolling-1920-2223-2324-2425-2526.md" target="_blank" rel="noreferrer">See every season</a></li>
+            <li class="bg-blue"><strong>5</strong><p>Leagues tested the same way: England, Spain, Italy, Germany and France.</p><a href="https://github.com/dk3yyyy/football_predictor/tree/main/docs/evaluation" target="_blank" rel="noreferrer">Compare the leagues</a></li>
+            <li class="bg-sand"><strong>280+</strong><p>Automated tests, including ones that guard against seeing the future.</p><a href="https://github.com/dk3yyyy/football_predictor/tree/main/tests" target="_blank" rel="noreferrer">Browse the tests</a></li>
+            <li class="bg-clay"><strong>1</strong><p>Command to rebuild the whole benchmark from public data.</p><a href="https://github.com/dk3yyyy/football_predictor#reproducible-public-data-benchmark" target="_blank" rel="noreferrer">Run it yourself</a></li>
+          </ul>
+          <figure class="dash"><img src="/work/football-forecasting-lab/dashboard.webp" width="1200" height="833" alt="The Football Forecasting Lab dashboard, showing upcoming matches with a percentage for each result" loading="lazy" decoding="async" /><figcaption>The dashboard, shown with made-up demo teams.</figcaption></figure>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="next-title">
+        <div class="wrap">
+          <p class="kicker">What’s next</p>
+          <h2 id="next-title">Where I’d take it from here.</h2>
+          <ul class="next-list">
+            <li><strong>Who’s actually playing</strong>Add injuries and line-ups, recorded with the time each became known, so the no-future rule still holds.</li>
+            <li><strong>Forecasts in public</strong>Publish each one before kick-off, where anyone can keep score.</li>
+            <li><strong>Beyond football</strong>The same testing method fits any forecast about the future, from sales to demand.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-end" aria-labelledby="end-title">
+        <div class="wrap">
+          <h2 id="end-title">Think you can <mark>beat it?</mark></h2>
+          <p>Have another go, look through the code, or get in touch if you’d like to talk about how it works.</p>
+          <div class="project-actions"><a class="button button-primary" href="#game">Play again</a><a class="button button-secondary" href="https://github.com/dk3yyyy/football_predictor" target="_blank" rel="noreferrer">Read the code</a><a class="button button-secondary" href="/#contact">Get in touch</a></div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 Joshua Nwachinemere</p><p class="foot-links"><a href="/">Portfolio</a> <span aria-hidden="true">·</span> <a href="/about/">About</a> <span aria-hidden="true">·</span> <a href="/writing/">Writing</a> <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a></p></div></footer>
+</body>
+</html>

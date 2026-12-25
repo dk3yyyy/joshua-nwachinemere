@@ -43,3 +43,41 @@ test('the echo demo explains each case, and nothing overflows', async ({ page })
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width}px`).toBe(true);
   }
 });
+
+test('the football game plays five matches and adds up the score', async ({ page }) => {
+  test.setTimeout(120000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('./');
+  await page.locator('#project-football .project-card-link').click();
+  await expect(page).toHaveURL(/\/work\/football-forecasting-lab\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Football forecasts you can trust.');
+  let you = 0;
+  for (let round = 1; round <= 5; round += 1) {
+    await expect(page.locator('[data-round]')).toContainText(`Match ${round} of 5`);
+    await expect(page.locator('[data-score]')).toHaveText('?');
+    await page.locator('.guess').nth(round % 3).click();
+    await expect(page.locator('[data-score]')).toHaveText(/^\d+ – \d+$/);
+    await expect(page.locator('.chances .is-result')).toHaveCount(1);
+    you += await page.locator('.pick').first().evaluate((pick) => Number(pick.classList.contains('is-right')));
+    if (round === 1) {
+      for (const colorScheme of ['light', 'dark']) {
+        await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+        const axe = await new AxeBuilder({ page }).analyze();
+        expect(axe.violations, colorScheme).toEqual([]);
+      }
+    }
+    await page.locator('.game .button').click();
+  }
+  await expect(page.locator('.finals strong').first()).toHaveText(`${you}/5`);
+  await page.locator('.game').getByRole('button', { name: 'Play again' }).click();
+  await expect(page.locator('[data-round]')).toContainText('Match 1 of 5');
+  await page.locator('#s3').check();
+  const tested = await page.locator('.strip li').evaluateAll((all) => all.map((li) => getComputedStyle(li, '::after').content.replaceAll('"', '')));
+  expect(tested).toEqual(['Learns', 'Learns', 'Tunes', 'Tested', 'Hidden', 'Hidden', 'Hidden']);
+  for (const width of [320, 390, 760, 761, 960, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width}px`).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});

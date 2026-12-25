@@ -117,7 +117,8 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   the headline, a demo to play with, the problem, how it works in illustrated steps,
   one hard decision, results that each link to their source, and what is next.
   Plain words for non-engineers, sage/blue/sand/clay illustrations in the line style of
-  the laptop and robots. Demos are form controls and CSS, with no JavaScript.
+  the laptop and robots. Demos are form controls and CSS where they can be; the football
+  guessing game needs a small script, and shows a finished example without it.
 - **Guide robot**: the assistant's face, in the launcher and the panel header, set by
   `data-mood` on the widget: idle (blinks, looks around), reading (eyes follow the
   typing), thinking, happy, sorry. In the corner the alien takes a short turn every
