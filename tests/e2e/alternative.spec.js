@@ -256,7 +256,7 @@ test('the lost robot searches the 404 page and rests with reduced motion', async
   expect(axe.violations).toEqual([]);
 });
 
-test('the guide robot reads along, thinks while it waits and is pleased with the answer', async ({ page }) => {
+test('the guide robot reads along and is pleased with the answer', async ({ page }) => {
   await page.goto('./');
   const widget = page.locator('[data-assistant]');
   await page.evaluate(() => window.scrollTo(0, 1500));
@@ -265,19 +265,42 @@ test('the guide robot reads along, thinks while it waits and is pleased with the
   await expect(page.locator('.assistant-seat .guide')).toBeVisible();
   await page.locator('#assistant-question').fill('Who is Joshua?');
   await expect(widget).toHaveAttribute('data-mood', 'reading');
-  // Record every mood, because local answers arrive within a frame.
-  await page.evaluate(() => {
-    const element = document.querySelector('[data-assistant]');
-    window.moods = [];
-    window.waited = false;
-    new MutationObserver(() => window.moods.push(element.dataset.mood)).observe(element, { attributes: true, attributeFilter: ['data-mood'] });
-    new MutationObserver((records) => {
-      if (records.some((r) => [...r.addedNodes].some((n) => n.classList?.contains('assistant-message--thinking')))) window.waited = true;
-    }).observe(document.querySelector('#assistant-conversation'), { childList: true });
-  });
   await page.locator('.assistant-submit').click();
   await expect(widget).toHaveAttribute('data-mood', 'happy');
   await expect(page.locator('.assistant-message--thinking')).toHaveCount(0);
-  expect(await page.evaluate(() => window.waited)).toBe(true);
+  await expect(widget).toHaveAttribute('data-mood', 'idle', { timeout: 6000 });
+});
+
+test('the guide robot thinks and the waiting message stays until a delayed answer arrives', async ({ page, baseURL }) => {
+  const url = new URL('./', baseURL);
+  url.hostname = 'preview.localhost';
+  let release;
+  const hold = new Promise((resolve) => { release = resolve; });
+  await page.route('**/api/ask', async (route) => {
+    await hold;
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ outcome: 'invalid', answer: 'Delayed answer', citations: [], suggestedQuestions: [] }),
+    });
+  });
+  await page.goto(url.href);
+  const widget = page.locator('[data-assistant]');
+  await page.locator('.assistant-launcher').click();
+  await expect(widget).toHaveAttribute('data-mood', 'happy');
+  await page.locator('#assistant-question').fill('Who is Joshua?');
+  await expect(widget).toHaveAttribute('data-mood', 'reading');
+  await page.locator('.assistant-submit').click();
+  await expect(widget).toHaveAttribute('data-mood', 'thinking');
+  const thinking = page.locator('.assistant-message--thinking');
+  await expect(thinking).toBeVisible();
+  await expect(thinking).toContainText('Looking through Joshua’s work');
+  await page.waitForTimeout(300);
+  await expect(thinking).toBeVisible();
+  await expect(widget).toHaveAttribute('data-mood', 'thinking');
+  release();
+  await expect(widget).toHaveAttribute('data-mood', 'happy');
+  await expect(thinking).toHaveCount(0);
+  await expect(page.getByText('Delayed answer', { exact: true })).toBeVisible();
   await expect(widget).toHaveAttribute('data-mood', 'idle', { timeout: 6000 });
 });
