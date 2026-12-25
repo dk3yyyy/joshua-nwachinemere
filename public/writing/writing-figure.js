@@ -225,15 +225,7 @@
 
   function draw(now) {
     frame = 0;
-    // The figure stylesheet may not have applied yet on a first visit. Retry rather
-    // than painting with the canvas default (black) until the --fig-* tokens exist.
-    if (!coloursReady) {
-      if (!readColours()) {
-        if (visibleNow()) frame = requestAnimationFrame(draw);
-        return;
-      }
-      schedule();
-    }
+    if (!coloursReady) return;
     if (lastFrame) elapsed += Math.max(0, now - lastFrame);
     lastFrame = 0;
     const time = reduced.matches ? TOTAL : elapsed;
@@ -296,7 +288,7 @@
   // on screen, in a visible tab.
   function schedule() {
     clearTimeout(timer);
-    if (reduced.matches || held || !visibleNow()) return;
+    if (reduced.matches || held || !visibleNow() || !coloursReady) return;
     timer = setTimeout(() => { show((shown + 1) % rows.length); schedule(); }, HOLD);
   }
 
@@ -353,8 +345,24 @@
     schedule();
   });
 
+  // The figure stylesheet may apply after this deferred script on a first visit. Do
+  // not paint with the canvas default (black): wait for the stylesheet's load event
+  // (or window load) and start once the --fig-* tokens exist. A failed stylesheet
+  // stops here rather than retrying.
+  let styleFailed = false;
+  function startWhenReady() {
+    if (coloursReady || styleFailed || shown < 0 || !readColours()) return;
+    schedule();
+    if (!frame) redraw();
+  }
+  const figureStyle = [...document.querySelectorAll('link[rel="stylesheet"]')].find((link) => /\/writing\/writing-figure\.css(?:\?|$)/.test(link.getAttribute('href') || ''));
+  figureStyle?.addEventListener('error', () => { styleFailed = true; });
+  figureStyle?.addEventListener('load', startWhenReady);
+  window.addEventListener('load', startWhenReady);
+
   const ready = readColours();
   resize();
   show(0);
   if (ready) schedule();
+  else if (document.readyState === 'complete') startWhenReady();
 })();
