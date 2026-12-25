@@ -60,8 +60,49 @@
     window.setTimeout(() => root.classList.remove('has-intro'), 1500);
   }
 
+  // The friends behind the surname take turns, then come up together, for as long as
+  // the name is on screen: robot, alien, both, then swap sides and round again.
+  const initFriends = () => {
+    const name = document.querySelector('.about-robot')?.closest('h1');
+    if (!name) return;
+    const acts = ['robot', 'alien', 'both'];
+    const REST = 1100;
+    let next = 0;
+    let ending = false;
+    let timer = 0;
+    let onScreen = true;
+    const queue = (delay) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!onScreen || name.dataset.act) return;
+        name.dataset.act = acts[next];
+        next = (next + 1) % acts.length;
+        ending = next === 0;
+      }, delay);
+    };
+    name.addEventListener('animationend', (event) => {
+      if (event.animationName !== 'robot-visit' && event.animationName !== 'both-visit') return;
+      // Both finish on the same frame when together; the first one ends the act.
+      if (!name.dataset.act) return;
+      delete name.dataset.act;
+      // Out of sight after the high-five: swap sides for the next round.
+      if (ending) name.toggleAttribute('data-swapped');
+      queue(REST);
+    });
+    if (canObserve) {
+      new IntersectionObserver(([entry]) => {
+        onScreen = entry.isIntersecting;
+        if (onScreen && !name.dataset.act) queue(REST);
+      }).observe(name);
+    }
+    queue(skipIntro ? 400 : 1300);
+  };
   const canObserve = 'IntersectionObserver' in window;
+
   if (canObserve) root.classList.add('has-reveal');
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFriends, { once: true });
+  else initFriends();
 
   const initReveals = () => {
     const textTargets = [...document.querySelectorAll('.about-story > div, .about-prose, .about-copy, .about-stack-head, .about-contact-inner')];
