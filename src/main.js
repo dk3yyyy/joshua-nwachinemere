@@ -133,11 +133,32 @@ if (assistant && assistantLauncher && heroActions) {
 const touchScreen = window.matchMedia('(hover: none) and (pointer: coarse)');
 const assistantTitle = document.querySelector('#assistant-title');
 
+// The robot that hosts the guide. Its mood is one attribute on the widget, and the
+// stylesheet does the rest: idle, reading (someone is typing), thinking, happy, sorry.
+const guideRobot = assistantLauncher?.querySelector('.guide');
+if (guideRobot) document.querySelector('[data-guide-seat]')?.append(guideRobot.cloneNode(true));
+let moodTimer = 0;
+function setMood(mood, lastsFor = 0) {
+  if (!assistant) return;
+  window.clearTimeout(moodTimer);
+  assistant.dataset.mood = mood;
+  if (lastsFor) moodTimer = window.setTimeout(() => setMood('idle'), lastsFor);
+}
+setMood('idle');
+assistantInput?.addEventListener('input', () => {
+  if (assistantForm?.dataset.busy === 'true') return;
+  if (!assistantInput.value) { setMood('idle'); return; }
+  // Its eyes follow the words along the line, then start the next one.
+  assistant.style.setProperty('--reading', String((assistantInput.value.length % 32) / 32));
+  setMood('reading', 2500);
+});
+
 function setAssistantOpen(open, { restoreFocus = false } = {}) {
   if (!assistantLauncher || !assistantPanel) return;
   assistantLauncher.setAttribute('aria-expanded', String(open));
   assistantPanel.hidden = !open;
   if (open) {
+    if (assistantForm?.dataset.busy !== 'true') setMood('happy', 1800);
     window.requestAnimationFrame(() => {
       if (touchScreen.matches && assistantTitle) assistantTitle.focus({ preventScroll: true });
       else assistantInput?.focus();
@@ -260,16 +281,23 @@ async function askAssistant(question) {
   if (!value || assistantForm?.dataset.busy === 'true') return;
   appendMessage(createMessage('assistant-message--question', 'You', value));
   setAssistantBusy(true);
+  setMood('thinking');
+  const thinking = createMessage('assistant-message--thinking', 'Portfolio assistant', 'Looking through Joshua’s work');
+  appendMessage(thinking);
 
   try {
     const response = await requestAnswer(value);
+    thinking.remove();
     if (!response?.answer) throw new Error('Empty assistant response');
     const answerMessage = createMessage('assistant-message--answer', 'Portfolio assistant', response.answer);
     addCitations(answerMessage, response.citations);
     addSuggestions(answerMessage, response.suggestedQuestions?.slice(0, 2));
     appendMessage(answerMessage);
     if (assistantInput) assistantInput.value = '';
+    setMood('happy', 2600);
   } catch {
+    thinking.remove();
+    setMood('sorry', 5000);
     const failure = createMessage(
       'assistant-message--error',
       'Portfolio assistant',

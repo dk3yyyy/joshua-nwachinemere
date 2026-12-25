@@ -255,3 +255,29 @@ test('the lost robot searches the 404 page and rests with reduced motion', async
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
 });
+
+test('the guide robot reads along, thinks while it waits and is pleased with the answer', async ({ page }) => {
+  await page.goto('./');
+  const widget = page.locator('[data-assistant]');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await expect(widget).toHaveAttribute('data-mood', 'idle');
+  await page.locator('.assistant-launcher').click();
+  await expect(page.locator('.assistant-seat .guide')).toBeVisible();
+  await page.locator('#assistant-question').fill('Who is Joshua?');
+  await expect(widget).toHaveAttribute('data-mood', 'reading');
+  // Record every mood, because local answers arrive within a frame.
+  await page.evaluate(() => {
+    const element = document.querySelector('[data-assistant]');
+    window.moods = [];
+    window.waited = false;
+    new MutationObserver(() => window.moods.push(element.dataset.mood)).observe(element, { attributes: true, attributeFilter: ['data-mood'] });
+    new MutationObserver((records) => {
+      if (records.some((r) => [...r.addedNodes].some((n) => n.classList?.contains('assistant-message--thinking')))) window.waited = true;
+    }).observe(document.querySelector('#assistant-conversation'), { childList: true });
+  });
+  await page.locator('.assistant-submit').click();
+  await expect(widget).toHaveAttribute('data-mood', 'happy');
+  await expect(page.locator('.assistant-message--thinking')).toHaveCount(0);
+  expect(await page.evaluate(() => window.waited)).toBe(true);
+  await expect(widget).toHaveAttribute('data-mood', 'idle', { timeout: 6000 });
+});
