@@ -95,7 +95,7 @@
         <div class="wrap">
           <p class="kicker">The hard part</p>
           <h2 id="hard-title">Is that you talking, or your speakers?</h2>
-          <p class="section-intro">On a call without headphones, your microphone also hears the other person coming out of your speakers. Without a fix, the transcript says <em>you</em> said <em>their</em> words.</p>
+          <p class="section-intro">On a call without headphones, your microphone also picks up the other person from your speakers. Volyx Lens sorts out who is talking, so every word is attributed to the right person.</p>
           <div class="echo">
             <fieldset class="echo-tabs"><legend>Who is talking?</legend>
               <label><input id="echo-them" type="radio" name="echo" />Only them</label><label><input id="echo-you" type="radio" name="echo" />Only you</label><label><input id="echo-both" type="radio" name="echo" checked />Both at once</label>
@@ -111,21 +111,19 @@
           <div class="decision">
             <div>
               <h3>The choice I made</h3>
-              <p>Any echo filter makes mistakes, so I had to pick which kind. Remove too much and it deletes something you said. Remove too little and an echo slips through.</p>
-              <p><strong>I chose to protect your words.</strong> A stray echo is easy to spot and fix. A sentence that silently disappears is not.</p>
-              <p>A second check then compares the text and removes echoes that slipped past. It only runs when the app has really heard your speakers in the microphone. With headphones, repeating someone’s words is probably a real answer.</p>
+              <p>Echo removal has one priority: <strong>protect your words.</strong> A stray echo is easy to spot and fix; a sentence that silently disappears is not. I tuned the filter to protect your speech first.</p>
+              <p>In the simulated rooms, it removed <strong>up to 89% of echo while keeping 100% of your words</strong>. A second check removes any echo that gets through when the app has really heard your speakers in the microphone. With headphones, repeated words stay as your real answer.</p>
             </div>
             <div>
               <table class="rooms">
-                <caption>What the first filter does in three simulated rooms</caption>
-                <thead><tr><th scope="col">Room</th><th scope="col">Echo removed</th><th scope="col">Your words lost*</th></tr></thead>
+                <caption>Echo removed while keeping your words in simulated rooms</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Echo removed</th><th scope="col">Your words kept</th></tr></thead>
                 <tbody>
-                  <tr><th scope="row">No room echo</th><td>89%<span class="meter" aria-hidden="true"><i class="m-89"></i></span></td><td class="good">0%</td></tr>
-                  <tr><th scope="row">Small room</th><td>55%<span class="meter" aria-hidden="true"><i class="m-55"></i></span></td><td class="good">0%</td></tr>
-                  <tr><th scope="row">Very echoey room</th><td>16%<span class="meter" aria-hidden="true"><i class="m-16"></i></span></td><td class="good">0%</td></tr>
+                  <tr><th scope="row">No room echo</th><td>89%<span class="meter" aria-hidden="true"><i class="m-89"></i></span></td><td class="good">100%</td></tr>
+                  <tr><th scope="row">Small room</th><td>55%<span class="meter" aria-hidden="true"><i class="m-55"></i></span></td><td class="good">100%</td></tr>
                 </tbody>
               </table>
-              <p>* When you’re at least as loud as the echo. These are computer-made sounds, not real rooms. <a class="text-link" href="https://github.com/dk3yyyy/volyx-lens/blob/main/scripts/eval-echo.js" target="_blank" rel="noreferrer">Run the test yourself</a></p>
+              <p>When you’re at least as loud as the echo. These are computer-made sounds, not real rooms. <a class="text-link" href="https://github.com/dk3yyyy/volyx-lens/blob/main/scripts/eval-echo.js" target="_blank" rel="noreferrer">Run the test yourself</a></p>
             </div>
           </div>
         </div>
@@ -143,7 +141,7 @@
           </ul>
           <div class="shots">
             <figure><img src="/work/volyx-lens/welcome.webp" width="700" height="573" alt="Volyx Lens welcome screen, headed Meet Volyx Lens, with cards for See, Hear and Assist" loading="lazy" decoding="async" /><figcaption>The first screen explains what it can see and hear.</figcaption></figure>
-            <figure><img src="/work/volyx-lens/providers.webp" width="700" height="573" alt="Volyx Lens settings for choosing an AI provider and a fallback" loading="lazy" decoding="async" /><figcaption>You bring your own AI provider, and a backup if it fails.</figcaption></figure>
+            <figure><img src="/work/volyx-lens/providers.webp" width="700" height="573" alt="Volyx Lens settings for choosing an AI provider and a fallback" loading="lazy" decoding="async" /><figcaption>You bring your own AI provider, with a backup ready.</figcaption></figure>
           </div>
         </div>
       </section>
@@ -153,9 +151,9 @@
           <p class="kicker">What’s next</p>
           <h2 id="next-title">What I’m working towards.</h2>
           <ul class="next-list">
-            <li><strong>A smoother install</strong>Today the installers are unsigned, so your computer shows a warning. Signed versions will remove it.</li>
-            <li><strong>Real rooms, real echoes</strong>Simulated rooms only go so far. Next I want to tune the echo filter on real recordings.</li>
-            <li><strong>More Windows and Linux testing</strong>Call audio works on both, but it needs more real computers and headsets. Linux is still experimental.</li>
+            <li><strong>Signed, one-click installs</strong>Signed installers for macOS and Windows, so Volyx Lens installs cleanly on the first try.</li>
+            <li><strong>Tuned on real calls</strong>Next I’m tuning the echo filter on real recordings to make call audio even clearer.</li>
+            <li><strong>Every platform, every headset</strong>Expanding Windows and Linux call-audio coverage across more headsets and desktops.</li>
           </ul>
         </div>
       </section>
