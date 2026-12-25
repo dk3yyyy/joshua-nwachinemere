@@ -27,6 +27,25 @@
 .writing-figure canvas { display: block; width: 100%; aspect-ratio: 100 / 68; }
 .writing-figure figcaption { display: flex; align-items: center; min-height: 30px; margin-top: 8px; color: var(--muted); font: 550 12px/1.4 var(--mono); }
 
+/* The hand that writes the title. The heading text waits, unseen, until the hand has
+   written over it; if the script never arrives it appears by itself. */
+.writing-head h1 { position: relative; }
+.title-baseline { display: inline-block; width: 0; height: 0; }
+.title-ink { position: absolute; z-index: 2; left: 0; width: 3.4em; height: 1.1em; overflow: visible; pointer-events: none; }
+.title-stroke { fill: none; stroke: var(--ink); stroke-width: 215; stroke-linecap: round; stroke-linejoin: round; }
+.title-hand { fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.hand-paper { fill: var(--surface); }
+.hand-lead { fill: var(--ink); }
+.hand-sleeve { fill: var(--accent); }
+.hand-cuff { fill: var(--accent-deep); }
+.hand-pencil { fill: var(--fig-sand); }
+.hand-rubber { fill: var(--fig-clay); }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-writing-title]:not([data-state]) .title-text { animation: title-wait 3s step-end; }
+}
+[data-state="waiting"] .title-text, [data-state="writing"] .title-text { opacity: 0; }
+@keyframes title-wait { from { opacity: 0; } to { opacity: 1; } }
+
 /* the piece being drawn is marked in the list */
 .writing-index-num { transition: color .3s ease, background-color .3s ease, border-color .3s ease; }
 .writing-index-row.is-drawn .writing-index-num { border-color: var(--accent-deep); color: var(--accent-ink); background: var(--accent); }

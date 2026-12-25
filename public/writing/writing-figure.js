@@ -345,15 +345,32 @@
     schedule();
   });
 
+  // Let the hand finish writing the title before the first drawing gathers.
+  const title = document.querySelector('[data-writing-title]');
+  let handDone = !['waiting', 'writing'].includes(title?.dataset.state);
+  let started = false;
+  function begin() {
+    if (started || !handDone || !coloursReady) return;
+    started = true;
+    show(0);
+    schedule();
+  }
+  function handFinished() {
+    handDone = true;
+    if (coloursReady) begin();
+  }
+  if (!handDone) document.addEventListener('writing:written', handFinished, { once: true });
+
   // The figure stylesheet may apply after this deferred script on a first visit. Do
   // not paint with the canvas default (black): wait for the stylesheet's load event
   // (or window load) and start once the --fig-* tokens exist. A failed stylesheet
   // stops here rather than retrying.
   let styleFailed = false;
   function startWhenReady() {
-    if (coloursReady || styleFailed || shown < 0 || !readColours()) return;
-    schedule();
-    if (!frame) redraw();
+    if (coloursReady || styleFailed) return;
+    if (!readColours()) return;
+    if (handDone) begin();
+    else if (!frame) redraw();
   }
   const figureStyle = [...document.querySelectorAll('link[rel="stylesheet"]')].find((link) => /\/writing\/writing-figure\.css(?:\?|$)/.test(link.getAttribute('href') || ''));
   figureStyle?.addEventListener('error', () => { styleFailed = true; });
@@ -362,7 +379,10 @@
 
   const ready = readColours();
   resize();
-  show(0);
-  if (ready) schedule();
-  else if (document.readyState === 'complete') startWhenReady();
+  if (handDone) {
+    if (ready) begin();
+    else if (document.readyState === 'complete') startWhenReady();
+  } else if (ready) {
+    redraw();
+  }
 })();

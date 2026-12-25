@@ -171,6 +171,11 @@ reduced motion shows a still drawing. Colours are the sage, blue and sand family
 plus a clay for warmth (`--fig-*` in `writing-figure.css`). New pieces get a plain
 page drawing until they are given their own in `writing-figure.js`.
 
+The `/writing/` title is written once, on load, by a small line-drawn hand with a
+pencil (sage sleeve, sand pencil, clay rubber). It takes about three seconds, lands exactly on the real
+heading, then leaves; the first dot drawing waits for it. With reduced motion,
+without JavaScript or when the font is slow, the heading is simply there.
+
 ## States
 
 Hover: 1–3px lift, border darkens, link underlines. Focus: 2px ink ring with 3px

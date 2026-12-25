@@ -198,6 +198,8 @@ test('the /writing/ index has the dotted-field drawing, wired for the CSP and mo
   assert.match(page, /<canvas aria-hidden="true"><\/canvas>/);
   assert.match(page, /<figcaption><span data-figure-caption><\/span><\/figcaption>/);
   assert.doesNotMatch(page, /data-figure-toggle|figure-toggle|Pause the drawings|Play the drawings/);
+  assert.match(page, /<h1 data-writing-title><span class="title-text">Writing<\/span><\/h1>/);
+  assert.match(page, /<script src="\/writing\/writing-title\.js\?v=[0-9a-f]{10}" defer><\/script>/);
   assert.doesNotMatch(page, /\sstyle="/);
   const script = await readFile(new URL('../public/writing/writing-figure.js', import.meta.url), 'utf8');
   assert.match(script, /prefers-reduced-motion: reduce/);

@@ -99,11 +99,25 @@ test('the /writing/ index lists all writing and links to each piece', async ({ p
   expect(errors).toEqual([]);
 });
 
+test('a hand writes the title once, then leaves the real heading', async ({ page }) => {
+  await page.goto('./writing/');
+  const title = page.getByRole('heading', { level: 1, name: 'Writing' });
+  await expect(title).toHaveAttribute('data-state', 'writing');
+  await expect(title.locator('.title-hand')).toHaveCount(1);
+  await expect(title).toHaveAttribute('data-state', 'written', { timeout: 10000 });
+  await expect(title.locator('.title-text')).toHaveCSS('opacity', '1');
+  await expect(title.locator('svg')).toHaveCount(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./writing/');
+  await expect(title.locator('svg')).toHaveCount(0);
+  await expect(title.locator('.title-text')).toHaveCSS('opacity', '1');
+});
+
 test('the writing drawing follows the list, loops continuously and stays still with reduced motion', async ({ page }) => {
   await page.goto('./writing/');
   const rows = page.locator('.writing-index-row');
   await expect(page.locator('.writing-figure button')).toHaveCount(0);
-  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await expect(rows.first()).toHaveClass(/is-drawn/, { timeout: 10000 });
   await expect(rows.nth(1)).toHaveClass(/is-drawn/, { timeout: 8000 });
   await expect(rows.nth(2)).toHaveClass(/is-drawn/, { timeout: 8000 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -123,7 +137,7 @@ test('the drawing stops off-screen and resumes when it returns', async ({ page }
   await page.goto('./writing/');
   const rows = page.locator('.writing-index-row');
   const canvas = page.locator('.writing-figure canvas');
-  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await expect(rows.first()).toHaveClass(/is-drawn/, { timeout: 10000 });
   await page.waitForTimeout(150);
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   await page.waitForTimeout(400);
@@ -154,6 +168,7 @@ test('reduced motion repaints the still drawing when another piece is focused', 
 });
 
 test('the drawing starts coloured when the figure stylesheet applies after the script', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/writing/writing-figure.css*', async (route) => {
     const response = await route.fetch();
     const body = await response.text();
@@ -163,9 +178,8 @@ test('the drawing starts coloured when the figure stylesheet applies after the s
     });
   });
   await page.goto('./writing/');
-  const rows = page.locator('.writing-index-row');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveAttribute('data-state', 'written');
   const canvas = page.locator('.writing-figure canvas');
-  await expect(rows.first()).toHaveClass(/is-drawn/);
   const read = () => canvas.evaluate((c) => {
     const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
     let coloured = 0;
@@ -191,7 +205,7 @@ test('hovering another piece does not cancel a focused row when the pointer leav
   test.skip(isMobile, 'mouse hover is a desktop interaction');
   await page.goto('./writing/');
   const rows = page.locator('.writing-index-row');
-  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await expect(rows.first()).toHaveClass(/is-drawn/, { timeout: 10000 });
   await page.keyboard.press('Tab');
   let focused = -1;
   for (let i = 0; i < 20 && focused < 0; i += 1) {
