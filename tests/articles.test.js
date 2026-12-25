@@ -476,3 +476,18 @@ test('static resources stay embeddable so cross-posted copies can hotlink the es
   assert.doesNotMatch(headers, /Cross-Origin-Resource-Policy: same-origin/);
   assert.match(headers, /Cross-Origin-Opener-Policy: same-origin/);
 });
+
+test('essays load the reading helpers, and each living figure still exists', async () => {
+  const script = await readFile(new URL('../public/writing/essay.js', import.meta.url), 'utf8');
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  const names = ['06-trap-map-steps', '06-xcon-rule-base-growth', 'figure-10-poisson-vs-nb', '05-gradient-descent', '06-multiplication'];
+  const pages = articles.map((article) => byPath.get(article.path));
+  for (const page of pages) {
+    assert.match(page, /<script src="\/writing\/essay\.js\?v=[0-9a-f]{10}" defer><\/script>/);
+    assert.match(page, /data-reading-progress aria-hidden="true"/);
+  }
+  for (const name of names) {
+    assert.ok(script.includes(name), `${name} has no recipe`);
+    assert.equal(pages.filter((page) => page.includes(`/${name}`)).length, 1, `${name} should be in exactly one essay`);
+  }
+});

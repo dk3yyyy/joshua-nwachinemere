@@ -472,3 +472,45 @@ test('no sideways scrolling on small or large screens', async ({ page }) => {
     }
   }
 });
+
+const ASTAR = './writing/a-search-the-mathematics-behind-intelligent-pathfinding/';
+const reach = (page, selector) => page.evaluate((query) => {
+  const box = document.querySelector(query).getBoundingClientRect();
+  window.scrollTo({ top: box.top + window.scrollY - 90, behavior: 'instant' });
+}, selector);
+
+test('an essay shows progress, marks the section and searches the A* map live', async ({ page }) => {
+  test.setTimeout(60000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(ASTAR);
+  await expect(page.locator('.toc [aria-current]')).toHaveCount(0);
+  await reach(page, '.live-map');
+  await expect(page.locator('.toc [aria-current]')).toHaveText('A* on a trap map, step by step');
+  await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await expect(page.locator('.live-heading')).toHaveText('Found it', { timeout: 20000 });
+  await expect(page.locator('.live-notes')).toContainText('8 steps, found after opening 13 squares');
+  await expect(page.locator('.live-cell.is-path')).toHaveCount(9);
+  await page.getByRole('button', { name: 'Play again' }).click();
+  await expect(page.locator('.live-heading')).toHaveText('Watch it search');
+  const read = await page.locator('.reading-progress').evaluate((bar) => Number(bar.style.transform.match(/[\d.]+/)[0]));
+  expect(read).toBeGreaterThan(0.1);
+  expect(read).toBeLessThan(0.9);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('pictures uncover once and finish whole, and reduced motion leaves them alone', async ({ page }) => {
+  const url = './writing/the-intelligence-paradox/';
+  await page.goto(url);
+  const covers = page.locator('.figure-cover');
+  await expect(covers).toHaveCount(5);
+  await reach(page, '.figure:has(.figure-cover)');
+  await expect.poll(() => covers.evaluateAll((all) => all.every((cover) => cover.getBoundingClientRect().height < 0.5)), { timeout: 10000 }).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url);
+  await expect(covers).toHaveCount(0);
+  await expect(page.locator('.figure-replay')).toHaveCount(0);
+});

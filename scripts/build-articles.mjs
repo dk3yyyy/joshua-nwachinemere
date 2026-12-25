@@ -383,6 +383,7 @@ async function readArticle(file, root) {
     assets: {
       css: await assetVersion(root, 'public/writing/article.css'),
       codeBlocks: await assetVersion(root, 'public/writing/code-blocks.js'),
+      essay: await assetVersion(root, 'public/writing/essay.js'),
     },
     path: `public/writing/${slug}/index.html`,
     canonical: `${ORIGIN}/writing/${slug}/`,
@@ -478,6 +479,7 @@ ${jsonLdBlock}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
+  <span class="reading-progress" data-reading-progress aria-hidden="true"></span>
   <header class="site-head"><div class="wrap head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span>${AUTHOR}</a><a class="back" href="/writing/">All writing</a></div></header>
 
   <main id="main">
@@ -515,6 +517,7 @@ ${article.bodyHtml}
 
   <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 ${AUTHOR}</p><p><a href="/">joshuanwachinemere.dev</a></p></div></footer>
   <script src="/writing/code-blocks.js?v=${article.assets.codeBlocks}" defer></script>
+  <script src="/writing/essay.js?v=${article.assets.essay}" defer></script>
 </body>
 </html>
 `;
