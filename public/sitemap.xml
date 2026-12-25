@@ -2,9 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://joshua-nwachinemere.pages.dev/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-portrait.jpg</image:loc>
+      <image:title>Portrait of Joshua Nwachinemere, AI Engineer</image:title>
+      <image:caption>Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap by a window</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://joshua-nwachinemere.pages.dev/og-card-v16.png</image:loc>
+      <image:title>Joshua Nwachinemere · AI Engineer</image:title>
+      <image:caption>Social card with a portrait of Joshua Nwachinemere and the line I build intelligent AI systems</image:caption>
+    </image:image>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/images/volyx-lens-current-e3d14fb2.jpg</image:loc>
     </image:image>
@@ -17,20 +27,38 @@
   </url>
   <url>
     <loc>https://joshua-nwachinemere.pages.dev/about/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-portrait.jpg</image:loc>
+      <image:title>Portrait of Joshua Nwachinemere, AI Engineer</image:title>
+      <image:caption>Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap, seated at a table by a window</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-portrait-square.jpg</image:loc>
+      <image:title>Headshot of Joshua Nwachinemere, AI Engineer</image:title>
+      <image:caption>Square headshot of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-at-work.jpg</image:loc>
+      <image:title>Joshua Nwachinemere at work at Northumbria University</image:title>
+      <image:caption>Joshua Nwachinemere working on a laptop at a desk with three monitors in a Northumbria University workspace</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-presenting.jpg</image:loc>
+      <image:title>Joshua Nwachinemere presenting in a classroom</image:title>
+      <image:caption>Joshua Nwachinemere standing at a desk beside a projector screen in a classroom</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-grainger-market.jpg</image:loc>
+      <image:title>Joshua Nwachinemere outside Grainger Market in Newcastle</image:title>
+      <image:caption>Joshua Nwachinemere standing outside Grainger Market in Newcastle</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://joshua-nwachinemere.pages.dev/about/og-card.png</image:loc>
+      <image:title>About Joshua Nwachinemere · AI Engineer</image:title>
+      <image:caption>About card with a portrait of Joshua Nwachinemere and the words Joshua Nwachinemere, AI Engineer</image:caption>
     </image:image>
   </url>
   <url>

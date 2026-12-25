@@ -13,14 +13,14 @@ const wranglerConfig = await readFile(new URL('../wrangler.jsonc', import.meta.u
 const assistantDocs = await readFile(new URL('../docs/portfolio-assistant.md', import.meta.url), 'utf8');
 const pagesWorkerBuildScript = await readFile(new URL('../scripts/build-pages-worker.mjs', import.meta.url), 'utf8');
 const packageJson = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
-const socialCard = await readFile(new URL('../public/og-card-v15.png', import.meta.url));
+const socialCard = await readFile(new URL('../public/og-card-v16.png', import.meta.url));
 const localReviewReport = await readFile(new URL('../public/evidence/local-review-intelligence-evaluation-report.json', import.meta.url));
 const localReviewReportJson = JSON.parse(localReviewReport);
 const localReviewHybridReport = await readFile(new URL('../public/evidence/local-review-intelligence-hybrid-evaluation-report.json', import.meta.url));
 const localReviewHybridReportJson = JSON.parse(localReviewHybridReport);
 
 const siteUrl = 'https://joshua-nwachinemere.pages.dev/';
-const socialCardUrl = `${siteUrl}og-card-v15.png`;
+const socialCardUrl = `${siteUrl}og-card-v16.png`;
 const projectNames = [
   'Volyx Lens',
   'Local Review Intelligence',
@@ -432,6 +432,8 @@ test('the person graph names every verified profile and keeps the description sh
     'https://medium.com/@joshua-nwachinemere',
     'https://hackernoon.com/u/dk3yyyy',
     'https://orcid.org/0009-0000-7388-3586',
+    'https://himalayas.app/@joshuanwachinemere',
+    'https://www.crunchbase.com/person/joshua-nwachinemere',
   ]) assert.ok(person.sameAs.includes(url), `sameAs should include ${url}`);
 });
 
@@ -445,10 +447,10 @@ test('publishes production-aligned social metadata and the approved landing-page
   assert.match(html, /<meta property="og:image:type" content="image\/png"/);
   assert.match(html, /<meta property="og:image:width" content="1200"/);
   assert.match(html, /<meta property="og:image:height" content="630"/);
-  assert.match(html, /<meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer building intelligent AI systems"/);
+  assert.match(html, /<meta property="og:image:alt" content="Portrait of Joshua Nwachinemere, AI Engineer, beside the words I build intelligent AI systems"/);
   assert.ok(html.includes(`<meta name="twitter:image" content="${socialCardUrl}"`));
-  assert.match(html, /<meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer building intelligent AI systems"/);
-  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[0-4])\.png/);
+  assert.match(html, /<meta name="twitter:image:alt" content="Portrait of Joshua Nwachinemere, AI Engineer, beside the words I build intelligent AI systems"/);
+  assert.doesNotMatch(html, /og-card-v(?:[1-9]|1[0-5])\.png/);
 });
 
 test('all external new-tab links are protected and fragments resolve uniquely', () => {

@@ -30,7 +30,7 @@ const AUTHOR = 'Joshua Nwachinemere';
 const SITE_NAME = 'Joshua Nwachinemere · AI Engineer';
 const WRITING_TITLE = 'Joshua Nwachinemere · Writing';
 const WRITING_DESCRIPTION = 'All writing by Joshua Nwachinemere: essays and notes on AI engineering, expert systems, neural networks, pathfinding, footfall forecasting, retrieval, agent memory and tool contracts.';
-const OG_IMAGE = '/og-card-v15.png';
+const OG_IMAGE = '/og-card-v16.png';
 const WORDS_PER_MINUTE = 220;
 
 const EXTERNAL_PATH = 'articles/external.json';
@@ -453,7 +453,7 @@ function renderArticlePage(article) {
   <meta property="og:image" content="${ORIGIN}${OG_IMAGE}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta property="og:image:alt" content="Portrait of Joshua Nwachinemere, AI Engineer, beside the words I build intelligent AI systems" />
   <meta property="article:published_time" content="${published}" />
   <meta property="article:modified_time" content="${modified}" />
   <meta property="article:author" content="${AUTHOR}" />
@@ -462,7 +462,7 @@ ${tagMeta}
   <meta name="twitter:title" content="${esc(article.title)}" />
   <meta name="twitter:description" content="${esc(article.description)}" />
   <meta name="twitter:image" content="${ORIGIN}${OG_IMAGE}" />
-  <meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta name="twitter:image:alt" content="Portrait of Joshua Nwachinemere, AI Engineer, beside the words I build intelligent AI systems" />
   <link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
@@ -565,12 +565,12 @@ function renderWritingIndex(entries, cssVersion) {
   <meta property="og:image" content="${ORIGIN}${OG_IMAGE}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta property="og:image:alt" content="Portrait of Joshua Nwachinemere, AI Engineer, beside the words I build intelligent AI systems" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Writing · ${AUTHOR}" />
   <meta name="twitter:description" content="${esc(description)}" />
   <meta name="twitter:image" content="${ORIGIN}${OG_IMAGE}" />
-  <meta name="twitter:image:alt" content="Joshua Nwachinemere, AI Engineer" />
+  <meta name="twitter:image:alt" content="Portrait of Joshua Nwachinemere, AI Engineer, beside the words I build intelligent AI systems" />
   <link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml" />
   <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />

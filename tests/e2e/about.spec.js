@@ -30,8 +30,20 @@ test('the About page loads the portrait, work photo and personal photo from the 
   await expect(page.locator('.about-portrait img')).toHaveAttribute('height', '2000');
 
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
-  expect(graph.find((node) => node['@type'] === 'AboutPage')?.primaryImageOfPage?.width).toBe(1600);
-  expect(graph.find((node) => node['@type'] === 'Person')?.image?.url).toContain('joshua-nwachinemere-portrait-square.jpg');
+  const about = graph.find((node) => node['@type'] === 'AboutPage');
+  expect(about?.primaryImageOfPage?.width).toBe(1600);
+  expect(about?.image?.map((image) => image.url)).toEqual(expect.arrayContaining([
+    expect.stringContaining('joshua-nwachinemere-portrait.jpg'),
+    expect.stringContaining('joshua-nwachinemere-at-work.jpg'),
+    expect.stringContaining('joshua-nwachinemere-presenting.jpg'),
+    expect.stringContaining('joshua-nwachinemere-grainger-market.jpg'),
+  ]));
+  const person = graph.find((node) => node['@type'] === 'Person');
+  expect(Array.isArray(person?.image)).toBe(true);
+  expect(person?.image?.map((image) => image.url)).toEqual(expect.arrayContaining([
+    expect.stringContaining('joshua-nwachinemere-portrait-square.jpg'),
+    expect.stringContaining('joshua-nwachinemere-portrait.jpg'),
+  ]));
 
   // Let the last scroll reveal settle before auditing contrast.
   await expect.poll(async () => page.locator('.about-personal .about-copy').evaluate((element) => (
@@ -145,7 +157,7 @@ test('the homepage About navigation and Background card open the About page', as
   expect(errors).toEqual([]);
 
   await page.goto('./');
-  await expect(page.locator('.background-portrait img')).toHaveAttribute('alt', 'Portrait of Joshua Nwachinemere, AI Engineer');
+  await expect(page.locator('.background-portrait img')).toHaveAttribute('alt', 'Portrait of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap');
   const more = page.locator('.background-head .page-link');
   await expect(more).toHaveAttribute('href', '/about/');
   await more.scrollIntoViewIfNeeded();
