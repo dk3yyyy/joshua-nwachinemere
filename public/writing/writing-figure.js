@@ -195,12 +195,18 @@
   let colours = {};
   let scale = 1;
   let shown = -1;
-  let started = 0;
+  let elapsed = 0;
+  let lastFrame = 0;
   let frame = 0;
   let timer = 0;
   let visible = true;
   let paused = false;
   let held = false;
+  let hovered = -1;
+  let focused = -1;
+  let manual = false;
+
+  const TOTAL = MOVE + 350 + PULSE + 400;
 
   const readColours = () => {
     const style = getComputedStyle(document.documentElement);
@@ -209,8 +215,15 @@
 
   const ease = (t) => 1 - (1 - t) ** 3;
 
+  // Frames only run while the canvas is on screen in a visible tab, motion is allowed,
+  // and the loop is not paused (unless the reader is holding a drawing by hover or focus).
+  const framesAllowed = () => !reduced.matches && visible && !document.hidden && (!paused || (manual && held));
+
   function draw(now) {
-    const time = now - started;
+    frame = 0;
+    if (lastFrame) elapsed += Math.max(0, now - lastFrame);
+    lastFrame = 0;
+    const time = reduced.matches ? TOTAL : elapsed;
     context.clearRect(0, 0, canvas.width, canvas.height);
     for (const d of dots) {
       const t = reduced.matches ? 1 : ease(Math.min(1, Math.max(0, (time - d.wait) / MOVE)));
@@ -227,15 +240,29 @@
       context.arc(d.x * scale, d.y * scale, radius * scale, 0, 2 * Math.PI);
       context.fill();
     }
-    // Once the drawing has settled nothing moves, so stop asking for frames.
-    if (!reduced.matches && time < MOVE + 350 + PULSE + 400) frame = requestAnimationFrame(draw);
-    else frame = 0;
+    if (!reduced.matches && elapsed < TOTAL && framesAllowed()) {
+      lastFrame = now;
+      frame = requestAnimationFrame(draw);
+    }
   }
 
   const redraw = () => { if (!frame) frame = requestAnimationFrame(draw); };
 
-  function show(index) {
-    if (index === shown) return;
+  // Drop pending frames when motion is not allowed, keeping elapsed time frozen so
+  // resuming continues from the same point instead of jumping ahead.
+  function syncFrames() {
+    if (!framesAllowed()) {
+      if (frame) { cancelAnimationFrame(frame); frame = 0; }
+      lastFrame = 0;
+    } else if (elapsed < TOTAL) redraw();
+  }
+
+  function show(index, fromHold = false) {
+    if (index === shown) {
+      if (fromHold) manual = true;
+      redraw();
+      return;
+    }
     shown = index;
     const slug = new URL(rows[index].href).pathname.split('/').filter(Boolean).pop();
     const chosen = assign(slug);
@@ -247,12 +274,14 @@
     });
     rows.forEach((row, i) => row.classList.toggle('is-drawn', i === index));
     caption.textContent = FIGURES[slug]?.[1] ?? 'A new page';
-    started = performance.now();
+    elapsed = reduced.matches ? TOTAL : 0;
+    lastFrame = 0;
+    manual = fromHold;
     redraw();
   }
 
-  // One rule for moving on: motion allowed, not paused, not held by a hovered piece,
-  // on screen, in a visible tab.
+  // One rule for moving on: motion allowed, not paused, not held by a hovered or
+  // focused piece, on screen, in a visible tab.
   function schedule() {
     clearTimeout(timer);
     if (reduced.matches || paused || held || !visible || document.hidden) return;
@@ -275,20 +304,48 @@
     redraw();
   }
 
-  toggle.addEventListener('click', () => { paused = !paused; syncToggle(); schedule(); });
+  toggle.addEventListener('click', () => { paused = !paused; syncToggle(); syncFrames(); schedule(); });
+  // Keep pointer hover and keyboard focus separate so leaving one never cancels the other.
+  function hold() {
+    const index = hovered >= 0 ? hovered : focused;
+    held = index >= 0;
+    if (held) show(index, true);
+    syncFrames();
+    schedule();
+  }
   rows.forEach((row, index) => {
-    const hold = () => { held = true; show(index); schedule(); };
-    const release = () => { held = false; schedule(); };
-    row.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') hold(); });
-    row.addEventListener('pointerleave', release);
-    row.addEventListener('focus', () => { if (row.matches(':focus-visible')) hold(); });
-    row.addEventListener('blur', release);
+    row.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      hovered = index;
+      hold();
+    });
+    row.addEventListener('pointerleave', () => {
+      if (hovered !== index) return;
+      hovered = -1;
+      hold();
+    });
+    row.addEventListener('focus', () => {
+      if (!row.matches(':focus-visible')) return;
+      focused = index;
+      hold();
+    });
+    row.addEventListener('blur', () => {
+      if (focused !== index) return;
+      focused = -1;
+      hold();
+    });
   });
-  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }, { threshold: 0.2 }).observe(canvas);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; syncFrames(); schedule(); }, { threshold: 0.2 }).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', () => { syncFrames(); schedule(); });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { readColours(); redraw(); });
-  reduced.addEventListener('change', () => { syncToggle(); redraw(); schedule(); });
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) elapsed = TOTAL;
+    syncToggle();
+    syncFrames();
+    redraw();
+    schedule();
+  });
 
   readColours();
   resize();

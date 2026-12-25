@@ -124,6 +124,47 @@ test('the writing drawing follows the list, can be paused and stays still with r
   }
 });
 
+test('pausing freezes an in-flight drawing and play resumes it from the same point', async ({ page }) => {
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const canvas = page.locator('.writing-figure canvas');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await page.waitForTimeout(150);
+  await page.getByRole('button', { name: 'Pause the drawings' }).click();
+  await expect(page.getByRole('button', { name: 'Play the drawings' })).toBeVisible();
+  const frozen = await canvas.evaluate((c) => c.toDataURL());
+  await page.waitForTimeout(900);
+  expect(await canvas.evaluate((c) => c.toDataURL()), 'the canvas must not keep moving after pausing').toBe(frozen);
+  await page.getByRole('button', { name: 'Play the drawings' }).click();
+  await expect(page.getByRole('button', { name: 'Pause the drawings' })).toBeVisible();
+  await page.waitForTimeout(450);
+  expect(await canvas.evaluate((c) => c.toDataURL()), 'play should resume the frozen transition').not.toBe(frozen);
+  await expect(rows.nth(1)).toHaveClass(/is-drawn/, { timeout: 8000 });
+});
+
+test('hovering another piece does not cancel a focused row when the pointer leaves', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mouse hover is a desktop interaction');
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await page.keyboard.press('Tab');
+  let focused = -1;
+  for (let i = 0; i < 20 && focused < 0; i += 1) {
+    focused = await page.evaluate(() => [...document.querySelectorAll('.writing-index-row')].indexOf(document.activeElement));
+    if (focused < 0) await page.keyboard.press('Tab');
+  }
+  expect(focused).toBeGreaterThanOrEqual(0);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  const hovered = (focused + 2) % await rows.count();
+  await rows.nth(hovered).hover();
+  await expect(rows.nth(hovered)).toHaveClass(/is-drawn/);
+  await page.mouse.move(0, 0);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  await page.waitForTimeout(5200);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  await expect(rows.nth(hovered)).not.toHaveClass(/is-drawn/);
+});
+
 test('the intelligence paradox essay renders its cover, seventeen inline figures, table and captions', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
