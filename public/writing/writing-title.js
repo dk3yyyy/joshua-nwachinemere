@@ -51,15 +51,27 @@
   const text = title?.querySelector('.title-text');
   if (!text) return;
 
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const word = [...text.textContent];
+  let done = false;
+  let abort = () => {};
   const finish = () => {
+    if (done) return;
+    done = true;
     title.dataset.state = 'written';
     document.dispatchEvent(new Event('writing:written'));
   };
-  const word = [...text.textContent];
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !word.every((c) => LETTERS[c])) {
+  if (reduced.matches || !word.every((c) => LETTERS[c])) {
     finish();
     return;
   }
+  // Turning reduced motion on while the font loads or the hand writes stops the
+  // animation at once and shows the real heading.
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return;
+    abort();
+    finish();
+  });
 
   const make = (name, attributes = {}, parent = null) => {
     const node = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -136,6 +148,11 @@
     let index = 0;
     let elapsed = 0;
     let previous = 0;
+    let raf = 0;
+    abort = () => {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      svg.remove();
+    };
     const tick = (now) => {
       // Long gaps (a hidden tab, a busy page) pause the hand instead of skipping letters.
       elapsed += previous ? Math.min(now - previous, 40) : 0;
@@ -146,11 +163,11 @@
         index += 1;
         steps[index]?.start?.();
       }
-      if (index === steps.length) { svg.remove(); return; }
+      if (index === steps.length) { svg.remove(); raf = 0; return; }
       steps[index].run(elapsed / steps[index].time);
-      requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
   }
 
   // The letters are placed from the real heading, so its font has to be ready. If it is
@@ -158,6 +175,9 @@
   title.dataset.state = 'waiting';
   const slow = new Promise((resolve) => { setTimeout(resolve, 1200, 'slow'); });
   Promise.race([document.fonts.load('700 1em "Google Sans"', 'Writing'), slow])
-    .then((result) => { if (result === 'slow' || !result.length) finish(); else write(); })
+    .then((result) => {
+      if (done || reduced.matches) { finish(); return; }
+      if (result === 'slow' || !result.length) finish(); else write();
+    })
     .catch(finish);
 })();

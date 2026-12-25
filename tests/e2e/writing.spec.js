@@ -113,6 +113,47 @@ test('a hand writes the title once, then leaves the real heading', async ({ page
   await expect(title.locator('.title-text')).toHaveCSS('opacity', '1');
 });
 
+test('hovering a row while the hand writes keeps that drawing when the title lands', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mouse hover is a desktop interaction');
+  await page.goto('./writing/');
+  const title = page.getByRole('heading', { level: 1, name: 'Writing' });
+  const rows = page.locator('.writing-index-row');
+  await expect(title).toHaveAttribute('data-state', 'writing');
+  await rows.nth(2).hover();
+  await expect(rows.nth(2)).toHaveClass(/is-drawn/);
+  await expect(title).toHaveAttribute('data-state', 'written', { timeout: 10000 });
+  await expect(title.locator('svg')).toHaveCount(0);
+  await expect(rows.nth(2)).toHaveClass(/is-drawn/);
+  await expect(rows.first()).not.toHaveClass(/is-drawn/);
+});
+
+test('turning on reduced motion during the hand stops it and reveals the heading', async ({ page }) => {
+  await page.goto('./writing/');
+  const title = page.getByRole('heading', { level: 1, name: 'Writing' });
+  await expect(title).toHaveAttribute('data-state', 'writing');
+  await expect(title.locator('.title-hand')).toHaveCount(1);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(title).toHaveAttribute('data-state', 'written', { timeout: 1000 });
+  await expect(title.locator('svg')).toHaveCount(0, { timeout: 1000 });
+  await expect(title.locator('.title-text')).toHaveCSS('opacity', '1');
+});
+
+test('turning on reduced motion while the title font loads skips the hand', async ({ page }) => {
+  await page.route('**/fonts/google-sans-var.woff2*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    await route.continue();
+  });
+  await page.goto('./writing/', { waitUntil: 'domcontentloaded' });
+  const title = page.getByRole('heading', { level: 1, name: 'Writing' });
+  await expect(title).toHaveAttribute('data-state', 'waiting');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(title).toHaveAttribute('data-state', 'written', { timeout: 1000 });
+  await expect(title.locator('svg')).toHaveCount(0);
+  await page.waitForTimeout(900);
+  await expect(title.locator('svg')).toHaveCount(0);
+  await expect(title).toHaveAttribute('data-state', 'written');
+});
+
 test('the writing drawing follows the list, loops continuously and stays still with reduced motion', async ({ page }) => {
   await page.goto('./writing/');
   const rows = page.locator('.writing-index-row');

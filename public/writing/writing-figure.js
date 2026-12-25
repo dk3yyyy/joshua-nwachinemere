@@ -288,7 +288,7 @@
   // on screen, in a visible tab.
   function schedule() {
     clearTimeout(timer);
-    if (reduced.matches || held || !visibleNow() || !coloursReady) return;
+    if (!started || reduced.matches || held || !visibleNow() || !coloursReady) return;
     timer = setTimeout(() => { show((shown + 1) % rows.length); schedule(); }, HOLD);
   }
 
@@ -352,7 +352,8 @@
   function begin() {
     if (started || !handDone || !coloursReady) return;
     started = true;
-    show(0);
+    // A piece held while the hand was writing keeps its drawing once the title lands.
+    show(hovered >= 0 ? hovered : focused >= 0 ? focused : 0);
     schedule();
   }
   function handFinished() {
