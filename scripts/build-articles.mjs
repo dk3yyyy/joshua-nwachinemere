@@ -520,7 +520,7 @@ ${article.bodyHtml}
 `;
 }
 
-function renderWritingIndex(entries, { cssVersion, figureCss, figureJs }) {
+function renderWritingIndex(entries, { cssVersion, figureCss, figureJs, titleJs }) {
   const rows = entries.map((entry, index) => {
     const number = String(index + 1).padStart(2, '0');
     const local = entry.kind === 'local';
@@ -580,6 +580,7 @@ function renderWritingIndex(entries, { cssVersion, figureCss, figureJs }) {
   <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/writing/article.css?v=${cssVersion}" />
   <link rel="stylesheet" href="/writing/writing-figure.css?v=${figureCss}" />
+  <script src="/writing/writing-title.js?v=${titleJs}" defer></script>
   <script src="/writing/writing-figure.js?v=${figureJs}" defer></script>
   <title>Writing · ${AUTHOR}</title>
 </head>
@@ -591,7 +592,7 @@ function renderWritingIndex(entries, { cssVersion, figureCss, figureJs }) {
     <article class="writing-index">
       <header class="essay-head writing-head wrap">
         <p class="kicker">Articles &amp; essays</p>
-        <h1>Writing</h1>
+        <h1 data-writing-title><span class="title-text">Writing</span></h1>
         <p class="lede">Essays on footfall forecasting, pathfinding and search, expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
         <figure class="writing-figure" data-writing-figure>
           <canvas aria-hidden="true"></canvas>
@@ -749,6 +750,7 @@ export async function buildArticles(root = ROOT) {
     contents: renderWritingIndex(entries, {
       cssVersion: await assetVersion(root, 'public/writing/article.css'),
       figureCss: await assetVersion(root, 'public/writing/writing-figure.css'),
+      titleJs: await assetVersion(root, 'public/writing/writing-title.js'),
       figureJs: await assetVersion(root, 'public/writing/writing-figure.js'),
     }),
   });
