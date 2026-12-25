@@ -188,6 +188,10 @@ offset. Disabled: reduced opacity and wait cursor on the assistant submit.
 Assistant busy: visible `Checking…` label plus `aria-busy="true"`. Images load
 lazily with intrinsic dimensions reserved.
 
+Page not found: a lost robot searches with a torch, and each digit of "404" fills
+with sage when the beam reaches it, then a question mark pops up. One 9-second CSS
+loop, no JavaScript. With reduced motion the beam rests on the middle digit.
+
 ## Truth constraints
 
 All figures are verified claims, and each links to where it came from: five
