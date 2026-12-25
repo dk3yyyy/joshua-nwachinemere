@@ -520,7 +520,7 @@ ${article.bodyHtml}
 `;
 }
 
-function renderWritingIndex(entries, cssVersion) {
+function renderWritingIndex(entries, { cssVersion, figureCss, figureJs }) {
   const rows = entries.map((entry, index) => {
     const number = String(index + 1).padStart(2, '0');
     const local = entry.kind === 'local';
@@ -579,6 +579,8 @@ function renderWritingIndex(entries, cssVersion) {
   <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/fonts/google-sans-ext-var.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/writing/article.css?v=${cssVersion}" />
+  <link rel="stylesheet" href="/writing/writing-figure.css?v=${figureCss}" />
+  <script src="/writing/writing-figure.js?v=${figureJs}" defer></script>
   <title>Writing · ${AUTHOR}</title>
 </head>
 <body>
@@ -587,10 +589,14 @@ function renderWritingIndex(entries, cssVersion) {
 
   <main id="main">
     <article class="writing-index">
-      <header class="essay-head wrap">
+      <header class="essay-head writing-head wrap">
         <p class="kicker">Articles &amp; essays</p>
         <h1>Writing</h1>
         <p class="lede">Essays on footfall forecasting, pathfinding and search, expert systems and agents, neural networks, retrieval, agent memory, tool contracts and voice state.</p>
+        <figure class="writing-figure" data-writing-figure>
+          <canvas aria-hidden="true"></canvas>
+          <figcaption><span data-figure-caption></span></figcaption>
+        </figure>
       </header>
       <div class="wrap">
         <p class="writing-index-count">${count} pieces · newest first</p>
@@ -740,7 +746,11 @@ export async function buildArticles(root = ROOT) {
   }
   outputs.push({
     path: 'public/writing/index.html',
-    contents: renderWritingIndex(entries, await assetVersion(root, 'public/writing/article.css')),
+    contents: renderWritingIndex(entries, {
+      cssVersion: await assetVersion(root, 'public/writing/article.css'),
+      figureCss: await assetVersion(root, 'public/writing/writing-figure.css'),
+      figureJs: await assetVersion(root, 'public/writing/writing-figure.js'),
+    }),
   });
   outputs.push({
     path: FEED_PATH,

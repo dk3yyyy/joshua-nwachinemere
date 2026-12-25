@@ -99,6 +99,117 @@ test('the /writing/ index lists all writing and links to each piece', async ({ p
   expect(errors).toEqual([]);
 });
 
+test('the writing drawing follows the list, loops continuously and stays still with reduced motion', async ({ page }) => {
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  await expect(page.locator('.writing-figure button')).toHaveCount(0);
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await expect(rows.nth(1)).toHaveClass(/is-drawn/, { timeout: 8000 });
+  await expect(rows.nth(2)).toHaveClass(/is-drawn/, { timeout: 8000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./writing/');
+  await expect(page.locator('.writing-figure button')).toHaveCount(0);
+  await page.waitForTimeout(5500);
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  const painted = await page.locator('.writing-figure canvas').evaluate((c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v > 0));
+  expect(painted).toBe(true);
+  for (const width of [320, 390, 760, 761, 960, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width}px`).toBe(true);
+  }
+});
+
+test('the drawing stops off-screen and resumes when it returns', async ({ page }) => {
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const canvas = page.locator('.writing-figure canvas');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await page.waitForTimeout(150);
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  await page.waitForTimeout(400);
+  const frozen = await canvas.evaluate((c) => c.toDataURL());
+  await page.waitForTimeout(900);
+  expect(await canvas.evaluate((c) => c.toDataURL()), 'the canvas must not keep moving off-screen').toBe(frozen);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(450);
+  expect(await canvas.evaluate((c) => c.toDataURL()), 'returning to the canvas should resume the drawing').not.toBe(frozen);
+});
+
+test('reduced motion repaints the still drawing when another piece is focused', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const canvas = page.locator('.writing-figure canvas');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  const first = await canvas.evaluate((c) => c.toDataURL());
+  await page.keyboard.press('Tab');
+  let focused = 0;
+  for (let i = 0; i < 20 && focused <= 0; i += 1) {
+    focused = await page.evaluate(() => [...document.querySelectorAll('.writing-index-row')].indexOf(document.activeElement));
+    if (focused <= 0) await page.keyboard.press('Tab');
+  }
+  expect(focused).toBeGreaterThan(0);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  await expect.poll(() => canvas.evaluate((c) => c.toDataURL()), { timeout: 3000 }).not.toBe(first);
+});
+
+test('the drawing starts coloured when the figure stylesheet applies after the script', async ({ page }) => {
+  await page.route('**/writing/writing-figure.css*', async (route) => {
+    const response = await route.fetch();
+    const body = await response.text();
+    await route.fulfill({
+      response,
+      body: route.request().url().includes('colors=1') ? body : body.replace(/:root\s*\{[\s\S]*?\}/g, ''),
+    });
+  });
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const canvas = page.locator('.writing-figure canvas');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  const read = () => canvas.evaluate((c) => {
+    const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let coloured = 0;
+    let black = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (!data[i + 3]) continue;
+      if (data[i] > 30 || data[i + 1] > 30 || data[i + 2] > 30) coloured += 1;
+      else black += 1;
+    }
+    return { coloured, black };
+  });
+  const before = await read();
+  expect(before.coloured, 'no coloured dots before the tokens arrive').toBe(0);
+  expect(before.black, 'must not paint black dots while tokens are missing').toBe(0);
+  await page.evaluate(() => {
+    const link = [...document.querySelectorAll('link[rel="stylesheet"]')].find((node) => /\/writing\/writing-figure\.css/.test(node.getAttribute('href') || ''));
+    link.setAttribute('href', `${link.getAttribute('href')}&colors=1`);
+  });
+  await expect.poll(async () => (await read()).coloured, { timeout: 4000 }).toBeGreaterThan(100);
+});
+
+test('hovering another piece does not cancel a focused row when the pointer leaves', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'mouse hover is a desktop interaction');
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await page.keyboard.press('Tab');
+  let focused = -1;
+  for (let i = 0; i < 20 && focused < 0; i += 1) {
+    focused = await page.evaluate(() => [...document.querySelectorAll('.writing-index-row')].indexOf(document.activeElement));
+    if (focused < 0) await page.keyboard.press('Tab');
+  }
+  expect(focused).toBeGreaterThanOrEqual(0);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  const hovered = (focused + 2) % await rows.count();
+  await rows.nth(hovered).hover();
+  await expect(rows.nth(hovered)).toHaveClass(/is-drawn/);
+  await page.mouse.move(0, 0);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  await page.waitForTimeout(5200);
+  await expect(rows.nth(focused)).toHaveClass(/is-drawn/);
+  await expect(rows.nth(hovered)).not.toHaveClass(/is-drawn/);
+});
+
 test('the intelligence paradox essay renders its cover, seventeen inline figures, table and captions', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });
