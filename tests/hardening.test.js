@@ -62,6 +62,14 @@ test('uses responsive project imagery and self-hosted licensed fonts', async () 
   ]) assert.equal(await exists(file), true, `Missing ${file}`);
 });
 
+test('the 404 page shows the lost robot without scripts or inline styles', async () => {
+  const [page, css] = await Promise.all([read('public/404.html'), read('public/404.css')]);
+  assert.match(page, /<span class="sr-only">Error 404<\/span>\s*<svg viewBox="0 0 360 330" aria-hidden="true" focusable="false">/);
+  assert.equal((page.match(/class="lit lit-\d"/g) ?? []).length, 3);
+  assert.doesNotMatch(page, /<script|\sstyle="/);
+  assert.match(css, /prefers-reduced-motion: reduce/);
+});
+
 test('adds a static 404 and hardened same-origin headers without blocking production indexing', async () => {
   const [headers, notFound] = await Promise.all([read('public/_headers'), read('public/404.html')]);
   for (const directive of [

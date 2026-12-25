@@ -19,9 +19,8 @@
 }
 
 * { box-sizing: border-box; }
-html, body { min-height: 100%; }
 body {
-  display: grid; margin: 0; place-items: center; padding: 24px;
+  display: grid; min-height: 100vh; min-height: 100dvh; margin: 0; place-items: center; padding: 24px;
   color: var(--ink); background: var(--bg);
   font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased;
 }
@@ -31,11 +30,55 @@ main { width: min(860px, 100%); border: 1px solid var(--border); border-radius: 
 .brand { display: inline-flex; align-items: center; gap: 9px; color: var(--ink); font-size: 12px; font-weight: 650; letter-spacing: -.02em; text-decoration: none; }
 .mark { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 7px; color: var(--accent-ink); background: var(--accent); font: 700 9px/1 var(--mono); }
 .meta, .foot { color: var(--muted); font: 550 10px/1.3 var(--mono); letter-spacing: .04em; text-transform: uppercase; }
-.body { display: grid; grid-template-columns: minmax(0, .52fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: clamp(24px, 5vw, 50px); }
-.code { margin: 0; color: transparent; font: 700 clamp(100px, 17vw, 180px)/.8 var(--display); letter-spacing: -.08em; -webkit-text-stroke: 2px var(--border-strong); }
+.body { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); gap: 32px; align-items: center; padding: clamp(24px, 5vw, 50px); }
+/* A lost robot searches with a torch; each digit lights up when the beam finds it. One
+   9-second loop drives everything. The resting state, used with reduced motion, is the
+   beam on the middle digit. */
+.scene svg { display: block; width: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.digits { fill: var(--surface); stroke: var(--border-strong); stroke-width: 4; paint-order: stroke; font: 700 158px/1 var(--display); text-anchor: middle; }
+.digits-lit { fill: var(--accent); stroke: var(--accent-deep); }
+.lit { opacity: 0; animation: lit-1 9s linear infinite; }
+.lit-2 { opacity: 1; animation-name: lit-2; }
+.lit-3 { animation-name: lit-3; }
+.torch { transform: translate(229px, 242px) rotate(-19deg); animation: torch 9s ease-in-out infinite; }
+.torch-beam { stroke: none; }
+.beam-near { stop-color: #e9c26c; stop-opacity: .6; }
+.beam-far { stop-color: #e9c26c; stop-opacity: .06; }
+.ground { stroke: var(--border-strong); stroke-dasharray: 1 9; stroke-width: 3; }
+.paper { fill: var(--surface); }
+.sage { fill: var(--accent); }
+.metal, .light { fill: #dcb365; }
+.screen { fill: #1d211a; }
+.tube { stroke-width: 14; }
+.tube-fill { stroke: var(--surface); stroke-width: 8.4; }
+.eyes, .mouth { fill: #c7d5b2; stroke: none; }
+.light { animation: light 1.5s ease-in-out infinite; }
+.robot .head { transform-origin: 172px 236px; animation: head 9s ease-in-out infinite; }
+.eyes { transform-origin: 172px 203px; animation: eyes 9s ease-in-out infinite; }
+.question { opacity: 0; transform-origin: 254px 206px; animation: question 9s ease-in-out infinite; }
+@keyframes torch {
+  0%, 16% { transform: translate(229px, 242px) rotate(-42deg); }
+  24%, 38% { transform: translate(229px, 242px) rotate(-19deg); }
+  46%, 60% { transform: translate(229px, 242px) rotate(22deg); }
+  68%, 86% { transform: translate(229px, 242px) rotate(8deg); }
+  96%, 100% { transform: translate(229px, 242px) rotate(-42deg); }
+}
+@keyframes lit-1 { 0%, 16% { opacity: 1; } 21%, 91% { opacity: 0; } 96%, 100% { opacity: 1; } }
+@keyframes lit-2 { 0%, 19% { opacity: 0; } 24%, 38% { opacity: 1; } 43%, 100% { opacity: 0; } }
+@keyframes lit-3 { 0%, 41% { opacity: 0; } 46%, 60% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes head { 0%, 16% { transform: rotate(-9deg); } 24%, 38% { transform: rotate(-3deg); } 46%, 60% { transform: rotate(8deg); } 68%, 71% { transform: none; } 74% { transform: rotate(-7deg); } 78% { transform: rotate(7deg); } 82%, 86% { transform: none; } 96%, 100% { transform: rotate(-9deg); } }
+@keyframes eyes {
+  0%, 10% { transform: translate(-7px, -4px); } 11.5% { transform: translate(-7px, -4px) scaleY(.1); } 13%, 16% { transform: translate(-7px, -4px); }
+  24%, 38% { transform: translate(0, -5px); } 46%, 60% { transform: translate(7px, -4px); }
+  68%, 72% { transform: none; } 73.5% { transform: scaleY(.1); } 75%, 86% { transform: none; } 96%, 100% { transform: translate(-7px, -4px); }
+}
+@keyframes question { 0%, 67% { opacity: 0; transform: scale(.5); } 71% { opacity: 1; transform: scale(1.08); } 74%, 86% { opacity: 1; transform: none; } 90%, 100% { opacity: 0; transform: scale(.5); } }
+@keyframes light { 50% { fill: #f6e3b4; } }
+@media (prefers-reduced-motion: reduce) { .scene *, .scene { animation: none !important; } }
+
 .kicker { margin: 0 0 10px; color: var(--muted); font: 600 9px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
-h1 { max-width: 14ch; margin: 0 0 13px; font-family: var(--display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
-h1 mark { padding: .04em .12em .08em; color: var(--accent-ink); background: var(--accent); border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+h1 { max-width: 14ch; margin: 0 0 13px; font-family: var(--display); font-size: clamp(34px, 5vw, 52px); font-weight: 700; line-height: 1.16; letter-spacing: -.035em; text-wrap: balance; }
+h1 mark { padding: 0 .12em .03em; color: var(--accent-ink); background: var(--accent); border-radius: .12em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .lede { max-width: 40ch; margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.55; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 17px; color: var(--accent-ink); border: 1px solid var(--accent-deep); border-radius: 10px; background: var(--accent); box-shadow: inset 0 -2px 0 rgba(0,0,0,.14); font-size: 12px; font-weight: 650; text-decoration: none; }
 .button:hover { background: var(--accent-hover, #B6C89D); }
@@ -47,7 +90,7 @@ h1 mark { padding: .04em .12em .08em; color: var(--accent-ink); background: var(
   .head { padding: 12px 14px; }
   .meta { display: none; }
   .body { grid-template-columns: 1fr; gap: 8px; padding: 24px 18px 28px; }
-  .code { font-size: 96px; }
+  .scene svg { width: min(300px, 100%); margin-inline: auto; }
   .foot { flex-direction: column; gap: 4px; padding: 12px 14px; }
 }
 

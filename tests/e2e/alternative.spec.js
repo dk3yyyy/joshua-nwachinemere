@@ -234,3 +234,24 @@ test('reduced motion and forced colours remain usable', async ({ page }) => {
   await expectNoOverflow(page, 'reduced motion');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });
+
+test('the lost robot searches the 404 page and rests with reduced motion', async ({ page }) => {
+  await page.goto('./404.html');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page doesn’t exist.');
+  await expect(page.locator('.lit-3')).toHaveCSS('opacity', '1', { timeout: 10000 });
+  await expect(page.locator('.lit-1')).toHaveCSS('opacity', '1', { timeout: 10000 });
+  for (const width of [320, 390, 640, 641, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    const clear = await page.evaluate(() => {
+      const scene = document.querySelector('.scene').getBoundingClientRect();
+      const copy = document.querySelector('.copy').getBoundingClientRect();
+      return document.documentElement.scrollWidth <= innerWidth + 1 && (scene.right <= copy.left || scene.bottom <= copy.top);
+    });
+    expect(clear, `${width}px`).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.lit-2')).toHaveCSS('opacity', '1');
+  await expect(page.locator('.lit-1')).toHaveCSS('opacity', '0');
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+});
