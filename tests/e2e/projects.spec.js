@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
@@ -49,6 +50,9 @@ test('the football game plays five matches and adds up the score', async ({ page
   const errors = [];
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto('./');
+  const source = page.getByRole('link', { name: 'View Football Forecasting Lab repository' });
+  await expect(source).toHaveAttribute('href', 'https://github.com/dk3yyyy/football_predictor');
+  await expect(source).toContainText('Source');
   await page.locator('#project-football .project-card-link').click();
   await expect(page).toHaveURL(/\/work\/football-forecasting-lab\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Football forecasts you can trust.');
@@ -72,12 +76,37 @@ test('the football game plays five matches and adds up the score', async ({ page
   await expect(page.locator('.finals strong').first()).toHaveText(`${you}/5`);
   await page.locator('.game').getByRole('button', { name: 'Play again' }).click();
   await expect(page.locator('[data-round]')).toContainText('Match 1 of 5');
-  await page.locator('#s3').check();
-  const tested = await page.locator('.strip li').evaluateAll((all) => all.map((li) => getComputedStyle(li, '::after').content.replaceAll('"', '')));
-  expect(tested).toEqual(['Learns', 'Learns', 'Tunes', 'Tested', 'Hidden', 'Hidden', 'Hidden']);
+  const seasons = {
+    s3: ['Learns', 'Learns', 'Tunes', 'Tested', 'Hidden', 'Hidden', 'Hidden'],
+    s4: ['Learns', 'Learns', 'Learns', 'Tunes', 'Tested', 'Hidden', 'Hidden'],
+    s5: ['Learns', 'Learns', 'Learns', 'Learns', 'Tunes', 'Tested', 'Hidden'],
+    s6: ['Learns', 'Learns', 'Learns', 'Learns', 'Learns', 'Tunes', 'Tested'],
+  };
+  for (const [season, expected] of Object.entries(seasons)) {
+    await page.locator(`#${season}`).check();
+    const tested = await page.locator('.strip li').evaluateAll((all) => all.map((li) => getComputedStyle(li, '::after').content.replaceAll('"', '')));
+    expect(tested, season).toEqual(expected);
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.getByRole('link', { name: 'Download all 1,520 forecasts' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('forecasts.csv');
+  expect((await readFile(await download.path(), 'utf8')).trim().split('\n')).toHaveLength(1521);
   for (const width of [320, 390, 760, 761, 960, 1366]) {
     await page.setViewportSize({ width, height: 800 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width}px`).toBe(true);
   }
   expect(errors).toEqual([]);
+});
+
+test('without JavaScript the football game shows one finished example', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+  await page.goto('./work/football-forecasting-lab/');
+  await expect(page.locator('[data-round]')).toHaveText('Example · August 2022');
+  await expect(page.locator('[data-score]')).toHaveText('4 – 1');
+  await expect(page.locator('.chances .is-result')).toHaveCount(1);
+  await expect(page.locator('.game button')).toHaveCount(0);
+  await context.close();
 });

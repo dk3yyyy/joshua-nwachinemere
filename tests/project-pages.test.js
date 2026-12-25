@@ -49,7 +49,10 @@ test('the football page is versioned, linked and safe under the CSP', async () =
   const shared = createHash('sha256').update(await read('public/work/project.css')).digest('hex').slice(0, 10);
   assert.ok(football.includes(`/work/project.css?v=${shared}`));
   assert.doesNotMatch(football, /\sstyle="|\son\w+="|<script(?![^>]*\bsrc=)/);
-  assert.match(await read('index.html'), /<a class="project-card-link" href="%BASE_URL%work\/football-forecasting-lab\/">/);
+  const home = await read('index.html');
+  assert.match(home, /<a class="project-card-link" href="%BASE_URL%work\/football-forecasting-lab\/">/);
+  const card = home.match(/<article[^>]*id="project-football"[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(card, /href="https:\/\/github\.com\/dk3yyyy\/football_predictor"[^>]*aria-label="View Football Forecasting Lab repository">Source<\/a>/);
   assert.match(await read('public/sitemap.xml'), /\/work\/football-forecasting-lab\/<\/loc>/);
 });
 
