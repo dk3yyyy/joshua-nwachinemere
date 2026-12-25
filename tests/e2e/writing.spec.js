@@ -153,6 +153,27 @@ test('reduced motion repaints the still drawing when another piece is focused', 
   await expect.poll(() => canvas.evaluate((c) => c.toDataURL()), { timeout: 3000 }).not.toBe(first);
 });
 
+test('the drawing starts coloured when the figure stylesheet applies after the script', async ({ page }) => {
+  await page.route('**/writing/writing-figure.css*', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(/:root\s*\{[\s\S]*?\}/g, '');
+    await route.fulfill({ response, body });
+  });
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const canvas = page.locator('.writing-figure canvas');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await page.addStyleTag({ content: ':root { --fig-field:#d8d4cb; --fig-line:#8d8a80; --fig-sage:#7f9660; --fig-blue:#6f93a6; --fig-sand:#c39545; --fig-clay:#c4674c; }' });
+  await expect.poll(async () => canvas.evaluate((c) => {
+    const data = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    let coloured = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] && (data[i] > 30 || data[i + 1] > 30 || data[i + 2] > 30)) coloured += 1;
+    }
+    return coloured;
+  }), { timeout: 4000 }).toBeGreaterThan(100);
+});
+
 test('hovering another piece does not cancel a focused row when the pointer leaves', async ({ page, isMobile }) => {
   test.skip(isMobile, 'mouse hover is a desktop interaction');
   await page.goto('./writing/');

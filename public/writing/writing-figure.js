@@ -192,6 +192,7 @@
   }
 
   let colours = {};
+  let coloursReady = false;
   let scale = 1;
   let shown = -1;
   let elapsed = 0;
@@ -206,15 +207,33 @@
   const TOTAL = MOVE + 350 + PULSE + 400;
   const visibleNow = () => visible && !document.hidden;
 
+  const COLOUR_NAMES = ['field', 'line', 'sage', 'blue', 'sand', 'clay'];
   const readColours = () => {
     const style = getComputedStyle(document.documentElement);
-    colours = Object.fromEntries(['field', 'line', 'sage', 'blue', 'sand', 'clay'].map((name) => [name, style.getPropertyValue(`--fig-${name}`).trim()]));
+    const next = {};
+    for (const name of COLOUR_NAMES) {
+      const value = style.getPropertyValue(`--fig-${name}`).trim();
+      if (!value) return false;
+      next[name] = value;
+    }
+    colours = next;
+    coloursReady = true;
+    return true;
   };
 
   const ease = (t) => 1 - (1 - t) ** 3;
 
   function draw(now) {
     frame = 0;
+    // The figure stylesheet may not have applied yet on a first visit. Retry rather
+    // than painting with the canvas default (black) until the --fig-* tokens exist.
+    if (!coloursReady) {
+      if (!readColours()) {
+        if (visibleNow()) frame = requestAnimationFrame(draw);
+        return;
+      }
+      schedule();
+    }
     if (lastFrame) elapsed += Math.max(0, now - lastFrame);
     lastFrame = 0;
     const time = reduced.matches ? TOTAL : elapsed;
@@ -284,9 +303,11 @@
   function resize() {
     const ratio = Math.min(window.devicePixelRatio || 1, 3);
     const width = Math.round(canvas.clientWidth * ratio);
-    if (!width || width === canvas.width) return;
+    if (!width) return;
+    const height = Math.round(width * 0.68);
+    if (width === canvas.width && height === canvas.height) return;
     canvas.width = width;
-    canvas.height = Math.round(width * 0.68);
+    canvas.height = height;
     scale = width / 100;
     redraw();
   }
@@ -332,8 +353,8 @@
     schedule();
   });
 
-  readColours();
+  const ready = readColours();
   resize();
   show(0);
-  schedule();
+  if (ready) schedule();
 })();
