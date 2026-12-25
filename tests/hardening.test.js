@@ -123,5 +123,8 @@ test('publishes a privacy page with per-page metadata, robots and sitemap covera
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/privacy<\/loc>/);
   assert.doesNotMatch(sitemap, /2026-11-09/);
   assert.match(sitemap, /<lastmod>2026-12-22<\/lastmod>/);
-  assert.match(html, /<a class="footer-page-link" href="\/privacy">Privacy <svg class="link-arrow"/);
+  assert.match(html, /<a class="footer-page-link" href="\/privacy">Privacy<\/a>/);
+  const footerPages = html.match(/<nav class="footer-pages"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  assert.ok(footerPages);
+  assert.doesNotMatch(footerPages, /<svg|link-arrow/);
 });
