@@ -645,7 +645,48 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
   cursor: pointer; font-size: 12px; font-weight: 650; transition: transform .2s var(--ease), border-color .2s ease;
 }
 .assistant-launcher:hover { transform: translateY(-2px); border-color: var(--ink); }
-.assistant-launcher-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 50%; color: var(--accent-ink); background: var(--accent); font: 700 10px/1 var(--mono); }
+.assistant-launcher-mark, .assistant-seat { position: relative; display: block; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 50%; background: var(--accent); }
+.assistant-seat { width: 50px; height: 50px; margin-right: 13px; }
+/* The robot sits in the circle, with its light just over the top edge. */
+.guide { position: absolute; bottom: 0; left: 0; width: 100%; height: 127.87%; border-radius: 0 0 50% 50% / 0 0 39.1% 39.1%; overflow: hidden; fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.guide-paper { fill: var(--surface); }
+.guide-sage { fill: var(--accent); }
+.guide-skin { fill: color-mix(in srgb, var(--accent) 72%, #fff); }
+.guide-blue { fill: #8fb3c6; }
+.guide-light { fill: #dcb365; }
+.guide-screen, .guide-dark { fill: #1d211a; }
+.guide-dark { stroke: none; }
+.guide-eyes { fill: #d6e2c4; stroke: none; transition: transform .25s var(--ease); }
+.guide-joy, .guide-smile, .guide-flat { stroke: #d6e2c4; stroke-width: 3.6; }
+.guide-hmm { fill: #d6e2c4; stroke: none; }
+.guide-grin { stroke: #1d211a; }
+.guide-joy, .guide-flat, .guide-hmm { display: none; }
+.guide-blink { transform-box: fill-box; transform-origin: center; animation: guide-blink 5.2s linear infinite; }
+.guide-head { transform-origin: 61px 72px; }
+/* At rest it looks around; every so often the alien takes a turn in the corner. */
+[data-mood="idle"] .guide-eyes { animation: guide-glance 10.4s ease-in-out infinite; }
+.guide-alien { transform: translateY(150px); }
+[data-mood="idle"] .assistant-launcher .guide-robot { animation: guide-robot-turn 24s infinite; }
+[data-mood="idle"] .assistant-launcher .guide-alien { animation: guide-alien-turn 24s infinite; }
+[data-mood="reading"] .guide-eyes { transform: translate(calc(-7px + 14px * var(--reading, 0)), 5px); }
+[data-mood="thinking"] .guide-eyes { animation: guide-ponder 2.4s ease-in-out infinite; }
+[data-mood="thinking"] .guide-head { animation: guide-tilt 2.4s ease-in-out infinite; }
+[data-mood="thinking"] .guide-light { animation: guide-light .6s ease-in-out infinite alternate; }
+[data-mood="happy"] .guide-head { animation: guide-nod .55s ease-in-out 2; }
+[data-mood="sorry"] .guide-head { transform: rotate(-7deg) translateY(3px); }
+[data-mood="sorry"] .guide-eyes { transform: translateY(4px) scaleY(.75); transform-origin: 61px 45px; }
+[data-mood="happy"] .guide-eyes, [data-mood="thinking"] .guide-smile, [data-mood="sorry"] .guide-smile { display: none; }
+[data-mood="happy"] .guide-joy, [data-mood="thinking"] .guide-hmm, [data-mood="sorry"] .guide-flat { display: block; }
+.assistant-launcher:hover .guide-robot { translate: 0 -7px; }
+.guide-robot { transition: translate .25s var(--ease); }
+@keyframes guide-blink { 0%, 46%, 50%, 100% { transform: none; } 48% { transform: scaleY(.1); } }
+@keyframes guide-glance { 0%, 20% { transform: none; } 24%, 32% { transform: translateX(-6px); } 36%, 44% { transform: translateX(6px); } 48%, 100% { transform: none; } }
+@keyframes guide-ponder { 0%, 40% { transform: translate(-6px, -5px); } 50%, 90% { transform: translate(6px, -5px); } 100% { transform: translate(-6px, -5px); } }
+@keyframes guide-tilt { 0%, 40% { transform: rotate(-5deg); } 50%, 90% { transform: rotate(5deg); } 100% { transform: rotate(-5deg); } }
+@keyframes guide-nod { 45% { transform: translateY(7px); } }
+@keyframes guide-light { to { fill: #fff3cf; } }
+@keyframes guide-robot-turn { 0%, 70% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .4); } 72.5%, 95% { transform: translateY(150px); animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); } 98%, 100% { transform: none; } }
+@keyframes guide-alien-turn { 0%, 73.5% { transform: translateY(150px); animation-timing-function: cubic-bezier(.3, 1.4, .5, 1); } 76.5%, 91.5% { transform: none; animation-timing-function: cubic-bezier(.6, 0, .9, .4); } 94%, 100% { transform: translateY(150px); } }
 .assistant-panel {
   position: absolute; right: 0; bottom: 62px; display: flex; flex-direction: column;
   width: min(390px, calc(100vw - 28px)); max-height: min(620px, calc(100dvh - 96px));
@@ -653,16 +694,19 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
   background: var(--surface); box-shadow: 0 28px 60px -24px rgba(0,0,0,.35);
 }
 .assistant-panel[hidden] { display: none; }
-.assistant-panel-header { display: flex; flex: 0 0 auto; align-items: center; justify-content: space-between; min-height: 70px; padding: 13px 10px 11px 18px; border-bottom: 1px solid var(--border); }
+.assistant-panel-header { display: flex; flex: 0 0 auto; align-items: center; min-height: 70px; padding: 13px 10px 11px 18px; border-bottom: 1px solid var(--border); }
 .assistant-panel-header h2 { margin: 2px 0 0; font-family: var(--display); font-size: 23px; font-weight: 700; letter-spacing: -.03em; }
 .assistant-panel-header h2:focus { outline: none; } /* focused by script on touch screens, never by Tab */
 .assistant-kicker { display: flex; align-items: center; gap: 7px; margin: 0; color: var(--muted); font: 600 9px/1 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
 .assistant-kicker > span { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-deep); }
-.assistant-close { display: grid; width: 42px; height: 42px; place-items: center; padding: 0; color: var(--muted); border: 0; border-radius: 50%; background: transparent; cursor: pointer; font: 300 25px/1 var(--sans); }
+.assistant-close { margin-left: auto; display: grid; width: 42px; height: 42px; place-items: center; padding: 0; color: var(--muted); border: 0; border-radius: 50%; background: transparent; cursor: pointer; font: 300 25px/1 var(--sans); }
 .assistant-close:hover { color: var(--ink); background: var(--field); }
 .assistant-conversation { display: grid; flex: 1 1 auto; align-content: start; gap: 12px; min-height: 0; padding: 15px; overflow-y: auto; overscroll-behavior: contain; }
 .assistant-message { width: fit-content; max-width: 94%; }
 .assistant-message--answer { justify-self: start; }
+.assistant-message--thinking { justify-self: start; color: var(--muted-strong, var(--muted)); }
+.assistant-message--thinking .assistant-copy p::after { display: inline-block; width: 1.2em; text-align: left; content: "…"; animation: guide-dots 1.2s steps(1) infinite; }
+@keyframes guide-dots { 0% { content: "."; } 33% { content: ".."; } 66% { content: "…"; } }
 .assistant-message--error { justify-self: stretch; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--field); }
 .assistant-message--question { justify-self: end; padding: 9px 13px; color: var(--bg); border-radius: 15px 15px 4px 15px; background: var(--ink); }
 .assistant-speaker { margin: 0 0 4px; color: var(--muted); font: 600 8px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }

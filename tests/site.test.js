@@ -694,3 +694,13 @@ test('a hand-drawn arrow points at the evaluation report link', () => {
   assert.doesNotMatch(css, /\.eval-arrow \{[^}]*scaleX\(-1\)/, 'the arrow should stay unmirrored and point at the right-aligned link');
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.eval-arrow \.eval-shaft, \.eval-arrow \.eval-head \{ stroke-dashoffset: 0; animation: none; \} \}/);
 });
+
+test('the guide robot is drawn once, decorative, and has a pose for every mood', () => {
+  assert.equal((html.match(/<svg class="guide"/g) ?? []).length, 1, 'the panel header gets a copy from the script');
+  assert.match(html, /<span class="assistant-launcher-mark" aria-hidden="true">\s*<svg class="guide"/);
+  assert.match(html, /data-guide-seat aria-hidden="true"/);
+  for (const mood of ['idle', 'reading', 'thinking', 'happy', 'sorry']) {
+    assert.ok(css.includes(`[data-mood="${mood}"]`), `missing pose for ${mood}`);
+    assert.ok(mainJs.includes(`setMood('${mood}'`), `mood never used: ${mood}`);
+  }
+});

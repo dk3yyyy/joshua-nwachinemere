@@ -118,6 +118,10 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   one hard decision, results that each link to their source, and what is next.
   Plain words for non-engineers, sage/blue/sand/clay illustrations in the line style of
   the laptop and robots. Demos are form controls and CSS, with no JavaScript.
+- **Guide robot**: the assistant's face, in the launcher and the panel header, set by
+  `data-mood` on the widget: idle (blinks, looks around), reading (eyes follow the
+  typing), thinking, happy, sorry. In the corner the alien takes a short turn every
+  24 seconds. While an answer is on its way the chat says so in words as well.
 - **Assistant**: white popup with moss seal tile, restrained message bubbles
   and an explicit busy state.
 
