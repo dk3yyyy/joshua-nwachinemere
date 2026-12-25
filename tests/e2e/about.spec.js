@@ -24,7 +24,7 @@ test('the About page loads the portrait, work photo and personal photo from the 
     await images.nth(index).scrollIntoViewIfNeeded();
     await expect.poll(async () => images.nth(index).evaluate((image) => (
       image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
-    ))).toMatch(/-480\.webp$|-800\.webp$|-1200\.webp$|-1600\.webp$/);
+    ))).toMatch(/-480\.webp$|-800\.webp$|-1080\.webp$|-1200\.webp$|-1600\.webp$/);
   }
   await expect(page.locator('.about-portrait img')).toHaveAttribute('width', '1600');
   await expect(page.locator('.about-portrait img')).toHaveAttribute('height', '2000');
@@ -66,6 +66,25 @@ test('the hero portrait is fetched once from the preloaded candidate', async ({ 
   await page.waitForTimeout(450);
   expect([...new Set(requests)]).toHaveLength(1);
   expect(requests).toHaveLength(1);
+});
+
+test('a 3x phone chooses the lighter 1080w portrait once', async ({ browser }, testInfo) => {
+  const context = await browser.newContext({
+    baseURL: testInfo.project.use.baseURL,
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
+  });
+  const page = await context.newPage();
+  const requests = [];
+  page.on('request', (request) => {
+    if (/\/about\/media\/joshua-nwachinemere-portrait-\d+\.webp$/.test(request.url())) requests.push(request.url());
+  });
+  await page.goto('./about/', { waitUntil: 'networkidle' });
+  const portrait = page.locator('.about-portrait img');
+  await expect.poll(() => portrait.evaluate((image) => image.currentSrc.split('/').pop()))
+    .toBe('joshua-nwachinemere-portrait-1080.webp');
+  expect(requests).toEqual([expect.stringMatching(/\/joshua-nwachinemere-portrait-1080\.webp$/)]);
+  await context.close();
 });
 
 test('a robot and an alien take turns behind the surname, meet, and swap sides', async ({ page }) => {
