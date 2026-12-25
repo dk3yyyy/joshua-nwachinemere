@@ -113,6 +113,11 @@ radii. Borders are `1px` solid; depth is a low shadow, never a glossy layer.
   the name is on screen: robot waves, alien waves, both come up and high-five, then
   they swap sides for the next round.
   Absent with reduced motion or without JavaScript.
+- **Project pages** (`/work/<project>/`, shared `public/work/project.css`): the idea as
+  the headline, a demo to play with, the problem, how it works in illustrated steps,
+  one hard decision, results that each link to their source, and what is next.
+  Plain words for non-engineers, sage/blue/sand/clay illustrations in the line style of
+  the laptop and robots. Demos are form controls and CSS, with no JavaScript.
 - **Assistant**: white popup with moss seal tile, restrained message bubbles
   and an explicit busy state.
 

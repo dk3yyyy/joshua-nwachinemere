@@ -299,7 +299,8 @@ test('keeps project actions focused on demos, source, and explanatory evidence',
   assert.match(textOnly, /Live site/);
   assert.equal((textOnly.match(/\bSource\b/g) || []).length >= 2, true);
   const lens = html.match(/<article[^>]+id="project-lens"[\s\S]*?<\/article>/)?.[0] ?? '';
-  assert.match(lens, /<a class="project-card-link" href="https:\/\/volyxlens\.pages\.dev\/" target="_blank" rel="noreferrer">/);
+  assert.match(lens, /<a class="project-card-link" href="%BASE_URL%work\/volyx-lens\/">/);
+  assert.match(lens, /<a href="https:\/\/volyxlens\.pages\.dev\/" target="_blank" rel="noreferrer" aria-label="Open the Volyx Lens live site">Live site<\/a>/);
 });
 
 test('includes the approved background, contact, and footer copy', () => {
