@@ -291,9 +291,9 @@
       if (!isIntersecting) continue;
       watcher.unobserve(target);
       const image = target.querySelector('img');
-      const play = plays.get(target);
-      if (image.complete) play();
-      else image.addEventListener('load', play, { once: true });
+      const autoplay = plays.get(target);
+      if (image.complete) autoplay();
+      else image.addEventListener('load', autoplay, { once: true });
     }
   }, { threshold: 0.55 });
   const plays = new Map();
@@ -317,20 +317,25 @@
     if (!isMap && figure.getBoundingClientRect().top < window.innerHeight * 0.8 && figure.getBoundingClientRect().bottom > 0) continue;
     let replay = null;
     let controller;
+    let started = false;
     const updateLabel = () => { if (replay && controller.label) replay.textContent = controller.label(); };
     controller = isMap ? trapMap(figure, picture, updateLabel) : unveil(figure, picture, recipe);
     replay = replayButton(figure, controller.label ? controller.label() : 'Play again');
     replay.addEventListener('click', () => {
+      started = true;
       if (controller.toggle) controller.toggle();
       else controller.play();
       updateLabel();
     });
-    const play = () => {
-      if (reduced) return;
+    // Autoplay may wait for a slow picture to load. Once the reader has used the button,
+    // that pending callback must leave their playing, paused or stopped state alone.
+    const autoplay = () => {
+      if (reduced || started) return;
+      started = true;
       controller.play();
       updateLabel();
     };
-    plays.set(figure, play);
+    plays.set(figure, autoplay);
     stops.push(() => {
       controller.stop();
       replay.remove();

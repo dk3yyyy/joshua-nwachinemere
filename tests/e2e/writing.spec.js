@@ -511,6 +511,29 @@ test('an essay shows progress, marks the section and searches the A* map live', 
   expect(errors).toEqual([]);
 });
 
+test('a reader can pause the map before its picture finishes loading', async ({ page }) => {
+  test.setTimeout(30000);
+  let releaseImage;
+  const imageGate = new Promise((resolve) => { releaseImage = resolve; });
+  await page.route(/\/06-trap-map-steps[^/]*\.(?:png|webp|avif)/, async (route) => {
+    await imageGate;
+    await route.continue();
+  });
+  await page.goto(ASTAR, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.figure-replay')).toHaveText('Play again');
+  await reach(page, '.live-map');
+  await page.getByRole('button', { name: 'Play again' }).click();
+  await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  const paused = await page.locator('.live-heading').textContent();
+  const imageLoaded = page.waitForFunction(() => document.querySelector('img[src*="06-trap-map-steps"]')?.complete === true);
+  releaseImage();
+  await imageLoaded;
+  await page.waitForTimeout(900);
+  await expect(page.locator('.live-heading')).toHaveText(paused);
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();
+});
+
 test('turning on reduced motion mid-essay stops the figures and shows the original pictures', async ({ page }) => {
   test.setTimeout(60000);
   await page.goto(ASTAR);
