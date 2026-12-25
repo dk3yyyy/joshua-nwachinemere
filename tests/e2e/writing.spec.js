@@ -472,3 +472,99 @@ test('no sideways scrolling on small or large screens', async ({ page }) => {
     }
   }
 });
+
+const ASTAR = './writing/a-search-the-mathematics-behind-intelligent-pathfinding/';
+const reach = (page, selector) => page.evaluate((query) => {
+  const box = document.querySelector(query).getBoundingClientRect();
+  window.scrollTo({ top: box.top + window.scrollY - 90, behavior: 'instant' });
+}, selector);
+
+test('an essay shows progress, marks the section and searches the A* map live', async ({ page }) => {
+  test.setTimeout(60000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(ASTAR);
+  await expect(page.locator('.toc [aria-current]')).toHaveCount(0);
+  const contentsLink = page.locator('.toc a[href="#the-robot-the-star-and-a-correction"]');
+  await contentsLink.click();
+  await expect(page.locator('.toc [aria-current]')).toHaveText('The robot, the star and a correction');
+  await reach(page, '.live-map');
+  await expect(page.locator('.toc [aria-current]')).toHaveText('A* on a trap map, step by step');
+  await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  const paused = await page.locator('.live-heading').textContent();
+  await page.waitForTimeout(1500);
+  await expect(page.locator('.live-heading')).toHaveText(paused);
+  await page.getByRole('button', { name: 'Resume' }).click();
+  await expect(page.locator('.live-heading')).not.toHaveText(paused);
+  await expect(page.locator('.live-heading')).toHaveText('Found it', { timeout: 20000 });
+  await expect(page.locator('.live-notes')).toContainText('8 steps, found after opening 13 squares');
+  await expect(page.locator('.live-cell.is-path')).toHaveCount(9);
+  await page.getByRole('button', { name: 'Play again' }).click();
+  await expect(page.locator('.live-heading')).toHaveText('Watch it search');
+  const read = await page.locator('.reading-progress').evaluate((bar) => Number(bar.style.transform.match(/[\d.]+/)[0]));
+  expect(read).toBeGreaterThan(0.1);
+  expect(read).toBeLessThan(0.9);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations).toEqual([]);
+  expect(errors).toEqual([]);
+});
+
+test('a reader can pause the map before its picture finishes loading', async ({ page }) => {
+  test.setTimeout(30000);
+  let releaseImage;
+  const imageGate = new Promise((resolve) => { releaseImage = resolve; });
+  await page.route(/\/06-trap-map-steps[^/]*\.(?:png|webp|avif)/, async (route) => {
+    await imageGate;
+    await route.continue();
+  });
+  await page.goto(ASTAR, { waitUntil: 'domcontentloaded' });
+  await expect(page.locator('.figure-replay')).toHaveText('Play again');
+  await reach(page, '.live-map');
+  await page.getByRole('button', { name: 'Play again' }).click();
+  await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  const paused = await page.locator('.live-heading').textContent();
+  const imageLoaded = page.waitForFunction(() => document.querySelector('img[src*="06-trap-map-steps"]')?.complete === true);
+  releaseImage();
+  await imageLoaded;
+  await page.waitForTimeout(900);
+  await expect(page.locator('.live-heading')).toHaveText(paused);
+  await expect(page.getByRole('button', { name: 'Resume' })).toBeVisible();
+});
+
+test('turning on reduced motion mid-essay stops the figures and shows the original pictures', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto(ASTAR);
+  await reach(page, '.live-map');
+  await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.live-map')).toHaveCount(0);
+  await expect(page.locator('.figure-replay')).toHaveCount(0);
+  await expect(page.locator('img[src*="06-trap-map-steps"]').first()).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./writing/the-intelligence-paradox/');
+  const covers = page.locator('.figure-cover');
+  await expect(covers).toHaveCount(5);
+  await reach(page, '.figure:has(.figure-cover)');
+  await expect.poll(() => covers.first().evaluate((cover) => cover.getAnimations().length), { timeout: 5000 }).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(covers).toHaveCount(0);
+  await expect(page.locator('.figure-replay')).toHaveCount(0);
+  await expect(page.locator('.figure-stage img')).toBeVisible();
+});
+
+test('pictures uncover once and finish whole, and reduced motion leaves them alone', async ({ page }) => {
+  const url = './writing/the-intelligence-paradox/';
+  await page.goto(url);
+  const covers = page.locator('.figure-cover');
+  await expect(covers).toHaveCount(5);
+  await reach(page, '.figure:has(.figure-cover)');
+  await expect.poll(() => covers.evaluateAll((all) => all.every((cover) => cover.getBoundingClientRect().height < 0.5)), { timeout: 10000 }).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(url);
+  await expect(covers).toHaveCount(0);
+  await expect(page.locator('.figure-replay')).toHaveCount(0);
+});

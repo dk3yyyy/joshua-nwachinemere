@@ -190,6 +190,14 @@ pencil (sage sleeve, sand pencil, clay rubber). It takes about three seconds, la
 heading, then leaves; the first dot drawing waits for it. With reduced motion,
 without JavaScript or when the font is slow, the heading is simply there.
 
+Essays stay quiet: a thin progress bar, the current section marked in the contents, and
+one figure per essay that plays once when reached, with a "Play again" button. Those
+figures are the original artwork uncovered bit by bit, so they always end as the finished
+picture; the A* map runs the essay's real algorithm above its picture, and its button
+switches to Pause while it plays and Resume while it is held. Nothing loops beside text
+people are reading. With reduced motion (including when it is turned on mid-essay) or in
+print, only the pictures show.
+
 ## States
 
 Hover: 1–3px lift, border darkens, link underlines. Focus: 2px ink ring with 3px
