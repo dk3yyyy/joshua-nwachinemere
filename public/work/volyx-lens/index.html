@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+  <meta name="author" content="Joshua Nwachinemere" />
+  <meta name="description" content="How Joshua Nwachinemere built Volyx Lens: a desktop AI assistant for macOS, Windows and Linux where you choose what your AI sees and hears." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://joshua-nwachinemere.pages.dev/work/volyx-lens/" />
+  <meta property="og:title" content="Volyx Lens · A project by Joshua Nwachinemere" />
+  <meta property="og:description" content="How Joshua Nwachinemere built Volyx Lens: a desktop AI assistant for macOS, Windows and Linux where you choose what your AI sees and hears." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Joshua Nwachinemere · AI Engineer" />
+  <meta property="og:locale" content="en_GB" />
+  <meta property="og:url" content="https://joshua-nwachinemere.pages.dev/work/volyx-lens/" />
+  <meta property="og:image" content="https://joshua-nwachinemere.pages.dev/images/volyx-lens-current-e3d14fb2.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="628" />
+  <meta property="og:image:alt" content="The Volyx Lens website, headed Choose what your AI sees and hears" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/favicon.svg?v=8" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=2" sizes="32x32 48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="preload" href="/fonts/google-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/work/project.css?v=d703f80f11" />
+  <title>Volyx Lens · Joshua Nwachinemere</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-head"><div class="head-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">JN</span><span>Joshua Nwachinemere</span></a><a class="back" href="/#work">All work</a></div></header>
+
+  <main id="main">
+    <article>
+      <section class="project-hero wrap" aria-labelledby="project-title">
+        <p class="project-name"><img src="/work/volyx-lens/logo.svg" width="40" height="40" alt="" />Volyx Lens <span>Live product</span></p>
+        <h1 id="project-title">You choose what your AI <mark>sees and hears.</mark></h1>
+        <p class="lede">Volyx Lens is a desktop AI assistant I designed and built for macOS, Windows and Linux. It can use your screen, your voice and your meetings, but only the parts you switch on, and only when you ask.</p>
+        <div class="project-actions"><a class="button button-primary" href="https://volyxlens.pages.dev/" target="_blank" rel="noreferrer">Try Volyx Lens</a><a class="button button-secondary" href="https://github.com/dk3yyyy/volyx-lens" target="_blank" rel="noreferrer">Read the code</a></div>
+        <ul class="project-facts" aria-label="Project facts"><li>v0.9.0</li><li>Electron, Swift, Rust</li><li>12 AI providers</li><li>Open source, Apache 2.0</li></ul>
+
+        <div class="board">
+          <p class="board-title"><strong>Try it.</strong> Switch things on and off, and watch what goes with your question.</p>
+          <fieldset class="sources">
+            <legend class="sr-only">What the assistant can use</legend>
+            <label class="source source--screen"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"></rect><path d="M9 20h6M12 16.5V20"></path></svg></span><span><strong>Your screen</strong><small>One picture, when you ask</small></span><input id="on-screen" type="checkbox" checked /></label>
+            <label class="source source--mic"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"></path></svg></span><span><strong>Your voice</strong><small>Turned into text</small></span><input id="on-mic" type="checkbox" checked /></label>
+            <label class="source source--call"><span class="source-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"></path></svg></span><span><strong>The other side of a call</strong><small>Kept apart from your voice</small></span><input id="on-call" type="checkbox" /></label>
+          </fieldset>
+          <svg class="wires" viewBox="0 0 270 288" aria-hidden="true" focusable="false">
+            <path class="wire" d="M0 48C80 48 70 144 135 144M0 144H135M0 240C80 240 70 144 135 144M135 144H270"></path><path class="wire--down" d="M135 -60V348"></path><path class="flow flow--down" d="M135 -60V348"></path>
+            <path class="flow flow--screen" d="M0 48C80 48 70 144 135 144"></path><path class="flow flow--mic" d="M0 144H135"></path><path class="flow flow--call" d="M0 240C80 240 70 144 135 144"></path><path class="flow flow--out" d="M178 144H270"></path>
+            <image href="/work/volyx-lens/logo.svg" x="97" y="106" width="76" height="76"></image>
+          </svg>
+          <div class="request">
+            <p class="request-label">What gets sent</p>
+            <p class="request-question">“What should I fix first?”</p>
+            <ul><li class="sent--screen">A picture of your screen</li><li class="sent--mic">What you said, as text</li><li class="sent--call">What they said, as text</li><li class="sent--none">Nothing else. Just your question.</li></ul>
+            <p class="request-to">Goes <strong>straight to the AI provider you picked.</strong> There is no Volyx Lens server in between.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="why-title">
+        <div class="wrap">
+          <p class="kicker">The problem</p>
+          <h2 id="why-title">AI helps most when it can see your work.</h2>
+          <p class="section-intro">But there were two ways to give it that, and I didn’t like either of them.</p>
+          <ul class="two-ways">
+            <li><svg class="bg-clay" viewBox="0 0 260 112" aria-hidden="true"><rect class="f-paper" x="34" y="24" width="70" height="64" rx="8"></rect><path d="M48 42h42M48 55h34M48 68h38"></path><rect class="f-paper" x="156" y="24" width="70" height="64" rx="8"></rect><path d="M116 46h28M137 39l7 7-7 7M144 68h-28M123 61l-7 7 7 7"></path><path d="M170 56h42" stroke-dasharray="3 8"></path></svg><strong>Copy and paste everything</strong><p>You stop working to explain what is already on your screen.</p></li>
+            <li><svg class="bg-sand" viewBox="0 0 260 112" aria-hidden="true"><path class="f-paper" d="M50 56C75 24 105 16 130 16s55 8 80 40c-25 32-55 40-80 40s-55-8-80-40z"></path><circle class="f-sand" cx="130" cy="56" r="24"></circle><circle class="f-ink" cx="130" cy="56" r="10"></circle><path d="M78 20l-9-10M182 20l9-10M130 8V2"></path></svg><strong>Let it watch all the time</strong><p>Handy, but you never quite know what it has seen.</p></li>
+            <li><svg class="bg-sage" viewBox="0 0 260 112" aria-hidden="true"><rect class="f-sage" x="66" y="18" width="58" height="32" rx="16"></rect><circle class="f-paper" cx="108" cy="34" r="11"></circle><rect class="f-paper" x="66" y="62" width="58" height="32" rx="16"></rect><circle class="f-ink" cx="82" cy="78" r="10"></circle><path d="M142 34h44M142 78h28" ></path><path d="M196 34l7 7 13-15"></path></svg><strong>So I built a third way</strong><p>Every source has its own switch, and nothing goes until you ask.</p></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="how-title">
+        <div class="wrap">
+          <p class="kicker">How it works</p>
+          <h2 id="how-title">Four steps, and you are in charge of the third.</h2>
+          <ol class="steps">
+            <li><svg class="bg-blue" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect class="f-paper" x="30" y="24" width="170" height="22" rx="11"></rect><rect class="f-paper" x="30" y="54" width="170" height="22" rx="11"></rect><rect class="f-paper" x="30" y="84" width="170" height="22" rx="11"></rect><circle class="f-blue" cx="60" cy="35" r="6"></circle><circle class="f-sage" cx="105" cy="65" r="6"></circle><circle class="f-sand" cx="150" cy="95" r="6"></circle></svg><div><span>1</span><strong>Keep sources apart</strong><p>Your screen, your voice and the call each get their own lane, so they never blur together.</p></div></li>
+            <li><svg class="bg-sage" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="f-paper" d="M55 92h120l10 12H45z"></path><rect class="f-paper" x="62" y="28" width="106" height="64" rx="7"></rect><path class="f-sage" d="M115 40l20 7v14c0 12-9 19-20 23-11-4-20-11-20-23V47z"></path><path d="M106 62l7 7 12-14"></path></svg><div><span>2</span><strong>Sort it on your computer</strong><p>Repeated screens are removed, and the useful ones are ranked, before anything is sent.</p></div></li>
+            <li><svg class="bg-sand" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect class="f-paper" x="52" y="40" width="56" height="50" rx="10"></rect><rect class="f-sand" x="118" y="40" width="60" height="50" rx="10"></rect><path d="M73 59a7.5 7.5 0 1 1 10.5 7c-2.5 1.2-3.5 2.6-3.5 5M80 77.5v.1M160 55v13h-21M145 61l-7 7 7 7"></path></svg><div><span>3</span><strong>You press ask</strong><p>Only what you switched on is attached. Large sets of screenshots need a second yes from you.</p></div></li>
+            <li><svg class="bg-clay" viewBox="0 0 230 130" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect class="f-paper" x="28" y="42" width="52" height="44" rx="8"></rect><path d="M88 64h50M130 56l8 8-8 8"></path><path class="f-paper" d="M160 88a18 18 0 0 1-2-36 24 24 0 0 1 45-3 19 19 0 0 1 1 39z"></path><path d="M40 57h28M40 70h18"></path></svg><div><span>4</span><strong>Straight to your provider</strong><p>The app talks directly to the AI you chose. Speech can stay on your computer with a local model.</p></div></li>
+          </ol>
+          <p class="note"><strong>Made to be used openly.</strong> The app and its docs ask people to tell others when they are recording, and to say when AI is helping.</p>
+        </div>
+      </section>
+
+      <section class="project-section project-section--soft" aria-labelledby="hard-title">
+        <div class="wrap">
+          <p class="kicker">The hard part</p>
+          <h2 id="hard-title">Is that you talking, or your speakers?</h2>
+          <p class="section-intro">On a call without headphones, your microphone also hears the other person coming out of your speakers. Without a fix, the transcript says <em>you</em> said <em>their</em> words.</p>
+          <div class="echo">
+            <fieldset class="echo-tabs"><legend>Who is talking?</legend>
+              <label><input id="echo-them" type="radio" name="echo" />Only them</label><label><input id="echo-you" type="radio" name="echo" />Only you</label><label><input id="echo-both" type="radio" name="echo" checked />Both at once</label>
+            </fieldset>
+            <div class="lanes">
+              <div class="lane"><p>Your speakers play<small>The other person</small></p><svg viewBox="0 0 604 62" preserveAspectRatio="none" aria-hidden="true"><path class="flat" d="M4 31H600"></path><g class="wave wave--them"><rect x="4.0" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="13.4" y="29.4" width="4.6" height="3.2" rx="2.3"></rect><rect x="22.8" y="10.3" width="4.6" height="41.4" rx="2.3"></rect><rect x="32.2" y="14.9" width="4.6" height="32.3" rx="2.3"></rect><rect x="41.6" y="10.1" width="4.6" height="41.9" rx="2.3"></rect><rect x="51.0" y="5.5" width="4.6" height="51.0" rx="2.3"></rect><rect x="60.4" y="9.9" width="4.6" height="42.2" rx="2.3"></rect><rect x="69.8" y="13.8" width="4.6" height="34.4" rx="2.3"></rect><rect x="79.2" y="17.1" width="4.6" height="27.7" rx="2.3"></rect><rect x="88.6" y="16.2" width="4.6" height="29.6" rx="2.3"></rect><rect x="98.0" y="25.6" width="4.6" height="10.9" rx="2.3"></rect><rect x="107.4" y="25.8" width="4.6" height="10.4" rx="2.3"></rect><rect x="116.8" y="13.8" width="4.6" height="34.3" rx="2.3"></rect><rect x="126.2" y="5.1" width="4.6" height="51.7" rx="2.3"></rect><rect x="135.6" y="13.4" width="4.6" height="35.3" rx="2.3"></rect><rect x="145.0" y="10.7" width="4.6" height="40.5" rx="2.3"></rect><rect x="154.4" y="2.9" width="4.6" height="56.2" rx="2.3"></rect><rect x="163.8" y="27.0" width="4.6" height="8.1" rx="2.3"></rect><rect x="173.2" y="29.1" width="4.6" height="3.9" rx="2.3"></rect><rect x="182.6" y="18.0" width="4.6" height="26.1" rx="2.3"></rect><rect x="192.0" y="18.8" width="4.6" height="24.4" rx="2.3"></rect><rect x="201.4" y="23.6" width="4.6" height="14.7" rx="2.3"></rect><rect x="210.8" y="17.2" width="4.6" height="27.7" rx="2.3"></rect><rect x="220.2" y="10.8" width="4.6" height="40.4" rx="2.3"></rect><rect x="229.6" y="9.6" width="4.6" height="42.9" rx="2.3"></rect><rect x="239.0" y="13.4" width="4.6" height="35.1" rx="2.3"></rect><rect x="248.4" y="9.3" width="4.6" height="43.4" rx="2.3"></rect><rect x="257.8" y="2.8" width="4.6" height="56.4" rx="2.3"></rect><rect x="267.2" y="14.6" width="4.6" height="32.8" rx="2.3"></rect><rect x="276.6" y="22.0" width="4.6" height="18.1" rx="2.3"></rect><rect x="286.0" y="20.9" width="4.6" height="20.1" rx="2.3"></rect><rect x="295.4" y="19.7" width="4.6" height="22.6" rx="2.3"></rect><rect x="304.8" y="18.2" width="4.6" height="25.7" rx="2.3"></rect><rect x="314.2" y="16.8" width="4.6" height="28.4" rx="2.3"></rect><rect x="323.6" y="27.9" width="4.6" height="6.2" rx="2.3"></rect><rect x="333.0" y="27.6" width="4.6" height="6.8" rx="2.3"></rect><rect x="342.4" y="10.3" width="4.6" height="41.5" rx="2.3"></rect><rect x="351.8" y="8.9" width="4.6" height="44.3" rx="2.3"></rect><rect x="361.2" y="10.6" width="4.6" height="40.7" rx="2.3"></rect><rect x="370.6" y="16.8" width="4.6" height="28.4" rx="2.3"></rect><rect x="380.0" y="25.9" width="4.6" height="10.2" rx="2.3"></rect><rect x="389.4" y="21.3" width="4.6" height="19.4" rx="2.3"></rect><rect x="398.8" y="12.9" width="4.6" height="36.3" rx="2.3"></rect><rect x="408.2" y="14.3" width="4.6" height="33.4" rx="2.3"></rect><rect x="417.6" y="11.9" width="4.6" height="38.2" rx="2.3"></rect><rect x="427.0" y="3.1" width="4.6" height="55.8" rx="2.3"></rect><rect x="436.4" y="5.7" width="4.6" height="50.5" rx="2.3"></rect><rect x="445.8" y="10.9" width="4.6" height="40.1" rx="2.3"></rect><rect x="455.2" y="8.3" width="4.6" height="45.3" rx="2.3"></rect><rect x="464.6" y="14.7" width="4.6" height="32.6" rx="2.3"></rect><rect x="474.0" y="21.5" width="4.6" height="18.9" rx="2.3"></rect><rect x="483.4" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="492.8" y="28.7" width="4.6" height="4.6" rx="2.3"></rect><rect x="502.2" y="9.1" width="4.6" height="43.7" rx="2.3"></rect><rect x="511.6" y="16.1" width="4.6" height="29.9" rx="2.3"></rect><rect x="521.0" y="7.0" width="4.6" height="47.9" rx="2.3"></rect><rect x="530.4" y="8.6" width="4.6" height="44.8" rx="2.3"></rect><rect x="539.8" y="6.7" width="4.6" height="48.7" rx="2.3"></rect><rect x="549.2" y="13.3" width="4.6" height="35.4" rx="2.3"></rect><rect x="558.6" y="12.9" width="4.6" height="36.2" rx="2.3"></rect><rect x="568.0" y="16.3" width="4.6" height="29.5" rx="2.3"></rect><rect x="577.4" y="27.3" width="4.6" height="7.5" rx="2.3"></rect><rect x="586.8" y="18.9" width="4.6" height="24.2" rx="2.3"></rect><rect x="596.2" y="9.8" width="4.6" height="42.4" rx="2.3"></rect></g></svg></div>
+              <div class="lane"><p>Your microphone hears<small>You, plus any echo</small></p><svg viewBox="0 0 604 62" preserveAspectRatio="none" aria-hidden="true"><path class="flat" d="M4 31H600"></path><g class="wave wave--you"><rect x="8.8" y="9.5" width="4.6" height="43.0" rx="2.3"></rect><rect x="18.2" y="9.6" width="4.6" height="42.7" rx="2.3"></rect><rect x="27.6" y="13.7" width="4.6" height="34.5" rx="2.3"></rect><rect x="37.0" y="10.0" width="4.6" height="42.1" rx="2.3"></rect><rect x="46.4" y="9.1" width="4.6" height="43.8" rx="2.3"></rect><rect x="55.8" y="12.5" width="4.6" height="37.0" rx="2.3"></rect><rect x="65.2" y="23.6" width="4.6" height="14.7" rx="2.3"></rect><rect x="74.6" y="19.6" width="4.6" height="22.8" rx="2.3"></rect><rect x="84.0" y="18.1" width="4.6" height="25.9" rx="2.3"></rect><rect x="93.4" y="19.7" width="4.6" height="22.5" rx="2.3"></rect><rect x="102.8" y="14.9" width="4.6" height="32.3" rx="2.3"></rect><rect x="112.2" y="27.3" width="4.6" height="7.4" rx="2.3"></rect><rect x="121.6" y="27.2" width="4.6" height="7.6" rx="2.3"></rect><rect x="131.0" y="13.9" width="4.6" height="34.1" rx="2.3"></rect><rect x="140.4" y="4.0" width="4.6" height="54.0" rx="2.3"></rect><rect x="149.8" y="3.6" width="4.6" height="54.8" rx="2.3"></rect><rect x="159.2" y="16.9" width="4.6" height="28.2" rx="2.3"></rect><rect x="168.6" y="25.6" width="4.6" height="10.8" rx="2.3"></rect><rect x="178.0" y="21.9" width="4.6" height="18.3" rx="2.3"></rect><rect x="187.4" y="16.8" width="4.6" height="28.4" rx="2.3"></rect><rect x="196.8" y="15.9" width="4.6" height="30.1" rx="2.3"></rect><rect x="206.2" y="10.9" width="4.6" height="40.1" rx="2.3"></rect><rect x="215.6" y="2.0" width="4.6" height="58.0" rx="2.3"></rect><rect x="225.0" y="8.5" width="4.6" height="45.0" rx="2.3"></rect><rect x="234.4" y="16.3" width="4.6" height="29.4" rx="2.3"></rect><rect x="243.8" y="5.5" width="4.6" height="51.0" rx="2.3"></rect><rect x="253.2" y="12.3" width="4.6" height="37.5" rx="2.3"></rect><rect x="262.6" y="23.9" width="4.6" height="14.2" rx="2.3"></rect><rect x="272.0" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="281.4" y="29.0" width="4.6" height="4.0" rx="2.3"></rect><rect x="290.8" y="10.2" width="4.6" height="41.7" rx="2.3"></rect><rect x="300.2" y="9.5" width="4.6" height="43.0" rx="2.3"></rect><rect x="309.6" y="2.3" width="4.6" height="57.3" rx="2.3"></rect><rect x="319.0" y="2.0" width="4.6" height="58.0" rx="2.3"></rect><rect x="328.4" y="9.5" width="4.6" height="42.9" rx="2.3"></rect><rect x="337.8" y="15.2" width="4.6" height="31.5" rx="2.3"></rect><rect x="347.2" y="15.1" width="4.6" height="31.7" rx="2.3"></rect><rect x="356.6" y="16.2" width="4.6" height="29.5" rx="2.3"></rect><rect x="366.0" y="26.8" width="4.6" height="8.5" rx="2.3"></rect><rect x="375.4" y="18.0" width="4.6" height="26.0" rx="2.3"></rect><rect x="384.8" y="11.2" width="4.6" height="39.6" rx="2.3"></rect><rect x="394.2" y="10.3" width="4.6" height="41.4" rx="2.3"></rect><rect x="403.6" y="9.9" width="4.6" height="42.3" rx="2.3"></rect><rect x="413.0" y="2.0" width="4.6" height="58.0" rx="2.3"></rect><rect x="422.4" y="2.0" width="4.6" height="58.0" rx="2.3"></rect><rect x="431.8" y="27.6" width="4.6" height="6.7" rx="2.3"></rect><rect x="441.2" y="28.6" width="4.6" height="4.8" rx="2.3"></rect><rect x="450.6" y="15.5" width="4.6" height="30.9" rx="2.3"></rect><rect x="460.0" y="23.6" width="4.6" height="14.8" rx="2.3"></rect><rect x="469.4" y="22.9" width="4.6" height="16.2" rx="2.3"></rect><rect x="478.8" y="14.7" width="4.6" height="32.7" rx="2.3"></rect><rect x="488.2" y="10.8" width="4.6" height="40.5" rx="2.3"></rect><rect x="497.6" y="11.1" width="4.6" height="39.9" rx="2.3"></rect><rect x="507.0" y="12.0" width="4.6" height="38.0" rx="2.3"></rect><rect x="516.4" y="7.2" width="4.6" height="47.6" rx="2.3"></rect><rect x="525.8" y="4.6" width="4.6" height="52.9" rx="2.3"></rect><rect x="535.2" y="13.1" width="4.6" height="35.7" rx="2.3"></rect><rect x="544.6" y="20.6" width="4.6" height="20.8" rx="2.3"></rect><rect x="554.0" y="20.0" width="4.6" height="21.9" rx="2.3"></rect><rect x="563.4" y="15.8" width="4.6" height="30.5" rx="2.3"></rect><rect x="572.8" y="17.5" width="4.6" height="26.9" rx="2.3"></rect><rect x="582.2" y="10.2" width="4.6" height="41.7" rx="2.3"></rect><rect x="591.6" y="27.4" width="4.6" height="7.3" rx="2.3"></rect><rect x="601.0" y="27.7" width="4.6" height="6.5" rx="2.3"></rect></g><g class="wave wave--echo"><rect x="4.0" y="21.4" width="4.6" height="19.3" rx="2.3"></rect><rect x="13.4" y="21.8" width="4.6" height="18.4" rx="2.3"></rect><rect x="22.8" y="24.2" width="4.6" height="13.5" rx="2.3"></rect><rect x="32.2" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="41.6" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="51.0" y="21.0" width="4.6" height="20.0" rx="2.3"></rect><rect x="60.4" y="23.3" width="4.6" height="15.4" rx="2.3"></rect><rect x="69.8" y="20.3" width="4.6" height="21.4" rx="2.3"></rect><rect x="79.2" y="17.3" width="4.6" height="27.4" rx="2.3"></rect><rect x="88.6" y="16.3" width="4.6" height="29.4" rx="2.3"></rect><rect x="98.0" y="21.7" width="4.6" height="18.6" rx="2.3"></rect><rect x="107.4" y="23.5" width="4.6" height="14.9" rx="2.3"></rect><rect x="116.8" y="24.0" width="4.6" height="13.9" rx="2.3"></rect><rect x="126.2" y="27.6" width="4.6" height="6.7" rx="2.3"></rect><rect x="135.6" y="28.6" width="4.6" height="4.8" rx="2.3"></rect><rect x="145.0" y="22.6" width="4.6" height="16.7" rx="2.3"></rect><rect x="154.4" y="21.5" width="4.6" height="19.0" rx="2.3"></rect><rect x="163.8" y="22.6" width="4.6" height="16.9" rx="2.3"></rect><rect x="173.2" y="22.0" width="4.6" height="18.0" rx="2.3"></rect><rect x="182.6" y="16.8" width="4.6" height="28.4" rx="2.3"></rect><rect x="192.0" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="201.4" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="210.8" y="24.8" width="4.6" height="12.5" rx="2.3"></rect><rect x="220.2" y="25.4" width="4.6" height="11.3" rx="2.3"></rect><rect x="229.6" y="27.4" width="4.6" height="7.2" rx="2.3"></rect><rect x="239.0" y="25.3" width="4.6" height="11.4" rx="2.3"></rect><rect x="248.4" y="20.2" width="4.6" height="21.6" rx="2.3"></rect><rect x="257.8" y="17.2" width="4.6" height="27.7" rx="2.3"></rect><rect x="267.2" y="19.8" width="4.6" height="22.5" rx="2.3"></rect><rect x="276.6" y="18.1" width="4.6" height="25.8" rx="2.3"></rect><rect x="286.0" y="20.0" width="4.6" height="21.9" rx="2.3"></rect><rect x="295.4" y="22.3" width="4.6" height="17.5" rx="2.3"></rect><rect x="304.8" y="27.0" width="4.6" height="7.9" rx="2.3"></rect><rect x="314.2" y="25.7" width="4.6" height="10.6" rx="2.3"></rect><rect x="323.6" y="24.2" width="4.6" height="13.5" rx="2.3"></rect><rect x="333.0" y="25.8" width="4.6" height="10.4" rx="2.3"></rect><rect x="342.4" y="23.8" width="4.6" height="14.4" rx="2.3"></rect><rect x="351.8" y="29.4" width="4.6" height="3.3" rx="2.3"></rect><rect x="361.2" y="29.3" width="4.6" height="3.3" rx="2.3"></rect><rect x="370.6" y="21.8" width="4.6" height="18.5" rx="2.3"></rect><rect x="380.0" y="19.7" width="4.6" height="22.7" rx="2.3"></rect><rect x="389.4" y="21.4" width="4.6" height="19.1" rx="2.3"></rect><rect x="398.8" y="25.7" width="4.6" height="10.6" rx="2.3"></rect><rect x="408.2" y="28.6" width="4.6" height="4.8" rx="2.3"></rect><rect x="417.6" y="26.2" width="4.6" height="9.6" rx="2.3"></rect><rect x="427.0" y="23.0" width="4.6" height="16.0" rx="2.3"></rect><rect x="436.4" y="22.2" width="4.6" height="17.5" rx="2.3"></rect><rect x="445.8" y="20.0" width="4.6" height="22.0" rx="2.3"></rect><rect x="455.2" y="17.9" width="4.6" height="26.2" rx="2.3"></rect><rect x="464.6" y="18.4" width="4.6" height="25.1" rx="2.3"></rect><rect x="474.0" y="22.0" width="4.6" height="17.9" rx="2.3"></rect><rect x="483.4" y="22.8" width="4.6" height="16.4" rx="2.3"></rect><rect x="492.8" y="21.1" width="4.6" height="19.8" rx="2.3"></rect><rect x="502.2" y="26.8" width="4.6" height="8.5" rx="2.3"></rect><rect x="511.6" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="521.0" y="29.5" width="4.6" height="3.0" rx="2.3"></rect><rect x="530.4" y="21.9" width="4.6" height="18.2" rx="2.3"></rect><rect x="539.8" y="23.0" width="4.6" height="16.0" rx="2.3"></rect><rect x="549.2" y="21.3" width="4.6" height="19.4" rx="2.3"></rect><rect x="558.6" y="17.1" width="4.6" height="27.8" rx="2.3"></rect><rect x="568.0" y="22.0" width="4.6" height="18.1" rx="2.3"></rect><rect x="577.4" y="24.6" width="4.6" height="12.7" rx="2.3"></rect><rect x="586.8" y="23.5" width="4.6" height="14.9" rx="2.3"></rect><rect x="596.2" y="25.7" width="4.6" height="10.6" rx="2.3"></rect></g></svg></div>
+              <div class="verdict verdict--them"><strong>Left out</strong><p>The microphone matches the speakers, just quieter and a moment later. It’s an echo, so it isn’t written down as you.</p></div>
+              <div class="verdict verdict--you"><strong>Kept</strong><p>The speakers are silent, so this can only be you.</p></div>
+              <div class="verdict verdict--both"><strong>Kept</strong><p>There is more here than the echo can explain. You’re talking over them, and your words matter, so they stay.</p></div>
+            </div>
+          </div>
+          <div class="decision">
+            <div>
+              <h3>The choice I made</h3>
+              <p>Any echo filter makes mistakes, so I had to pick which kind. Remove too much and it deletes something you said. Remove too little and an echo slips through.</p>
+              <p><strong>I chose to protect your words.</strong> A stray echo is easy to spot and fix. A sentence that silently disappears is not.</p>
+              <p>A second check then compares the text and removes echoes that slipped past. It only runs when the app has really heard your speakers in the microphone. With headphones, repeating someone’s words is probably a real answer.</p>
+            </div>
+            <div>
+              <table class="rooms">
+                <caption>What the first filter does in three simulated rooms</caption>
+                <thead><tr><th scope="col">Room</th><th scope="col">Echo removed</th><th scope="col">Your words lost*</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">No room echo</th><td>89%<span class="meter" aria-hidden="true"><i class="m-89"></i></span></td><td class="good">0%</td></tr>
+                  <tr><th scope="row">Small room</th><td>55%<span class="meter" aria-hidden="true"><i class="m-55"></i></span></td><td class="good">0%</td></tr>
+                  <tr><th scope="row">Very echoey room</th><td>16%<span class="meter" aria-hidden="true"><i class="m-16"></i></span></td><td class="good">0%</td></tr>
+                </tbody>
+              </table>
+              <p>* When you’re at least as loud as the echo. These are computer-made sounds, not real rooms. <a class="text-link" href="https://github.com/dk3yyyy/volyx-lens/blob/main/scripts/eval-echo.js" target="_blank" rel="noreferrer">Run the test yourself</a></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="results-title">
+        <div class="wrap">
+          <p class="kicker">Results</p>
+          <h2 id="results-title">Fast, private and tested.</h2>
+          <ul class="results">
+            <li class="bg-sage"><strong>76 ms</strong><p>Typical time to turn a clip into text on an M2 Pro MacBook, with nothing leaving the computer.</p><a href="https://github.com/dk3yyyy/volyx-lens/blob/main/docs/speech-benchmark.md" target="_blank" rel="noreferrer">See the benchmark</a></li>
+            <li class="bg-blue"><strong>7</strong><p>Speech models you can run on your own computer, each checked for tampering before it loads.</p><a href="https://github.com/dk3yyyy/volyx-lens#highlights" target="_blank" rel="noreferrer">See the models</a></li>
+            <li class="bg-sand"><strong>1,800+</strong><p>Automated tests in the project, covering everything from audio to installers.</p><a href="https://github.com/dk3yyyy/volyx-lens/tree/main/tests" target="_blank" rel="noreferrer">Browse the tests</a></li>
+            <li class="bg-clay"><strong>0</strong><p>Volyx Lens servers. No account to make, and no product tracking.</p><a href="https://github.com/dk3yyyy/volyx-lens#privacy-and-security" target="_blank" rel="noreferrer">Read how privacy works</a></li>
+          </ul>
+          <div class="shots">
+            <figure><img src="/work/volyx-lens/welcome.webp" width="700" height="573" alt="Volyx Lens welcome screen, headed Meet Volyx Lens, with cards for See, Hear and Assist" loading="lazy" decoding="async" /><figcaption>The first screen explains what it can see and hear.</figcaption></figure>
+            <figure><img src="/work/volyx-lens/providers.webp" width="700" height="573" alt="Volyx Lens settings for choosing an AI provider and a fallback" loading="lazy" decoding="async" /><figcaption>You bring your own AI provider, and a backup if it fails.</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="project-section" aria-labelledby="next-title">
+        <div class="wrap">
+          <p class="kicker">What’s next</p>
+          <h2 id="next-title">What I’m working towards.</h2>
+          <ul class="next-list">
+            <li><strong>A smoother install</strong>Today the installers are unsigned, so your computer shows a warning. Signed versions will remove it.</li>
+            <li><strong>Real rooms, real echoes</strong>Simulated rooms only go so far. Next I want to tune the echo filter on real recordings.</li>
+            <li><strong>More Windows and Linux testing</strong>Call audio works on both, but it needs more real computers and headsets. Linux is still experimental.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="project-end" aria-labelledby="end-title">
+        <div class="wrap">
+          <h2 id="end-title">See it <mark>for yourself.</mark></h2>
+          <p>Volyx Lens is free and open source. Have a look around, or get in touch if you’d like to talk about how it works.</p>
+          <div class="project-actions"><a class="button button-primary" href="https://volyxlens.pages.dev/" target="_blank" rel="noreferrer">Try Volyx Lens</a><a class="button button-secondary" href="/#contact">Get in touch</a><a class="button button-secondary" href="/#work">See more work</a></div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-foot"><div class="wrap foot-inner"><p>© 2026 Joshua Nwachinemere</p><p class="foot-links"><a href="/">Portfolio</a> <span aria-hidden="true">·</span> <a href="/about/">About</a> <span aria-hidden="true">·</span> <a href="/writing/">Writing</a> <span aria-hidden="true">·</span> <a href="/privacy">Privacy</a></p></div></footer>
+</body>
+</html>

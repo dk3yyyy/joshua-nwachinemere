@@ -68,6 +68,9 @@
 /writing/*
   Cache-Control: no-cache
 
+/work/*
+  Cache-Control: no-cache
+
 /404.html
   Cache-Control: no-cache
 
