@@ -480,6 +480,7 @@ test('static resources stay embeddable so cross-posted copies can hotlink the es
 test('essays load the reading helpers, and each living figure still exists', async () => {
   const script = await readFile(new URL('../public/writing/essay.js', import.meta.url), 'utf8');
   assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(script, /reduceMotion\.addEventListener/);
   const names = ['06-trap-map-steps', '06-xcon-rule-base-growth', 'figure-10-poisson-vs-nb', '05-gradient-descent', '06-multiplication'];
   const pages = articles.map((article) => byPath.get(article.path));
   for (const page of pages) {

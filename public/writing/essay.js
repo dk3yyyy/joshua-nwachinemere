@@ -16,6 +16,14 @@
     .filter(({ heading }) => heading);
   let current = null;
   let queued = false;
+  // Contents links land a heading below the sticky header by the page's scroll padding plus
+  // the heading's scroll margin. Mark a section once it reaches that line, so a clicked link
+  // is the section that stays highlighted.
+  const headingLine = (() => {
+    const root = getComputedStyle(document.documentElement);
+    const style = sections[0] ? getComputedStyle(sections[0].heading) : null;
+    return (parseFloat(root.scrollPaddingTop) || 0) + (parseFloat(style?.scrollMarginTop) || 0) + 1;
+  })();
 
   function update() {
     queued = false;
@@ -24,7 +32,7 @@
     const read = distance > 0 ? Math.min(1, Math.max(0, (window.innerHeight * 0.4 - box.top) / distance)) : 1;
     if (bar) bar.style.transform = `scaleX(${read})`;
 
-    const passed = sections.filter(({ heading }) => heading.getBoundingClientRect().top < 160).at(-1) ?? null;
+    const passed = sections.filter(({ heading }) => heading.getBoundingClientRect().top < headingLine).at(-1) ?? null;
     if (passed === current) return;
     current?.link.removeAttribute('aria-current');
     current = passed;
@@ -41,7 +49,8 @@
   update();
 
   /* ---- figures that come to life ---- */
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
 
   // Covers sit over part of the finished picture and shrink away, so the picture seems to
   // draw itself and always ends as the original artwork. Boxes are fractions of the
@@ -69,13 +78,13 @@
     },
   };
 
-  function replayButton(figure, play) {
+  function replayButton(figure, label) {
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'figure-replay';
-    button.textContent = 'Play again';
-    button.addEventListener('click', play);
+    button.textContent = label;
     figure.querySelector('figcaption')?.append(button);
+    return button;
   }
 
   function unveil(figure, picture, { paint, covers }) {
@@ -97,10 +106,23 @@
       stage.append(cover);
       return { cover, frames, total };
     });
-    return () => pieces.forEach(({ cover, frames, total }) => {
-      cover.getAnimations().forEach((animation) => animation.cancel());
-      cover.animate(frames, { duration: total * 1000, fill: 'forwards' });
-    });
+    let stopped = false;
+    return {
+      play() {
+        if (stopped || reduceMotion.matches) return;
+        pieces.forEach(({ cover, frames, total }) => {
+          cover.getAnimations().forEach((animation) => animation.cancel());
+          cover.animate(frames, { duration: total * 1000, fill: 'forwards' });
+        });
+      },
+      stop() {
+        stopped = true;
+        pieces.forEach(({ cover }) => {
+          cover.getAnimations().forEach((animation) => animation.cancel());
+          cover.remove();
+        });
+      },
+    };
   }
 
   // The A* essay's trap map, searched live with the essay's own rules: lowest f first,
@@ -143,7 +165,7 @@
     return { rows, goal: key(goal), steps, path };
   }
 
-  function trapMap(figure, picture) {
+  function trapMap(figure, picture, onStateChange = () => {}) {
     const { rows, goal, steps, path } = searchTrapMap();
     const live = document.createElement('div');
     live.className = 'live-map';
@@ -168,18 +190,10 @@
     live.append(grid, notes);
     picture.before(live);
 
-    let timers = [];
-    const reset = () => {
-      timers.forEach(clearTimeout);
-      timers = [];
-      cells.forEach((cell) => cell.classList.remove('is-waiting', 'is-explored', 'is-path', 'is-now'));
-      heading.textContent = 'Watch it search';
-      detail.textContent = 'A* always opens the waiting square with the lowest total: steps so far plus the guess to the goal.';
-    };
-    reset();
-    return () => {
-      reset();
-      steps.forEach((step, i) => timers.push(setTimeout(() => {
+    const events = [];
+    steps.forEach((step, i) => events.push({
+      at: 700 + i * 620,
+      run: () => {
         cells.forEach((cell) => cell.classList.remove('is-now'));
         const cell = cells.get(step.cell);
         cell.classList.remove('is-waiting');
@@ -187,14 +201,88 @@
         step.added.forEach((id) => cells.get(id).classList.add('is-waiting'));
         heading.textContent = `Step ${i + 1} of ${steps.length}`;
         detail.textContent = `${step.g} steps so far + a guess of ${step.h} = ${step.g + step.h}`.replace(/^1 steps/, '1 step');
-      }, 700 + i * 620)));
-      const end = 700 + steps.length * 620 + 300;
-      path.forEach((id, i) => timers.push(setTimeout(() => cells.get(id).classList.add('is-path'), end + i * 90)));
-      timers.push(setTimeout(() => {
+      },
+    }));
+    const end = 700 + steps.length * 620 + 300;
+    path.forEach((id, i) => events.push({ at: end + i * 90, run: () => cells.get(id).classList.add('is-path') }));
+    events.push({
+      at: end + path.length * 90,
+      run: () => {
         cells.get(goal).classList.remove('is-now');
         heading.textContent = 'Found it';
         detail.textContent = `The shortest path is ${path.length - 1} steps, found after opening ${steps.length} squares.`;
-      }, end + path.length * 90));
+      },
+    });
+
+    let timer = null;
+    let remaining = 0;
+    let scheduledAt = 0;
+    let next = 0;
+    let stopped = false;
+    let state = 'idle';
+    const setState = (value) => {
+      state = value;
+      onStateChange(value);
+    };
+    const reset = () => {
+      clearTimeout(timer);
+      timer = null;
+      next = 0;
+      remaining = 0;
+      cells.forEach((cell) => cell.classList.remove('is-waiting', 'is-explored', 'is-path', 'is-now'));
+      heading.textContent = 'Watch it search';
+      detail.textContent = 'A* always opens the waiting square with the lowest total: steps so far plus the guess to the goal.';
+    };
+    const schedule = (delay) => {
+      remaining = delay;
+      scheduledAt = performance.now();
+      timer = setTimeout(runNext, delay);
+    };
+    const runNext = () => {
+      const event = events[next];
+      event.run();
+      next += 1;
+      if (next === events.length) {
+        setState('done');
+        return;
+      }
+      schedule(events[next].at - event.at);
+    };
+    const play = () => {
+      if (stopped || reduceMotion.matches) return;
+      reset();
+      setState('playing');
+      schedule(events[0].at);
+    };
+    const pause = () => {
+      if (stopped || state !== 'playing') return;
+      clearTimeout(timer);
+      timer = null;
+      remaining = Math.max(0, remaining - (performance.now() - scheduledAt));
+      setState('paused');
+    };
+    const resume = () => {
+      if (stopped || state !== 'paused') return;
+      setState('playing');
+      schedule(remaining);
+    };
+    const toggle = () => {
+      if (stopped || reduceMotion.matches) return;
+      if (state === 'playing') pause();
+      else if (state === 'paused') resume();
+      else play();
+    };
+    const stop = () => {
+      stopped = true;
+      clearTimeout(timer);
+      live.remove();
+    };
+    reset();
+    return {
+      play,
+      toggle,
+      stop,
+      label: () => (state === 'playing' ? 'Pause' : state === 'paused' ? 'Resume' : 'Play again'),
     };
   }
 
@@ -209,6 +297,15 @@
     }
   }, { threshold: 0.55 });
   const plays = new Map();
+  const stops = [];
+  let reduced = false;
+  function stopMotion() {
+    reduced = true;
+    watcher.disconnect();
+    stops.forEach((stop) => stop());
+    stops.length = 0;
+  }
+  reduceMotion.addEventListener?.('change', (event) => { if (event.matches) stopMotion(); });
 
   for (const figure of document.querySelectorAll('.prose .figure')) {
     const picture = figure.querySelector('picture');
@@ -218,9 +315,26 @@
     if (!picture || (!isMap && !recipe)) continue;
     // A picture that is already on screen is left alone rather than covered up again.
     if (!isMap && figure.getBoundingClientRect().top < window.innerHeight * 0.8 && figure.getBoundingClientRect().bottom > 0) continue;
-    const play = isMap ? trapMap(figure, picture) : unveil(figure, picture, recipe);
+    let replay = null;
+    let controller;
+    const updateLabel = () => { if (replay && controller.label) replay.textContent = controller.label(); };
+    controller = isMap ? trapMap(figure, picture, updateLabel) : unveil(figure, picture, recipe);
+    replay = replayButton(figure, controller.label ? controller.label() : 'Play again');
+    replay.addEventListener('click', () => {
+      if (controller.toggle) controller.toggle();
+      else controller.play();
+      updateLabel();
+    });
+    const play = () => {
+      if (reduced) return;
+      controller.play();
+      updateLabel();
+    };
     plays.set(figure, play);
-    replayButton(figure, play);
+    stops.push(() => {
+      controller.stop();
+      replay.remove();
+    });
     watcher.observe(figure);
   }
 })();

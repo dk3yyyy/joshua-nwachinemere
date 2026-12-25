@@ -485,9 +485,18 @@ test('an essay shows progress, marks the section and searches the A* map live', 
   page.on('pageerror', (error) => errors.push(error.message));
   await page.goto(ASTAR);
   await expect(page.locator('.toc [aria-current]')).toHaveCount(0);
+  const contentsLink = page.locator('.toc a[href="#the-robot-the-star-and-a-correction"]');
+  await contentsLink.click();
+  await expect(page.locator('.toc [aria-current]')).toHaveText('The robot, the star and a correction');
   await reach(page, '.live-map');
   await expect(page.locator('.toc [aria-current]')).toHaveText('A* on a trap map, step by step');
   await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await page.getByRole('button', { name: 'Pause' }).click();
+  const paused = await page.locator('.live-heading').textContent();
+  await page.waitForTimeout(1500);
+  await expect(page.locator('.live-heading')).toHaveText(paused);
+  await page.getByRole('button', { name: 'Resume' }).click();
+  await expect(page.locator('.live-heading')).not.toHaveText(paused);
   await expect(page.locator('.live-heading')).toHaveText('Found it', { timeout: 20000 });
   await expect(page.locator('.live-notes')).toContainText('8 steps, found after opening 13 squares');
   await expect(page.locator('.live-cell.is-path')).toHaveCount(9);
@@ -500,6 +509,28 @@ test('an essay shows progress, marks the section and searches the A* map live', 
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations).toEqual([]);
   expect(errors).toEqual([]);
+});
+
+test('turning on reduced motion mid-essay stops the figures and shows the original pictures', async ({ page }) => {
+  test.setTimeout(60000);
+  await page.goto(ASTAR);
+  await reach(page, '.live-map');
+  await expect(page.locator('.live-heading')).toHaveText(/Step \d+ of 13/, { timeout: 5000 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.live-map')).toHaveCount(0);
+  await expect(page.locator('.figure-replay')).toHaveCount(0);
+  await expect(page.locator('img[src*="06-trap-map-steps"]').first()).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('./writing/the-intelligence-paradox/');
+  const covers = page.locator('.figure-cover');
+  await expect(covers).toHaveCount(5);
+  await reach(page, '.figure:has(.figure-cover)');
+  await expect.poll(() => covers.first().evaluate((cover) => cover.getAnimations().length), { timeout: 5000 }).toBeGreaterThan(0);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(covers).toHaveCount(0);
+  await expect(page.locator('.figure-replay')).toHaveCount(0);
+  await expect(page.locator('.figure-stage img')).toBeVisible();
 });
 
 test('pictures uncover once and finish whole, and reduced motion leaves them alone', async ({ page }) => {
