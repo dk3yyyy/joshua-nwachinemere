@@ -99,6 +99,31 @@ test('the /writing/ index lists all writing and links to each piece', async ({ p
   expect(errors).toEqual([]);
 });
 
+test('the writing drawing follows the list, can be paused and stays still with reduced motion', async ({ page }) => {
+  await page.goto('./writing/');
+  const rows = page.locator('.writing-index-row');
+  const pause = page.getByRole('button', { name: 'Pause the drawings' });
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await expect(rows.nth(1)).toHaveClass(/is-drawn/, { timeout: 8000 });
+  await pause.click();
+  await expect(page.getByRole('button', { name: 'Play the drawings' })).toBeVisible();
+  await page.waitForTimeout(5500);
+  await expect(rows.nth(1)).toHaveClass(/is-drawn/);
+  await page.keyboard.press('Tab');
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('./writing/');
+  await expect(page.locator('[data-figure-toggle]')).toBeHidden();
+  await page.waitForTimeout(5500);
+  await expect(rows.first()).toHaveClass(/is-drawn/);
+  const painted = await page.locator('.writing-figure canvas').evaluate((c) => c.getContext('2d').getImageData(0, 0, c.width, c.height).data.some((v) => v > 0));
+  expect(painted).toBe(true);
+  for (const width of [320, 390, 760, 761, 960, 1366]) {
+    await page.setViewportSize({ width, height: 800 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${width}px`).toBe(true);
+  }
+});
+
 test('the intelligence paradox essay renders its cover, seventeen inline figures, table and captions', async ({ page }) => {
   const errors = [];
   page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()); });

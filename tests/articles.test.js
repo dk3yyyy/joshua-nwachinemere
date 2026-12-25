@@ -191,6 +191,22 @@ test('the /writing/ index lists every local essay and external piece in order', 
   assert.doesNotMatch(page, /↗/, 'no slanted external arrows');
 });
 
+test('the /writing/ index has the dotted-field drawing, wired for the CSP and motion settings', async () => {
+  const page = byPath.get('public/writing/index.html');
+  assert.match(page, /<script src="\/writing\/writing-figure\.js\?v=[0-9a-f]{10}" defer><\/script>/);
+  assert.match(page, /<link rel="stylesheet" href="\/writing\/writing-figure\.css\?v=[0-9a-f]{10}" \/>/);
+  assert.match(page, /<canvas aria-hidden="true"><\/canvas>/);
+  assert.match(page, /data-figure-toggle[^>]*aria-label="Pause the drawings" hidden/);
+  assert.doesNotMatch(page, /\sstyle="/);
+  const script = await readFile(new URL('../public/writing/writing-figure.js', import.meta.url), 'utf8');
+  assert.match(script, /prefers-reduced-motion: reduce/);
+  assert.match(script, /visibilitychange/);
+  for (const entry of entries) {
+    const slug = entry.kind === 'local' ? entry.slug : new URL(entry.url).pathname.split('/').filter(Boolean).pop();
+    if (!script.includes(`'${slug}'`)) console.log(`note: ${slug} uses the default page drawing`);
+  }
+});
+
 test('the home page writing list, hero count and sitemap follow the articles folder', () => {
   assert.equal(entries.length, articles.length + external.length);
   const dates = entries.map(({ date }) => date);
