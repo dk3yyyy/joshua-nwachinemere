@@ -78,7 +78,7 @@ test('static assets stay embeddable cross-origin, even when the edge cache retur
   });
   for (const path of [
     '/images/writing/how-neural-networks-learned-to-change-the-world/01-where-neural-networks-fit.png',
-    '/og-card-v15.png',
+    '/og-card-v16.png',
     '/writing/how-neural-networks-learned-to-change-the-world/',
   ]) {
     const response = await onRequest({

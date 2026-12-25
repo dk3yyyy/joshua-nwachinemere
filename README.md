@@ -1,5 +1,9 @@
 # joshuanwachinemere.dev
 
+<p align="center">
+  <img src="https://joshuanwachinemere.dev/about/media/joshua-nwachinemere-portrait-480.webp" width="240" alt="Portrait of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap" />
+</p>
+
 Hi, I’m Joshua Nwachinemere. This is the source for [my portfolio and writing site](https://joshuanwachinemere.dev).
 
 I’m an AI Engineer in the UK, studying for an MSc in Artificial Intelligence at Northumbria University. I build Python systems for retrieval, context and evaluation. Most of my work starts with the same question: how do I know this answer is right? That question shapes what I put on the site: projects linked to their source, evaluation pages with the full run records, and claims I can point back to.
@@ -10,7 +14,7 @@ The site is built with Vite and deployed on Cloudflare Pages. Most of it is stat
 
 - `index.html` — the homepage: selected work, evidence snippets, open-source contributions, writing and contact.
 - `articles/` — Markdown sources for my self-hosted essays, plus `external.json` for pieces published elsewhere.
-- `public/` — static assets, including `/evaluation/`, `/about/`, `/writing/`, `/feed.xml`, headers and redirects.
+- `public/` — static assets, including `/evaluation/`, `/about/` (bio and [photos](https://joshuanwachinemere.dev/about/)), `/writing/`, `/feed.xml`, headers and redirects.
 - `functions/` — Cloudflare Pages Functions for the portfolio guide, API routes and MCP server.
 - `src/` — front-end JavaScript, assistant evidence and styles.
 - `scripts/` — generators for the CV, articles, evaluation page, sitemap and social card.
@@ -93,7 +97,7 @@ The DOCX and PDF are byte-reproducible by default. If I need a deliberate releas
 
 - Every project claim is based on my own public repositories.
 - I leave out customer, scale and performance claims I cannot support with a source or a reproducible run.
-- I keep a face-free, terminal/workflow visual identity, even when that means a simpler page.
+- I keep project visuals terminal/workflow-led; my own portraits live on the [About page](https://joshuanwachinemere.dev/about/) and the main social card.
 - You can reach me at [joshua0nwachinemere@gmail.com](mailto:joshua0nwachinemere@gmail.com).
 
 ## Deployment

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: 'Google Sans'; src: url('../public/fonts/google-sans-var.woff2') format('woff2'); font-weight: 400 700; }
+* { box-sizing: border-box; }
+html,body { margin:0; width:1200px; height:630px; overflow:hidden; }
+body { display:flex; flex-direction:column; padding:44px 56px 34px; background:#fafafa; color:#111110; font-family:'Google Sans',Arial,sans-serif; }
+.top { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid #e7e4dd; }
+.brand { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:650; letter-spacing:-.02em; }
+.mark { display:grid; width:38px; height:38px; place-items:center; border-radius:9px; background:#C7D5B2; font:700 12px/1 ui-monospace,monospace; }
+.top small { color:#45453f; font:600 14px/1 ui-monospace,monospace; letter-spacing:.07em; text-transform:uppercase; }
+main { display:flex; align-items:center; gap:42px; flex:1; min-height:0; padding:18px 0 16px; }
+.copy { flex:1; min-width:0; }
+h1 { margin:0; font-family:'Google Sans',Arial,sans-serif; font-size:78px; font-weight:700; line-height:1.08; letter-spacing:-.045em; }
+h1 mark { padding:.03em .14em .1em; background:#C7D5B2; color:#111110; border-radius:6px; }
+.kicker { display:inline-block; margin-right:.18em; color:#45453f; font-family:'Google Sans',Arial,sans-serif; font-size:29px; font-weight:500; letter-spacing:-.01em; vertical-align:baseline; }
+.row { display:flex; align-items:center; flex-wrap:wrap; gap:9px; margin-top:24px; }
+.pill { display:flex; align-items:center; gap:7px; padding:6px 11px 6px 6px; border:1px solid #d8d4cb; border-radius:9px; background:#fff; font-size:15px; font-weight:620; white-space:nowrap; }
+.icon { display:grid; width:25px; height:25px; place-items:center; border-radius:5px; background:#C7D5B2; font:700 9px/1 ui-monospace,monospace; }
+.pill.alt .icon { background:#f4f2ec; }
+.note { width:100%; margin:0; color:#45453f; font:550 14px/1.3 ui-monospace,monospace; }
+.portrait { flex:0 0 auto; width:286px; height:358px; margin:0; overflow:hidden; border:1px solid #d8d4cb; border-radius:24px; background:#e7e4dd; box-shadow:0 24px 50px -26px rgba(0,0,0,.42); }
+.portrait img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 28%; }
+.bottom { display:flex; align-items:end; justify-content:space-between; gap:24px; padding-top:16px; border-top:1px solid #e7e4dd; }
+.bottom p { margin:0; color:#45453f; font-size:16px; line-height:1.35; }
+.bottom strong { color:#111110; font-weight:650; }
+.bottom .url { flex:0 0 auto; white-space:nowrap; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="brand"><span class="mark">JN</span> Joshua Nwachinemere</div>
+    <small>AI Engineer · Python and applied AI</small>
+  </div>
+  <main>
+    <div class="copy">
+      <h1><span class="kicker">I build</span><br>Intelligent<br><mark>AI systems.</mark></h1>
+      <div class="row">
+        <span class="pill"><span class="icon">01</span>Volyx Lens</span>
+        <span class="pill alt"><span class="icon">02</span>Local Review</span>
+        <span class="pill alt"><span class="icon">03</span>Football Lab</span>
+        <p class="note">13 merged upstream PRs</p>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="../public/about/media/joshua-nwachinemere-portrait-800.webp" width="800" height="1000" alt="Portrait of Joshua Nwachinemere, AI Engineer" />
+    </figure>
+  </main>
+  <div class="bottom">
+    <p><strong>Retrieval, context and evaluation,</strong> with answers you can inspect and the checks that prove them.</p>
+    <p class="url">joshuanwachinemere.dev</p>
+  </div>
+</body>
+</html>

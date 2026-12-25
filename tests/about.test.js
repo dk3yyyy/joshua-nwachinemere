@@ -64,7 +64,8 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /<meta property="og:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/og-card\.png" \/>/);
   assert.match(page, /<meta property="og:image:width" content="1200" \/>/);
   assert.match(page, /<meta property="og:image:height" content="630" \/>/);
-  assert.match(page, /<meta property="og:image:alt" content="About Joshua Nwachinemere, AI Engineer" \/>/);
+  assert.match(page, /<meta property="og:image:alt" content="About Joshua Nwachinemere, AI Engineer, portrait in an olive green jumper and cap" \/>/);
+  assert.match(page, /<meta name="twitter:image:alt" content="About Joshua Nwachinemere, AI Engineer, portrait in an olive green jumper and cap" \/>/);
   assert.match(page, /<meta name="twitter:image" content="https:\/\/joshua-nwachinemere\.pages\.dev\/about\/og-card\.png" \/>/);
   assert.match(page, /<h1 id="about-title">\s*<span class="hero-line"><span class="hero-line-inner">Joshua<\/span><\/span>\s*<span class="hero-line hero-line--last"><span class="hero-line-inner"><mark>Nwachinemere\.<\/mark><\/span><\/span>\s*<\/h1>/);
   assert.equal((page.match(/<picture>/g) ?? []).length, 4);
@@ -72,7 +73,7 @@ test('the About page is self-canonical and presents the portrait + four photos',
   assert.match(page, /<h2 id="stack-title">The stack behind the work\.<\/h2>/);
   assert.equal((page.match(/class="stack-chip /g) ?? []).length, 48, 'three rows of eight chips, duplicated for the loop');
   assert.equal((page.match(/<section/g) ?? []).length, 7, 'hero, background, work, presenting, stack, outside and contact');
-  assert.match(page, /alt="Joshua Nwachinemere, AI Engineer, seated at a table by a window"/);
+  assert.match(page, /alt="Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap, seated at a table by a window"/);
   assert.match(page, /alt="Joshua Nwachinemere working on a laptop at a desk with three monitors in a Northumbria University workspace"/);
   assert.match(page, /alt="Joshua Nwachinemere standing at a desk beside a projector screen in a classroom"/);
   assert.match(page, /alt="Joshua Nwachinemere standing outside Grainger Market in Newcastle"/);
@@ -178,21 +179,50 @@ test('the Person and AboutPage graph points Google at the real portrait', () => 
   assert.match(about.description, /studying for an MSc in Artificial Intelligence/);
   assert.equal(about.primaryImageOfPage.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait.jpg`);
   assert.deepEqual({ width: about.primaryImageOfPage.width, height: about.primaryImageOfPage.height }, { width: 1600, height: 2000 });
+  assert.match(about.primaryImageOfPage.caption, /olive green jumper and cap by a window/);
+  assert.deepEqual(about.image.map((image) => image.url.replace(`${ORIGIN}${MEDIA}`, '')), [
+    'joshua-nwachinemere-portrait.jpg',
+    'joshua-nwachinemere-at-work.jpg',
+    'joshua-nwachinemere-presenting.jpg',
+    'joshua-nwachinemere-grainger-market.jpg',
+  ], 'AboutPage should list every photo on the page');
   assert.equal(person['@id'], `${ORIGIN}/#person`);
   assert.equal(person.name, 'Joshua Nwachinemere');
-  assert.equal(person.image['@type'], 'ImageObject');
-  assert.equal(person.image.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait-square.jpg`);
-  assert.deepEqual({ width: person.image.width, height: person.image.height }, { width: 1600, height: 1600 });
+
+  const expectedPersonImages = [
+    ['joshua-nwachinemere-portrait-square.jpg', 1600, 1600, /olive green jumper and cap/],
+    ['joshua-nwachinemere-portrait.jpg', 1600, 2000, /olive green jumper and cap by a window/],
+    ['joshua-nwachinemere-at-work.jpg', 1600, 1067, /Northumbria University workspace/],
+    ['joshua-nwachinemere-presenting.jpg', 1600, 2000, /projector screen/],
+    ['joshua-nwachinemere-grainger-market.jpg', 1600, 2000, /Grainger Market/],
+  ];
+  const checkPersonImages = (personNode, label) => {
+    assert.equal(personNode.image.length, expectedPersonImages.length, `${label} Person should list every real photo`);
+    expectedPersonImages.forEach(([file, width, height, caption], index) => {
+      const image = personNode.image[index];
+      assert.equal(image['@type'], 'ImageObject');
+      assert.equal(image.url, `${ORIGIN}${MEDIA}${file}`);
+      assert.equal(image.contentUrl, `${ORIGIN}${MEDIA}${file}`);
+      assert.deepEqual({ width: image.width, height: image.height }, { width, height }, `${file} dimensions`);
+      assert.match(image.caption, caption, `${file} needs a descriptive caption`);
+    });
+  };
+  checkPersonImages(person, 'About');
   assert.equal(person.identifier.value, '0009-0000-7388-3586');
+  assert.ok(person.sameAs.includes('https://himalayas.app/@joshuanwachinemere'));
+  assert.ok(person.sameAs.includes('https://www.crunchbase.com/person/joshua-nwachinemere'));
 
   const homeGraph = JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const homePerson = homeGraph.find((node) => node['@type'] === 'Person');
   const homeProfile = homeGraph.find((node) => node['@type'] === 'ProfilePage');
-  assert.equal(homePerson.image.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait-square.jpg`);
-  assert.equal(homeProfile.dateModified, '2026-12-22T00:00:00+00:00');
-  assert.equal(about.dateModified, '2026-12-22T00:00:00+00:00');
+  checkPersonImages(homePerson, 'Home');
+  assert.equal(homeProfile.primaryImageOfPage.url, `${ORIGIN}${MEDIA}joshua-nwachinemere-portrait.jpg`);
+  assert.deepEqual({ width: homeProfile.primaryImageOfPage.width, height: homeProfile.primaryImageOfPage.height }, { width: 1600, height: 2000 });
+  assert.match(homeProfile.primaryImageOfPage.caption, /olive green jumper and cap by a window/);
+  assert.equal(homeProfile.dateModified, '2026-12-25T00:00:00+00:00');
+  assert.equal(about.dateModified, '2026-12-25T00:00:00+00:00');
   assert.match(home, /<nav class="primary-nav"[\s\S]*?<a href="%BASE_URL%about\/">About<\/a>/);
-  assert.match(home, /<picture class="background-portrait">[\s\S]*?joshua-nwachinemere-portrait\.jpg[\s\S]*?alt="Portrait of Joshua Nwachinemere, AI Engineer"/);
+  assert.match(home, /<picture class="background-portrait">[\s\S]*?joshua-nwachinemere-portrait\.jpg[\s\S]*?alt="Portrait of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap"/);
   assert.match(home, /class="page-link page-link--card" href="%BASE_URL%about\/">About me <svg class="link-arrow"/);
   assert.match(home, /class="footer-pages" aria-label="More pages"/);
   for (const [href, label] of [['%BASE_URL%about/', 'About'], ['%BASE_URL%writing/', 'Writing'], ['%BASE_URL%evaluation/', 'Evaluation'], ['/privacy', 'Privacy']]) {
@@ -227,12 +257,21 @@ test('the About page is in the sitemap, CSP hashes and non-overlapping cache rul
 
   assert.match(headers, /^\/about\/about\.css\n {2}Cache-Control: public, max-age=31536000, immutable$/m);
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1">/);
-  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
+  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/privacy<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
-  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/about\/<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
-  for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-presenting.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
+  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/about\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
+  for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-portrait-square.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-presenting.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
     assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${MEDIA}${file}</image:loc>`), `sitemap image ${file}`);
   }
+  for (const title of [
+    'Portrait of Joshua Nwachinemere, AI Engineer',
+    'Headshot of Joshua Nwachinemere, AI Engineer',
+    'Joshua Nwachinemere at work at Northumbria University',
+    'Joshua Nwachinemere presenting in a classroom',
+    'Joshua Nwachinemere outside Grainger Market in Newcastle',
+  ]) assert.ok(sitemap.includes(`<image:title>${title}</image:title>`), `sitemap image title ${title}`);
+  assert.ok(sitemap.includes(`<image:loc>${ORIGIN}/og-card-v16.png</image:loc>`), 'homepage sitemap should list the portrait card');
+  assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${MEDIA}joshua-nwachinemere-portrait.jpg</image:loc>\n      <image:title>Portrait of Joshua Nwachinemere, AI Engineer</image:title>\n      <image:caption>Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap by a window</image:caption>`), 'homepage sitemap should carry the portrait caption');
   assert.doesNotMatch(privacy, /href="\/#background"/);
   assert.match(privacy, /<a href="\/about\/">About<\/a>/);
 });
