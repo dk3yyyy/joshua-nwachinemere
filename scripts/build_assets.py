@@ -15,11 +15,14 @@ PROJECT_IMAGES = [
 ]
 
 ABOUT_IMAGES = {
-    "joshua-nwachinemere-portrait.jpg": (240, 480, 800, 1200, 1600),
+    "joshua-nwachinemere-portrait.jpg": (240, 480, 800, 1080, 1200, 1600),
     "joshua-nwachinemere-at-work.jpg": (480, 800, 1200, 1600),
     "joshua-nwachinemere-presenting.jpg": (480, 800, 1200, 1600),
     "joshua-nwachinemere-grainger-market.jpg": (480, 800, 1200, 1600),
 }
+# The portrait is the About page's largest paint on phones, so keep its 1080w
+# variant lighter than the below-fold photos while remaining visually sharp.
+ABOUT_QUALITY = {"joshua-nwachinemere-portrait.jpg": 72}
 
 
 def build_icons() -> None:
@@ -58,6 +61,7 @@ def build_about_images() -> None:
     about = PUBLIC / "about" / "media"
     for filename, widths in ABOUT_IMAGES.items():
         source = about / filename
+        quality = ABOUT_QUALITY.get(filename, 82)
         with Image.open(source) as image:
             image = image.convert("RGB")
             for width in widths:
@@ -66,7 +70,7 @@ def build_about_images() -> None:
                 height = round(image.height * width / image.width)
                 resized = image.resize((width, height), Image.Resampling.LANCZOS)
                 destination = about / f"{source.stem}-{width}.webp"
-                resized.save(destination, "WEBP", quality=82, method=6)
+                resized.save(destination, "WEBP", quality=quality, method=6)
 
 
 def build_writing_images() -> None:

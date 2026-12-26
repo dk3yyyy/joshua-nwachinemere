@@ -125,8 +125,12 @@ test('the About page and homepage use high-quality portrait files and responsive
     }
     assert.ok(page.includes(`${MEDIA}${file}`), `About page should reference ${file}`);
   }
-  for (const width of [240, 480, 800, 1200, 1600]) {
-    assert.ok((await stat(new URL(`public/about/media/joshua-nwachinemere-portrait-${width}.webp`, root))).size > 8_000);
+  for (const width of [240, 480, 800, 1080, 1200, 1600]) {
+    assert.ok((await stat(new URL(`public/about/media/joshua-nwachinemere-portrait-${width}.webp`, root))).size > 6_000);
+  }
+  for (const width of [1080, 1200]) {
+    const size = (await stat(new URL(`public/about/media/joshua-nwachinemere-portrait-${width}.webp`, root))).size;
+    assert.ok(size < 90_000, `portrait-${width}.webp should stay light (${size} bytes)`);
   }
   assert.ok(css.includes('.about-hero h1'), 'About styles should be present');
   const square = await read('public/about/media/joshua-nwachinemere-portrait-square.jpg', null);
@@ -145,8 +149,9 @@ test('the portrait preload exactly matches the hero picture request', () => {
   assert.ok(preload && source);
   assert.equal(get(preload, 'imagesizes'), get(source, 'sizes'), 'preload imagesizes must equal the picture sizes');
   assert.deepEqual(parseSrcset(get(preload, 'imagesrcset')), parseSrcset(get(source, 'srcset')), 'preload imagesrcset must match the hero picture candidates');
-  assert.equal(get(preload, 'imagesizes'), '(max-width: 880px) min(88vw, 360px), 388px');
-  assert.equal(get(source, 'sizes'), '(max-width: 880px) min(88vw, 360px), 388px');
+  assert.match(preload, /portrait-1080\.webp 1080w/, 'the preload should offer the 3x phone candidate');
+  assert.equal(get(preload, 'imagesizes'), '(max-width: 880px) min(100vw - 40px, 360px), 388px');
+  assert.equal(get(source, 'sizes'), '(max-width: 880px) min(100vw - 40px, 360px), 388px');
   assert.match(page, /<source(?=[^>]*joshua-nwachinemere-presenting-1600\.webp)(?=[^>]*sizes="\(max-width: 880px\) min\(88vw, 360px\), 400px")[^>]*\/>/);
   assert.match(page, /<source(?=[^>]*joshua-nwachinemere-grainger-market-1600\.webp)(?=[^>]*sizes="\(max-width: 880px\) min\(88vw, 360px\), 400px")[^>]*\/>/);
 });
