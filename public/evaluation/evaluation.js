@@ -36,6 +36,16 @@ document.querySelectorAll('.legend-item').forEach((button) => {
     tiles.classList.toggle('is-filtered', !active);
     tiles.querySelectorAll('.tile').forEach((tile) => tile.classList.toggle('is-match', !active && tile.classList.contains(`tile--${button.dataset.filter}`)));
     if (!active) button.setAttribute('aria-pressed', 'true');
+    // A filter that hides the open case closes the inspector too, instead of leaving
+    // a filtered-out case on screen with aria-current on an invisible tile.
+    const selected = tiles.querySelector('.tile[aria-current="true"]');
+    if (tiles.classList.contains('is-filtered') && selected && !selected.classList.contains('is-match')) {
+      selected.removeAttribute('aria-current');
+      if (inspector) {
+        inspector.hidden = true;
+        inspector.replaceChildren();
+      }
+    }
   });
 });
 
@@ -46,7 +56,9 @@ function countUp(node) {
   const digits = node.dataset.digits ? Number(node.dataset.digits) : 3;
   const start = performance.now();
   const step = (now) => {
-    const t = Math.min(1, (now - start) / 1000);
+    // The first animation frame can carry a timestamp slightly earlier than the start
+    // captured above; clamp it so the first paint is never a negative number.
+    const t = Math.min(1, Math.max(0, (now - start) / 1000));
     node.textContent = (target * (1 - Math.pow(1 - t, 3))).toFixed(digits);
     if (t < 1) requestAnimationFrame(step);
   };

@@ -92,7 +92,8 @@
     next.type = 'button';
     next.addEventListener('click', () => (round < ROUNDS ? ask() : finish()));
     row.append(next);
-    const title = guess === result ? 'You got it! Here’s what my model said before kick-off:' : `It was ${result === 'draw' ? 'a draw' : `a ${match[result]} win`}. Before kick-off, my model said:`;
+    const outcome = result === 'draw' ? 'a draw' : `${/^[aeiou]/i.test(match[result]) ? 'an' : 'a'} ${match[result]} win`;
+    const title = guess === result ? 'You got it! Here’s what my model said before kick-off:' : `It was ${outcome}. Before kick-off, my model said:`;
     body.replaceChildren(heading(title, true), list, row);
   }
 

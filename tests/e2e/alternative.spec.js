@@ -117,8 +117,7 @@ test('closing the assistant when the launcher is suppressed keeps focus visible'
   const launcher = page.locator('.assistant-launcher');
   await launcher.click();
   await expect(assistant.getByRole('dialog')).toBeVisible();
-  await page.evaluate(() => window.scrollTo(0, 80));
-  await page.waitForTimeout(80);
+  await page.evaluate(() => window.scrollTo({ top: 80, behavior: 'instant' }));
   await page.keyboard.press('Escape');
   await expect(assistant.getByRole('dialog')).toBeHidden();
   await expect(page.locator('.hero-actions .button-primary')).toBeFocused();
@@ -303,4 +302,208 @@ test('the guide robot thinks and the waiting message stays until a delayed answe
   await expect(thinking).toHaveCount(0);
   await expect(page.getByText('Delayed answer', { exact: true })).toBeVisible();
   await expect(widget).toHaveAttribute('data-mood', 'idle', { timeout: 6000 });
+});
+
+test('the assistant launcher stays off the pipeline controls on short laptop windows', async ({ page }) => {
+  for (const size of [{ width: 1366, height: 650 }, { width: 1440, height: 700 }, { width: 1024, height: 690 }]) {
+    await page.setViewportSize(size);
+    await page.goto('./');
+    const assistant = page.locator('[data-assistant]');
+    await expect(assistant, `${size.width}x${size.height}`).toHaveClass(/assistant-widget--over-actions/);
+    await expect(page.locator('.assistant-launcher')).toBeHidden();
+    // Both pipeline controls sit under the launcher's corner and stay clickable.
+    const hits = await page.evaluate(() => {
+      const toggle = document.querySelector('[data-pipe-toggle]').getBoundingClientRect();
+      const report = document.querySelector('.pipe-eval a').getBoundingClientRect();
+      const at = (x, y) => document.elementFromPoint(x, y);
+      return {
+        toggle: Boolean(at(toggle.left + toggle.width / 2, toggle.top + toggle.height / 2)?.closest('[data-pipe-toggle]')),
+        report: Boolean(at(report.left + report.width - 4, report.top + report.height / 2)?.closest('.pipe-eval a')),
+      };
+    });
+    expect(hits).toEqual({ toggle: true, report: true });
+  }
+
+  // The pause button really pauses, and the launcher comes back once it scrolls clear.
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await page.goto('./');
+  await page.locator('[data-pipe-toggle]').click();
+  await expect(page.locator('[data-pipe-toggle]')).toHaveAttribute('data-state', 'paused');
+  await expect(page.locator('.assistant-launcher')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page.locator('[data-assistant] .assistant-panel')).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, 400));
+  await expect(page.locator('[data-assistant]')).not.toHaveClass(/assistant-widget--over-actions/);
+  await expect(page.locator('.assistant-launcher')).toBeVisible();
+});
+
+test('closing the assistant returns focus to the pipeline control under the launcher', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('./');
+  const launcher = page.locator('.assistant-launcher');
+  await expect(launcher).toBeVisible();
+  await launcher.click();
+  await expect(page.locator('[data-assistant] [role="dialog"]')).toBeVisible();
+  // Shrink the window while the panel is open so the launcher would land on the toggle.
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await page.waitForTimeout(100);
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-assistant] [role="dialog"]')).toBeHidden();
+  await expect(page.locator('[data-pipe-toggle]')).toBeFocused();
+  await expect(launcher).toBeHidden();
+});
+
+test('an open panel keeps the launcher off the control it would cover', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  const launcher = page.locator('.assistant-launcher');
+  const dialog = assistant.locator('[role="dialog"]');
+  await launcher.click();
+  await expect(dialog).toBeVisible();
+  // Shrink the window while the panel is open: the pause button comes under the
+  // launcher's corner, so the launcher hides rather than sitting on top of it.
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await expect(assistant).toHaveClass(/assistant-widget--over-actions/);
+  await expect(launcher).toBeHidden();
+  await expect(dialog).toBeVisible();
+  // A real click on the pause button pauses the pipeline (and dismisses the panel).
+  const toggle = await page.locator('[data-pipe-toggle]').boundingBox();
+  await page.mouse.click(toggle.x + toggle.width / 2, toggle.y + toggle.height / 2);
+  await expect(page.locator('[data-pipe-toggle]')).toHaveAttribute('data-state', 'paused');
+  await expect(page.locator('.pipeline')).toHaveClass(/is-paused/);
+  await expect(dialog).toBeHidden();
+});
+
+test('hiding the launcher while it has focus moves focus to the control underneath', async ({ page }) => {
+  await page.setViewportSize({ width: 1366, height: 800 });
+  await page.goto('./');
+  const launcher = page.locator('.assistant-launcher');
+  await launcher.focus();
+  await expect(launcher).toBeFocused();
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await expect(page.locator('[data-pipe-toggle]')).toBeFocused();
+  await expect(launcher).toBeHidden();
+});
+
+test('focus returns to the specific hero button under the launcher, not always the primary one', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  const launcher = page.locator('.assistant-launcher');
+  // Scroll past the hero buttons far enough that the launcher is visible, then open.
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }));
+  await expect(launcher).toBeVisible();
+  await launcher.click();
+  await expect(assistant.locator('[role="dialog"]')).toBeVisible();
+  // With the panel open the launcher is shown; scroll so it sits only on "Download CV".
+  await page.evaluate(() => window.scrollTo({ top: 80, behavior: 'instant' }));
+  await page.keyboard.press('Escape');
+  await expect(assistant.locator('[role="dialog"]')).toBeHidden();
+  await expect(page.locator('.hero-actions .button-secondary')).toBeFocused();
+  await expect(page.locator('.hero-actions .button-secondary')).toHaveText('Download CV');
+  await expect(launcher).toBeHidden();
+});
+
+test('a suggestion answer leaves an unsent draft alone, while a typed question still clears', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  await assistant.locator('.assistant-launcher').click();
+  const input = assistant.getByLabel('Ask a question about Joshua');
+  const draft = 'What is his education? (not sent yet)';
+  await input.fill(draft);
+  await assistant.getByRole('button', { name: 'Who is Joshua?' }).click();
+  await expect(assistant.locator('.assistant-message--answer')).toHaveCount(2);
+  await expect(input).toHaveValue(draft);
+  // A question typed into the box still leaves it as soon as it is sent.
+  await input.fill('Who is Joshua?');
+  await page.keyboard.press('Enter');
+  await expect(input).toHaveValue('');
+  await expect(assistant.locator('.assistant-message--answer')).toHaveCount(3);
+});
+
+test('Enter that commits an IME composition does not send the half-typed question', async ({ page, context }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto('./');
+  const assistant = page.locator('[data-assistant]');
+  await assistant.locator('.assistant-launcher').click();
+  const input = assistant.locator('#assistant-question');
+  await input.focus();
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Input.imeSetComposition', { text: 'who is', selectionStart: 6, selectionEnd: 6 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'rawKeyDown', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 229, nativeVirtualKeyCode: 229 });
+  await cdp.send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 229, nativeVirtualKeyCode: 229 });
+  await expect(assistant.locator('.assistant-message--question')).toHaveCount(0);
+  await expect(input).toHaveValue('who is');
+  await expect(assistant.locator('.assistant-form')).not.toHaveAttribute('data-busy', 'true');
+  // Once the composition is committed, Enter sends the question as usual.
+  await cdp.send('Input.insertText', { text: ' Who is Joshua?' });
+  await input.press('Enter');
+  await expect(assistant.locator('.assistant-message--question .assistant-copy')).toHaveText(['Who is Joshua?']);
+  await expect(assistant.locator('.assistant-message--answer')).toHaveCount(2);
+  await expect(input).toHaveValue('');
+});
+
+test('the email fallback is scrolled into view when it would open below the fold', async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+  await page.goto('./');
+  await page.evaluate(() => {
+    const button = document.querySelector('.closing-actions a[href^="mailto:"]');
+    const bottom = button.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: bottom - window.innerHeight + 23, behavior: 'instant' });
+  });
+  await page.locator('.closing-actions a[href^="mailto:"]').click();
+  const fallback = page.locator('[data-email-fallback]');
+  await expect(fallback).toBeVisible({ timeout: 4000 });
+  await expect(fallback).toBeInViewport({ ratio: 1 });
+});
+
+test('copying the email address twice keeps the second confirmation for its full two seconds', async ({ page }) => {
+  await page.addInitScript(() => {
+    window.__copiedEmails = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text) => { window.__copiedEmails.push(text); } },
+    });
+  });
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('./');
+  await page.evaluate(() => { document.querySelector('[data-email-fallback]').hidden = false; });
+  const copy = page.locator('[data-email-fallback] .email-copy');
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  await page.waitForTimeout(1500);
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  await page.waitForTimeout(700); // 2.2s after the first click: the stale timer would have fired
+  await expect(copy).toHaveText('Copied');
+  await expect(copy).toHaveText('Copy email address', { timeout: 2500 });
+  expect(await page.evaluate(() => window.__copiedEmails)).toEqual([
+    'joshua0nwachinemere@gmail.com',
+    'joshua0nwachinemere@gmail.com',
+  ]);
+});
+
+test('the mobile menu can reach every link on a short landscape screen', async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await page.goto('./');
+  await page.locator('.menu-button').click();
+  const nav = page.locator('#primary-nav');
+  await expect(nav).toBeVisible();
+  const scrolls = await nav.evaluate((el) => ({
+    overflowY: getComputedStyle(el).overflowY,
+    extra: el.scrollHeight - el.clientHeight,
+    bottom: el.getBoundingClientRect().bottom,
+    vh: innerHeight,
+  }));
+  expect(scrolls.bottom).toBeLessThanOrEqual(scrolls.vh);
+  expect(scrolls.overflowY).toBe('auto');
+  expect(scrolls.extra).toBeGreaterThan(0);
+  const contact = nav.getByRole('link', { name: 'Contact' });
+  await contact.scrollIntoViewIfNeeded();
+  await expect(contact).toBeInViewport();
+  await contact.click();
+  await expect(page.locator('.menu-button')).toHaveAttribute('aria-expanded', 'false');
+  await expect(page).toHaveURL(/#contact$/);
 });

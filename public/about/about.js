@@ -7,20 +7,27 @@
       const fallback = link.closest('.about-actions')?.nextElementSibling;
       if (!fallback?.matches('[data-email-fallback]')) continue;
       const copy = fallback.querySelector('.email-copy');
+      let copyReset = 0;
       link.addEventListener('click', () => {
         window.setTimeout(() => {
-          if (document.visibilityState === 'visible') fallback.hidden = false;
+          if (document.visibilityState !== 'visible') return;
+          fallback.hidden = false;
+          // On phones the other buttons push the fallback below the fold, so bring it
+          // into view; on desktop this is a no-op when it is already visible.
+          fallback.scrollIntoView({ block: 'nearest' });
         }, 1200);
       });
       copy?.addEventListener('click', async (event) => {
         const button = event.currentTarget;
         const address = link.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+        window.clearTimeout(copyReset);
         try {
           await navigator.clipboard.writeText(address);
           button.textContent = 'Copied';
         } catch {
           // No clipboard permission: show the address, selected, so it can still
           // be copied by hand.
+          window.clearTimeout(copyReset);
           const span = document.createElement('span');
           span.className = 'email-address';
           span.textContent = address;
@@ -32,7 +39,9 @@
           selection.addRange(range);
           return;
         }
-        window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
+        // Clear again after the write: an earlier click's write may have resolved late.
+        window.clearTimeout(copyReset);
+        copyReset = window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
       });
     }
   };

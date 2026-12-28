@@ -513,6 +513,9 @@ h1 {
   .menu-button { display: block; }
   .site-header.is-open .primary-nav {
     position: absolute; top: calc(100% + 8px); right: 0; left: 0; display: grid; gap: 2px;
+    /* Short landscape screens cannot fit the whole menu below the header and the page
+       is scroll-locked while it is open, so the panel itself scrolls instead of clipping. */
+    max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
     margin: 0; padding: 8px; border: 1px solid var(--glass-edge); border-radius: 26px;
     background: var(--glass-panel-bg); box-shadow: var(--glass-panel-frame);
     -webkit-backdrop-filter: blur(24px) saturate(1.75); backdrop-filter: blur(24px) saturate(1.75);
@@ -637,6 +640,12 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
   position: fixed; z-index: 95; right: max(18px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end;
 }
+/* Set wherever the launcher would sit on top of a hero control (phone hero buttons, or
+   the pipeline's play/pause button and report link on short desktop windows). The
+   widget stops taking pointer input so the control underneath stays clickable. */
+.assistant-widget--over-actions { pointer-events: none; }
+.assistant-widget--over-actions .assistant-panel { pointer-events: auto; }
+.assistant-widget--over-actions .assistant-launcher { opacity: 0; visibility: hidden; pointer-events: none; }
 .assistant-launcher {
   display: inline-flex; align-items: center; gap: 9px; min-height: 50px; padding: 5px 17px 5px 5px;
   color: var(--ink); border: 1px solid var(--border-strong); border-radius: 999px;
@@ -741,9 +750,6 @@ html:not([data-enhanced]) .assistant-widget { display: none; }
   .assistant-launcher { width: 46px; padding: 4px; justify-content: center; }
   .assistant-launcher > span:last-child { display: none; }
   .assistant-launcher-mark { width: 36px; height: 36px; }
-  .assistant-widget--over-actions { pointer-events: none; }
-  .assistant-widget--over-actions .assistant-panel { pointer-events: auto; }
-  .assistant-widget--over-actions .assistant-launcher { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 @media (max-width: 380px) {

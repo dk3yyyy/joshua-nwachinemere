@@ -87,23 +87,43 @@ const assistantInput = document.querySelector('#assistant-question');
 const assistantConversation = document.querySelector('#assistant-conversation');
 const assistantSubmit = assistantForm?.querySelector('button[type="submit"]');
 
-// Keep the floating launcher off the primary hero button when both would share
-// the bottom of a short mobile viewport. Hidden launchers must not leave a dead
-// hit area over the button beneath them.
+// Keep the floating launcher off the hero buttons and the pipeline's own controls when
+// they share the bottom of the viewport: the hero actions on short phones, and the
+// pipeline's play/pause button and evaluation link on short desktop windows. Hidden
+// launchers must not leave a dead hit area over the control beneath them.
 const heroActions = document.querySelector('.hero-actions');
+const pipeToggle = document.querySelector('[data-pipe-toggle]');
+const pipeEvalLink = document.querySelector('.pipe-eval a');
 
-function launcherOverlapsHero() {
-  if (!assistantLauncher || !heroActions) return false;
-  const actions = heroActions.getBoundingClientRect();
+// Returns the control the launcher is sitting on, so it can be hidden and can take
+// focus back when the panel closes, or null when nothing underneath it is a control.
+function launcherOverlapTarget() {
+  if (!assistantLauncher) return null;
   const launcher = assistantLauncher.getBoundingClientRect();
-  return actions.left < launcher.right && actions.right > launcher.left
-    && actions.top < launcher.bottom && actions.bottom > launcher.top;
+  const overlaps = (node, margin = 0) => {
+    const rect = node.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0
+      && rect.left - margin < launcher.right && rect.right + margin > launcher.left
+      && rect.top - margin < launcher.bottom && rect.bottom + margin > launcher.top;
+  };
+  const heroControl = [...(heroActions?.querySelectorAll('a, button') ?? [])].find((control) => overlaps(control));
+  if (heroControl) return heroControl;
+  // The play/pause button carries a 7px invisible hit halo (.pipe-toggle::after).
+  if (pipeToggle && overlaps(pipeToggle, 7)) return pipeToggle;
+  if (pipeEvalLink && overlaps(pipeEvalLink)) return pipeEvalLink;
+  return null;
 }
 
 function syncAssistantLauncher() {
   if (!assistant) return;
-  const open = assistantLauncher?.getAttribute('aria-expanded') === 'true';
-  assistant.classList.toggle('assistant-widget--over-actions', !open && launcherOverlapsHero());
+  // The hide class also stays on while the panel is open: the panel keeps its own
+  // pointer events, and the launcher must not reappear on top of the control it was
+  // covering if the window is resized or scrolled while the panel is showing.
+  const overlapTarget = launcherOverlapTarget();
+  // If the launcher is about to disappear while it holds focus, hand focus to the
+  // control underneath instead of letting it fall back to <body>.
+  if (overlapTarget && document.activeElement === assistantLauncher) overlapTarget.focus();
+  assistant.classList.toggle('assistant-widget--over-actions', Boolean(overlapTarget));
 }
 
 let launcherSyncFrame = 0;
@@ -164,14 +184,17 @@ function setAssistantOpen(open, { restoreFocus = false } = {}) {
       else assistantInput?.focus();
     });
   } else if (restoreFocus) {
-    if (launcherOverlapsHero()) heroActions?.querySelector('.button-primary')?.focus();
+    const target = launcherOverlapTarget();
+    if (target) target.focus();
     else assistantLauncher.focus();
   }
   syncAssistantLauncher();
 }
 
 assistantLauncher?.addEventListener('click', () => {
-  setAssistantOpen(assistantLauncher.getAttribute('aria-expanded') !== 'true');
+  // Closing from the launcher still restores focus, because the launcher may hide
+  // immediately afterwards if it is sitting on a hero control.
+  setAssistantOpen(assistantLauncher.getAttribute('aria-expanded') !== 'true', { restoreFocus: true });
 });
 assistantClose?.addEventListener('click', () => setAssistantOpen(false, { restoreFocus: true }));
 
@@ -276,9 +299,13 @@ function appendMessage(message) {
   }
 }
 
-async function askAssistant(question) {
+async function askAssistant(question, { fromInput = false } = {}) {
   const value = question.trim();
   if (!value || assistantForm?.dataset.busy === 'true') return;
+  // A question typed into the box moves out of it as soon as it is sent, so the next
+  // draft is never joined onto it or wiped by an answer to a suggested question.
+  const submittedText = fromInput && assistantInput ? assistantInput.value : '';
+  if (fromInput && assistantInput) assistantInput.value = '';
   appendMessage(createMessage('assistant-message--question', 'You', value));
   setAssistantBusy(true);
   setMood('thinking');
@@ -293,11 +320,12 @@ async function askAssistant(question) {
     addCitations(answerMessage, response.citations);
     addSuggestions(answerMessage, response.suggestedQuestions?.slice(0, 2));
     appendMessage(answerMessage);
-    if (assistantInput) assistantInput.value = '';
     setMood('happy', 2600);
   } catch {
     thinking.remove();
     setMood('sorry', 5000);
+    // Give the unsent question back so "Try again" means pressing Enter or Send.
+    if (fromInput && assistantInput && !assistantInput.value) assistantInput.value = submittedText;
     const failure = createMessage(
       'assistant-message--error',
       'Portfolio assistant',
@@ -315,14 +343,15 @@ async function askAssistant(question) {
 
 assistantForm?.addEventListener('submit', (event) => {
   event.preventDefault();
-  askAssistant(assistantInput.value);
+  askAssistant(assistantInput.value, { fromInput: true });
 });
 
 assistantInput?.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && !event.shiftKey) {
-    event.preventDefault();
-    assistantForm.requestSubmit();
-  }
+  if (event.key !== 'Enter' || event.shiftKey) return;
+  // Enter that commits an IME composition (Chinese, Japanese, Korean, …) is not a send.
+  if (event.isComposing || event.keyCode === 229) return;
+  event.preventDefault();
+  assistantForm.requestSubmit();
 });
 
 document.addEventListener('keydown', (event) => {
@@ -349,22 +378,30 @@ assistant?.addEventListener('click', (event) => {
 const emailLink = document.querySelector('.closing-actions a[href^="mailto:"]');
 const emailFallback = document.querySelector('[data-email-fallback]');
 const emailCopy = emailFallback?.querySelector('.email-copy');
+let emailCopyReset = 0;
 
 emailLink?.addEventListener('click', () => {
   window.setTimeout(() => {
-    if (document.visibilityState === 'visible' && emailFallback) emailFallback.hidden = false;
+    if (document.visibilityState !== 'visible' || !emailFallback) return;
+    emailFallback.hidden = false;
+    // The reveal can land below the fold when the button sat near the bottom of the
+    // screen; bring it just into view (a no-op when it is already visible).
+    emailFallback.scrollIntoView({ block: 'nearest' });
   }, 1200);
 });
 
 emailCopy?.addEventListener('click', async (event) => {
+  if (!emailLink) return;
   const button = event.currentTarget;
   const address = emailLink.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+  window.clearTimeout(emailCopyReset);
   try {
     await navigator.clipboard.writeText(address);
     button.textContent = 'Copied';
   } catch {
     // No clipboard permission: put the address on screen, selected, so it can
     // still be copied by hand.
+    window.clearTimeout(emailCopyReset);
     const span = document.createElement('span');
     span.className = 'email-address';
     span.textContent = address;
@@ -376,5 +413,7 @@ emailCopy?.addEventListener('click', async (event) => {
     selection.addRange(range);
     return;
   }
-  window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
+  // Clear again after the write: an earlier click's write may have resolved late.
+  window.clearTimeout(emailCopyReset);
+  emailCopyReset = window.setTimeout(() => { button.textContent = 'Copy email address'; }, 2000);
 });

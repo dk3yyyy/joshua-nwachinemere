@@ -130,3 +130,26 @@ test('without JavaScript the football game shows one finished example', async ({
   await expect(page.locator('.game button')).toHaveCount(0);
   await context.close();
 });
+
+test('a wrong football guess uses the right article before a vowel-initial team', async ({ page }) => {
+  const matches = JSON.parse(await readFile(new URL('../../public/work/football-forecasting-lab/matches.json', import.meta.url), 'utf8'));
+  const homeWinners = matches.filter((match) => match.score[0] > match.score[1]);
+  const fixture = ['Arsenal', 'Aston Villa'].map((team) => homeWinners.find((match) => match.home === team));
+  expect(fixture.every(Boolean)).toBe(true);
+  await page.route('**/matches.json', (route) => route.fulfill({
+    contentType: 'application/json',
+    body: JSON.stringify(fixture),
+  }));
+  await page.goto('./work/football-forecasting-lab/');
+  const seen = [];
+  for (let round = 0; round < fixture.length; round += 1) {
+    const home = await page.locator('[data-home]').textContent();
+    expect(seen).not.toContain(home);
+    expect(home).toMatch(/^(Arsenal|Aston Villa)$/);
+    seen.push(home);
+    await page.locator('.guesses .guess').nth(1).click(); // guess a draw: wrong, the home side won
+    await expect(page.locator('.game-ask')).toHaveText(`It was an ${home} win. Before kick-off, my model said:`);
+    if (round < fixture.length - 1) await page.locator('.picks button').click();
+  }
+  expect(seen.sort()).toEqual(['Arsenal', 'Aston Villa']);
+});
