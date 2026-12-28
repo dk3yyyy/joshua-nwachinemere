@@ -262,3 +262,44 @@ test('a fresh 1x desktop visit picks the 240w Background thumbnail', async ({ br
   expect(requests.every((url) => url.endsWith('-240.webp'))).toBe(true);
   await context.close();
 });
+
+test('the About email fallback scrolls into view and repeated copies keep their confirmation', async ({ page }, testInfo) => {
+  const mobile = testInfo.project.name === 'mobile';
+  await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1280, height: 720 });
+  await page.addInitScript(() => {
+    window.__copiedEmails = [];
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async (text) => { window.__copiedEmails.push(text); } },
+    });
+  });
+  await page.goto('./about/');
+  const contactEmail = page.locator('.about-actions a[href^="mailto:"]').last();
+  await contactEmail.scrollIntoViewIfNeeded();
+  await page.evaluate(() => {
+    const link = [...document.querySelectorAll('.about-actions a[href^="mailto:"]')].at(-1);
+    const bottom = link.getBoundingClientRect().bottom + window.scrollY;
+    window.scrollTo({ top: Math.max(0, bottom - window.innerHeight + 23), behavior: 'instant' });
+  });
+  await contactEmail.click();
+  const fallback = page.locator('[data-email-fallback]').last();
+  await expect(fallback).toBeVisible({ timeout: 4000 });
+  await expect.poll(() => fallback.evaluate((node) => {
+    const rect = node.getBoundingClientRect();
+    return rect.top >= -1 && rect.bottom <= window.innerHeight + 1;
+  })).toBe(true);
+
+  const copy = fallback.locator('.email-copy');
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  await page.waitForTimeout(1500);
+  await copy.click();
+  await expect(copy).toHaveText('Copied');
+  await page.waitForTimeout(700); // 2.2s after the first click: the stale timer would have fired
+  await expect(copy).toHaveText('Copied');
+  await expect(copy).toHaveText('Copy email address', { timeout: 2500 });
+  expect(await page.evaluate(() => window.__copiedEmails)).toEqual([
+    'joshua0nwachinemere@gmail.com',
+    'joshua0nwachinemere@gmail.com',
+  ]);
+});

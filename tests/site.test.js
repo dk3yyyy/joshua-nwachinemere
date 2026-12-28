@@ -576,8 +576,10 @@ test('the phone launcher stays compact and the last ledger row keeps the stacked
   assert.match(phone, /@media \(max-width: 620px\)/);
   assert.match(phone, /\.assistant-launcher \{ width: 46px/);
   assert.match(phone, /\.assistant-launcher > span:last-child \{ display: none; \}/);
-  assert.match(phone, /\.assistant-widget--over-actions \{ pointer-events: none; \}/);
-  assert.match(phone, /\.assistant-widget--over-actions \.assistant-launcher \{ opacity: 0; visibility: hidden; pointer-events: none; \}/);
+  // The overlap hide applies at every width: short desktop windows put the launcher
+  // over the pipeline's play/pause button and report link, not only over phone buttons.
+  assert.match(css, /^\.assistant-widget--over-actions \{ pointer-events: none; \}$/m);
+  assert.match(css, /^\.assistant-widget--over-actions \.assistant-launcher \{ opacity: 0; visibility: hidden; pointer-events: none; \}$/m);
   assert.doesNotMatch(css, /max-height: 820px/);
   assert.doesNotMatch(css, /\.ledger-list li:last-child a \{/);
 });
@@ -612,8 +614,10 @@ test('the email button offers the address when no mail app answers', () => {
   assert.match(html, /<button class="email-copy" type="button">Copy email address<\/button>/);
   // The address stays out of static markup, so scrapers and the private-email test keep their guarantee.
   assert.doesNotMatch(html, /email-address">[^<]*@/);
-  // A mailto that never hands off leaves the page visible; only then is the fallback revealed.
-  assert.match(mainJs, /document\.visibilityState === 'visible' && emailFallback\) emailFallback\.hidden = false/);
+  // A mailto that never hands off leaves the page visible; only then is the fallback
+  // revealed, and scrolled into view in case it opened below the fold.
+  assert.match(mainJs, /if \(document\.visibilityState !== 'visible' \|\| !emailFallback\) return;\s*emailFallback\.hidden = false;/);
+  assert.match(mainJs, /emailFallback\.scrollIntoView\(\{ block: 'nearest' \}\)/);
   assert.match(mainJs, /replace\(\/\^mailto:\/, ''\)\.split\('\?'\)\[0\]/);
   assert.match(mainJs, /navigator\.clipboard\.writeText\(address\)/);
   assert.match(css, /\.email-fallback\[hidden\] \{ display: none; \}/);
