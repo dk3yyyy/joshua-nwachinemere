@@ -12,7 +12,9 @@ const original = await readFile(headersPath, 'utf8');
 // Only manage the global noindex rule that applies to preview deployments.
 // Resource-specific noindex rules (for example feed.xml or a CSV download) must
 // survive production builds so Google stops treating those files as pages.
-let headers = original.replace(/^(\/\*\r?\n)\s*X-Robots-Tag:\s*(?:noindex|nofollow)[^\r\n]*\r?\n/im, '$1');
+let headers = original
+  .replace(/^(\/\*\r?\n)\s*X-Robots-Tag:\s*(?:noindex|nofollow)[^\r\n]*\r?\n/im, '$1')
+  .replace(/^\/\*\r?\n/, '/*\n');
 
 const isPreview = Boolean(branch && branch !== productionBranch);
 if (isPreview) {

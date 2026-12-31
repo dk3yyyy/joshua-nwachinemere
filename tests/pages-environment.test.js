@@ -10,9 +10,9 @@ const execFileAsync = promisify(execFile);
 const script = new URL('../scripts/apply-pages-environment.mjs', import.meta.url);
 const sourceHeaders = await readFile(new URL('../public/_headers', import.meta.url), 'utf8');
 
-async function runForBranch(branch) {
+async function runForBranch(branch, headersSource = sourceHeaders) {
   const directory = await mkdtemp(join(tmpdir(), 'portfolio-pages-env-'));
-  await writeFile(join(directory, '_headers'), sourceHeaders);
+  await writeFile(join(directory, '_headers'), headersSource);
   try {
     await execFileAsync(process.execPath, [script.pathname], {
       env: {
@@ -40,4 +40,17 @@ test('Pages preview builds remain noindex while production keeps pages indexable
     assert.match(blockFor(previewHeaders, path), /X-Robots-Tag: noindex/, `preview keeps ${path} excluded`);
     assert.match(blockFor(productionHeaders, path), /X-Robots-Tag: noindex/, `production keeps ${path} excluded`);
   }
+});
+
+test('Pages preview noindex survives CRLF header files', async () => {
+  const crlfHeaders = sourceHeaders.replace(/\r?\n/g, '\r\n');
+  const [previewHeaders, productionHeaders] = await Promise.all([
+    runForBranch('feature/crlf', crlfHeaders),
+    runForBranch('main', crlfHeaders),
+  ]);
+  assert.match(previewHeaders, /^\/\*\n  X-Robots-Tag: noindex, nofollow\r?\n/);
+  assert.match(previewHeaders, /\/feed\.xml\r\n(?:.*\r\n)*?  X-Robots-Tag: noindex\r?\n/);
+  assert.doesNotMatch(productionHeaders.split(/\r?\n\r?\n/)[0], /X-Robots-Tag/);
+  assert.match(productionHeaders, /\/feed\.xml\r\n(?:.*\r\n)*?  X-Robots-Tag: noindex\r?\n/);
+  assert.match(productionHeaders, /\/work\/football-forecasting-lab\/forecasts\.csv\r\n(?:.*\r\n)*?  X-Robots-Tag: noindex\r?\n/);
 });
