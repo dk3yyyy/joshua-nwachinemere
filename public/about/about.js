@@ -139,7 +139,10 @@
     for (const target of [...textTargets, ...photos]) {
       const rect = target.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.92) {
-        window.setTimeout(() => reveal(target), skipIntro ? 0 : 500);
+        // A figure visible on load gets its wipe immediately; delaying it would
+        // briefly show the photo whole and then rewind the animation.
+        if (photos.includes(target)) reveal(target);
+        else window.setTimeout(() => reveal(target), skipIntro ? 0 : 500);
       } else {
         observer.observe(target);
       }

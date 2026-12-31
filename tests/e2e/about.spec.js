@@ -161,17 +161,26 @@ test('the About page plays its hero entrance once and settles at rest', async ({
   expect(errors).toEqual([]);
 });
 
-test('About photos reveal when scrolled into view and settle visible', async ({ page }) => {
+test('About photos load unclipped without scrolling, then wipe in when scrolled into view', async ({ page }) => {
   await page.goto('./about/');
   await expect(page.locator('html')).toHaveClass(/has-reveal/);
   const photos = page.locator('.about-photo');
   await expect(photos).toHaveCount(3);
   for (let index = 0; index < 3; index += 1) {
-    await photos.nth(index).scrollIntoViewIfNeeded();
-    await expect(photos.nth(index)).toHaveClass(/is-inview/);
-    await expect.poll(async () => photos.nth(index).locator('picture').evaluate((element) => (
+    const photo = photos.nth(index);
+    await expect.poll(async () => photo.locator('img').evaluate((image) => (
+      image.complete && image.naturalWidth > 0 ? image.currentSrc : ''
+    ))).toMatch(/-480\.webp$|-800\.webp$|-1200\.webp$|-1600\.webp$/);
+    expect(await photo.evaluate((element) => getComputedStyle(element.querySelector('picture')).clipPath)).toBe('none');
+  }
+  for (let index = 0; index < 3; index += 1) {
+    const photo = photos.nth(index);
+    await photo.scrollIntoViewIfNeeded();
+    await expect(photo).toHaveClass(/is-inview/);
+    await expect(photo.locator('picture')).toHaveCSS('animation-name', 'about-photo-reveal');
+    await expect.poll(async () => photo.locator('picture').evaluate((element) => (
       getComputedStyle(element).clipPath
-    ))).toBe('inset(0px)');
+    ))).toBe('none');
   }
 });
 

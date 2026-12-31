@@ -227,7 +227,7 @@ test('the Person and AboutPage graph points Google at the real portrait', () => 
   assert.deepEqual({ width: homeProfile.primaryImageOfPage.width, height: homeProfile.primaryImageOfPage.height }, { width: 1600, height: 2000 });
   assert.match(homeProfile.primaryImageOfPage.caption, /olive green jumper and cap by a window/);
   assert.equal(homeProfile.dateModified, '2026-12-25T00:00:00+00:00');
-  assert.equal(about.dateModified, '2026-12-25T00:00:00+00:00');
+  assert.equal(about.dateModified, '2026-12-31T00:00:00+00:00');
   assert.match(home, /<nav class="primary-nav"[\s\S]*?<a href="%BASE_URL%about\/">About<\/a>/);
   assert.match(home, /<picture class="background-portrait">[\s\S]*?joshua-nwachinemere-portrait\.jpg[\s\S]*?alt="Portrait of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap"/);
   assert.match(home, /class="page-link page-link--card" href="%BASE_URL%about\/">About me <svg class="link-arrow"/);
@@ -268,18 +268,17 @@ test('the About page is in the sitemap, CSP hashes and non-overlapping cache rul
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9" xmlns:image="http:\/\/www\.google\.com\/schemas\/sitemap-image\/1\.1">/);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
   assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/privacy<\/loc>\s*<lastmod>2026-12-22<\/lastmod>/);
-  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/about\/<\/loc>\s*<lastmod>2026-12-25<\/lastmod>/);
-  for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-portrait-square.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-presenting.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
+  assert.match(sitemap, /<loc>https:\/\/joshua-nwachinemere\.pages\.dev\/about\/<\/loc>\s*<lastmod>2026-12-31<\/lastmod>/);
+  for (const file of ['joshua-nwachinemere-portrait.jpg', 'joshua-nwachinemere-at-work.jpg', 'joshua-nwachinemere-presenting.jpg', 'joshua-nwachinemere-grainger-market.jpg']) {
     assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${MEDIA}${file}</image:loc>`), `sitemap image ${file}`);
   }
   for (const title of [
     'Portrait of Joshua Nwachinemere, AI Engineer',
-    'Headshot of Joshua Nwachinemere, AI Engineer',
     'Joshua Nwachinemere at work at Northumbria University',
     'Joshua Nwachinemere presenting in a classroom',
     'Joshua Nwachinemere outside Grainger Market in Newcastle',
   ]) assert.ok(sitemap.includes(`<image:title>${title}</image:title>`), `sitemap image title ${title}`);
-  assert.ok(sitemap.includes(`<image:loc>${ORIGIN}/og-card-v16.png</image:loc>`), 'homepage sitemap should list the portrait card');
+  assert.doesNotMatch(sitemap, /og-card-v16\.png|about\/og-card\.png|portrait-square\.jpg/, 'sitemap images should only list rendered photos');
   assert.ok(sitemap.includes(`<image:loc>${ORIGIN}${MEDIA}joshua-nwachinemere-portrait.jpg</image:loc>\n      <image:title>Portrait of Joshua Nwachinemere, AI Engineer</image:title>\n      <image:caption>Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap by a window</image:caption>`), 'homepage sitemap should carry the portrait caption');
   assert.doesNotMatch(privacy, /href="\/#background"/);
   assert.match(privacy, /<a href="\/about\/">About<\/a>/);
