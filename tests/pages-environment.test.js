@@ -28,11 +28,16 @@ async function runForBranch(branch) {
   }
 }
 
-test('Pages preview builds remain noindex while production stays indexable', async () => {
+test('Pages preview builds remain noindex while production keeps pages indexable', async () => {
   const [previewHeaders, productionHeaders] = await Promise.all([
     runForBranch('feature/assistant-update'),
     runForBranch('main'),
   ]);
-  assert.match(previewHeaders, /X-Robots-Tag: noindex, nofollow/);
-  assert.doesNotMatch(productionHeaders, /X-Robots-Tag:\s*(?:noindex|nofollow)/i);
+  const blockFor = (headers, path) => headers.split(/\n\n+/).map((block) => block.trim()).find((block) => block.split('\n')[0].trim() === path) ?? '';
+  assert.match(blockFor(previewHeaders, '/*'), /X-Robots-Tag: noindex, nofollow/);
+  assert.doesNotMatch(blockFor(productionHeaders, '/*'), /X-Robots-Tag/i);
+  for (const path of ['/feed.xml', '/work/football-forecasting-lab/forecasts.csv']) {
+    assert.match(blockFor(previewHeaders, path), /X-Robots-Tag: noindex/, `preview keeps ${path} excluded`);
+    assert.match(blockFor(productionHeaders, path), /X-Robots-Tag: noindex/, `production keeps ${path} excluded`);
+  }
 });

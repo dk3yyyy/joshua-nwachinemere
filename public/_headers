@@ -118,3 +118,9 @@
 /feed.xml
   Content-Type: application/rss+xml; charset=utf-8
   Cache-Control: public, max-age=300
+  X-Robots-Tag: noindex
+
+/work/football-forecasting-lab/forecasts.csv
+  Content-Type: text/csv; charset=utf-8
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
