@@ -11,11 +11,6 @@
       <image:caption>Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap by a window</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://joshua-nwachinemere.pages.dev/og-card-v16.png</image:loc>
-      <image:title>Joshua Nwachinemere · AI Engineer</image:title>
-      <image:caption>Social card with a portrait of Joshua Nwachinemere and the line I build intelligent AI systems</image:caption>
-    </image:image>
-    <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/images/volyx-lens-current-e3d14fb2.jpg</image:loc>
     </image:image>
     <image:image>
@@ -39,18 +34,13 @@
   </url>
   <url>
     <loc>https://joshua-nwachinemere.pages.dev/about/</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-portrait.jpg</image:loc>
       <image:title>Portrait of Joshua Nwachinemere, AI Engineer</image:title>
       <image:caption>Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap, seated at a table by a window</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-portrait-square.jpg</image:loc>
-      <image:title>Headshot of Joshua Nwachinemere, AI Engineer</image:title>
-      <image:caption>Square headshot of Joshua Nwachinemere, AI Engineer, in an olive green jumper and cap</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-at-work.jpg</image:loc>
@@ -66,11 +56,6 @@
       <image:loc>https://joshua-nwachinemere.pages.dev/about/media/joshua-nwachinemere-grainger-market.jpg</image:loc>
       <image:title>Joshua Nwachinemere outside Grainger Market in Newcastle</image:title>
       <image:caption>Joshua Nwachinemere standing outside Grainger Market in Newcastle</image:caption>
-    </image:image>
-    <image:image>
-      <image:loc>https://joshua-nwachinemere.pages.dev/about/og-card.png</image:loc>
-      <image:title>About Joshua Nwachinemere · AI Engineer</image:title>
-      <image:caption>About card with a portrait of Joshua Nwachinemere and the words Joshua Nwachinemere, AI Engineer</image:caption>
     </image:image>
   </url>
   <url>

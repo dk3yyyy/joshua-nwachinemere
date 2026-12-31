@@ -228,9 +228,12 @@ html.has-intro .about-hero .about-links { animation: about-fade-up 520ms cubic-b
 .about-photo { margin: 0; overflow: hidden; border: 1px solid var(--border); border-radius: 22px; background: var(--field); box-shadow: 0 24px 54px -36px rgba(0, 0, 0, .4); transition: border-color .25s ease; }
 .about-photo picture { display: block; }
 .about-photo img { display: block; width: 100%; height: auto; transition: transform 1.05s cubic-bezier(.22, 1, .36, 1); }
-.has-reveal .about-photo picture { clip-path: inset(0 0 100% 0); transition: clip-path 900ms cubic-bezier(.22, 1, .36, 1); }
-.has-reveal .about-photo:not(.is-inview) img { transform: scale(1.07); }
-.has-reveal .about-photo.is-inview picture { clip-path: inset(0 0 0 0); }
+/* Photos stay visible to crawlers and without JavaScript. The wipe runs only
+   when an in-view figure is marked, so nothing starts clipped or hidden. */
+.has-reveal .about-photo.is-inview picture { animation: about-photo-reveal 900ms cubic-bezier(.22, 1, .36, 1) backwards; }
+.has-reveal .about-photo.is-inview img { animation: about-photo-settle 1.05s cubic-bezier(.22, 1, .36, 1) backwards; }
+@keyframes about-photo-reveal { from { clip-path: inset(0 0 100% 0); } }
+@keyframes about-photo-settle { from { transform: scale(1.07); } }
 @media (hover: hover) and (pointer: fine) {
   .about-photo:hover { border-color: var(--border-strong); }
   .about-photo:hover img { transform: scale(1.03); transition-duration: 600ms; transition-timing-function: var(--ease); }
