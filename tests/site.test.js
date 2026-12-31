@@ -132,7 +132,9 @@ test('hero and availability copy are exact and direct', async () => {
 });
 
 test('production remains indexable while HTML revalidation stays enabled', () => {
-  assert.doesNotMatch(productionHeaders, /X-Robots-Tag:\s*(?:noindex|nofollow)/i);
+  const globalBlock = productionHeaders.split(/\n\n+/)[0] ?? '';
+  assert.equal(globalBlock.split('\n')[0].trim(), '/*');
+  assert.doesNotMatch(globalBlock, /X-Robots-Tag/i);
   assert.match(productionHeaders, /Cache-Control: no-cache/);
 });
 

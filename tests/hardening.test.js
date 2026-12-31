@@ -71,7 +71,7 @@ test('the 404 page shows the lost robot without scripts or inline styles', async
 });
 
 test('adds a static 404 and hardened same-origin headers without blocking production indexing', async () => {
-  const [headers, notFound] = await Promise.all([read('public/_headers'), read('public/404.html')]);
+  const [headers, notFound, sitemap] = await Promise.all([read('public/_headers'), read('public/404.html'), read('public/sitemap.xml')]);
   for (const directive of [
     'Content-Security-Policy:',
     "connect-src 'self'",
@@ -81,7 +81,16 @@ test('adds a static 404 and hardened same-origin headers without blocking produc
     'Cross-Origin-Opener-Policy:',
     'Cache-Control: public, max-age=31536000, immutable',
   ]) assert.ok(headers.includes(directive), `Missing header directive: ${directive}`);
-  assert.doesNotMatch(headers, /X-Robots-Tag:\s*(?:noindex|nofollow)/i);
+  const blockFor = (path) => headers.split(/\n\n+/).map((block) => block.trim()).find((block) => block.split('\n')[0].trim() === path) ?? '';
+  assert.doesNotMatch(blockFor('/*'), /X-Robots-Tag/i, 'global headers must not noindex the site');
+  for (const path of ['/', '/about/', '/writing/*', '/work/*', '/evaluation/', '/privacy']) {
+    assert.doesNotMatch(blockFor(path), /X-Robots-Tag/i, `${path} must stay indexable`);
+  }
+  assert.match(blockFor('/feed.xml'), /X-Robots-Tag: noindex/);
+  assert.match(blockFor('/feed.xml'), /Content-Type: application\/rss\+xml/);
+  assert.match(blockFor('/work/football-forecasting-lab/forecasts.csv'), /X-Robots-Tag: noindex/);
+  assert.match(blockFor('/work/football-forecasting-lab/forecasts.csv'), /Content-Type: text\/csv/);
+  assert.doesNotMatch(sitemap, /feed\.xml|forecasts\.csv/);
   assert.doesNotMatch(headers, /unsafe-inline/);
   const jsonLd = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)?.[1] ?? '';
   const hash = createHash('sha256').update(jsonLd).digest('base64');
